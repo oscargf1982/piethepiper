@@ -240,6 +240,7 @@ body.ingame #bMute{display:none}
   <audio id="mCarcel" src="audio/carcel.mp3" loop preload="auto"></audio>
   <audio id="mCanna" src="audio/cannaregio.mp3" loop preload="auto"></audio>
 <audio id="mCasas" src="audio/casas-selladas.mp3" loop preload="auto"></audio>
+<audio id="mTeatro" src="audio/teatro-san-cassiano.mp3" loop preload="auto"></audio>
   <audio id="mRe" src="audio/rey-de-las-ratas.mp3" loop preload="auto"></audio>
   <button id="bMute" title="Música" aria-label="Silenciar la música">🔊</button>
   <div class="overlay" id="title"><div id="mstage">
@@ -2320,7 +2321,7 @@ $('bAgain').onclick=()=>{location.reload();};
 $('spMel').innerHTML=pills(ENJ);$('spCard').disabled=true;setMoveUI(false);
 
 // ---------- Música (empieza con el primer toque: los navegadores bloquean el autoplay) ----------
-const TR={menu:$('mMenu'),game:$('mGame'),cuna:$('mCuna'),monaca:$('mMonaca'),guardianes:$('mGuard'),dottore:$('mDottore'),carcel:$('mCarcel'),cannaregio:$('mCanna'),re:$('mRe'),casas:$('mCasas')};let curM='menu',unlocked=false,muted=false;
+const TR={menu:$('mMenu'),game:$('mGame'),cuna:$('mCuna'),monaca:$('mMonaca'),guardianes:$('mGuard'),dottore:$('mDottore'),carcel:$('mCarcel'),cannaregio:$('mCanna'),re:$('mRe'),casas:$('mCasas'),teatro:$('mTeatro')};let curM='menu',unlocked=false,muted=false;
 Object.values(TR).forEach(a=>a.volume=0);
 try{muted=localStorage.getItem('ptp_mute')==='1';}catch(e){}
 // Música de zona (pedido de Oscar 2026-11-28): las escenas fijas y cinemáticas suenan con la misma melodía que el escenario.
@@ -2329,7 +2330,7 @@ let ZONE=null;const ZONE_RULES=[[/^a1s[0-3]$/,'carcel'],[/^c1s[0-8]$/,'cannaregi
 function zoneOf(f){const n=f&&f.name||'';for(const [re,t] of ZONE_RULES)if(re.test(n)&&TR[t]&&!TR[t]._bad)return t;return null;}
 function musicPlay(n){if(n==='game'&&ZONE)n=ZONE;curM=n;}
 function wantVol(n){if(muted||n!==curM)return 0;
-  if(n==='game'||n==='cannaregio'||n==='casas'){const busy=['tut','exodo','combat','combat1','stillstaff'].includes(S.mode)||!!P||CAL.on;if(busy)return useMic?0:.12;return .4;}
+  if(n==='game'||n==='cannaregio'||n==='casas'||n==='teatro'){const busy=['tut','exodo','combat','combat1','stillstaff'].includes(S.mode)||!!P||CAL.on;if(busy)return useMic?0:.12;return .4;}
   if(n==='cuna')return useMic&&(P||CAL.on)?0:(P?.15:.55);
   if(n==='monaca'||n==='guardianes'||n==='dottore'||n==='re')return (P||CAL.on)?(useMic?0:.15):.45;return .7;}
 setInterval(()=>{for(const n in TR){const a=TR[n],w=wantVol(n);if(w>0&&a.paused&&(unlocked||!a._tried)){a._tried=1;a.play().catch(()=>{});}
@@ -3640,6 +3641,7 @@ async function a1opera(){ // Carnaval de 1637: las obras del San Cassiano rompen
   await dialog([N('Golpes. Al otro lado del muro, picos y mazas. Voces de obreros con prisa.'),
     L('Un obrero','¡Más hondo! ¡Los Tron quieren el foso del escenario listo antes de la función!')]);
   for(const k of [.3,.6,1]){crack();hit=k;await wait(.9);}
+  musicPlay('teatro');
   if(has('c4_muro')){S.fx=null;still('c4_muro',{z0:1.1,z1:1.0,x0:.6,x1:.5,dur:30});}
   await dialog([N('El muro se abre. Entra polvo, luz de velas… y música.'),
     N('Al otro lado, los obreros ven salir la primera oleada de ratas y huyen gritando, dejando picos y mazas en el suelo. «¡Ratas! ¡Y un fantasma!» En pleno carnaval, nadie les hará caso.',{sfx:()=>squeaks(10)}),
