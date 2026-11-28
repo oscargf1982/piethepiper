@@ -239,6 +239,7 @@ body.ingame #bMute{display:none}
   <audio id="mDottore" src="audio/dottore.mp3" loop preload="auto"></audio>
   <audio id="mCarcel" src="audio/carcel.mp3" loop preload="auto"></audio>
   <audio id="mCanna" src="audio/cannaregio.mp3" loop preload="auto"></audio>
+<audio id="mCasas" src="audio/casas-selladas.mp3" loop preload="auto"></audio>
   <audio id="mRe" src="audio/rey-de-las-ratas.mp3" loop preload="auto"></audio>
   <button id="bMute" title="Música" aria-label="Silenciar la música">🔊</button>
   <div class="overlay" id="title"><div id="mstage">
@@ -2280,16 +2281,16 @@ $('bAgain').onclick=()=>{location.reload();};
 $('spMel').innerHTML=pills(ENJ);$('spCard').disabled=true;setMoveUI(false);
 
 // ---------- Música (empieza con el primer toque: los navegadores bloquean el autoplay) ----------
-const TR={menu:$('mMenu'),game:$('mGame'),cuna:$('mCuna'),monaca:$('mMonaca'),guardianes:$('mGuard'),dottore:$('mDottore'),carcel:$('mCarcel'),cannaregio:$('mCanna'),re:$('mRe')};let curM='menu',unlocked=false,muted=false;
+const TR={menu:$('mMenu'),game:$('mGame'),cuna:$('mCuna'),monaca:$('mMonaca'),guardianes:$('mGuard'),dottore:$('mDottore'),carcel:$('mCarcel'),cannaregio:$('mCanna'),re:$('mRe'),casas:$('mCasas')};let curM='menu',unlocked=false,muted=false;
 Object.values(TR).forEach(a=>a.volume=0);
 try{muted=localStorage.getItem('ptp_mute')==='1';}catch(e){}
 // Música de zona (pedido de Oscar 2026-11-28): las escenas fijas y cinemáticas suenan con la misma melodía que el escenario.
 // musicPlay('game') toca la pista de la zona actual; cada zona se elige por el nombre de la escena (ZONE_RULES).
-let ZONE=null;const ZONE_RULES=[[/^a1s[0-3]$/,'carcel'],[/^c1s[0-8]$/,'cannaregio']];
+let ZONE=null;const ZONE_RULES=[[/^a1s[0-3]$/,'carcel'],[/^c1s[0-8]$/,'cannaregio'],[/^c4s[0-5]$/,'casas']];
 function zoneOf(f){const n=f&&f.name||'';for(const [re,t] of ZONE_RULES)if(re.test(n)&&TR[t]&&!TR[t]._bad)return t;return null;}
 function musicPlay(n){if(n==='game'&&ZONE)n=ZONE;curM=n;}
 function wantVol(n){if(muted||n!==curM)return 0;
-  if(n==='game'||n==='cannaregio'){const busy=['tut','exodo','combat','combat1','stillstaff'].includes(S.mode)||!!P||CAL.on;if(busy)return useMic?0:.12;return .4;}
+  if(n==='game'||n==='cannaregio'||n==='casas'){const busy=['tut','exodo','combat','combat1','stillstaff'].includes(S.mode)||!!P||CAL.on;if(busy)return useMic?0:.12;return .4;}
   if(n==='cuna')return useMic&&(P||CAL.on)?0:(P?.15:.55);
   if(n==='monaca'||n==='guardianes'||n==='dottore'||n==='re')return (P||CAL.on)?(useMic?0:.15):.45;return .7;}
 setInterval(()=>{for(const n in TR){const a=TR[n],w=wantVol(n);if(w>0&&a.paused&&(unlocked||!a._tried)){a._tried=1;a.play().catch(()=>{});}
