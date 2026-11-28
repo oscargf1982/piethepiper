@@ -512,6 +512,19 @@ const pills=a=>a.map(pill).join('');
 // ---------- Imágenes ----------
 const IMG={};
 document.querySelectorAll('script[id^="img_"]').forEach(s=>{const im=new Image();im.src='data:image/jpeg;base64,'+s.textContent.trim();IMG[s.id.slice(4)]=im;});
+// Antorchas y fuegos pintados en las imágenes: titilan con flameGlow (fx,fy en fracción de la imagen; r = radio en fracción del ancho)
+const FLAMES={
+  pr_triaca:[[.017,.33],[.045,.31],[.13,.31],[.175,.335],[.065,.33,.03],[.143,.375,.035],[.19,.43,.03],[.82,.42],[.95,.43],[.985,.43],[.913,.505],[.76,.47,.03]],
+  pr_morosin_flauta:[[.26,.06,.07],[.085,.14,.07],[.165,.17,.045],[.205,.33,.035],[.87,.2,.07],[.97,.2,.07],[.935,.33,.05],[.775,.42,.05],[.815,.48,.04],[.765,.51,.045]],
+  acusacion:[[.007,.35,.05],[.405,.44,.03],[.51,.49,.035],[.72,.49,.035],[.75,.48,.035],[.96,.46,.045],[.29,.54,.025],[.43,.53,.025],[.55,.52,.025],[.84,.53,.025],[.885,.53,.025]],
+  c4_voto:[[.647,.72,.05],[.887,.64,.045],[.948,.6,.045],[.84,.665,.03],[.155,.6,.035],[.285,.6,.035],[.25,.63,.03]],
+  sc_red:[[.175,.35,.055],[.285,.53,.04],[.305,.6,.03],[.822,.46,.05],[.965,.49,.04],[.885,.59,.03],[.96,.56,.03]],
+  sc_laguna:[[.08,.2,.075],[.97,.16,.08]],
+  castello:[[.523,.73,.04]],
+  c4_tapiada:[[.82,.03,.05],[.79,.045,.04]],
+  flauta:[[.94,.57,.07]]
+};
+for(const k in FLAMES)if(IMG[k])IMG[k]._fl=FLAMES[k];
 $('menuBg').src='data:image/jpeg;base64,'+document.getElementById('img_menu').textContent.trim();
 const ready=im=>im&&im.complete&&im.naturalWidth;
 const CHAR_META={"flautista-lado":{"x":0,"y":0,"w":107,"h":340,"ax":54,"ay":340},"flautista-tocando":{"x":109,"y":0,"w":185,"h":275,"ax":115,"ay":275},"dottore-lado":{"x":296,"y":0,"w":94,"h":356,"ax":47,"ay":356},"dottore-ataque":{"x":392,"y":0,"w":248,"h":260,"ax":136,"ay":260}};
@@ -725,7 +738,8 @@ function staffLayout(){const off=matchMedia('(orientation:landscape)').matches?1
   cv.height=CVH*2;ctx.setTransform(2,0,0,2,0,0);document.body.classList.toggle('staffOut',off>0);}
 function drawCover(im,{z=1,cx=.5,cy=.5,oy=0,alpha=1,filter=''}={}){
   if(!ready(im))return;const iw=im.naturalWidth,ih=im.naturalHeight;const s=Math.max(960/iw,540/ih)*z;const w=iw*s,h=ih*s;
-  const x=(960-w)*cx,y=(540-h)*cy+oy;ctx.save();ctx.globalAlpha=alpha;if(filter)ctx.filter=filter;ctx.drawImage(im,x,y,w,h);ctx.restore();}
+  const x=(960-w)*cx,y=(540-h)*cy+oy;ctx.save();ctx.globalAlpha=alpha;if(filter)ctx.filter=filter;ctx.drawImage(im,x,y,w,h);
+  const fl=im._fl;if(fl&&typeof flameGlow==='function')fl.forEach(([fx,fy,r=.045],i)=>flameGlow(x+fx*w,y+fy*h,r*w,i+fx*13));ctx.restore();}
 // Trozo de flauta: giro de 15 fotogramas (media vuelta; la otra media es el mismo dibujo girado 180°) e icono
 const FRAG={spin:new Image(),icon:new Image()};FRAG.spin.src='data:image/webp;base64,'+document.getElementById('frag_spin').textContent.trim();FRAG.icon.src='data:image/webp;base64,'+document.getElementById('frag_icon').textContent.trim();
 function drawFrag(x,y,landed,size=90,alpha=1){const im=FRAG.spin;if(!ready(im))return false;const c=im.naturalHeight,n=Math.round(im.naturalWidth/c);
