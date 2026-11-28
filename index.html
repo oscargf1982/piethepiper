@@ -2705,10 +2705,10 @@ async function c6finale(C){
     if(!ok){say('Greta no la siente todavía. Más despacio, siguiendo los golpes de Tano.');await wait(1.2);}}
   say('');C.playing=false;C.calm=gt;
   await dialog([N('Greta pone las manos en las tablas. Siente cada nota en las palmas.'),N('La pandereta se le cae de las manos. En todo el teatro, los bailarines se paran a la vez.')]);
-  squeaks(12);await wait(1.6);musicPlay('game');
+  squeaks(12);await wait(1.6);musicPlay('tarantella');
 }
 async function c6s3(){ // Combate: La Tarantella
-  ensureNotes(['DO','RE2','MI','RE']);c6st();S.fade=1;
+  ensureNotes(['DO','RE2','MI','RE']);c6st();S.fade=1;musicPlay('tarantella');
   const opt=a=>a.filter(id=>SPELLS[id]&&id!=='contra');
   await bossFight({c6:true,name:'La Tarantella',short:'La Tarantella',hp:100,shiftAt:50,floor:335,ex:700,lunge:40,shadow:50,
     sp1:opt(['compas','enjambre','muralla','ojos','contra']),sp2:opt(['coro','compas','enjambre','muralla','ojos','contra']),
