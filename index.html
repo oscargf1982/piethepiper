@@ -241,6 +241,7 @@ body.ingame #bMute{display:none}
   <audio id="mCanna" src="audio/cannaregio.mp3" loop preload="auto"></audio>
 <audio id="mCasas" src="audio/casas-selladas.mp3" loop preload="auto"></audio>
 <audio id="mTeatro" src="audio/teatro-san-cassiano.mp3" loop preload="auto"></audio>
+<audio id="mTara" src="audio/tarantella-boss.mp3" loop preload="auto"></audio>
   <audio id="mRe" src="audio/rey-de-las-ratas.mp3" loop preload="auto"></audio>
   <button id="bMute" title="Música" aria-label="Silenciar la música">🔊</button>
   <div class="overlay" id="title"><div id="mstage">
@@ -2321,7 +2322,7 @@ $('bAgain').onclick=()=>{location.reload();};
 $('spMel').innerHTML=pills(ENJ);$('spCard').disabled=true;setMoveUI(false);
 
 // ---------- Música (empieza con el primer toque: los navegadores bloquean el autoplay) ----------
-const TR={menu:$('mMenu'),game:$('mGame'),cuna:$('mCuna'),monaca:$('mMonaca'),guardianes:$('mGuard'),dottore:$('mDottore'),carcel:$('mCarcel'),cannaregio:$('mCanna'),re:$('mRe'),casas:$('mCasas'),teatro:$('mTeatro')};let curM='menu',unlocked=false,muted=false;
+const TR={menu:$('mMenu'),game:$('mGame'),cuna:$('mCuna'),monaca:$('mMonaca'),guardianes:$('mGuard'),dottore:$('mDottore'),carcel:$('mCarcel'),cannaregio:$('mCanna'),re:$('mRe'),casas:$('mCasas'),teatro:$('mTeatro'),tarantella:$('mTara')};let curM='menu',unlocked=false,muted=false;
 Object.values(TR).forEach(a=>a.volume=0);
 try{muted=localStorage.getItem('ptp_mute')==='1';}catch(e){}
 // Música de zona (pedido de Oscar 2026-11-28): las escenas fijas y cinemáticas suenan con la misma melodía que el escenario.
@@ -2332,7 +2333,7 @@ function musicPlay(n){if(n==='game'&&ZONE)n=ZONE;curM=n;}
 function wantVol(n){if(muted||n!==curM)return 0;
   if(n==='game'||n==='cannaregio'||n==='casas'||n==='teatro'){const busy=['tut','exodo','combat','combat1','stillstaff'].includes(S.mode)||!!P||CAL.on;if(busy)return useMic?0:.12;return .4;}
   if(n==='cuna')return useMic&&(P||CAL.on)?0:(P?.15:.55);
-  if(n==='monaca'||n==='guardianes'||n==='dottore'||n==='re')return (P||CAL.on)?(useMic?0:.15):.45;return .7;}
+  if(n==='monaca'||n==='guardianes'||n==='dottore'||n==='re'||n==='tarantella')return (P||CAL.on)?(useMic?0:.15):.45;return .7;}
 setInterval(()=>{for(const n in TR){const a=TR[n],w=wantVol(n);if(w>0&&a.paused&&(unlocked||!a._tried)){a._tried=1;a.play().catch(()=>{});}
   const d=w-a.volume;a.volume=Math.max(0,Math.min(1,a.volume+Math.sign(d)*Math.min(Math.abs(d),.035)));if(w===0&&a.volume<.01&&!a.paused)a.pause();}},80);
 function unlock(e){if(!unlocked){unlocked=true;if(!$('pressStart').classList.contains('hidden')){$('pressStart').classList.add('hidden');$('menuNav').classList.remove('hidden');if(e){e.preventDefault&&e.type==='keydown'&&e.preventDefault();e.stopImmediatePropagation();}}}}
@@ -3673,7 +3674,7 @@ async function a1opera(){ // Carnaval de 1637: las obras del San Cassiano rompen
   await fade(1,.8);S.fx=null;
 }
 async function a1tara(){ // Primer combate contra la Tarantella (1637): interrumpido
-  ensureNotes(['DO','RE2','MI','RE']);c6st();S.fade=1;musicPlay('guardianes');
+  ensureNotes(['DO','RE2','MI','RE']);c6st();S.fade=1;musicPlay('tarantella');
   const opt=a=>a.filter(id=>SPELLS[id]);
   const SCE=has('sc_escenario');await bossFight({name:'La Tarantella',short:'La Tarantella',hp:80,shiftAt:40,floor:SCE?452:335,ex:700,lunge:40,shadow:50,
     sp1:opt(['enjambre','muralla','ojos','roedoras']),sp2:opt(['enjambre','muralla','ojos','eco','marea','roedoras']),
