@@ -516,6 +516,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_sc_acusa" data-src="assets/img_sc_acusa.jpg?v=003beffd"></script>
 <script type="text/plain" id="img_sc_laguna" data-src="assets/img_sc_laguna.jpg?v=3186de0f"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
+<script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
 <script>
 (()=>{
 'use strict';
@@ -559,6 +560,15 @@ const FLA_MS={reposo:350,caminar:140,tocar:220,hechizo:110,esquivar:100,golpe:13
 // Disfraz de carnaval (bauta + tabarro) en 1637: COSTUME='bauta' cambia caminar/reposo
 const BAU_META={"caminar": [{"x": 0, "y": 0, "w": 211, "h": 340, "ax": 143, "ay": 340}, {"x": 213, "y": 0, "w": 228, "h": 340, "ax": 152, "ay": 340}, {"x": 443, "y": 0, "w": 253, "h": 340, "ax": 160, "ay": 340}, {"x": 698, "y": 0, "w": 239, "h": 340, "ax": 152, "ay": 340}, {"x": 939, "y": 0, "w": 261, "h": 340, "ax": 155, "ay": 340}, {"x": 1202, "y": 0, "w": 265, "h": 340, "ax": 160, "ay": 340}, {"x": 1469, "y": 0, "w": 216, "h": 340, "ax": 149, "ay": 340}, {"x": 1687, "y": 0, "w": 189, "h": 340, "ax": 123, "ay": 340}], "reposo": [{"x": 0, "y": 346, "w": 172, "h": 340, "ax": 109, "ay": 340}, {"x": 174, "y": 346, "w": 179, "h": 340, "ax": 107, "ay": 340}, {"x": 355, "y": 346, "w": 212, "h": 340, "ax": 120, "ay": 340}, {"x": 569, "y": 346, "w": 219, "h": 340, "ax": 124, "ay": 340}]};let COSTUME=null;const BAU_IMG=new Image();{const e=$('bau_atlas');if(e)BAU_IMG.src=SRC(e,'image/webp');}
 const bauOn=k=>COSTUME==='bauta'&&BAU_META[k]&&ready(BAU_IMG);
+// La Tarantella (tiras de Oscar, mirando a la izquierda): reverencia, baile, giro, cintas, lanzar (+ proyectil), derrota
+const TARA_META={"reverencia":[{"x":0,"y":0,"w":101,"h":191,"ax":49,"ay":191},{"x":103,"y":0,"w":112,"h":190,"ax":55,"ay":190},{"x":217,"y":0,"w":128,"h":187,"ax":67,"ay":187},{"x":347,"y":0,"w":140,"h":183,"ax":77,"ay":183},{"x":489,"y":0,"w":128,"h":179,"ax":78,"ay":179},{"x":619,"y":0,"w":153,"h":175,"ax":79,"ay":175}],"baile":[{"x":774,"y":0,"w":132,"h":190,"ax":69,"ay":190},{"x":908,"y":0,"w":111,"h":188,"ax":59,"ay":188},{"x":1021,"y":0,"w":107,"h":188,"ax":49,"ay":188},{"x":1130,"y":0,"w":106,"h":188,"ax":55,"ay":188},{"x":1238,"y":0,"w":128,"h":179,"ax":59,"ay":179}],"giro":[{"x":1368,"y":0,"w":112,"h":182,"ax":53,"ay":182},{"x":1482,"y":0,"w":112,"h":177,"ax":53,"ay":177},{"x":1596,"y":0,"w":118,"h":181,"ax":64,"ay":181},{"x":1716,"y":0,"w":124,"h":184,"ax":59,"ay":184},{"x":1842,"y":0,"w":107,"h":182,"ax":53,"ay":182}],"cintas":[{"x":0,"y":193,"w":167,"h":185,"ax":86,"ay":185},{"x":169,"y":193,"w":203,"h":182,"ax":112,"ay":182},{"x":374,"y":193,"w":218,"h":180,"ax":123,"ay":180},{"x":594,"y":193,"w":208,"h":175,"ax":125,"ay":175},{"x":804,"y":193,"w":206,"h":180,"ax":113,"ay":180},{"x":1012,"y":193,"w":206,"h":181,"ax":118,"ay":181}],"lanzar":[{"x":1220,"y":193,"w":149,"h":194,"ax":69,"ay":194},{"x":1371,"y":193,"w":142,"h":190,"ax":80,"ay":190},{"x":1515,"y":193,"w":146,"h":187,"ax":67,"ay":187},{"x":1663,"y":193,"w":167,"h":181,"ax":57,"ay":181},{"x":1832,"y":193,"w":167,"h":179,"ax":87,"ay":179},{"x":0,"y":389,"w":112,"h":181,"ax":64,"ay":181}],"proyectil":[{"x":114,"y":389,"w":89,"h":55,"ax":44,"ay":27}],"derrota":[{"x":205,"y":389,"w":196,"h":128,"ax":95,"ay":128}]};
+const TARA_IMG=new Image();TARA_IMG.src=SRC(document.getElementById('tara_atlas'),'image/webp');
+const TARA_MS={reverencia:170,baile:150,giro:90,cintas:110,lanzar:120};
+// k: secuencia; f: fotograma (número) o t (segundos desde el inicio) con bucle opcional
+function taraDraw(k,x,y,{f=null,t=0,loop=true,s=1.5,alpha=1,flash=0,sx=1,sy=1,filter=''}={}){const L=TARA_META[k];if(!L||!ready(TARA_IMG))return false;
+  let i=f!=null?f:Math.floor(t*1000/(TARA_MS[k]||150));i=loop?((i%L.length)+L.length)%L.length:Math.max(0,Math.min(L.length-1,i));const m=L[i];
+  ctx.save();ctx.translate(x,y);ctx.scale(s*sx,s*sy);ctx.globalAlpha=alpha;if(flash>0)ctx.filter=`brightness(${1+flash*1.6}) sepia(${flash*.6})`;else if(filter)ctx.filter=filter;
+  ctx.drawImage(TARA_IMG,m.x,m.y,m.w,m.h,-m.ax,-m.ay,m.w,m.h);ctx.restore();return true;}
 function flaFrame(kind,t0){const fr=bauOn(kind)?BAU_META[kind]:FLA_META[kind];if(!fr)return null;let i=Math.floor((t0==null?rt:gt-t0)*1000/FLA_MS[kind]);
   if(FLA_LOOP[kind]||t0==null)i=((i%fr.length)+fr.length)%fr.length;else i=Math.max(0,Math.min(fr.length-1,i));return fr[i];}
 function flaAnim(kind,x,y,{t0=null,flip=false,flash=0,alpha=1,s=.6,sy=1,filter=''}={}){const m=flaFrame(kind,t0);if(!m||!ready(FLA_IMG))return false;
@@ -3727,8 +3737,13 @@ async function a1tara(){ // Primer combate contra la Tarantella (1637): interrum
     weakText:'Las exploradoras ven que algo tiembla bajo el vestido.',
     // Entrada: el Flautista se arranca la bauta y el tabarro, toca la señal y suben las ratas por las trampillas; entra la Tarantella (BSO)
     preIntro:async C=>{C.hideRats=true;await wait(1.6);C.unmask=gt;COSTUME=null;try{tone(520,.18,.05,'triangle');tone(260,.25,.04);}catch(e){}
-      await wait(1.3);C.playing=true;await wait(.7);C.playing=false;C.hideRats=false;C.ratIn=gt;musicPlay('tarantella');squeaks(8);setTimeout(()=>squeaks(6),900);await wait(3.4);},
-    over:(t,dt,ex,FL)=>{const C=S.cb;if(C.unmask==null)return;const T=gt-C.unmask;if(T>2.6)return;
+      await wait(1.3);C.playing=true;await wait(.7);C.playing=false;C.hideRats=false;C.ratIn=gt;musicPlay('tarantella');squeaks(8);setTimeout(()=>squeaks(6),900);await wait(3.4);
+      await dialog([N('Te arrancas la bauta y el tabarro. Tocas la señal: por las trampillas del foso suben tus ratas. La orquesta no se detiene: la música se intensifica, más rápida, más fuerte.')]);
+      // Reverencia: le ofrece la mano y se queda esperando en la última pose hasta que el jugador pulse
+      C.bow=gt;await wait(1.1);await dialog([N('La dama de la máscara blanca no se detiene: se inclina en una reverencia y te ofrece la mano para bailar.'),L('La Tarantella','Nadie se va mientras baila.')]);C.bow=null;},
+    over:(t,dt,ex,FL)=>{const C=S.cb;
+      if(SCE&&ready(SPR.sc_front)){const im=SPR.sc_front;ctx.drawImage(im,0,0,960,540);[[0.033,0.202],[0.100,0.157],[0.147,0.236],[0.123,0.278]].forEach(([fx,fy],i)=>flameGlow(fx*960,fy*540,34,i+20));}
+      if(C.unmask==null)return;const T=gt-C.unmask;if(T>2.6)return;
       // tabarro: cae desde los hombros y se arruga en el suelo
       {const q=Math.min(1,T/.7),o=T<1.8?1:Math.max(0,1-(T-1.8)/.8);ctx.save();ctx.globalAlpha=o;ctx.translate(250-q*18,FL-150+q*142);ctx.rotate(-q*.5);ctx.scale(1,1-q*.72);
         const gr=ctx.createLinearGradient(-30,0,30,0);gr.addColorStop(0,'#0c0a0e');gr.addColorStop(.5,'#2a2230');gr.addColorStop(1,'#0c0a0e');ctx.fillStyle=gr;
@@ -3744,11 +3759,22 @@ async function a1tara(){ // Primer combate contra la Tarantella (1637): interrum
       // destello al arrancarla
       if(T<.35){const g=ctx.createRadialGradient(275,FL-180,0,275,FL-180,70);g.addColorStop(0,`rgba(255,240,210,${.5*(1-T/.35)})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(205,FL-250,140,140);}},
     bg:(t,dt)=>{if(SCE){drawCover(IMG.sc_escenario);[[.073,.71],[.19,.71],[.297,.71],[.415,.71],[.584,.71],[.698,.71],[.817,.71],[.924,.71]].forEach(([fx,fy],i)=>flameGlow(fx*960,fy*540,30,i));}else{drawCover(IMG[aimg('teatro_esc','c6_escenario')]);dancers(t,520,{n:7,s:1.1,dark:.85});}},
-    drawFoe:(x,y,o)=>{if(o.kneel){sprite('tarantella_lado',x,y+8,{s:.95,flip:true,sy:.62,filter:'brightness(.55)'});return;}
-      const C=o.C,spin=o.atk||C.state==='echo';sprX(spin?'tarantella_frente':'tarantella_lado',x,y,{s:.95,flip:!spin,alpha:o.alpha,flash:o.flash,sx:spin?Math.cos(o.t*9):1,sy:1+Math.sin(o.t*6)*.015});},
-    intro:[N('Te arrancas la bauta y el tabarro. Tocas la señal: por las trampillas del foso suben tus ratas. La orquesta no se detiene: la música se intensifica, más rápida, más fuerte.'),N('La dama de la máscara blanca no se detiene: te ofrece la mano para bailar.'),
-      L('La Tarantella','Nadie se va mientras baila.'),
-      N('Tus ratas suben por los telones. Usa todo lo que has ensayado en estos siete años.'),N('Escucha sus melodías y repítelas para esquivar.')],
+    drawFoe:(x,y,o)=>{const C=o.C,a=C.anim,at=a?gt-a.t0:0,op={alpha:o.alpha,flash:o.flash};
+      if(ready(TARA_IMG)){
+        if(o.kneel){taraDraw('derrota',x,y+4,{f:0,...op});return;}
+        if(C.bow!=null){taraDraw('reverencia',x,y,{t:gt-C.bow,loop:false,...op});return;}
+        if(a&&a.type==='enemy'){
+          if(a.id==='pandereta'){const L=TARA_META.lanzar.length;taraDraw('lanzar',x,y,{f:at<.48?Math.floor(at/.12):Math.min(L-1,4+Math.floor((at-.48)/.2)),...op});
+            if(at>=.48&&at<.9&&TARA_META.proyectil){const q=Math.min(1,(at-.48)/.2),px=x-70+(300-(x-70))*q,py=y-215+(y-120-(y-215))*q-Math.sin(q*Math.PI)*40;
+              if(at<.68)taraDraw('proyectil',px,py,{f:0,s:1.1*(.8+q*.3)});else{const k=(at-.68)/.22;taraDraw('proyectil',300-k*60,y-120-Math.sin(k*Math.PI)*60+k*100,{f:0,s:1.1,alpha:1-k});}}
+            return;}
+          if(a.id==='cintas'){taraDraw('cintas',x,y,{t:at,loop:false,...op});return;}
+          if(a.id==='giro'){taraDraw('giro',x,y,{t:at,...op});return;}
+          if(a.id==='macabra'){taraDraw('giro',x,y-Math.abs(Math.sin(at*9))*14,{t:at*1.6,filter:o.flash>0?'':'saturate(1.5) brightness(.8) sepia(.3)',...op});return;}}
+        taraDraw('baile',x,y,{t:o.t*(C.state==='echo'?1.6:1),...op});return;}
+      if(o.kneel){sprite('tarantella_lado',x,y+8,{s:.95,flip:true,sy:.62,filter:'brightness(.55)'});return;}
+      const spin=o.atk||C.state==='echo';sprX(spin?'tarantella_frente':'tarantella_lado',x,y,{s:.95,flip:!spin,alpha:o.alpha,flash:o.flash,sx:spin?Math.cos(o.t*9):1,sy:1+Math.sin(o.t*6)*.015});},
+    intro:[N('Tus ratas suben por los telones. Usa todo lo que has ensayado en estos siete años.'),N('Escucha sus melodías y repítelas para esquivar.')],
     fall:[N('Te fallan las piernas: llevas un rato bailando sin darte cuenta. Pulce te muerde el dedo.'),L('El Flautista','Siete años esperando. No me voy a caer ahora.')],
     onShift:async C=>{await dialog([N('La Tarantella acelera. El público ya no aplaude: baila, con los ojos en blanco, sin poder parar.'),
       N('Pulce ha visto dónde guarda el trozo de flauta. Las ratas lo saben ahora. Que no paren.')]);},
