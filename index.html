@@ -515,7 +515,11 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_sc_red" data-src="assets/img_sc_red.jpg?v=8b781fa0"></script>
 <script type="text/plain" id="img_sc_acusa" data-src="assets/img_sc_acusa.jpg?v=003beffd"></script>
 <script type="text/plain" id="img_sc_laguna" data-src="assets/img_sc_laguna.jpg?v=3186de0f"></script>
+<script type="text/plain" id="spr_sc_par_telon" data-src="assets/spr_sc_par_telon.webp?v=6ac4b344"></script>
+<script type="text/plain" id="spr_sc_par_palcos" data-src="assets/spr_sc_par_palcos.webp?v=d7202df2"></script>
+<script type="text/plain" id="spr_sc_par_suelo" data-src="assets/spr_sc_par_suelo.webp?v=1786e3a8"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
+<script type="text/plain" id="pub_atlas" data-src="assets/pub_atlas.webp?v=10553540"></script>
 <script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
 <script>
 (()=>{
@@ -1976,7 +1980,7 @@ function drawBoss(t,dt){
       R.push({n,x,y,s,f});}
     if(a.kind==='swim'&&at<backT){ctx.save();ctx.strokeStyle='rgba(140,200,190,.55)';ctx.lineWidth=3;for(let w=0;w<4;w++){const wx=300+((at*260+w*120)%(ex-280));ctx.beginPath();ctx.arc(wx,FL+30,26,Math.PI*1.1,Math.PI*1.9);ctx.stroke();}ctx.restore();}
   }else if(a&&a.type==='scout'){for(let i=0;i<4;i++){const ang=at*3+i*Math.PI/2,x=ex+Math.cos(ang)*80,y=FL+Math.sin(ang)*6;R.push({n:'exploradora-olfatea',x,y,s:.7,f:Math.sin(ang)>0});}}
-  else if(C.hideRats){}
+  else if(C.hideRats||(cfg.preIntro&&C.ratIn==null)){}
   else if(C.ratIn!=null&&gt-C.ratIn<4.2){const T=gt-C.ratIn,TD=[380,470];
     TD.forEach(tx=>{const o=Math.min(1,T/.35)*Math.min(1,(4.2-T)/.6);ctx.save();ctx.globalAlpha=o;ctx.fillStyle='#0b0705';ctx.beginPath();ctx.ellipse(tx,FL+12,30,7,0,0,7);ctx.fill();ctx.restore();});
     for(let i=0;i<14;i++){const d=i*.2,l=T-d;if(l<0)continue;const tx=TD[i%2],lane=(i%3)*3,ex6=i>=6,fx=ex6?-60:180+i*22;let x,y,n,al=1;
@@ -3728,6 +3732,30 @@ async function a1opera(){ // Carnaval de 1637: las obras del San Cassiano rompen
     L('El Flautista','Un trozo de mi flauta.')]);
   await fade(1,.8);S.fx=null;
 }
+// Escenario del San Cassiano en parallax (capas de Oscar): telón pintado, palcos y poleas, suelo con candilejas, primer plano de cortinas.
+// La cámara se mece despacio y se inclina hacia quien ataca.
+const PARX=()=>ready(SPR.sc_par_telon)&&ready(SPR.sc_par_palcos)&&ready(SPR.sc_par_suelo);
+function taraCam(t){const C=S.cb,a=C&&C.anim;let k=Math.sin(t*.17)*.4;
+  if(a){const at=gt-a.t0,e=Math.sin(Math.PI*Math.min(1,at/Math.max(.4,a.dur)));if(a.type==='enemy')k-=.35*e;else if(a.type==='attack'||a.type==='scout')k+=.35*e;}
+  S.tcam=S.tcam==null?k:S.tcam+(k-S.tcam)*.04;return S.tcam;}
+function taraParallax(t,front){const k=front?(S.tcam||0):taraCam(t);
+  if(!front){const T=SPR.sc_par_telon,th=470,tw=th*T.naturalWidth/T.naturalHeight;ctx.drawImage(T,(960-tw)/2-k*30,-4,tw,th);
+    if(typeof taraCrowd==='function')taraCrowd(t,k);
+    const P=SPR.sc_par_palcos,pw=960*1.08,ph=pw*P.naturalHeight/P.naturalWidth;ctx.drawImage(P,(960-pw)/2-k*55,540-ph+6,pw,ph);
+    const F=SPR.sc_par_suelo;ctx.drawImage(F,0,0,960,540);[.068,.188,.312,.437,.562,.688,.813,.934].forEach((fx,i)=>flameGlow(fx*960,.712*540,30,i));return;}
+  const im=SPR.sc_front;if(!ready(im))return;const w=960*1.1,h=w*im.naturalHeight/im.naturalWidth,x0=(960-w)/2+k*40,y0=540-h;
+  ctx.drawImage(im,x0,y0,w,h);[[0.033,0.202],[0.100,0.157],[0.147,0.236],[0.123,0.278]].forEach(([fx,fy],i)=>flameGlow(x0+fx*w,y0+fy*h,34,i+20));}
+// Público de los palcos (hoja de Oscar): 6 espectadores, pose A aplaude y pose B agita el pañuelo; van detrás de la capa de palcos
+const PUB_META=[{"x":0,"y":12,"w":132,"h":152},{"x":134,"y":12,"w":170,"h":152},{"x":306,"y":12,"w":112,"h":152},{"x":420,"y":12,"w":164,"h":152},{"x":586,"y":16,"w":131,"h":148},{"x":719,"y":16,"w":173,"h":148},{"x":894,"y":16,"w":132,"h":148},{"x":1028,"y":16,"w":175,"h":148},{"x":1205,"y":0,"w":128,"h":164},{"x":1335,"y":0,"w":184,"h":164},{"x":1521,"y":0,"w":130,"h":164},{"x":1653,"y":0,"w":172,"h":164}];
+const PUB_IMG=new Image();PUB_IMG.src=SRC(document.getElementById('pub_atlas'),'image/webp');
+// asientos en píxeles de capa2-palcos (1672x941): [x, barandilla, espectador, mirar a la izquierda]
+const PUB_SEATS=[[95,363,0,0],[170,363,2,0],[282,363,4,0],[1390,363,1,1],[1490,363,3,1],[1570,363,5,1],
+  [95,633,3,0],[170,633,5,0],[282,633,1,0],[1390,633,0,1],[1490,633,4,1],[1570,633,2,1]];
+function taraCrowd(t,k){if(!ready(PUB_IMG))return;const P=SPR.sc_par_palcos,pw=960*1.08,ph=pw*P.naturalHeight/P.naturalWidth,X0=(960-pw)/2-k*55,Y0=540-ph+6,sc=pw/1672;
+  const C=S.cb,hot=C&&(C.anim||C.state==='echo'),rate=hot?3.2:1.3;
+  PUB_SEATS.forEach(([xi,yi,c,fl],i)=>{const ph2=i*.37,pose=Math.floor((t+ph2)*rate+i)%2,mA=PUB_META[c*2],m=PUB_META[c*2+pose];
+    const s=140*sc/mA.h,x=X0+xi*sc,y=Y0+(yi+52)*sc-Math.abs(Math.sin((t+ph2)*rate*Math.PI))*2;
+    ctx.save();ctx.translate(x,y);ctx.scale(fl?-s:s,s);ctx.filter='brightness(.78)';ctx.drawImage(PUB_IMG,m.x,m.y,m.w,m.h,-mA.w/2,-m.h,m.w,m.h);ctx.restore();});}
 async function a1tara(){ // Primer combate contra la Tarantella (1637): interrumpido
   ensureNotes(['DO','RE2','MI','RE']);c6st();S.fade=1;COSTUME='bauta';
   const opt=a=>a.filter(id=>SPELLS[id]);
@@ -3742,7 +3770,8 @@ async function a1tara(){ // Primer combate contra la Tarantella (1637): interrum
       // Reverencia: le ofrece la mano y se queda esperando en la última pose hasta que el jugador pulse
       C.bow=gt;await wait(1.1);await dialog([N('La dama de la máscara blanca no se detiene: se inclina en una reverencia y te ofrece la mano para bailar.'),L('La Tarantella','Nadie se va mientras baila.')]);C.bow=null;},
     over:(t,dt,ex,FL)=>{const C=S.cb;
-      if(SCE&&ready(SPR.sc_front)){const im=SPR.sc_front;ctx.drawImage(im,0,0,960,540);[[0.033,0.202],[0.100,0.157],[0.147,0.236],[0.123,0.278]].forEach(([fx,fy],i)=>flameGlow(fx*960,fy*540,34,i+20));}
+      if(PARX())taraParallax(t,1);
+      else if(SCE&&ready(SPR.sc_front)){const im=SPR.sc_front;ctx.drawImage(im,0,0,960,540);[[0.033,0.202],[0.100,0.157],[0.147,0.236],[0.123,0.278]].forEach(([fx,fy],i)=>flameGlow(fx*960,fy*540,34,i+20));}
       if(C.unmask==null)return;const T=gt-C.unmask;if(T>2.6)return;
       // tabarro: cae desde los hombros y se arruga en el suelo
       {const q=Math.min(1,T/.7),o=T<1.8?1:Math.max(0,1-(T-1.8)/.8);ctx.save();ctx.globalAlpha=o;ctx.translate(250-q*18,FL-150+q*142);ctx.rotate(-q*.5);ctx.scale(1,1-q*.72);
@@ -3758,7 +3787,8 @@ async function a1tara(){ // Primer combate contra la Tarantella (1637): interrum
         ctx.fillStyle='#1a1410';ctx.beginPath();ctx.ellipse(-5,-5,3,2,0,0,7);ctx.ellipse(5,-5,3,2,0,0,7);ctx.fill();ctx.restore();}
       // destello al arrancarla
       if(T<.35){const g=ctx.createRadialGradient(275,FL-180,0,275,FL-180,70);g.addColorStop(0,`rgba(255,240,210,${.5*(1-T/.35)})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(205,FL-250,140,140);}},
-    bg:(t,dt)=>{if(SCE){drawCover(IMG.sc_escenario);[[.073,.71],[.19,.71],[.297,.71],[.415,.71],[.584,.71],[.698,.71],[.817,.71],[.924,.71]].forEach(([fx,fy],i)=>flameGlow(fx*960,fy*540,30,i));}else{drawCover(IMG[aimg('teatro_esc','c6_escenario')]);dancers(t,520,{n:7,s:1.1,dark:.85});}},
+    bg:(t,dt)=>{if(PARX()){taraParallax(t,0);}
+      else if(SCE){drawCover(IMG.sc_escenario);[[.073,.71],[.19,.71],[.297,.71],[.415,.71],[.584,.71],[.698,.71],[.817,.71],[.924,.71]].forEach(([fx,fy],i)=>flameGlow(fx*960,fy*540,30,i));}else{drawCover(IMG[aimg('teatro_esc','c6_escenario')]);dancers(t,520,{n:7,s:1.1,dark:.85});}},
     drawFoe:(x,y,o)=>{const C=o.C,a=C.anim,at=a?gt-a.t0:0,op={alpha:o.alpha,flash:o.flash};
       if(ready(TARA_IMG)){
         if(o.kneel){taraDraw('derrota',x,y+4,{f:0,...op});return;}
