@@ -471,7 +471,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="gua_atlas" data-src="assets/gua_atlas.webp?v=ec015633"></script>
 <script type="text/plain" id="img_c7_clemente" data-src="assets/img_c7_clemente.jpg?v=5d60184b"></script>
 <script type="text/plain" id="img_c7_lazzaretto" data-src="assets/img_c7_lazzaretto.jpg?v=c183bbef"></script>
-<script type="text/plain" id="img_c7_capilla" data-src="assets/img_c7_capilla.jpg?v=00db0727"></script>
+<script type="text/plain" id="img_c7_capilla" data-src="assets/img_c7_capilla.jpg?v=7dfdb19a"></script>
 <script type="text/plain" id="img_c7_recuerdo" data-src="assets/img_c7_recuerdo.jpg?v=662cb865"></script>
 <script type="text/plain" id="img_c7_salute" data-src="assets/img_c7_salute.jpg?v=737c7776"></script>
 <script type="text/plain" id="spr_priore_frente" data-src="assets/spr_priore_frente.webp?v=98a6e7b7"></script>
@@ -557,6 +557,7 @@ const FLAMES={
   flauta:[[.94,.57,.07]],
   c7_laguna:[[0.161,0.745,0.06],[0.685,0.415,0.025]],
   c7_lazzaretto:[[0.311,0.5,0.03,1]],
+  c7_capilla:[[0.075,0.51,0.05,1],[0.225,0.56,0.035,1],[0.785,0.56,0.035,1],[0.94,0.51,0.05,1],[0.43,0.635,0.03,1],[0.5,0.62,0.035,1],[0.57,0.635,0.03,1]],
   c5_fragua:[[0.209,0.606,0.11,1],[0.828,0.611,0.11,1],[0.317,0.606,0.03],[0.739,0.606,0.03],[0.299,0.728,0.05,1],[0.969,0.68,0.04]],
   c5_gradas:[[0.045,0.59,0.05],[0.287,0.638,0.035],[0.955,0.654,0.05],[0.478,0.67,0.02],[0.467,0.68,0.02],[0.493,0.68,0.02],[0.036,0.542,0.07,1],[0.957,0.627,0.07,1],[0.299,0.622,0.05,1]],
   c5_puerta:[[0.157,0.526,0.035],[0.342,0.468,0.035],[0.667,0.468,0.035],[0.843,0.521,0.035],[0.927,0.733,0.04],[0.09,0.308,0.12,1],[0.897,0.393,0.07,1]],
@@ -3006,7 +3007,7 @@ async function c7s2(){ // El Lazzaretto
 }
 async function c7s3(){ // Il Priore
   c7notes();c7st();still(c7img('c7_capilla','c3_cripta_c'),{z0:1.0,z1:1.06,dur:40});
-  S.fx=(t,dt)=>{c7fog(t,.5,300,960,380);sprite('priore_frente',650,345,{s:.78,sy:1+Math.sin(t*1.2)*.006});lensGlow(651,345-326*.78,.6+.4*Math.sin(t*2));farBells(t,5);};await fade(0,1.2);
+  const PX=has('c7_capilla')?480:650,PY=has('c7_capilla')?452:345;S.fx=(t,dt)=>{c7fog(t,.5,PX-350,960,PY+35);sprite('priore_frente',PX,PY,{s:.78,sy:1+Math.sin(t*1.2)*.006});lensGlow(PX+1,PY-326*.78,.6+.4*Math.sin(t*2));farBells(t,5);};await fade(0,1.2);
   await dialog([N('En el centro de la capilla, delante del altar, hay un hombre altísimo con la máscara de pico más grande que has visto. Las lentes brillan verdes.'),
     N('Sostiene un báculo lleno de campanas. Colgado entre ellas, un anillo de latón gastado, con los mismos grabados que tu flauta: la virola que une sus piezas.'),
     N('Por eso tus melodías se quedaban cortas. Sin ella, la flauta pierde aire por las juntas.'),
@@ -3054,7 +3055,7 @@ async function c7finale(C){
 async function c7s4(){ // Combate: Il Priore del Lazzaretto
   c7notes();c7st();S.fade=1;const opt=a=>a.filter(id=>SPELLS[id]);
   musicPlay(TR.priore&&!TR.priore._bad?'priore':'game');
-  await bossFight({c7:true,name:'Il Priore del Lazzaretto',short:'El Priore',hp:110,shiftAt:55,floor:335,ex:720,lunge:50,shadow:46,
+  await bossFight({c7:true,name:'Il Priore del Lazzaretto',short:'El Priore',hp:110,shiftAt:55,floor:has('c7_capilla')?470:335,ex:720,lunge:50,shadow:46,
     sp1:opt(['enjambre','ojos','muralla','marea','contra']),sp2:opt(['escala','coro','ojos','muralla','marea','contra']),
     atk1:[ATK7.campanas,ATK7.niebla,ATK7.baculo],atk2:[ATK7.tanido,ATK7.niebla,ATK7.baculo,ATK7.campanas],
     weakText:'Las exploradoras abren un hueco en la niebla: por un momento le ves entero.',
@@ -3100,7 +3101,7 @@ async function c7s5(){ // El recuerdo y la deuda de Lorenz
   await dialog([N('El Libro de las Deudas se abre solo. La página de Lorenz tiene dos líneas, y las dos son de tu letra.')]);
   const c=await choice('','¿Cómo cobras esta deuda?',['Castigarlo','Exigir la verdad (pedirle perdón)']);
   stats.c7.book=c===0?'castigo':'verdad';stats.c7.lorenz=c===0?'huido':'perdonado';stats.c7.carta=c===1;S.overlay=null;
-  still(c7img('c7_capilla','c3_cripta_c'),{z0:1.06,z1:1.0,dur:30});S.fx=(t,dt)=>{c7fog(t,.25,300,960,380);sprite('priore_frente',650,372,{s:.8,sy:.72,filter:'brightness(.55) sepia(.2)'});};await fade(0,1);
+  still(c7img('c7_capilla','c3_cripta_c'),{z0:1.06,z1:1.0,dur:30});const PX=has('c7_capilla')?480:650,PY=has('c7_capilla')?452:372;S.fx=(t,dt)=>{c7fog(t,.25,PX-350,960,PY+8);sprite('priore_frente',PX,PY,{s:.8,sy:.72,filter:'brightness(.55) sepia(.2)'});};await fade(0,1);
   if(c===0){await dialog([N('Tocas una sola nota. Las ratas rodean a Lorenz, chillando, mordiendo el borde de su capa.',{sfx:()=>squeaks(14)}),
       L('Il Priore','¡Lo sabía! ¡Sabía que eras esto!'),
       N('Lorenz se levanta, agita el báculo y desaparece en la niebla tocando sus campanas. Al poco se oye una barca que se aleja a toda prisa.'),
