@@ -269,6 +269,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <audio id="mCarnaval" src="audio/carnaval-1653.mp3" loop preload="metadata"></audio>
 <audio id="mComedia" src="audio/comedia-san-luca.mp3" loop preload="metadata"></audio>
 <audio id="mLlamas" src="audio/san-luca-llamas.mp3" loop preload="metadata"></audio>
+<audio id="mArsenal" src="audio/arsenal.mp3" loop preload="metadata"></audio>
   <audio id="mRe" src="audio/rey-de-las-ratas.mp3" loop preload="metadata"></audio>
   <button id="bMute" title="Música" aria-label="Silenciar la música">🔊</button>
   <div class="overlay" id="title"><div id="mstage">
@@ -2422,12 +2423,12 @@ $('bAgain').onclick=()=>{location.reload();};
 $('spMel').innerHTML=pills(ENJ);$('spCard').disabled=true;setMoveUI(false);
 
 // ---------- Música (empieza con el primer toque: los navegadores bloquean el autoplay) ----------
-const TR={menu:$('mMenu'),game:$('mGame'),cuna:$('mCuna'),monaca:$('mMonaca'),guardianes:$('mGuard'),dottore:$('mDottore'),carcel:$('mCarcel'),cannaregio:$('mCanna'),re:$('mRe'),casas:$('mCasas'),teatro:$('mTeatro'),tarantella:$('mTara'),ariano:$('mAriano'),carnaval:$('mCarnaval'),comedia:$('mComedia'),llamas:$('mLlamas')};let curM='menu',unlocked=false,muted=false;
+const TR={menu:$('mMenu'),game:$('mGame'),cuna:$('mCuna'),monaca:$('mMonaca'),guardianes:$('mGuard'),dottore:$('mDottore'),carcel:$('mCarcel'),cannaregio:$('mCanna'),re:$('mRe'),casas:$('mCasas'),teatro:$('mTeatro'),tarantella:$('mTara'),ariano:$('mAriano'),carnaval:$('mCarnaval'),comedia:$('mComedia'),llamas:$('mLlamas'),arsenal:$('mArsenal')};let curM='menu',unlocked=false,muted=false;
 Object.values(TR).forEach(a=>a.volume=0);
 try{muted=localStorage.getItem('ptp_mute')==='1';}catch(e){}
 // Música de zona (pedido de Oscar 2026-11-28): las escenas fijas y cinemáticas suenan con la misma melodía que el escenario.
 // musicPlay('game') toca la pista de la zona actual; cada zona se elige por el nombre de la escena (ZONE_RULES).
-let ZONE=null;const ZONE_RULES=[[/^a1s[0-3]$/,'carcel'],[/^c1s[0-8]$/,'cannaregio'],[/^c4s[0-5]$/,'casas']];
+let ZONE=null;const ZONE_RULES=[[/^a1s[0-3]$/,'carcel'],[/^c1s[0-8]$/,'cannaregio'],[/^c4s[0-5]$/,'casas'],[/^c5s[01245]$/,'arsenal']];
 function zoneOf(f){const n=f&&f.name||'';for(const [re,t] of ZONE_RULES)if(re.test(n)&&TR[t]&&!TR[t]._bad)return t;return null;}
 function musicPlay(n){if(n==='game'&&ZONE)n=ZONE;curM=n;}
 function wantVol(n){if(muted||n!==curM)return 0;
