@@ -521,6 +521,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_c6_piazza" data-src="assets/img_c6_piazza.jpg?v=88e46b89"></script>
 <script type="text/plain" id="img_c6_piazza" data-src="assets/img_c6_piazza.jpg?v=9879c282"></script>
 <script type="text/plain" id="img_sl_calle" data-src="assets/img_sl_calle.jpg?v=9d881cae"></script>
+<script type="text/plain" id="img_teatro" data-src="assets/img_teatro.jpg?v=07d9beef"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
 <script type="text/plain" id="pub_atlas" data-src="assets/pub_atlas.webp?v=10553540"></script>
 <script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
@@ -554,6 +555,7 @@ const FLAMES={
   castello:[[.523,.73,.04]],
   c4_tapiada:[[.82,.03,.05],[.79,.045,.04]],
   flauta:[[.94,.57,.07]],
+  teatro:[[0.502,0.095,0.09,1],[0.733,0.042,0.082,1],[0.274,0.051,0.086,1],[0.814,0.06,0.068,1],[0.18,0.062,0.09,1],[0.717,0.175,0.09,1],[0.289,0.171,0.088,1],[0.95,0.252,0.043,1],[0.814,0.267,0.065,1],[0.189,0.268,0.064,1],[0.713,0.317,0.061,1],[0.291,0.336,0.056,1],[0.063,0.41,0.066,1],[0.939,0.414,0.064,1],[0.185,0.452,0.053,1],[0.814,0.452,0.061,1],[0.294,0.48,0.055,1],[0.706,0.482,0.055,1]],
   sl_calle:[[0.902,0.261,0.031],[0.016,0.323,0.02],[0.051,0.356,0.031],[0.965,0.436,0.035],[0.927,0.429,0.02],[0.146,0.436,0.029],[0.185,0.459,0.02],[0.887,0.468,0.028],[0.965,0.47,0.02],[0.21,0.475,0.024],[0.184,0.558,0.022],[0.509,0.556,0.02],[0.363,0.582,0.029],[0.65,0.58,0.027],[0.721,0.583,0.027],[0.285,0.584,0.022],[0.029,0.605,0.03],[0.943,0.629,0.025],[0.181,0.647,0.02],[0.923,0.657,0.026],[0.192,0.655,0.02],[0.207,0.659,0.02],[0.098,0.687,0.02]],
   c6_piazza:[[0.852,0.184,0.02],[0.028,0.258,0.026],[0.974,0.279,0.024],[0.063,0.295,0.028],[0.924,0.309,0.034],[0.147,0.327,0.037],[0.87,0.326,0.02],[0.177,0.351,0.02],[0.237,0.379,0.026],[0.313,0.413,0.03],[0.761,0.434,0.024],[0.394,0.447,0.02],[0.691,0.466,0.03],[0.638,0.473,0.02],[0.492,0.49,0.023],[0.982,0.527,0.02],[0.034,0.603,0.02],[0.115,0.615,0.02],[0.183,0.625,0.02],[0.243,0.632,0.02],[0.29,0.64,0.02],[0.018,0.643,0.02],[0.04,0.659,0.02],[0.489,0.754,0.02]]
 };
@@ -781,7 +783,7 @@ function staffLayout(){const off=matchMedia('(orientation:landscape)').matches?1
 function drawCover(im,{z=1,cx=.5,cy=.5,oy=0,alpha=1,filter=''}={}){
   if(!ready(im))return;const iw=im.naturalWidth,ih=im.naturalHeight;const s=Math.max(960/iw,540/ih)*z;const w=iw*s,h=ih*s;
   const x=(960-w)*cx,y=(540-h)*cy+oy;ctx.save();ctx.globalAlpha=alpha;if(filter)ctx.filter=filter;ctx.drawImage(im,x,y,w,h);
-  const fl=im._fl;if(fl&&typeof flameGlow==='function')fl.forEach(([fx,fy,r=.045],i)=>flameGlow(x+fx*w,y+fy*h,r*w,i+fx*13));ctx.restore();}
+  const fl=im._fl;if(fl&&typeof flameGlow==='function')fl.forEach(([fx,fy,r=.045,nc],i)=>flameGlow(x+fx*w,y+fy*h,r*w,i+fx*13,nc));ctx.restore();}
 // Trozo de flauta: giro de 15 fotogramas (media vuelta; la otra media es el mismo dibujo girado 180°) e icono
 const FRAG={spin:new Image(),icon:new Image()};FRAG.spin.src=SRC(document.getElementById('frag_spin'),'image/webp');FRAG.icon.src=SRC(document.getElementById('frag_icon'),'image/webp');
 function drawFrag(x,y,landed,size=90,alpha=1){const im=FRAG.spin;if(!ready(im))return false;const c=im.naturalHeight,n=Math.round(im.naturalWidth/c);
@@ -886,9 +888,9 @@ function updateWalk(dt){
 // El halo se pinta una vez en un lienzo y luego solo se escala (crear degradados en cada fotograma es caro en el móvil)
 let FLAME_C=null;function flameSprite(){if(FLAME_C)return FLAME_C;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
   const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,200,110,1)');g.addColorStop(.35,'rgba(255,150,60,.38)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return FLAME_C=c;}
-function flameGlow(x,y,r,seed){const t=rt,f=.62+.2*Math.sin(t*11+seed*7)+.12*Math.sin(t*23+seed*3.1)+.06*Math.sin(t*41+seed);
+function flameGlow(x,y,r,seed,noCore){const t=rt,f=.62+.2*Math.sin(t*11+seed*7)+.12*Math.sin(t*23+seed*3.1)+.06*Math.sin(t*41+seed);
   const R=r*(.85+.3*f),a0=ctx.globalAlpha;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a0*.42*f;ctx.drawImage(flameSprite(),x-R,y-R,R*2,R*2);
-  ctx.globalAlpha=a0;ctx.fillStyle=`rgba(255,235,170,${.35*f})`;ctx.beginPath();ctx.ellipse(x+Math.sin(t*9+seed)*.8,y-1,r*.06*(1+.3*f),r*.13*(.8+.4*f),Math.sin(t*7+seed)*.12,0,7);ctx.fill();ctx.restore();}
+  ctx.globalAlpha=a0;if(noCore){ctx.restore();return;}ctx.fillStyle=`rgba(255,235,170,${.35*f})`;ctx.beginPath();ctx.ellipse(x+Math.sin(t*9+seed)*.8,y-1,r*.06*(1+.3*f),r*.13*(.8+.4*f),Math.sin(t*7+seed)*.12,0,7);ctx.fill();ctx.restore();}
 function drawPar(W,front){const P=W.par,c=Math.max(-1,Math.min(1,(W.x-480)/430));W.pc=W.pc==null?c:W.pc+(c-W.pc)*.06;const k=W.pc;
   if(!front){const im=IMG[P.back];ctx.save();ctx.beginPath();ctx.rect(0,0,960,P.fy);ctx.clip();drawCover(im,{z:1.08,cx:.5+k*.35,cy:P.fy/540});
     if(P.backFl&&ready(im)){const s=Math.max(960/im.naturalWidth,540/im.naturalHeight)*1.08,w=im.naturalWidth*s,h=im.naturalHeight*s,x0=(960-w)*(.5+k*.35),y0=(540-h)*(P.fy/540);P.backFl.forEach(([fx,fy],i)=>flameGlow(x0+fx*w,y0+fy*h,26,i));}
@@ -2700,7 +2702,7 @@ async function c6s0(){ // El carnaval
     still('sl_calle',{z0:1.0,z1:1.08,y0:.55,y1:.45,dur:20});S.fx=null;await fade(0,1.2);
     await dialog([N('El teatro de San Luca, de los Vendramin. Esta noche no cabe ni un alfiler: todo el mundo quiere ver la comedia del brujo.'),
       N('En la fachada, un cartel enorme: IL PIFFERAIO. Te han pintado con la capucha roja, la flauta y ratas a los pies.')]);await fade(1,.8);}
-  still(aimg('teatro','c6_piazza'),{z0:1.0,z1:1.08,dur:40});S.fx=t=>dancers(t,500,{n:8,s:.9});await fade(0,1.2);
+  still(aimg('teatro','c6_piazza'),{z0:1.0,z1:1.08,y0:.5,y1:.6,dur:40});S.fx=null;await fade(0,1.2);
   await dialog([...(has('sl_calle')?[]:[N('El teatro de San Luca, de los Vendramin. Esta noche no cabe ni un alfiler: todo el mundo quiere ver la comedia del brujo.')]),
     N('Antes de que se levante el telón, el público ya baila entre las butacas. Nadie ríe. Bailan con los ojos cerrados, como si alguien tirara de ellos.'),
     L('Ester','En Estrasburgo, en 1518, pasó algo parecido: cientos de personas bailaron durante semanas y algunas murieron agotadas.'),
@@ -2713,11 +2715,11 @@ async function c6s0(){ // El carnaval
 }
 async function c6s1(){ // Entre los bailarines
   ensureNotes(['DO','RE2','MI','RE']);c6st();setMoveUI(true);S.fade=1;const pf=pulceFollow(),tf=tanoFollow();let calm=null;
-  const p=walkScene({img:aimg('teatro','c6_piazza'),y:472,s:.62,start:60,exitX:905,need:['tano','mascara'],blocked:'Antes de subir al escenario, mira a tu alrededor.',
+  const p=walkScene({img:aimg('teatro','c6_piazza'),y:490,s:.62,start:60,exitX:905,need:['tano','mascara'],blocked:'Antes de subir al escenario, mira a tu alrededor.',
     hint:'El patio de butacas del teatro de San Luca, lleno de bailarines.',
-    extra:(t,dt)=>{dancers(t,430,{n:10,s:.85,stop:calm&&gt-calm<6?1:0,dark:.6});tf(t,dt);pf(t,dt);},
+    extra:(t,dt)=>{if(calm&&gt-calm<6){const k=Math.min(1,(gt-calm)/.4)*Math.min(1,(6-(gt-calm))/1.2);ctx.fillStyle=`rgba(10,20,15,${.35*k})`;ctx.fillRect(0,0,960,430);}tf(t,dt);pf(t,dt);},
     spots:[
-      {id:'mascara',x:330,y:455,label:'Máscara en el suelo',once:true,fn:()=>dialog([N('Una máscara de porcelana blanca, pisoteada, con una sonrisa congelada. Por dentro, alguien ha rascado unas letras con una aguja.'),
+      {id:'mascara',x:330,y:505,label:'Máscara en el suelo',once:true,fn:()=>dialog([N('Una máscara de porcelana blanca, pisoteada, con una sonrisa congelada. Por dentro, alguien ha rascado unas letras con una aguja.'),
         N('«PER NON RESTAR MAI SOLA». Para no quedarme nunca sola.'),L('El Flautista','No es la letra de una dama. Es la letra de una niña.')])},
       {id:'tano',x:600,at:()=>{const W=S.walk;return {x:W.x+(W.face>0?-120:120),y:W.y-170};},r:160,label:'Tano',once:true,fn:async()=>{
         await dialog([N('Una mujer pasa bailando a vuestro lado. Tiene los pies llenos de sangre y llora sin abrir los ojos.'),
