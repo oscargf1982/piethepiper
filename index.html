@@ -523,6 +523,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_c5_darsena" data-src="assets/img_c5_darsena.jpg?v=14659649"></script>
 <script type="text/plain" id="img_c7_laguna" data-src="assets/img_c7_laguna.jpg?v=b249c81c"></script>
 <script type="text/plain" id="img_c8_puente" data-src="assets/img_c8_puente.jpg?v=e2a1944d"></script>
+<script type="text/plain" id="img_c8_siglos" data-src="assets/img_c8_siglos.jpg?v=f8406a87"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
 <script type="text/plain" id="pub_atlas" data-src="assets/pub_atlas.webp?v=10553540"></script>
 <script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
@@ -565,6 +566,7 @@ const FLAMES={
   c8_canal:[[0.029,0.606,0.02],[0.574,0.448,0.012],[0.866,0.495,0.012],[0.271,0.495,0.012]],
   c8_arde:[[0.11,0.33,0.05],[0.5,0.55,0.18,1]],
   c8_puente:[[0.441,0.106,0.025]],
+  c8_siglos:[[0.338,0.128,0.025],[0.115,0.11,0.03,1]],
   c7_recuerdo:[[0.236,0.3,0.045],[0.743,0.3,0.045],[0.1,0.18,0.02],[0.864,0.15,0.02],[0.188,0.06,0.018]],
   c7_capilla:[[0.075,0.51,0.05,1],[0.225,0.56,0.035,1],[0.785,0.56,0.035,1],[0.94,0.51,0.05,1],[0.43,0.635,0.03,1],[0.5,0.62,0.035,1],[0.57,0.635,0.03,1]],
   c5_fragua:[[0.209,0.606,0.11,1],[0.828,0.611,0.11,1],[0.317,0.606,0.03],[0.739,0.606,0.03],[0.299,0.728,0.05,1],[0.969,0.68,0.04]],
@@ -3454,7 +3456,7 @@ async function c8s6(){ // Epílogo
   else if(f==='romper'){still(c8img('c8_puente','tano'),{z0:1.0,z1:1.1,dur:40});S.caption='Unos meses después.';musicPlay('cuna');await fade(0,2);await wait(2.5);S.caption=null;
     await dialog([N('Tano toca en el mismo puente de siempre, con la flauta de madera y latón. Pulce, a su lado, vigila la gorra de las monedas.'),
       N('Tiene doce años. Sigue teniendo doce años.'),N('Algunas tardes busca entre las monedas de la gorra una muy vieja, con un niño con muleta rayado a navaja. Nunca está.'),N('Cada vez que la niebla sube del canal, levanta la vista. Por si acaso.')]);}
-  else{still(c8img('c8_oscuro','laguna'),{z0:1.15,z1:1.0,dur:40});S.fx=()=>{ctx.save();ctx.globalCompositeOperation='color';ctx.fillStyle='#4a5a6a';ctx.fillRect(0,0,960,540);ctx.restore();};
+  else{const SG=has('c8_siglos');still(SG?'c8_siglos':c8img('c8_oscuro','laguna'),{z0:1.15,z1:1.0,dur:40});S.fx=SG?null:()=>{ctx.save();ctx.globalCompositeOperation='color';ctx.fillStyle='#4a5a6a';ctx.fillRect(0,0,960,540);ctx.restore();};
     S.caption='Siglos después.';await fade(0,2);await wait(2.5);S.caption=null;
     await dialog([N('Una tarde de niebla, unos niños juegan junto a un canal de Venecia.'),N('A lo lejos suena una flauta.'),N('Los niños dejan de jugar. Escuchan.'),N('Y uno a uno, se levantan.')]);}
   await fade(1,2);S.fx=null;S.mode='black';S.title={t0:gt,main:'Pay the Piper',sub:'Final: '+ENDS8[f]};await fade(0,1.2);await wait(4);await fade(1,1);S.title=null;musicPlay('menu');
