@@ -529,6 +529,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_c6_recuerdo" data-src="assets/img_c6_recuerdo.jpg?v=375bd8af"></script>
 <script type="text/plain" id="img_c5_puerta" data-src="assets/img_c5_puerta.jpg?v=97f4add4"></script>
 <script type="text/plain" id="img_c5_gradas" data-src="assets/img_c5_gradas.jpg?v=b1c41854"></script>
+<script type="text/plain" id="img_c5_fragua" data-src="assets/img_c5_fragua.jpg?v=49a632ec"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
 <script type="text/plain" id="pub_atlas" data-src="assets/pub_atlas.webp?v=10553540"></script>
 <script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
@@ -562,6 +563,7 @@ const FLAMES={
   castello:[[.523,.73,.04]],
   c4_tapiada:[[.82,.03,.05],[.79,.045,.04]],
   flauta:[[.94,.57,.07]],
+  c5_fragua:[[0.209,0.606,0.11,1],[0.828,0.611,0.11,1],[0.317,0.606,0.03],[0.739,0.606,0.03],[0.299,0.728,0.05,1],[0.969,0.68,0.04]],
   c5_gradas:[[0.045,0.59,0.05],[0.287,0.638,0.035],[0.955,0.654,0.05],[0.478,0.67,0.02],[0.467,0.68,0.02],[0.493,0.68,0.02],[0.036,0.542,0.07,1],[0.957,0.627,0.07,1],[0.299,0.622,0.05,1]],
   c5_puerta:[[0.157,0.526,0.035],[0.342,0.468,0.035],[0.667,0.468,0.035],[0.843,0.521,0.035],[0.927,0.733,0.04],[0.09,0.308,0.12,1],[0.897,0.393,0.07,1]],
   teatro_arde:[[0.366,0.399,0.07,1],[0.432,0.399,0.07,1],[0.496,0.399,0.07,1],[0.562,0.399,0.07,1],[0.625,0.399,0.07,1],[0.685,0.399,0.07,1],[0.742,0.399,0.07,1],[0.366,0.659,0.07,1],[0.432,0.659,0.07,1],[0.496,0.659,0.07,1],[0.562,0.659,0.07,1],[0.625,0.659,0.07,1],[0.685,0.659,0.07,1],[0.742,0.659,0.07,1],[0.478,0.128,0.14,1],[0.598,0.096,0.14,1],[0.718,0.159,0.14,1],[0.335,0.266,0.14,1],[0.148,0.276,0.03],[0.906,0.558,0.03]],
@@ -2508,7 +2510,7 @@ async function c5s1(){ // Las gradas
 }
 async function c5s2(){ // La fragua
   ensureNotes(C5N);still('c5_fragua',{z0:1.0,z1:1.04,dur:40});
-  S.fx=t=>{hammers(t,1.4);sprite('proto_frente',700,335,{s:.9,sy:1+Math.sin(t*1.4)*.006});forgeGlow(t,690,180,34,.9);sparks(t,190,230);sparks(t+.5,770,230);};await fade(0,1.2);
+  S.fx=t=>{hammers(t,1.4);sprite('proto_frente',700,453,{s:.9,sy:1+Math.sin(t*1.4)*.006});forgeGlow(t,690,298,34,.9);sparks(t,200,320);sparks(t+.5,798,320);};await fade(0,1.2);
   await dialog([N('La fragua del Arsenal. Dos hornos encendidos como bocas, cadenas colgando del techo y, en el centro, un hombre enorme metido en una armadura de tablones de barco.'),
     N('Il Proto dell\'Arsenale. Maestro Zorzi. Canta mientras golpea el yunque, y todo el Arsenal golpea con él.'),
     N('Deja de cantar. Los martillos se callan de golpe.'),
@@ -2541,7 +2543,7 @@ async function c5finale(C){
 }
 async function c5s3(){ // Combate: Il Proto dell'Arsenale
   ensureNotes(C5N);S.fade=1;
-  await bossFight({name:"Il Proto dell'Arsenale",short:'El Proto',hp:120,shiftAt:60,floor:335,ex:720,lunge:110,shadow:60,chains:true,
+  await bossFight({name:"Il Proto dell'Arsenale",short:'El Proto',hp:120,shiftAt:60,floor:453,ex:720,lunge:110,shadow:60,chains:true,
     sp1:['enjambre','muralla','ojos','eco','roedoras'],sp2:['enjambre','muralla','ojos','eco','roedoras','contra'],
     atk1:[ATK5.mazazo,ATK5.chispas,ATK5.cadenas],atk2:[ATK5.canto,ATK5.mazazo,ATK5.cadenas,ATK5.canto,ATK5.chispas],
     weakText:'Las exploradoras encuentran la luz de la fragua entre las tablas: por ahí entra el mordisco.',
