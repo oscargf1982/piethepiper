@@ -473,7 +473,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_c7_lazzaretto" data-src="assets/img_c7_lazzaretto.jpg?v=adaa600c"></script>
 <script type="text/plain" id="img_c7_capilla" data-src="assets/img_c7_capilla.jpg?v=7dfdb19a"></script>
 <script type="text/plain" id="img_c7_recuerdo" data-src="assets/img_c7_recuerdo.jpg?v=9ac362f7"></script>
-<script type="text/plain" id="img_c7_salute" data-src="assets/img_c7_salute.jpg?v=737c7776"></script>
+<script type="text/plain" id="img_c7_salute" data-src="assets/img_c7_salute.jpg?v=99fb00e4"></script>
 <script type="text/plain" id="spr_priore_frente" data-src="assets/spr_priore_frente.webp?v=98a6e7b7"></script>
 <script type="text/plain" id="spr_priore_ataque" data-src="assets/spr_priore_ataque.webp?v=539b0e85"></script>
 <script type="text/plain" id="face_priore" data-src="assets/face_priore.webp?v=8ff192f9"></script>
@@ -556,6 +556,7 @@ const FLAMES={
   c4_tapiada:[[.82,.03,.05],[.79,.045,.04]],
   flauta:[[.94,.57,.07]],
   c7_laguna:[[0.161,0.745,0.06],[0.685,0.415,0.025]],
+  c7_salute:[[0.388,0.744,0.025]],
   c7_recuerdo:[[0.236,0.3,0.045],[0.743,0.3,0.045],[0.1,0.18,0.02],[0.864,0.15,0.02],[0.188,0.06,0.018]],
   c7_capilla:[[0.075,0.51,0.05,1],[0.225,0.56,0.035,1],[0.785,0.56,0.035,1],[0.94,0.51,0.05,1],[0.43,0.635,0.03,1],[0.5,0.62,0.035,1],[0.57,0.635,0.03,1]],
   c5_fragua:[[0.209,0.606,0.11,1],[0.828,0.611,0.11,1],[0.317,0.606,0.03],[0.739,0.606,0.03],[0.299,0.728,0.05,1],[0.969,0.68,0.04]],
@@ -3121,7 +3122,7 @@ async function c7s5(){ // El recuerdo y la deuda de Lorenz
   await fade(1,1);S.fx=null;
 }
 async function c7s6(){ // Amanecer en la laguna
-  c7notes();c7st();still(c7img('c7_salute','c1_barca'),{z0:1.08,z1:1.0,dur:40});S.fx=(t,dt)=>drawFog(dt,.3,-60);await fade(0,1.2);musicPlay('cuna');
+  c7notes();c7st();still(c7img('c7_salute','c1_barca'),{z0:1.08,z1:1.0,dur:40});S.fx=(t,dt)=>drawFog(dt,has('c7_salute')?.18:.3,-60);await fade(0,1.2);musicPlay('cuna');
   const v=stats.c7.book==='verdad',pr=!!stats.c7.pruebas;
   await dialog([N('Amanece sobre la laguna. Volvéis en barca hacia la ciudad, despacio, entre jirones de niebla.'),
     ...(v?[N('Lorenz va sentado en la proa, sin máscara, con la cara al sol. Greta le ha cogido la mano. Tano toca el silbato, muy bajito.')]
