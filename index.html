@@ -519,6 +519,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_sc_par_palcos" data-src="assets/spr_sc_par_palcos.webp?v=d7202df2"></script>
 <script type="text/plain" id="spr_sc_par_suelo" data-src="assets/spr_sc_par_suelo.webp?v=1786e3a8"></script>
 <script type="text/plain" id="img_c6_piazza" data-src="assets/img_c6_piazza.jpg?v=88e46b89"></script>
+<script type="text/plain" id="img_c6_piazza" data-src="assets/img_c6_piazza.jpg?v=9879c282"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
 <script type="text/plain" id="pub_atlas" data-src="assets/pub_atlas.webp?v=10553540"></script>
 <script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
@@ -551,7 +552,8 @@ const FLAMES={
   sc_laguna:[[.08,.2,.075],[.97,.16,.08]],
   castello:[[.523,.73,.04]],
   c4_tapiada:[[.82,.03,.05],[.79,.045,.04]],
-  flauta:[[.94,.57,.07]]
+  flauta:[[.94,.57,.07]],
+  c6_piazza:[[0.852,0.184,0.02],[0.028,0.258,0.026],[0.974,0.279,0.024],[0.063,0.295,0.028],[0.924,0.309,0.034],[0.147,0.327,0.037],[0.87,0.326,0.02],[0.177,0.351,0.02],[0.237,0.379,0.026],[0.313,0.413,0.03],[0.761,0.434,0.024],[0.394,0.447,0.02],[0.691,0.466,0.03],[0.638,0.473,0.02],[0.492,0.49,0.023],[0.982,0.527,0.02],[0.034,0.603,0.02],[0.115,0.615,0.02],[0.183,0.625,0.02],[0.243,0.632,0.02],[0.29,0.64,0.02],[0.018,0.643,0.02],[0.04,0.659,0.02],[0.489,0.754,0.02]]
 };
 for(const k in FLAMES){const im=LZPEEK(IMG,k);if(im)im._fl=FLAMES[k];}
 $('menuBg').src=SRC(document.getElementById('img_menu'),'image/jpeg');
@@ -3899,15 +3901,15 @@ async function a2s1(){ // Venecia en carnaval: todos van disfrazados de ti
     hint:'Venecia, carnaval de 1653. Nadie se fija en ti: media ciudad va vestida como tú.',
     extra:(t,dt)=>{if(!A2ART)maskers(t,440,{n:9,s:.8,dark:.7});pf(t,dt);if(tanoAt){shadowAt(150,472,22);sprite('tano_frente',150,472,{s:.7});}},
     spots:[
-      {id:'copla',x:A2ART?335:300,y:A2ART?370:330,label:'Niños',once:true,fn:()=>dialog([N('Unos niños con capas rojas de trapo y ratas de lana cosidas a los hombros corren a tu alrededor cantando:'),
+      {id:'copla',x:A2ART?270:300,y:A2ART?380:330,label:'Niños',once:true,fn:()=>dialog([N('Unos niños con capas rojas de trapo y ratas de lana cosidas a los hombros corren a tu alrededor cantando:'),
         L('Los niños','«Rata y flauta, flauta y rata: si el brujo toca, la peste mata».'),
         L('Un niño','¡Señor, su disfraz es el mejor de todos! ¡Parece de verdad!'),N('Le sonríes. Sale corriendo.')])},
-      {id:'mascaras',x:A2ART?535:520,y:A2ART?320:340,label:'Puesto de máscaras',once:true,fn:()=>dialog([L('El vendedor','¡Máscaras del Flautista Carmesí! ¡Con capucha y ojos de cristal rojo! ¡Como el de la ópera del treinta y siete!'),
+      {id:'mascaras',x:A2ART?535:520,y:A2ART?340:340,label:'Puesto de máscaras',once:true,fn:()=>dialog([L('El vendedor','¡Máscaras del Flautista Carmesí! ¡Con capucha y ojos de cristal rojo! ¡Como el de la ópera del treinta y siete!'),
         N('Coges una. Es tu cara. Te la han tallado en cartón piedra, con la boca torcida y los dientes de rata.'),
         L('El Flautista','Así que esto es lo que queda de mí.')])},
-      {id:'cartel',x:A2ART?890:760,y:A2ART?280:300,label:'Cartel',once:true,fn:()=>dialog([L('Un cartel','«Teatro di San Luca. Esta noche: IL PIFFERAIO, o la peste de Venecia. Comedia en honor del ilustrísimo Procurador de San Marco, Alvise Morosin, salvador de la ciudad».'),
+      {id:'cartel',x:A2ART?855:760,y:A2ART?270:300,label:'Cartel',once:true,fn:()=>dialog([L('Un cartel','«Teatro di San Luca. Esta noche: IL PIFFERAIO, o la peste de Venecia. Comedia en honor del ilustrísimo Procurador de San Marco, Alvise Morosin, salvador de la ciudad».'),
         L('El Flautista','Procurador. Salvador.'),N('Pulce enseña los dientes al cartel.')])},
-      {id:'tano',x:A2ART?100:150,y:A2ART?370:300,label:'Un puente',once:true,fn:async()=>{tanoAt=gt;musicPlay('cuna');
+      {id:'tano',x:A2ART?110:150,y:A2ART?380:300,label:'Un puente',once:true,fn:async()=>{tanoAt=gt;musicPlay('cuna');
         await dialog([N('En los escalones de un puente, un niño cojo toca una canción de cuna con una flauta de caña.'),N('Doce años. Pecas. Una muleta. El mismo niño. El mismo puente.'),
           L('Tano','…Has tardado mucho.'),L('El Flautista','No has crecido.'),L('Tano','Ni un dedo. Ni un día. La gente del barrio dice que soy el hijo de Bettina, luego que su nieto. Nadie hace cuentas.'),
           L('El Flautista','¿Y Bettina?'),L('Tano','Murió hace diez inviernos. Me dejó su casa y su canción.'),
