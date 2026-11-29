@@ -460,7 +460,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_c3_monaca_fin" data-src="assets/img_c3_monaca_fin.jpg?v=bf413370"></script>
 <script type="text/plain" id="dot_atlas" data-src="assets/dot_atlas.webp?v=5a703132"></script>
 <script type="text/plain" id="img_c8_canal" data-src="assets/img_c8_canal.jpg?v=518ffe0d"></script>
-<script type="text/plain" id="img_c8_obras" data-src="assets/img_c8_obras.jpg?v=ec34c341"></script>
+<script type="text/plain" id="img_c8_obras" data-src="assets/img_c8_obras.jpg?v=0b051164"></script>
 <script type="text/plain" id="img_c8_andamio" data-src="assets/img_c8_andamio.jpg?v=2bc1495a"></script>
 <script type="text/plain" id="img_c8_paz" data-src="assets/img_c8_paz.jpg?v=f41d47da"></script>
 <script type="text/plain" id="img_c8_arde" data-src="assets/img_c8_arde.jpg?v=d4ddf133"></script>
@@ -557,6 +557,7 @@ const FLAMES={
   flauta:[[.94,.57,.07]],
   c7_laguna:[[0.161,0.745,0.06],[0.685,0.415,0.025]],
   c7_salute:[[0.388,0.744,0.025]],
+  c8_obras:[[0.178,0.535,0.04],[0.408,0.615,0.012],[0.643,0.695,0.012],[0.877,0.638,0.012],[0.8,0.66,0.012]],
   c7_recuerdo:[[0.236,0.3,0.045],[0.743,0.3,0.045],[0.1,0.18,0.02],[0.864,0.15,0.02],[0.188,0.06,0.018]],
   c7_capilla:[[0.075,0.51,0.05,1],[0.225,0.56,0.035,1],[0.785,0.56,0.035,1],[0.94,0.51,0.05,1],[0.43,0.635,0.03,1],[0.5,0.62,0.035,1],[0.57,0.635,0.03,1]],
   c5_fragua:[[0.209,0.606,0.11,1],[0.828,0.611,0.11,1],[0.317,0.606,0.03],[0.739,0.606,0.03],[0.299,0.728,0.05,1],[0.969,0.68,0.04]],
@@ -3207,34 +3208,34 @@ async function c8s0(){ // El Gran Canal
 }
 async function c8s1(){ // Las obras de la Salute
   c8notes();c8st();setMoveUI(true);S.fade=1;const pf=pulceFollow(),tf=tanoFollow(),ef=esterFollow8();let climb=null,ladder=false;
-  const d1=c8b('c1');
-  const p=walkScene({img:c8img('c8_obras','c1_fondamenta'),y:472,s:.62,start:60,exitX:905,need:['andamio'],blocked:'El andamio es demasiado alto para subir sin ayuda.',
+  const d1=c8b('c1'),OA=has('c8_obras'),FY=OA?510:472,LX=OA?680:845,LT=OA?385:140;
+  const p=walkScene({img:c8img('c8_obras','c1_fondamenta'),y:FY,s:.62,start:60,exitX:905,need:['andamio'],blocked:'El andamio es demasiado alto para subir sin ayuda.',
     hint:'Las obras de la Salute. Sube al andamio.',fog:.5,
     extra:(t,dt)=>{
-      if(d1){shadowAt(400,472,26);cspr('dottore-lado',400,472,{s:.55,flip:true});}
+      if(d1){shadowAt(400,FY,26);cspr('dottore-lado',400,FY,{s:.55,flip:true});}
       // escala de cuerda y ratas trepando
-      if(climb!=null){const k=Math.min(1,(gt-climb)/3);for(let i=0;i<14;i++){const q=Math.max(0,Math.min(1,k*1.6-i*.05));if(q<=0)continue;spr(i%2?'defensa-trepa':'defensa-agarrada',850+(i%3)*12,472-q*320,.6,false);}}
-      if(ladder){ctx.strokeStyle='#8a6a3a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(845,140);ctx.lineTo(845,472);ctx.moveTo(885,140);ctx.lineTo(885,472);ctx.stroke();
-        for(let y=160;y<472;y+=28){ctx.beginPath();ctx.moveTo(845,y);ctx.lineTo(885,y);ctx.stroke();}}
+      if(climb!=null){const k=Math.min(1,(gt-climb)/3);for(let i=0;i<14;i++){const q=Math.max(0,Math.min(1,k*1.6-i*.05));if(q<=0)continue;spr(i%2?'defensa-trepa':'defensa-agarrada',LX+5+(i%3)*12,FY-q*(FY-LT),.6,false);}}
+      if(ladder){ctx.strokeStyle='#8a6a3a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(LX,LT);ctx.lineTo(LX,FY);ctx.moveTo(LX+40,LT);ctx.lineTo(LX+40,FY);ctx.stroke();
+        for(let y=LT+20;y<FY;y+=28){ctx.beginPath();ctx.moveTo(LX,y);ctx.lineTo(LX+40,y);ctx.stroke();}}
       tf(t,dt);ef(t,dt);pf(t,dt);},
     spots:[
-      {id:'pilotes',x:245,y:395,label:'Los pilotes',once:true,fn:()=>dialog([N('Cientos de troncos clavados en el barro, uno al lado de otro, como dientes. Encima pondrán la basílica.'),
+      {id:'pilotes',x:OA?402:245,y:OA?430:395,label:'Los pilotes',once:true,fn:()=>dialog([N('Cientos de troncos clavados en el barro, uno al lado de otro, como dientes. Encima pondrán la basílica.'),
         L('Ester','Venecia entera está construida así: sobre bosques enteros hundidos en la laguna. Para esta basílica dicen que han clavado más de un millón.'),
         L('Tano','¿Y aguantan?'),L('Ester','Bajo el agua y sin aire, la madera casi no se pudre. Llevan siglos aguantando.'),
         L('El Flautista','Como las deudas.')])},
-      ...(d1?[{id:'dottore',x:400,y:305,label:'Il Dottore',once:true,fn:()=>dialog(d1==='verdad'?[
+      ...(d1?[{id:'dottore',x:400,y:FY-167,label:'Il Dottore',once:true,fn:()=>dialog(d1==='verdad'?[
           N('Il Dottore del Ponte vigila la escalera con su bastón. Te reconoce. Se aparta un paso.'),
           L('Il Dottore','Os envenené porque me lo mandaron. Esta noche nadie me manda nada.'),
           L('Il Dottore','Si subís, subid deprisa. Los guardias de arriba no son médicos: son de Morosin.')]:[
           N('Il Dottore del Ponte está junto a la escalera, con la máscara rota y una mancha negra en la mano.'),
           N('Cuando te ve, aparta la cara. No dice nada. No te detiene.')])}]:[]),
-      {id:'bettina',x:640,y:400,label:'Una anciana',once:true,fn:()=>dialog([N('Entre la multitud, una anciana con un chal tararea muy bajito.'),
+      {id:'bettina',x:OA?560:640,y:OA?440:400,label:'Una anciana',once:true,fn:()=>dialog([N('Entre la multitud, una anciana con un chal tararea muy bajito.'),
         L('Una anciana','¡Tano! ¿Tú sigues igual? Ay, Nonna Bettina, que en paz descanse, siempre decía que no hiciéramos cuentas.'),
         N('Sigue tarareando. Es la canción de cuna. A su alrededor, otras mujeres la tararean también, sin darse cuenta.'),
         L('Tano','¿Quién te enseñó esa canción?'),
         L('Una anciana','Nonna Bettina. Y a ella su madre. Y a su madre, un niño con muleta que tocaba en los puentes. Media Venecia se la sabe y nadie sabe de dónde salió.'),
         N('Tano no dice nada. Aprieta la figurita de madera dentro del bolsillo.')])},
-      {id:'andamio',x:765,y:235,wx:865,label:'El andamio',once:true,fn:async()=>{
+      {id:'andamio',x:OA?700:765,y:OA?250:235,wx:OA?700:865,label:'El andamio',once:true,fn:async()=>{
         await dialog([N('El andamio sube y sube hasta perderse entre las antorchas. Las escaleras de abajo las han quitado.'),
           L('Tano','Yo con la muleta no llego ni al segundo piso.'),
           N(`<b>${SPELLS.escala.name}</b> ${pills(SPELLS.escala.notes)}: de la nota más grave a SOL, peldaño a peldaño. Las ratas suben con cada nota.`)]);
