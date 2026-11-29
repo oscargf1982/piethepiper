@@ -523,6 +523,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_sl_calle" data-src="assets/img_sl_calle.jpg?v=9d881cae"></script>
 <script type="text/plain" id="img_teatro" data-src="assets/img_teatro.jpg?v=07d9beef"></script>
 <script type="text/plain" id="img_teatro_esc" data-src="assets/img_teatro_esc.jpg?v=611877be"></script>
+<script type="text/plain" id="img_teatro_arde" data-src="assets/img_teatro_arde.jpg?v=6447d01e"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
 <script type="text/plain" id="pub_atlas" data-src="assets/pub_atlas.webp?v=10553540"></script>
 <script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
@@ -556,6 +557,7 @@ const FLAMES={
   castello:[[.523,.73,.04]],
   c4_tapiada:[[.82,.03,.05],[.79,.045,.04]],
   flauta:[[.94,.57,.07]],
+  teatro_arde:[[0.443,0.42,0.07,1],[0.492,0.42,0.07,1],[0.553,0.42,0.07,1],[0.613,0.42,0.07,1],[0.679,0.42,0.07,1],[0.745,0.42,0.07,1],[0.44,0.638,0.07,1],[0.496,0.638,0.07,1],[0.556,0.638,0.07,1],[0.616,0.638,0.07,1],[0.679,0.638,0.07,1],[0.745,0.638,0.07,1],[0.598,0.159,0.14,1],[0.478,0.266,0.14,1],[0.807,0.276,0.14,1],[0.718,0.096,0.14,1],[0.123,0.383,0.03]],
   teatro_esc:[[0.073,0.914,0.03],[0.144,0.914,0.03],[0.208,0.914,0.03],[0.281,0.914,0.03],[0.359,0.914,0.03],[0.434,0.914,0.03],[0.505,0.914,0.03],[0.574,0.914,0.03],[0.65,0.914,0.03],[0.724,0.914,0.03],[0.798,0.914,0.03],[0.868,0.914,0.03],[0.937,0.914,0.03],[0.086,0.131,0.06,1],[0.917,0.15,0.06,1],[0.077,0.403,0.06,1],[0.926,0.382,0.06,1],[0.071,0.671,0.06,1],[0.914,0.665,0.06,1]],
   teatro:[[0.502,0.095,0.09,1],[0.733,0.042,0.082,1],[0.274,0.051,0.086,1],[0.814,0.06,0.068,1],[0.18,0.062,0.09,1],[0.717,0.175,0.09,1],[0.289,0.171,0.088,1],[0.95,0.252,0.043,1],[0.814,0.267,0.065,1],[0.189,0.268,0.064,1],[0.713,0.317,0.061,1],[0.291,0.336,0.056,1],[0.063,0.41,0.066,1],[0.939,0.414,0.064,1],[0.185,0.452,0.053,1],[0.814,0.452,0.061,1],[0.294,0.48,0.055,1],[0.706,0.482,0.055,1]],
   sl_calle:[[0.902,0.261,0.031],[0.016,0.323,0.02],[0.051,0.356,0.031],[0.965,0.436,0.035],[0.927,0.429,0.02],[0.146,0.436,0.029],[0.185,0.459,0.02],[0.887,0.468,0.028],[0.965,0.47,0.02],[0.21,0.475,0.024],[0.184,0.558,0.022],[0.509,0.556,0.02],[0.363,0.582,0.029],[0.65,0.58,0.027],[0.721,0.583,0.027],[0.285,0.584,0.022],[0.029,0.605,0.03],[0.943,0.629,0.025],[0.181,0.647,0.02],[0.923,0.657,0.026],[0.192,0.655,0.02],[0.207,0.659,0.02],[0.098,0.687,0.02]],
@@ -3967,7 +3969,7 @@ async function a2fuego(){ // Morosin quema el teatro; las ratas abren las puerta
     say('');squeaks(12);crack();await dialog([N(T[i])]);}
   await dialog([N('Greta, sin máscara, se planta en medio del pasillo y golpea el suelo con los pies, despacio, para que nadie corra. Los bailarines la siguen hacia fuera, al ritmo.')]);
   await fade(1,1);
-  still(aimg('teatro_arde','c4_piazza'),{z0:1.0,z1:1.1,dur:30});S.fx=t=>fireFx(t,.6);await fade(0,1.2);
+  still(aimg('teatro_arde','c4_piazza'),{z0:1.0,z1:1.1,dur:30});S.fx=t=>fireFx(t,has('teatro_arde')?.25:.6);await fade(0,1.2);
   await dialog([N('Fuera, en el campo, cientos de personas tosen y lloran. Detrás, el teatro de San Luca arde como una antorcha.'),
     N('Sales el último, entre el humo, con el abrigo rojo y las ratas a tus pies.'),
     N('Todos te miran. Y eso es lo único que van a recordar.'),
