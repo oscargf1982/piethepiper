@@ -470,7 +470,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_morosin_lado" data-src="assets/spr_morosin_lado.webp?v=de88dae6"></script>
 <script type="text/plain" id="gua_atlas" data-src="assets/gua_atlas.webp?v=ec015633"></script>
 <script type="text/plain" id="img_c7_clemente" data-src="assets/img_c7_clemente.jpg?v=5d60184b"></script>
-<script type="text/plain" id="img_c7_lazzaretto" data-src="assets/img_c7_lazzaretto.jpg?v=c183bbef"></script>
+<script type="text/plain" id="img_c7_lazzaretto" data-src="assets/img_c7_lazzaretto.jpg?v=adaa600c"></script>
 <script type="text/plain" id="img_c7_capilla" data-src="assets/img_c7_capilla.jpg?v=7dfdb19a"></script>
 <script type="text/plain" id="img_c7_recuerdo" data-src="assets/img_c7_recuerdo.jpg?v=11043d70"></script>
 <script type="text/plain" id="img_c7_salute" data-src="assets/img_c7_salute.jpg?v=737c7776"></script>
@@ -556,7 +556,6 @@ const FLAMES={
   c4_tapiada:[[.82,.03,.05],[.79,.045,.04]],
   flauta:[[.94,.57,.07]],
   c7_laguna:[[0.161,0.745,0.06],[0.685,0.415,0.025]],
-  c7_lazzaretto:[[0.311,0.5,0.03,1]],
   c7_recuerdo:[[0.281,0.2,0.022],[0.359,0.103,0.022],[0.694,0.093,0.022],[0.861,0.03,0.022]],
   c7_capilla:[[0.075,0.51,0.05,1],[0.225,0.56,0.035,1],[0.785,0.56,0.035,1],[0.94,0.51,0.05,1],[0.43,0.635,0.03,1],[0.5,0.62,0.035,1],[0.57,0.635,0.03,1]],
   c5_fragua:[[0.209,0.606,0.11,1],[0.828,0.611,0.11,1],[0.317,0.606,0.03],[0.739,0.606,0.03],[0.299,0.728,0.05,1],[0.969,0.68,0.04]],
@@ -2976,19 +2975,19 @@ async function c7s1(){ // San Clemente
 }
 async function c7s2(){ // El Lazzaretto
   c7notes();c7st();setMoveUI(true);S.fade=1;const pf=pulceFollow(),tf=typeof tanoFollow==='function'?tanoFollow():null;let lead=null;
-  const p=walkScene({img:c7img('c7_lazzaretto','c1_cuarentena'),y:has('c7_lazzaretto')?512:472,s:.62,start:60,exitX:905,need:['camas','medicos'],fog:.5,blocked:'Todavía no. Escucha lo que guarda este pasillo.',
-    hint:has('c7_lazzaretto')?'El Lazzaretto. Camas vacías hasta el fondo y trajes de médico colgados en la pared.':'El Lazzaretto. Pasillos largos y lámparas verdes.',
+  const p=walkScene({img:c7img('c7_lazzaretto','c1_cuarentena'),y:has('c7_lazzaretto')?505:472,s:.62,start:60,exitX:905,need:['camas','medicos'],fog:.5,blocked:'Todavía no. Escucha lo que guarda este pasillo.',
+    hint:has('c7_lazzaretto')?'El Lazzaretto. Camas vacías y trajes de médico colgados en la pared, como gente callada.':'El Lazzaretto. Pasillos largos y lámparas verdes.',
     extra:(t,dt)=>{if(!has('c7_lazzaretto'))for(let i=0;i<9;i++)greenLamp(50+i*115,100,t,30);farBells(t,4.5);
       if(lead!=null){for(let i=0;i<4;i++){const x=S.walk.x+40+((gt-lead)*80+i*50)%260;spr('exploradora-olfatea',x,S.walk.y,.55,false);}}
       if(tf)tf(t,dt);pf(t,dt);c7fog(t,.35,0,960,440);},
     spots:[
-      {id:'camas',x:150,y:370,label:'Camas',once:true,fn:()=>dialog([N('Camas de paja, una detrás de otra, hasta donde alcanza la vista. Casi todas vacías. En las que no, nadie se mueve.'),
+      {id:'camas',x:201,y:396,label:'Camas',once:true,fn:()=>dialog([N('Camas de paja, una detrás de otra, hasta donde alcanza la vista. Casi todas vacías. En las que no, nadie se mueve.'),
         N('Tus ratas se acercan a una cama donde todavía hay un delantal de enfermera, doblado. Chillan bajito.',{sfx:()=>squeaks(5)}),
         L('Las ratas (una mujer)','No tosáis. Por lo que más queráis, no tosáis.'),
         L('Las ratas (un niño)','¿Por qué?'),
         L('Las ratas (la mujer)','Porque el Priore lo oye todo. Y a los que tosen se los llevan a la isla de enfrente.'),
         N('Greta se agarra al brazo de Tano. Ha sentido algo en el suelo: pasos, muy lejos, muy lentos.')])},
-      {id:'silbato',x:855,y:245,label:'Silbato',once:true,fn:()=>dialog([N('Colgado de un clavo, encima de una cama vacía, hay un silbato de madera. Muy gastado. Alguien lo ha tocado durante siglos.'),
+      {id:'silbato',x:762,y:264,label:'Silbato',once:true,fn:()=>dialog([N('Colgado de un clavo, encima de una cama vacía, hay un silbato de madera. Muy gastado. Alguien lo ha tocado durante siglos.'),
         N('Conoces esa madera. Conoces esos cortes. Los hiciste tú, con un cuchillo, a la luz de un farol.'),
         L('El Flautista','«Si te pierdes, silba, y te encontraré».'),
         L('Tano','¿A quién se lo dijiste?'),
