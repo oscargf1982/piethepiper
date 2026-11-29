@@ -266,6 +266,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <audio id="mTeatro" src="audio/teatro-san-cassiano.mp3" loop preload="metadata"></audio>
 <audio id="mTara" src="audio/tarantella-boss.mp3" loop preload="metadata"></audio>
 <audio id="mAriano" src="audio/sant-ariano.mp3" loop preload="metadata"></audio>
+<audio id="mCarnaval" src="audio/carnaval-1653.mp3" loop preload="metadata"></audio>
   <audio id="mRe" src="audio/rey-de-las-ratas.mp3" loop preload="metadata"></audio>
   <button id="bMute" title="Música" aria-label="Silenciar la música">🔊</button>
   <div class="overlay" id="title"><div id="mstage">
@@ -2415,7 +2416,7 @@ $('bAgain').onclick=()=>{location.reload();};
 $('spMel').innerHTML=pills(ENJ);$('spCard').disabled=true;setMoveUI(false);
 
 // ---------- Música (empieza con el primer toque: los navegadores bloquean el autoplay) ----------
-const TR={menu:$('mMenu'),game:$('mGame'),cuna:$('mCuna'),monaca:$('mMonaca'),guardianes:$('mGuard'),dottore:$('mDottore'),carcel:$('mCarcel'),cannaregio:$('mCanna'),re:$('mRe'),casas:$('mCasas'),teatro:$('mTeatro'),tarantella:$('mTara'),ariano:$('mAriano')};let curM='menu',unlocked=false,muted=false;
+const TR={menu:$('mMenu'),game:$('mGame'),cuna:$('mCuna'),monaca:$('mMonaca'),guardianes:$('mGuard'),dottore:$('mDottore'),carcel:$('mCarcel'),cannaregio:$('mCanna'),re:$('mRe'),casas:$('mCasas'),teatro:$('mTeatro'),tarantella:$('mTara'),ariano:$('mAriano'),carnaval:$('mCarnaval')};let curM='menu',unlocked=false,muted=false;
 Object.values(TR).forEach(a=>a.volume=0);
 try{muted=localStorage.getItem('ptp_mute')==='1';}catch(e){}
 // Música de zona (pedido de Oscar 2026-11-28): las escenas fijas y cinemáticas suenan con la misma melodía que el escenario.
@@ -2724,7 +2725,7 @@ function puppetStrings(x,y,t,{cut=null}={}){ctx.save();ctx.strokeStyle='rgba(230
 async function c6s0(){ // El carnaval
   ensureNotes(['DO','RE2','MI','RE']);c6st();await chapterTitle('CAPÍTULO V','La danza sin música');
   if(has('sl_calle')){ // SL-01: la fachada del teatro de San Luca con la cola de máscaras
-    still('sl_calle',{z0:1.0,z1:1.08,y0:.55,y1:.45,dur:20});S.fx=null;await fade(0,1.2);
+    still('sl_calle',{z0:1.0,z1:1.08,y0:.55,y1:.45,dur:20});S.fx=null;musicPlay('carnaval');await fade(0,1.2);
     await dialog([N('El teatro de San Luca, de los Vendramin. Esta noche no cabe ni un alfiler: todo el mundo quiere ver la comedia del brujo.'),
       N('En la fachada, un cartel enorme: IL PIFFERAIO. Te han pintado con la capucha roja, la flauta y ratas a los pies.')]);await fade(1,.8);}
   still(aimg('teatro','c6_piazza'),{z0:1.0,z1:1.08,y0:.5,y1:.6,dur:40});S.fx=null;await fade(0,1.2);
@@ -3929,6 +3930,7 @@ async function a2s0(){ // Sant'Ariano, dieciséis años después
   await fade(1,1.2);
 }
 async function a2s1(){ // Venecia en carnaval: todos van disfrazados de ti
+  musicPlay('carnaval');
   setMoveUI(true);S.fade=1;const pf=pulceFollow();let tanoAt=null;const A2ART=has('c6_piazza');
   const p=walkScene({img:c6img('c6_piazza','c4_piazza'),y:472,s:.62,start:60,exitX:905,need:['copla','cartel','tano'],blocked:'Antes de seguir, mira bien esta ciudad.',
     hint:'Venecia, carnaval de 1653. Nadie se fija en ti: media ciudad va vestida como tú.',
@@ -3949,7 +3951,7 @@ async function a2s1(){ // Venecia en carnaval: todos van disfrazados de ti
           N('Detrás de vosotros, una mujer de pelo rizado con canas, pañuelo claro y una bolsa de frascos se para en seco.'),
           L('Ester','Dieciséis años. Sabía que volverías. Las deudas siempre vuelven.'),
           L('Ester','Lo he guardado todo: el cuaderno de mi maestro, lo que nos contaron. Nadie quiso escucharme. Ahora Morosin es Procurador de San Marco, y tú eres un disfraz de carnaval.'),
-          L('Tano','Esta noche estrenan una comedia sobre ti. Dicen que hay una dama con una máscara blanca que hace bailar a todo el teatro.')]);musicPlay('game');}}
+          L('Tano','Esta noche estrenan una comedia sobre ti. Dicen que hay una dama con una máscara blanca que hace bailar a todo el teatro.')]);musicPlay('carnaval');}}
     ]});
   await fade(0,1.2);await p;setMoveUI(false);say('');await fade(1,.8);
 }
