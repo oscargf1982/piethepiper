@@ -525,6 +525,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_c8_puente" data-src="assets/img_c8_puente.jpg?v=e2a1944d"></script>
 <script type="text/plain" id="img_c8_siglos" data-src="assets/img_c8_siglos.jpg?v=323bb35f"></script>
 <script type="text/plain" id="img_c2_recuerdo" data-src="assets/img_c2_recuerdo.jpg?v=99bda3de"></script>
+<script type="text/plain" id="img_c5_recuerdo" data-src="assets/img_c5_recuerdo.jpg?v=18dbcc98"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
 <script type="text/plain" id="pub_atlas" data-src="assets/pub_atlas.webp?v=10553540"></script>
 <script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
@@ -569,6 +570,7 @@ const FLAMES={
   c8_puente:[[0.441,0.106,0.025]],
   c8_siglos:[[0.338,0.128,0.025],[0.115,0.11,0.03,1]],
   c2_recuerdo:[[0.09,0.07,0.035],[0.903,0.245,0.035],[0.791,0.345,0.015]],
+  c5_recuerdo:[[0.443,0.2,0.035]],
   c7_recuerdo:[[0.236,0.3,0.045],[0.743,0.3,0.045],[0.1,0.18,0.02],[0.864,0.15,0.02],[0.188,0.06,0.018]],
   c7_capilla:[[0.075,0.51,0.05,1],[0.225,0.56,0.035,1],[0.785,0.56,0.035,1],[0.94,0.51,0.05,1],[0.43,0.635,0.03,1],[0.5,0.62,0.035,1],[0.57,0.635,0.03,1]],
   c5_fragua:[[0.209,0.606,0.11,1],[0.828,0.611,0.11,1],[0.317,0.606,0.03],[0.739,0.606,0.03],[0.299,0.728,0.05,1],[0.969,0.68,0.04]],
@@ -2584,7 +2586,7 @@ async function c5s4(){ // El libro y el recuerdo
   await memoryScene(has('c5_recuerdo')?'c5_recuerdo':'exodo','Hamelin. Año 1284.',[N('Es de noche. Estás en la calle mayor de Hamelin y tocas una melodía alegre, la más alegre que sabes.'),
     N('Se abren las puertas de las casas donde no hay fiebre. Salen los niños, descalzos, en camisa de dormir. Se ríen.'),
     N('Te siguen por la puerta del este, hacia el campo. Nadie llora. Ninguno mira atrás.'),
-    N('Tú sí miras. Tres ventanas encendidas. Pero el recuerdo se corta ahí.')]);
+    N('Tú sí miras. Tres ventanas encendidas. Pero el recuerdo se corta ahí.')],{tint:!has('c5_recuerdo')});
   S.mode='black';S.fade=0;S.fadeTo=0;await dialog([L('El Flautista','No me los llevé para hacerles daño.'),L('El Flautista','Me los llevé para que vivieran.'),
     N('Hacía mucho que no sentías esto. Alegría.')]);await fade(1,.6);
 }
