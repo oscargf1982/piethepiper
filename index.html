@@ -524,6 +524,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_c7_laguna" data-src="assets/img_c7_laguna.jpg?v=b249c81c"></script>
 <script type="text/plain" id="img_c8_puente" data-src="assets/img_c8_puente.jpg?v=e2a1944d"></script>
 <script type="text/plain" id="img_c8_siglos" data-src="assets/img_c8_siglos.jpg?v=323bb35f"></script>
+<script type="text/plain" id="img_c2_recuerdo" data-src="assets/img_c2_recuerdo.jpg?v=99bda3de"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
 <script type="text/plain" id="pub_atlas" data-src="assets/pub_atlas.webp?v=10553540"></script>
 <script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
@@ -567,6 +568,7 @@ const FLAMES={
   c8_arde:[[0.11,0.33,0.05],[0.5,0.55,0.18,1]],
   c8_puente:[[0.441,0.106,0.025]],
   c8_siglos:[[0.338,0.128,0.025],[0.115,0.11,0.03,1]],
+  c2_recuerdo:[[0.09,0.07,0.035],[0.903,0.245,0.035],[0.791,0.345,0.015]],
   c7_recuerdo:[[0.236,0.3,0.045],[0.743,0.3,0.045],[0.1,0.18,0.02],[0.864,0.15,0.02],[0.188,0.06,0.018]],
   c7_capilla:[[0.075,0.51,0.05,1],[0.225,0.56,0.035,1],[0.785,0.56,0.035,1],[0.94,0.51,0.05,1],[0.43,0.635,0.03,1],[0.5,0.62,0.035,1],[0.57,0.635,0.03,1]],
   c5_fragua:[[0.209,0.606,0.11,1],[0.828,0.611,0.11,1],[0.317,0.606,0.03],[0.739,0.606,0.03],[0.299,0.728,0.05,1],[0.969,0.68,0.04]],
@@ -1843,7 +1845,7 @@ async function c2s4(){ // La puerta del Ghetto: combate
 async function c2s5(){ // La deuda de los Guardianes: recuerdo + Libro
   await memoryScene(c2img('c2_recuerdo','c1_recuerdo'),'Hamelin, 1284',[N('Túneles bajo una ciudad. Antorchas. Niños tumbados sobre paja, tosiendo, sin nadie que los cuide.'),
     N('Un concejal con gorro negro y cuello de piel te agarra del brazo y te habla al oído.'),
-    L('El concejal','Ni una palabra, músico. Si los mercaderes se enteran, Hamelin muere.'),N('Tú miras a los niños. Uno de ellos tararea una canción que conoces.')]);
+    L('El concejal','Ni una palabra, músico. Si los mercaderes se enteran, Hamelin muere.'),N('Tú miras a los niños. Uno de ellos tararea una canción que conoces.')],{tint:!has('c2_recuerdo')});
   still(c2img('c2_puerta','c1_fondamenta'),{z0:1.06,z1:1.0,dur:20});S.fx=has('c2_puerta')?null:nightTint(.45);await fade(0,1);
   await dialog([L('El Flautista','En Hamelin también hubo una enfermedad. Y también la escondieron.'),L('Ester','¿Qué has dicho?'),L('El Flautista','Nada. Todavía nada.')]);
   bookPage(['Los Guardianes','Un trozo de flauta.','La llave.']);await wait(1.2);
