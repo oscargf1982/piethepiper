@@ -878,10 +878,12 @@ function updateWalk(dt){
 }
 // Parallax en escenas de caminar: cfg.par={back:'img',fy:430,mid:'spr',midG:.808,front:'spr'}; se mueve según la posición del Flautista
 // Llamas que titilan: brillo aditivo que oscila sobre cada vela (fx,fy en fracción de la imagen)
+// El halo se pinta una vez en un lienzo y luego solo se escala (crear degradados en cada fotograma es caro en el móvil)
+let FLAME_C=null;function flameSprite(){if(FLAME_C)return FLAME_C;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
+  const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,200,110,1)');g.addColorStop(.35,'rgba(255,150,60,.38)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return FLAME_C=c;}
 function flameGlow(x,y,r,seed){const t=rt,f=.62+.2*Math.sin(t*11+seed*7)+.12*Math.sin(t*23+seed*3.1)+.06*Math.sin(t*41+seed);
-  ctx.save();ctx.globalCompositeOperation='lighter';let g=ctx.createRadialGradient(x,y,0,x,y,r*(.85+.3*f));g.addColorStop(0,`rgba(255,200,110,${.42*f})`);g.addColorStop(.35,`rgba(255,150,60,${.16*f})`);g.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.fillStyle=g;ctx.fillRect(x-r*1.3,y-r*1.3,r*2.6,r*2.6);
-  ctx.fillStyle=`rgba(255,235,170,${.35*f})`;ctx.beginPath();ctx.ellipse(x+Math.sin(t*9+seed)*.8,y-1,r*.06*(1+.3*f),r*.13*(.8+.4*f),Math.sin(t*7+seed)*.12,0,7);ctx.fill();ctx.restore();}
+  const R=r*(.85+.3*f),a0=ctx.globalAlpha;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a0*.42*f;ctx.drawImage(flameSprite(),x-R,y-R,R*2,R*2);
+  ctx.globalAlpha=a0;ctx.fillStyle=`rgba(255,235,170,${.35*f})`;ctx.beginPath();ctx.ellipse(x+Math.sin(t*9+seed)*.8,y-1,r*.06*(1+.3*f),r*.13*(.8+.4*f),Math.sin(t*7+seed)*.12,0,7);ctx.fill();ctx.restore();}
 function drawPar(W,front){const P=W.par,c=Math.max(-1,Math.min(1,(W.x-480)/430));W.pc=W.pc==null?c:W.pc+(c-W.pc)*.06;const k=W.pc;
   if(!front){const im=IMG[P.back];ctx.save();ctx.beginPath();ctx.rect(0,0,960,P.fy);ctx.clip();drawCover(im,{z:1.08,cx:.5+k*.35,cy:P.fy/540});
     if(P.backFl&&ready(im)){const s=Math.max(960/im.naturalWidth,540/im.naturalHeight)*1.08,w=im.naturalWidth*s,h=im.naturalHeight*s,x0=(960-w)*(.5+k*.35),y0=(540-h)*(P.fy/540);P.backFl.forEach(([fx,fy],i)=>flameGlow(x0+fx*w,y0+fy*h,26,i));}
@@ -3738,24 +3740,37 @@ const PARX=()=>ready(SPR.sc_par_telon)&&ready(SPR.sc_par_palcos)&&ready(SPR.sc_p
 function taraCam(t){const C=S.cb,a=C&&C.anim;let k=Math.sin(t*.17)*.4;
   if(a){const at=gt-a.t0,e=Math.sin(Math.PI*Math.min(1,at/Math.max(.4,a.dur)));if(a.type==='enemy')k-=.35*e;else if(a.type==='attack'||a.type==='scout')k+=.35*e;}
   S.tcam=S.tcam==null?k:S.tcam+(k-S.tcam)*.04;return S.tcam;}
+// Rendimiento: cada capa se pre-escala una vez a su tamaño en pantalla (x2 por la resolución del lienzo) y se pinta 1:1
+function baked(im,w,h,filter=''){const key=w+'x'+h+filter;if(im._bk&&im._bk.key===key)return im._bk.c;
+  const c=document.createElement('canvas');c.width=Math.round(w*2);c.height=Math.round(h*2);const x=c.getContext('2d');if(filter)x.filter=filter;x.drawImage(im,0,0,c.width,c.height);im._bk={key,c};return c;}
+// Además se recortan las zonas transparentes (el centro vacío de palcos, suelo y cortinas) para no pintar píxeles invisibles
+function bakedParts(im,w,h){const key='p'+w+'x'+h;if(im._bp&&im._bp.key===key)return im._bp.parts;const c=baked(im,w,h),W=c.width,H=c.height;let parts;
+  try{const d=c.getContext('2d').getImageData(0,0,W,H).data,cols=new Uint8Array(W);let y0=H,y1=0;
+    for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(d[(y*W+x)*4+3]>8){cols[x]=1;if(y<y0)y0=y;if(y>y1)y1=y;}
+    const runs=[];let s=-1,last=-1;for(let x=0;x<W;x+=2){if(cols[x]){if(s<0)s=x;last=x;}else if(s>=0&&x-last>40){runs.push([s,last+2]);s=-1;}}if(s>=0)runs.push([s,last+2]);
+    parts=runs.map(([a,b])=>{let t=H,bt=0;for(let y=0;y<H;y+=2)for(let x=a;x<b;x+=2)if(d[(y*W+x)*4+3]>8){if(y<t)t=y;if(y>bt)bt=y;break;}
+      const pc=document.createElement('canvas');pc.width=b-a;pc.height=Math.max(2,bt+2-t);pc.getContext('2d').drawImage(c,-a,-t);return {c:pc,x:a/2,y:t/2,w:pc.width/2,h:pc.height/2};});
+  }catch(e){parts=[{c,x:0,y:0,w:W/2,h:H/2}];}
+  im._bp={key,parts};return parts;}
+function drawParts(im,w,h,X,Y){for(const q of bakedParts(im,w,h))ctx.drawImage(q.c,X+q.x,Y+q.y,q.w,q.h);}
 function taraParallax(t,front){const k=front?(S.tcam||0):taraCam(t);
-  if(!front){const T=SPR.sc_par_telon,th=470,tw=th*T.naturalWidth/T.naturalHeight;ctx.drawImage(T,(960-tw)/2-k*30,-4,tw,th);
+  if(!front){const T=SPR.sc_par_telon,th=470,tw=th*T.naturalWidth/T.naturalHeight;ctx.drawImage(baked(T,tw,th),Math.round((960-tw)/2-k*30),-4,tw,th);
     if(typeof taraCrowd==='function')taraCrowd(t,k);
-    const P=SPR.sc_par_palcos,pw=960*1.08,ph=pw*P.naturalHeight/P.naturalWidth;ctx.drawImage(P,(960-pw)/2-k*55,540-ph+6,pw,ph);
-    const F=SPR.sc_par_suelo;ctx.drawImage(F,0,0,960,540);[.068,.188,.312,.437,.562,.688,.813,.934].forEach((fx,i)=>flameGlow(fx*960,.712*540,30,i));return;}
-  const im=SPR.sc_front;if(!ready(im))return;const w=960*1.1,h=w*im.naturalHeight/im.naturalWidth,x0=(960-w)/2+k*40,y0=540-h;
-  ctx.drawImage(im,x0,y0,w,h);[[0.033,0.202],[0.100,0.157],[0.147,0.236],[0.123,0.278]].forEach(([fx,fy],i)=>flameGlow(x0+fx*w,y0+fy*h,34,i+20));}
+    const P=SPR.sc_par_palcos,pw=960*1.08,ph=pw*P.naturalHeight/P.naturalWidth;drawParts(P,pw,ph,Math.round((960-pw)/2-k*55),540-ph+6);
+    const F=SPR.sc_par_suelo;drawParts(F,960,540,0,0);[.068,.188,.312,.437,.562,.688,.813,.934].forEach((fx,i)=>flameGlow(fx*960,.712*540,30,i));return;}
+  const im=SPR.sc_front;if(!ready(im))return;const w=960*1.1,h=w*im.naturalHeight/im.naturalWidth,x0=Math.round((960-w)/2+k*40),y0=540-h;
+  drawParts(im,w,h,x0,y0);[[0.033,0.202],[0.100,0.157],[0.147,0.236],[0.123,0.278]].forEach(([fx,fy],i)=>flameGlow(x0+fx*w,y0+fy*h,34,i+20));}
 // Público de los palcos (hoja de Oscar): 6 espectadores, pose A aplaude y pose B agita el pañuelo; van detrás de la capa de palcos
 const PUB_META=[{"x":0,"y":12,"w":132,"h":152},{"x":134,"y":12,"w":170,"h":152},{"x":306,"y":12,"w":112,"h":152},{"x":420,"y":12,"w":164,"h":152},{"x":586,"y":16,"w":131,"h":148},{"x":719,"y":16,"w":173,"h":148},{"x":894,"y":16,"w":132,"h":148},{"x":1028,"y":16,"w":175,"h":148},{"x":1205,"y":0,"w":128,"h":164},{"x":1335,"y":0,"w":184,"h":164},{"x":1521,"y":0,"w":130,"h":164},{"x":1653,"y":0,"w":172,"h":164}];
 const PUB_IMG=new Image();PUB_IMG.src=SRC(document.getElementById('pub_atlas'),'image/webp');
 // asientos en píxeles de capa2-palcos (1672x941): [x, barandilla, espectador, mirar a la izquierda]
 const PUB_SEATS=[[95,363,0,0],[170,363,2,0],[282,363,4,0],[1390,363,1,1],[1490,363,3,1],[1570,363,5,1],
   [95,633,3,0],[170,633,5,0],[282,633,1,0],[1390,633,0,1],[1490,633,4,1],[1570,633,2,1]];
-function taraCrowd(t,k){if(!ready(PUB_IMG))return;const P=SPR.sc_par_palcos,pw=960*1.08,ph=pw*P.naturalHeight/P.naturalWidth,X0=(960-pw)/2-k*55,Y0=540-ph+6,sc=pw/1672;
+function taraCrowd(t,k){if(!ready(PUB_IMG))return;const PUB_DK=baked(PUB_IMG,PUB_IMG.naturalWidth/2,PUB_IMG.naturalHeight/2,'brightness(.78)');const P=SPR.sc_par_palcos,pw=960*1.08,ph=pw*P.naturalHeight/P.naturalWidth,X0=(960-pw)/2-k*55,Y0=540-ph+6,sc=pw/1672;
   const C=S.cb,hot=C&&(C.anim||C.state==='echo'),rate=hot?3.2:1.3;
   PUB_SEATS.forEach(([xi,yi,c,fl],i)=>{const ph2=i*.37,pose=Math.floor((t+ph2)*rate+i)%2,mA=PUB_META[c*2],m=PUB_META[c*2+pose];
     const s=140*sc/mA.h,x=X0+xi*sc,y=Y0+(yi+52)*sc-Math.abs(Math.sin((t+ph2)*rate*Math.PI))*2;
-    ctx.save();ctx.translate(x,y);ctx.scale(fl?-s:s,s);ctx.filter='brightness(.78)';ctx.drawImage(PUB_IMG,m.x,m.y,m.w,m.h,-mA.w/2,-m.h,m.w,m.h);ctx.restore();});}
+    ctx.save();ctx.translate(x,y);ctx.scale(fl?-s:s,s);ctx.drawImage(PUB_DK,m.x,m.y,m.w,m.h,-mA.w/2,-m.h,m.w,m.h);ctx.restore();});}
 async function a1tara(){ // Primer combate contra la Tarantella (1637): interrumpido
   ensureNotes(['DO','RE2','MI','RE']);c6st();S.fade=1;COSTUME='bauta';
   const opt=a=>a.filter(id=>SPELLS[id]);
