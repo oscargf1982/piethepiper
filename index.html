@@ -461,7 +461,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="dot_atlas" data-src="assets/dot_atlas.webp?v=5a703132"></script>
 <script type="text/plain" id="img_c8_canal" data-src="assets/img_c8_canal.jpg?v=518ffe0d"></script>
 <script type="text/plain" id="img_c8_obras" data-src="assets/img_c8_obras.jpg?v=0b051164"></script>
-<script type="text/plain" id="img_c8_andamio" data-src="assets/img_c8_andamio.jpg?v=2bc1495a"></script>
+<script type="text/plain" id="img_c8_andamio" data-src="assets/img_c8_andamio.jpg?v=6e3d8c7f"></script>
 <script type="text/plain" id="img_c8_paz" data-src="assets/img_c8_paz.jpg?v=f41d47da"></script>
 <script type="text/plain" id="img_c8_arde" data-src="assets/img_c8_arde.jpg?v=d4ddf133"></script>
 <script type="text/plain" id="img_c8_oscuro" data-src="assets/img_c8_oscuro.jpg?v=ca3292e2"></script>
@@ -558,6 +558,7 @@ const FLAMES={
   c7_laguna:[[0.161,0.745,0.06],[0.685,0.415,0.025]],
   c7_salute:[[0.388,0.744,0.025]],
   c8_obras:[[0.178,0.535,0.04],[0.408,0.615,0.012],[0.643,0.695,0.012],[0.877,0.638,0.012],[0.8,0.66,0.012]],
+  c8_andamio:[[0.069,0.375,0.04],[0.954,0.385,0.04]],
   c7_recuerdo:[[0.236,0.3,0.045],[0.743,0.3,0.045],[0.1,0.18,0.02],[0.864,0.15,0.02],[0.188,0.06,0.018]],
   c7_capilla:[[0.075,0.51,0.05,1],[0.225,0.56,0.035,1],[0.785,0.56,0.035,1],[0.94,0.51,0.05,1],[0.43,0.635,0.03,1],[0.5,0.62,0.035,1],[0.57,0.635,0.03,1]],
   c5_fragua:[[0.209,0.606,0.11,1],[0.828,0.611,0.11,1],[0.317,0.606,0.03],[0.739,0.606,0.03],[0.299,0.728,0.05,1],[0.969,0.68,0.04]],
@@ -3249,7 +3250,7 @@ async function c8s1(){ // Las obras de la Salute
 }
 // Escena en lo alto del andamio (también la usa el final verdadero)
 function c8top(o={}){still(c8img('c8_andamio','acusacion'),{z0:1.0,z1:1.04,dur:40});
-  S.fx=(t,dt)=>{drawFog(dt,.5,-40);const FL=335;
+  S.fx=(t,dt)=>{drawFog(dt,has('c8_andamio')?.25:.5,-40);const FL=has('c8_andamio')?455:335;
     if(o.shadow){const k=Math.min(1,(gt-o.shadow)/3);drawShadow8(370,FL,t,{flip:false,s:.9+.35*k,alpha:k*(o.fadeShadow!=null?Math.max(0,1-(gt-o.fadeShadow)/4):1)});}
     if(o.morosin!==false){shadowAt(700,FL,30);sprite('morosin_lado',700,FL,{s:.72,flip:true,sy:o.kneel?.8:1,filter:o.kneel?'brightness(.7)':''});}
     if(o.lorenz){shadowAt(810,FL,26);drawLorenz8(810,FL,{s:1,flip:false,unmasked:o.unmasked});}
@@ -3324,7 +3325,7 @@ async function c8finale(C){
 async function c8s3(){ // Combate: Morosin y la Sombra de la Deuda
   c8notes();c8st();S.fade=1;const lz=lorenz8()==='castigo';
   const opt=a=>a.filter(id=>SPELLS[id]);
-  await bossFight({c8:true,name:'Alvise Morosin',short:'Morosin',hp:120,shiftAt:60,floor:335,ex:700,lunge:50,shadow:44,
+  await bossFight({c8:true,name:'Alvise Morosin',short:'Morosin',hp:120,shiftAt:60,floor:has('c8_andamio')?455:335,ex:700,lunge:50,shadow:44,
     sp1:opt(['enjambre','muralla','ojos','marea','contra','coro']),sp2:opt(['compas','coro','enjambre','muralla','contra','marea']),
     atk1:[ATK8.alabardas,ATK8.pregon,ATK8.mentira,...(lz?[ATK8.campanas]:[])],atk2:[ATK8.juramento,ATK8.hamelin,ATK8.rencor],
     weakText:'Las exploradoras huelen el miedo: Morosin no ha luchado nunca con sus propias manos.',
