@@ -532,6 +532,9 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_greta_pisa" data-src="assets/spr_greta_pisa.webp?v=19545e99"></script>
 <script type="text/plain" id="spr_greta_baila" data-src="assets/spr_greta_baila.webp?v=43c0d875"></script>
 <script type="text/plain" id="spr_greta_rodillas" data-src="assets/spr_greta_rodillas.webp?v=4c40c700"></script>
+<script type="text/plain" id="spr_lorenz_pie" data-src="assets/spr_lorenz_pie.webp?v=9a341b81"></script>
+<script type="text/plain" id="spr_lorenz_sonrie" data-src="assets/spr_lorenz_sonrie.webp?v=cddc95d4"></script>
+<script type="text/plain" id="spr_lorenz_rodillas" data-src="assets/spr_lorenz_rodillas.webp?v=6f88623b"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
 <script type="text/plain" id="pub_atlas" data-src="assets/pub_atlas.webp?v=10553540"></script>
 <script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
@@ -3191,6 +3194,7 @@ const lorenz8=()=>c8b('c7');           // 'verdad' = perdonado (aliado) · 'cast
 const greta8=()=>c8b('c6')==='verdad';
 // Lorenz (Il Priore): usa el recorte del capítulo 7 si existe; si no, una silueta con máscara de pico
 function drawLorenz8(x,y,{s=1,flip=false,alpha=1,unmasked=false}={}){
+  if(unmasked){const k=ready(SPR.lorenz_sonrie)?'lorenz_sonrie':null;if(k){sprite(k,x,y,{s:.7*s,flip:!flip,alpha});return;}}
   for(const k of ['priore_frente','priore_lado','priore']){if(ready(SPR[k])){sprite(k,x,y,{s:.7*s,flip,alpha});return;}}
   ctx.save();ctx.translate(x,y);ctx.scale((flip?-1:1)*s*.78,s*.78);ctx.globalAlpha=alpha;ctx.fillStyle='#16130f';
   ctx.beginPath();ctx.moveTo(-36,0);ctx.lineTo(36,0);ctx.lineTo(18,-200);ctx.lineTo(-18,-200);ctx.closePath();ctx.fill();
