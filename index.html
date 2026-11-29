@@ -459,7 +459,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_c3_recuerdo" data-src="assets/img_c3_recuerdo.jpg?v=4d736a75"></script>
 <script type="text/plain" id="img_c3_monaca_fin" data-src="assets/img_c3_monaca_fin.jpg?v=bf413370"></script>
 <script type="text/plain" id="dot_atlas" data-src="assets/dot_atlas.webp?v=5a703132"></script>
-<script type="text/plain" id="img_c8_canal" data-src="assets/img_c8_canal.jpg?v=518ffe0d"></script>
+<script type="text/plain" id="img_c8_canal" data-src="assets/img_c8_canal.jpg?v=6e5bc71c"></script>
 <script type="text/plain" id="img_c8_obras" data-src="assets/img_c8_obras.jpg?v=0b051164"></script>
 <script type="text/plain" id="img_c8_andamio" data-src="assets/img_c8_andamio.jpg?v=45569b38"></script>
 <script type="text/plain" id="img_c8_paz" data-src="assets/img_c8_paz.jpg?v=0e14c58d"></script>
@@ -561,6 +561,7 @@ const FLAMES={
   c8_andamio:[[0.069,0.42,0.04],[0.963,0.44,0.04]],
   c8_oscuro:[[0.142,0.228,0.03]],
   c8_festa:[[0.123,0.6,0.014],[0.513,0.728,0.012],[0.605,0.745,0.012],[0.457,0.55,0.01]],
+  c8_canal:[[0.029,0.606,0.02],[0.574,0.448,0.012],[0.866,0.495,0.012],[0.271,0.495,0.012]],
   c7_recuerdo:[[0.236,0.3,0.045],[0.743,0.3,0.045],[0.1,0.18,0.02],[0.864,0.15,0.02],[0.188,0.06,0.018]],
   c7_capilla:[[0.075,0.51,0.05,1],[0.225,0.56,0.035,1],[0.785,0.56,0.035,1],[0.94,0.51,0.05,1],[0.43,0.635,0.03,1],[0.5,0.62,0.035,1],[0.57,0.635,0.03,1]],
   c5_fragua:[[0.209,0.606,0.11,1],[0.828,0.611,0.11,1],[0.317,0.606,0.03],[0.739,0.606,0.03],[0.299,0.728,0.05,1],[0.969,0.68,0.04]],
@@ -3189,7 +3190,7 @@ function esterFollow8(){const p={x:null};return (t,dt)=>{const W=S.walk;if(p.x==
 
 async function c8s0(){ // El Gran Canal
   c8notes();c8st();await chapterTitle('CAPÍTULO VIII','La canción de cuna');
-  still(c8img('c8_canal','laguna'),{z0:1.0,z1:1.1,dur:40});S.fx=(t,dt)=>drawFog(dt,.7,-60);await fade(0,1.2);
+  still(c8img('c8_canal','laguna'),{z0:1.0,z1:1.1,dur:40});S.fx=(t,dt)=>drawFog(dt,has('c8_canal')?.25:.7,-60);await fade(0,1.2);
   const {pr}=ledger8();
   await dialog([N('Gran Canal. Anochece. La barca avanza despacio entre góndolas negras.'),
     N('Al otro lado del agua, la basílica prometida lleva veintidós años en obras: muros a medio subir, sin cúpula, y un andamio enorme lleno de antorchas. Por el puente de barcas cruza media Venecia con velas.'),
