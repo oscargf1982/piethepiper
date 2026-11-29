@@ -3128,7 +3128,7 @@ async function c7s5(){ // El recuerdo y la deuda de Lorenz
   await dialog([N('El Libro de las Deudas se abre solo. La página de Lorenz tiene dos líneas, y las dos son de tu letra.')]);
   const c=await choice('','¿Cómo cobras esta deuda?',['Castigarlo','Exigir la verdad (pedirle perdón)']);
   stats.c7.book=c===0?'castigo':'verdad';stats.c7.lorenz=c===0?'huido':'perdonado';stats.c7.carta=c===1;S.overlay=null;
-  still(c7img('c7_capilla','c3_cripta_c'),{z0:1.06,z1:1.0,dur:30});const PX=has('c7_capilla')?480:650,PY=has('c7_capilla')?452:372;S.fx=(t,dt)=>{c7fog(t,.25,PX-350,960,PY+8);sprite('priore_frente',PX,PY,{s:.8,sy:.72,filter:'brightness(.55) sepia(.2)'});};await fade(0,1);
+  S.unm7=null;still(c7img('c7_capilla','c3_cripta_c'),{z0:1.06,z1:1.0,dur:30});const PX=has('c7_capilla')?480:650,PY=has('c7_capilla')?452:372;S.fx=(t,dt)=>{c7fog(t,.25,PX-350,960,PY+8);if(S.unm7!=null&&ready(SPR.lorenz_rodillas))sprite('lorenz_rodillas',PX,PY,{s:.75,flip:true,alpha:Math.min(1,(gt-S.unm7)/1.2)});else sprite('priore_frente',PX,PY,{s:.8,sy:.72,filter:'brightness(.55) sepia(.2)'});};await fade(0,1);
   if(c===0){await dialog([N('Tocas una sola nota. Las ratas rodean a Lorenz, chillando, mordiendo el borde de su capa.',{sfx:()=>squeaks(14)}),
       L('Il Priore','¡Lo sabía! ¡Sabía que eras esto!'),
       N('Lorenz se levanta, agita el báculo y desaparece en la niebla tocando sus campanas. Al poco se oye una barca que se aleja a toda prisa.'),
@@ -3137,7 +3137,7 @@ async function c7s5(){ // El recuerdo y la deuda de Lorenz
   else{await dialog([N('Te arrodillas delante de él, en las losas frías.'),
       L('El Flautista','Lorenz. Volví. Pero la puerta estaba cerrada y me fui. Tenía que haberme quedado allí hasta que la abrieran.'),
       L('El Flautista','Y juré con tanto odio que os até a mí. Si seguís vivos, es por mi culpa. Perdóname.'),
-      N('Lorenz se queda muy quieto. Luego se quita la máscara de pico, despacio.'),
+      N('Lorenz se queda muy quieto. Luego se quita la máscara de pico, despacio.')]);S.unm7=gt;await dialog([
       N('Debajo hay un hombre viejísimo, con los ojos blancos. La misma mancha negra que llevas tú le cubre media cara, del cuello a la frente.'),
       N('Ha envejecido siglos, de puro rencor, y aun así no puede morir. Pero cuando habla, su voz es la de un niño.'),
       L('Lorenz','Te oí. Esa noche te oí. Les dije a todos que te oía. Me dijeron que era el viento.'),
