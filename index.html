@@ -267,6 +267,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <audio id="mTara" src="audio/tarantella-boss.mp3" loop preload="metadata"></audio>
 <audio id="mAriano" src="audio/sant-ariano.mp3" loop preload="metadata"></audio>
 <audio id="mCarnaval" src="audio/carnaval-1653.mp3" loop preload="metadata"></audio>
+<audio id="mComedia" src="audio/comedia-san-luca.mp3" loop preload="metadata"></audio>
   <audio id="mRe" src="audio/rey-de-las-ratas.mp3" loop preload="metadata"></audio>
   <button id="bMute" title="Música" aria-label="Silenciar la música">🔊</button>
   <div class="overlay" id="title"><div id="mstage">
@@ -2416,7 +2417,7 @@ $('bAgain').onclick=()=>{location.reload();};
 $('spMel').innerHTML=pills(ENJ);$('spCard').disabled=true;setMoveUI(false);
 
 // ---------- Música (empieza con el primer toque: los navegadores bloquean el autoplay) ----------
-const TR={menu:$('mMenu'),game:$('mGame'),cuna:$('mCuna'),monaca:$('mMonaca'),guardianes:$('mGuard'),dottore:$('mDottore'),carcel:$('mCarcel'),cannaregio:$('mCanna'),re:$('mRe'),casas:$('mCasas'),teatro:$('mTeatro'),tarantella:$('mTara'),ariano:$('mAriano'),carnaval:$('mCarnaval')};let curM='menu',unlocked=false,muted=false;
+const TR={menu:$('mMenu'),game:$('mGame'),cuna:$('mCuna'),monaca:$('mMonaca'),guardianes:$('mGuard'),dottore:$('mDottore'),carcel:$('mCarcel'),cannaregio:$('mCanna'),re:$('mRe'),casas:$('mCasas'),teatro:$('mTeatro'),tarantella:$('mTara'),ariano:$('mAriano'),carnaval:$('mCarnaval'),comedia:$('mComedia')};let curM='menu',unlocked=false,muted=false;
 Object.values(TR).forEach(a=>a.volume=0);
 try{muted=localStorage.getItem('ptp_mute')==='1';}catch(e){}
 // Música de zona (pedido de Oscar 2026-11-28): las escenas fijas y cinemáticas suenan con la misma melodía que el escenario.
@@ -2728,7 +2729,7 @@ async function c6s0(){ // El carnaval
     still('sl_calle',{z0:1.0,z1:1.08,y0:.55,y1:.45,dur:20});S.fx=null;musicPlay('carnaval');await fade(0,1.2);
     await dialog([N('El teatro de San Luca, de los Vendramin. Esta noche no cabe ni un alfiler: todo el mundo quiere ver la comedia del brujo.'),
       N('En la fachada, un cartel enorme: IL PIFFERAIO. Te han pintado con la capucha roja, la flauta y ratas a los pies.')]);await fade(1,.8);}
-  still(aimg('teatro','c6_piazza'),{z0:1.0,z1:1.08,y0:.5,y1:.6,dur:40});S.fx=null;await fade(0,1.2);
+  still(aimg('teatro','c6_piazza'),{z0:1.0,z1:1.08,y0:.5,y1:.6,dur:40});S.fx=null;musicPlay('comedia');await fade(0,1.2);
   await dialog([...(has('sl_calle')?[]:[N('El teatro de San Luca, de los Vendramin. Esta noche no cabe ni un alfiler: todo el mundo quiere ver la comedia del brujo.')]),
     N('Antes de que se levante el telón, el público ya baila entre las butacas. Nadie ríe. Bailan con los ojos cerrados, como si alguien tirara de ellos.'),
     L('Ester','En Estrasburgo, en 1518, pasó algo parecido: cientos de personas bailaron durante semanas y algunas murieron agotadas.'),
@@ -2740,6 +2741,7 @@ async function c6s0(){ // El carnaval
   await fade(1,1);S.fx=null;
 }
 async function c6s1(){ // Entre los bailarines
+  musicPlay('comedia');
   ensureNotes(['DO','RE2','MI','RE']);c6st();setMoveUI(true);S.fade=1;const pf=pulceFollow(),tf=tanoFollow();let calm=null;
   const p=walkScene({img:aimg('teatro','c6_piazza'),y:490,s:.62,start:60,exitX:905,need:['tano','mascara'],blocked:'Antes de subir al escenario, mira a tu alrededor.',
     hint:'El patio de butacas del teatro de San Luca, lleno de bailarines.',
@@ -2759,6 +2761,7 @@ async function c6s1(){ // Entre los bailarines
   await fade(0,1.2);await p;setMoveUI(false);say('');await fade(1,.8);
 }
 async function c6s2(){ // La Tarantella
+  musicPlay('comedia');
   ensureNotes(['DO','RE2','MI','RE']);c6st();still(aimg('teatro_esc','c6_escenario'),{z0:1.0,z1:1.06,dur:40});
   S.fx=t=>{dancers(t,540,{n:7,s:1.1,dark:.85});sprX('tarantella_frente',600,350,{s:.95,sx:Math.cos(t*2.2)});};await fade(0,1.2);
   await dialog([N('Del telar, muy arriba, bajan unos hilos casi invisibles. Colgada de ellos baja al escenario una dama de tamaño real que gira sin parar con una pandereta llena de cintas.'),
@@ -3956,6 +3959,7 @@ async function a2s1(){ // Venecia en carnaval: todos van disfrazados de ti
   await fade(0,1.2);await p;setMoveUI(false);say('');await fade(1,.8);
 }
 async function a2obra(){ // La función: Il Pifferaio
+  musicPlay('comedia');
   c6st();still(aimg('teatro_esc','c6_escenario'),{z0:1.0,z1:1.06,dur:40});S.fx=t=>{if(!has('teatro_esc'))maskers(t,580,{n:10,s:1,dark:.9});};await fade(0,1.2);
   await dialog([N('Entre bastidores, un cómico con la cara pintada te agarra del brazo.'),
     L('Un cómico','¡Por fin! ¿Dónde te habías metido? ¡Sales ya! Y qué disfraz, por Dios. Pareces de verdad.'),
