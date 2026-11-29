@@ -2066,7 +2066,7 @@ async function memoryOnset(img,why){
 }
 async function memoryScene(img,caption,lines,{z0=1.0,z1=1.12,tint=true,why}={}){
   await memoryOnset(img,why);
-  musicPlay(null);still(img,{z0,z1,dur:18});
+  musicPlay('cuna');still(img,{z0,z1,dur:18});
   S.fx=()=>{if(tint){ctx.save();ctx.globalCompositeOperation='color';ctx.fillStyle='#8a6a3a';ctx.fillRect(0,0,960,540);ctx.restore();}
     const g=ctx.createRadialGradient(480,270,150,480,270,560);g.addColorStop(0,'rgba(40,25,10,0)');g.addColorStop(1,tint?'rgba(20,12,6,.95)':'rgba(20,12,6,.55)');ctx.fillStyle=g;ctx.fillRect(0,0,960,540);};
   S.caption=caption;await fade(0,2);bell();await wait(1.5);S.caption=null;await dialog(lines);await fade(1,.8);S.fx=null;musicPlay('game');
