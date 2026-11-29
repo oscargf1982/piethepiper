@@ -463,7 +463,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_c8_obras" data-src="assets/img_c8_obras.jpg?v=0b051164"></script>
 <script type="text/plain" id="img_c8_andamio" data-src="assets/img_c8_andamio.jpg?v=45569b38"></script>
 <script type="text/plain" id="img_c8_paz" data-src="assets/img_c8_paz.jpg?v=0e14c58d"></script>
-<script type="text/plain" id="img_c8_arde" data-src="assets/img_c8_arde.jpg?v=d4ddf133"></script>
+<script type="text/plain" id="img_c8_arde" data-src="assets/img_c8_arde.jpg?v=81c2aaba"></script>
 <script type="text/plain" id="img_c8_oscuro" data-src="assets/img_c8_oscuro.jpg?v=867115ae"></script>
 <script type="text/plain" id="img_c8_festa" data-src="assets/img_c8_festa.jpg?v=1deba763"></script>
 <script type="text/plain" id="spr_morosin_frente" data-src="assets/spr_morosin_frente.webp?v=69143902"></script>
@@ -562,6 +562,7 @@ const FLAMES={
   c8_oscuro:[[0.142,0.228,0.03]],
   c8_festa:[[0.123,0.6,0.014],[0.513,0.728,0.012],[0.605,0.745,0.012],[0.457,0.55,0.01]],
   c8_canal:[[0.029,0.606,0.02],[0.574,0.448,0.012],[0.866,0.495,0.012],[0.271,0.495,0.012]],
+  c8_arde:[[0.11,0.33,0.05],[0.5,0.55,0.18,1]],
   c7_recuerdo:[[0.236,0.3,0.045],[0.743,0.3,0.045],[0.1,0.18,0.02],[0.864,0.15,0.02],[0.188,0.06,0.018]],
   c7_capilla:[[0.075,0.51,0.05,1],[0.225,0.56,0.035,1],[0.785,0.56,0.035,1],[0.94,0.51,0.05,1],[0.43,0.635,0.03,1],[0.5,0.62,0.035,1],[0.57,0.635,0.03,1]],
   c5_fragua:[[0.209,0.606,0.11,1],[0.828,0.611,0.11,1],[0.317,0.606,0.03],[0.739,0.606,0.03],[0.299,0.728,0.05,1],[0.969,0.68,0.04]],
@@ -3407,7 +3408,7 @@ async function c8true(){
   await fade(1,2.5);
 }
 async function c8break(){
-  still(c8img('c8_arde','libro'),{z0:1.0,z1:1.12,dur:30});S.fx=(t,dt)=>{for(let i=0;i<10;i++){const k=(t*.25+i/10)%1;ctx.fillStyle=`rgba(255,${150+i*8},60,${1-k})`;ctx.fillRect(380+i*24+Math.sin(t+i)*30,480-k*420,5,5);}drawFog(dt,.6,-80);};
+  still(c8img('c8_arde','libro'),{z0:1.0,z1:1.12,dur:30});S.fx=(t,dt)=>{for(let i=0;i<10;i++){const k=(t*.25+i/10)%1;ctx.fillStyle=`rgba(255,${150+i*8},60,${1-k})`;ctx.fillRect(380+i*24+Math.sin(t+i)*30,(has('c8_arde')?380:480)-k*420,has('c8_arde')?3:5,has('c8_arde')?3:5);}if(has('c8_arde'))fireFx(t,.2);drawFog(dt,has('c8_arde')?.15:.6,-80);};
   await fade(0,1.2);
   await dialog([N('Coges el Libro de las Deudas con las dos manos y lo partes por el lomo.'),
     N('Las páginas arden solas al soltarse. Los nombres suben hacia la niebla como chispas: Il Dottore, los Guardianes, la Monaca, el Proto… Morosin.'),
