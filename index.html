@@ -524,6 +524,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_teatro" data-src="assets/img_teatro.jpg?v=07d9beef"></script>
 <script type="text/plain" id="img_teatro_esc" data-src="assets/img_teatro_esc.jpg?v=611877be"></script>
 <script type="text/plain" id="img_teatro_arde" data-src="assets/img_teatro_arde.jpg?v=6447d01e"></script>
+<script type="text/plain" id="img_c6_recuerdo" data-src="assets/img_c6_recuerdo.jpg?v=73a65a7e"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
 <script type="text/plain" id="pub_atlas" data-src="assets/pub_atlas.webp?v=10553540"></script>
 <script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
@@ -2827,7 +2828,7 @@ async function c6s4(){ // El Libro y el recuerdo
     N('Le das una figurita de madera. «Para que nunca olvides el camino de vuelta».'),
     N('Él rebusca en su bolsillo y te pone en la mano una moneda. La única que tiene. En una cara ha rayado con una navaja un niño con muleta: él.'),
     L('El niño de la muleta','Los mayores no te han pagado. Te pago yo. Así tienes que volver.'),
-    N('Y le enseñas una canción de cuna, para que no tenga miedo mientras espera. Tócala con él.')]);
+    N('Y le enseñas una canción de cuna, para que no tenga miedo mientras espera. Tócala con él.')],{tint:!has('c6_recuerdo')});
   // la canción, ahora como recuerdo
   S.mode='black';S.fade=0;S.fadeTo=0;const MEL=['SOL','LA','SI','LA','SOL'];musicPlay('cuna');
   say('La canción de cuna: '+pills(MEL));await waitNotes(MEL,'La canción de cuna',{onWrong:n=>say(`Eso es un ${pill(n)}. Empieza por ${pill('SOL')}.`)});say('');
