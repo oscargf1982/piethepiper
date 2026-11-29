@@ -268,6 +268,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <audio id="mAriano" src="audio/sant-ariano.mp3" loop preload="metadata"></audio>
 <audio id="mCarnaval" src="audio/carnaval-1653.mp3" loop preload="metadata"></audio>
 <audio id="mComedia" src="audio/comedia-san-luca.mp3" loop preload="metadata"></audio>
+<audio id="mLlamas" src="audio/san-luca-llamas.mp3" loop preload="metadata"></audio>
   <audio id="mRe" src="audio/rey-de-las-ratas.mp3" loop preload="metadata"></audio>
   <button id="bMute" title="Música" aria-label="Silenciar la música">🔊</button>
   <div class="overlay" id="title"><div id="mstage">
@@ -512,12 +513,9 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_sc_par_palcos" data-src="assets/spr_sc_par_palcos.webp?v=d7202df2"></script>
 <script type="text/plain" id="spr_sc_par_suelo" data-src="assets/spr_sc_par_suelo.webp?v=1786e3a8"></script>
 <script type="text/plain" id="img_c6_piazza" data-src="assets/img_c6_piazza.jpg?v=9879c282"></script>
-<script type="text/plain" id="img_c6_piazza" data-src="assets/img_c6_piazza.jpg?v=9879c282"></script>
 <script type="text/plain" id="img_sl_calle" data-src="assets/img_sl_calle.jpg?v=9d881cae"></script>
 <script type="text/plain" id="img_teatro" data-src="assets/img_teatro.jpg?v=07d9beef"></script>
 <script type="text/plain" id="img_teatro_esc" data-src="assets/img_teatro_esc.jpg?v=611877be"></script>
-<script type="text/plain" id="img_teatro_arde" data-src="assets/img_teatro_arde.jpg?v=586ce924"></script>
-<script type="text/plain" id="img_c6_recuerdo" data-src="assets/img_c6_recuerdo.jpg?v=375bd8af"></script>
 <script type="text/plain" id="img_teatro_arde" data-src="assets/img_teatro_arde.jpg?v=586ce924"></script>
 <script type="text/plain" id="img_c6_recuerdo" data-src="assets/img_c6_recuerdo.jpg?v=375bd8af"></script>
 <script type="text/plain" id="img_c5_puerta" data-src="assets/img_c5_puerta.jpg?v=97f4add4"></script>
@@ -2417,7 +2415,7 @@ $('bAgain').onclick=()=>{location.reload();};
 $('spMel').innerHTML=pills(ENJ);$('spCard').disabled=true;setMoveUI(false);
 
 // ---------- Música (empieza con el primer toque: los navegadores bloquean el autoplay) ----------
-const TR={menu:$('mMenu'),game:$('mGame'),cuna:$('mCuna'),monaca:$('mMonaca'),guardianes:$('mGuard'),dottore:$('mDottore'),carcel:$('mCarcel'),cannaregio:$('mCanna'),re:$('mRe'),casas:$('mCasas'),teatro:$('mTeatro'),tarantella:$('mTara'),ariano:$('mAriano'),carnaval:$('mCarnaval'),comedia:$('mComedia')};let curM='menu',unlocked=false,muted=false;
+const TR={menu:$('mMenu'),game:$('mGame'),cuna:$('mCuna'),monaca:$('mMonaca'),guardianes:$('mGuard'),dottore:$('mDottore'),carcel:$('mCarcel'),cannaregio:$('mCanna'),re:$('mRe'),casas:$('mCasas'),teatro:$('mTeatro'),tarantella:$('mTara'),ariano:$('mAriano'),carnaval:$('mCarnaval'),comedia:$('mComedia'),llamas:$('mLlamas')};let curM='menu',unlocked=false,muted=false;
 Object.values(TR).forEach(a=>a.volume=0);
 try{muted=localStorage.getItem('ptp_mute')==='1';}catch(e){}
 // Música de zona (pedido de Oscar 2026-11-28): las escenas fijas y cinemáticas suenan con la misma melodía que el escenario.
@@ -3982,7 +3980,7 @@ async function a2obra(){ // La función: Il Pifferaio
   await fade(1,.8);S.fx=null;
 }
 async function a2fuego(){ // Morosin quema el teatro; las ratas abren las puertas
-  ensureNotes(['DO','RE2','MI','RE','DO1']);c6st();musicPlay('game');
+  ensureNotes(['DO','RE2','MI','RE','DO1']);c6st();musicPlay('llamas');
   still(aimg('teatro_esc','c6_escenario'),{z0:1.0,z1:1.08,dur:30});S.fx=t=>{if(!has('teatro_esc'))dancers(t,560,{n:8,s:1,dark:.9,stop:1});fireFx(t);};
   await fade(0,1);
   await dialog([N('La pandereta calla. Los bailarines abren los ojos, como si despertaran.'),N('Entonces huele a humo.'),
