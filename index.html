@@ -528,6 +528,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_teatro_arde" data-src="assets/img_teatro_arde.jpg?v=586ce924"></script>
 <script type="text/plain" id="img_c6_recuerdo" data-src="assets/img_c6_recuerdo.jpg?v=375bd8af"></script>
 <script type="text/plain" id="img_c5_puerta" data-src="assets/img_c5_puerta.jpg?v=97f4add4"></script>
+<script type="text/plain" id="img_c5_gradas" data-src="assets/img_c5_gradas.jpg?v=b1c41854"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
 <script type="text/plain" id="pub_atlas" data-src="assets/pub_atlas.webp?v=10553540"></script>
 <script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
@@ -561,6 +562,7 @@ const FLAMES={
   castello:[[.523,.73,.04]],
   c4_tapiada:[[.82,.03,.05],[.79,.045,.04]],
   flauta:[[.94,.57,.07]],
+  c5_gradas:[[0.045,0.59,0.05],[0.287,0.638,0.035],[0.955,0.654,0.05],[0.478,0.67,0.02],[0.467,0.68,0.02],[0.493,0.68,0.02],[0.036,0.542,0.07,1],[0.957,0.627,0.07,1],[0.299,0.622,0.05,1]],
   c5_puerta:[[0.157,0.526,0.035],[0.342,0.468,0.035],[0.667,0.468,0.035],[0.843,0.521,0.035],[0.927,0.733,0.04],[0.09,0.308,0.12,1],[0.897,0.393,0.07,1]],
   teatro_arde:[[0.366,0.399,0.07,1],[0.432,0.399,0.07,1],[0.496,0.399,0.07,1],[0.562,0.399,0.07,1],[0.625,0.399,0.07,1],[0.685,0.399,0.07,1],[0.742,0.399,0.07,1],[0.366,0.659,0.07,1],[0.432,0.659,0.07,1],[0.496,0.659,0.07,1],[0.562,0.659,0.07,1],[0.625,0.659,0.07,1],[0.685,0.659,0.07,1],[0.742,0.659,0.07,1],[0.478,0.128,0.14,1],[0.598,0.096,0.14,1],[0.718,0.159,0.14,1],[0.335,0.266,0.14,1],[0.148,0.276,0.03],[0.906,0.558,0.03]],
   teatro_esc:[[0.073,0.914,0.03],[0.144,0.914,0.03],[0.208,0.914,0.03],[0.281,0.914,0.03],[0.359,0.914,0.03],[0.434,0.914,0.03],[0.505,0.914,0.03],[0.574,0.914,0.03],[0.65,0.914,0.03],[0.724,0.914,0.03],[0.798,0.914,0.03],[0.868,0.914,0.03],[0.937,0.914,0.03],[0.086,0.131,0.06,1],[0.917,0.15,0.06,1],[0.077,0.403,0.06,1],[0.926,0.382,0.06,1],[0.071,0.671,0.06,1],[0.914,0.665,0.06,1]],
@@ -2483,16 +2485,16 @@ async function c5s0(){ // La puerta de agua
 }
 async function c5s1(){ // Las gradas
   ensureNotes(C5N);setMoveUI(true);S.fade=1;const pf=pulceFollow();let frozen=false;
-  const p=walkScene({img:'c5_gradas',y:472,s:.62,start:60,exitX:905,need:['barca','canto'],fog:.3,blocked:'Los martillos no dejan oír nada. Mira bien antes de seguir.',
+  const p=walkScene({img:'c5_gradas',y:495,s:.62,start:60,exitX:905,need:['barca','canto'],fog:.3,blocked:'Los martillos no dejan oír nada. Mira bien antes de seguir.',
     hint:'Las gradas del Arsenal.',
-    extra:(t,dt)=>{hammers(t);if(!frozen)pf(t,dt);else{spr('reposo-alerta',S.walk.x-60,472,.62,false);}forgeGlow(t,350,440,90,.35);forgeGlow(t,740,440,90,.35);},
+    extra:(t,dt)=>{hammers(t);if(!frozen)pf(t,dt);else{spr('reposo-alerta',S.walk.x-60,S.walk.y,.62,false);}},
     spots:[
-      {id:'jaulas',x:490,y:340,label:'Jaulas',once:true,fn:()=>dialog([N('Jaulas nuevas, apiladas hasta el techo. Cada una lleva pintado el león de la Sanità.'),N('Son pequeñas para un perro y grandes para una rata. Prefieres no pensar para quién son.')])},
-      {id:'barca',x:255,y:250,label:'Barca',once:true,fn:()=>dialog([N('Una barca amarrada a la grada, tapada con una lona. Debajo se mueve algo.'),
+      {id:'jaulas',x:830,y:300,label:'Jaulas',once:true,fn:()=>dialog([N('Jaulas nuevas, apiladas hasta el techo. Cada una lleva pintado el león de la Sanità.'),N('Son pequeñas para un perro y grandes para una rata. Prefieres no pensar para quién son.')])},
+      {id:'barca',x:630,y:385,label:'Barca',once:true,fn:()=>dialog([N('Una barca amarrada a la grada, tapada con una lona. Debajo se mueve algo.'),
         N('Levantas una esquina. Una mujer con un niño dormido en brazos te mira sin miedo, ya sin fuerzas para tenerlo.'),
         L('La mujer','¿Ya nos vamos al Lazzaretto?'),L('El Flautista','No lo sé.'),L('La mujer','Dicen que de allí no vuelve nadie. Pero aquí tampoco nos dejan quedarnos.'),
         N('Las cadenas de la barca están cerradas con candado. Ahora no puedes hacer nada.')])},
-      {id:'muerto',x:640,y:420,label:'Obrero',once:true,fn:()=>dialog([N('Un obrero sentado contra un casco, con el martillo todavía en la mano. Lleva horas muerto.'),
+      {id:'muerto',x:120,y:440,label:'Obrero',once:true,fn:()=>dialog([N('Un obrero sentado contra un casco, con el martillo todavía en la mano. Lleva horas muerto.'),
         N('Tus ratas se acercan y empiezan a chillar bajito. Repiten lo último que oyó.',{sfx:()=>squeaks(5)}),
         L('Las ratas (voz grave)','Más rápido. El Procurador las quiere para la Festa.'),L('Las ratas (otra voz)','Maestro, no puedo más. No siento las manos.'),
         L('Las ratas (voz grave)','Canta. Si cantas, no lo notas.'),N('Y luego, solo el martillo. Un golpe, otro, otro.')])},
