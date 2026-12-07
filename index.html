@@ -1355,7 +1355,7 @@ async function scene2(){
 async function scene3(){
   S.mode='tut';S.tut={rats:tutRats(),px:250,py:500,face:1,prompt:null};const T=S.tut;
   await fade(0,1.2);
-  await dialog([N('Los graneros de Rialto. Entre los sacos brillan cientos de ojos rojos.'),L('El Flautista','Escuchad. Solo tres palabras.')]);
+  await dialog([L('Pulce','Empezó por los graneros de Rialto. El primero fue el de messer Anzolo Dal Forno, un mercader de trigo que dormía junto a sus sacos con un farol y un bastón.'),L('Pulce','Entró por la puerta de agua pasada la medianoche. No forzó la cerradura: tocó los barrotes y la puerta se abrió sola. Yo me quedé fuera, en el escalón, sin atreverme a entrar.'),L('Pulce','Los sacos estaban llenos de nosotras.'),L('El Flautista','Escuchad. Solo tres palabras.')]);
   const wrong=n=>{say(`Eso es un ${pill(n)}.`);};
   // SI: venid
   say('El <b>SI</b> se toca con '+NOTES.SI.finger+'.');
@@ -1375,7 +1375,7 @@ async function scene3(){
   await waitNotes(['SI','LA','SOL'],'Toca SI, LA, SOL seguidas',{onWrong:n=>say('Vuelve a empezar desde el '+pill('SI')+'.'),onEach:()=>{T.playing=gt+.6;}});
   say('');T.playing=gt+3;squeaks(12);T.walkTo=900;T.speed=150;T.rats.forEach((r,i)=>{r.st='come';r.tx=1000+i*18;r.ty=470+(i%3)*14;});
   await wait(2.5);
-  await dialog([L('Un mercader','(Escupe al suelo) Brujería. Así se llevaron a los niños de Hamelin.'),L('El Flautista','Hamelin...'),N('El nombre te deja un sabor amargo. No sabes por qué.')]);
+  await dialog([L('Messer Anzolo','(Desde la escalera, en camisa de dormir, escupe al suelo) Brujería. Así se llevaron a los niños de Hamelin.'),L('El Flautista','Hamelin...'),L('Pulce','No le contestó. Y eso fue peor que cualquier respuesta. El nombre se le quedó en la boca como un sabor amargo, y no sabía por qué.')]);
   await fade(1,1);
 }
 async function scene4(){
