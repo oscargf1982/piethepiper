@@ -399,6 +399,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_pr_morosin_flauta" data-src="assets/img_pr_morosin_flauta.jpg?v=d6958f62"></script>
 <script type="text/plain" id="img_pr_pulce" data-src="assets/img_pr_pulce.jpg?v=e9de34e0"></script>
 <script type="text/plain" id="img_pr_suspiros" data-src="assets/img_pr_suspiros.jpg?v=dd2e616a"></script>
+<script type="text/plain" id="img_pr_llegada" data-src="assets/img_pr_llegada.jpg?v=c30c7525"></script>
 <script type="text/plain" id="img_acusacion" data-src="assets/img_acusacion.jpg?v=047f0223"></script>
 <script type="text/plain" id="img_flauta" data-src="assets/img_flauta.jpg?v=fcae537d"></script>
 <script type="text/plain" id="img_barca" data-src="assets/img_barca.jpg?v=d8577941"></script>
@@ -1264,12 +1265,21 @@ async function scene0(){
   await fade(1,1);S.title=null;
 }
 async function scene1(){
+  if(has('pr_llegada')){S.fade=1;still('pr_llegada',{z0:1.0,z1:1.08,x0:.55,x1:.45,y0:.5,y1:.45,dur:22});await fade(0,1.4);}else{S.mode='black';S.fade=0;S.fadeTo=0;}
+  await dialog([N('Una barca de pescadores de Burano te deja en la Fondamenta Nove. El pescador te señala la ciudad con la barbilla y se santigua.'),
+    L('Pulce','Aquella mañana yo dormía en el bolsillo de Tano. Le vi bajar de la barca con su capucha roja hecha jirones y una flauta de madera y latón en la mano.'),
+    L('Pulce','En cuanto pisó las losas, todas las ratas del muelle se volvieron hacia él. Y todavía no había sacado la flauta.')]);
+  await fade(1,.4);
   setMoveUI(true);S.fade=1;
   const p=walkScene({img:'fondamenta',y:515,s:.7,start:70,exitX:905,need:['bando'],blocked:'Antes de buscar trabajo, mira el bando del tablón.',
-    hint:'Haz clic (o toca) donde quieras ir. Toca el rombo dorado para mirar. También puedes usar ◀ ▶ y E.',
+    hint:'Has venido a trabajar: averigua quién paga por librar a Venecia de las ratas. Haz clic (o toca) donde quieras ir y toca el rombo dorado para mirar. También puedes usar ◀ ▶ (o J L) y F.',
     extra:(t)=>{[[120,470],[300,500],[540,520],[760,505]].forEach(([x,y],i)=>{const k=(t*.25+i*.3)%1;spr(runF(t,i),x+((k*240)%240)-120,y,.7,i%2===0);});},
     spots:[
-      {id:'bando',x:158,y:245,label:'Bando',once:true,fn:()=>dialog([L('Bando de la Sanità','«La Magistratura de la Sanidad pagará MIL DUCADOS de oro a quien libre la ciudad de la plaga de ratas.»'),L('El Flautista','Mil ducados. Venecia siempre promete en grande.')])},
+      {id:'bando',x:158,y:245,label:'Bando',once:true,fn:()=>dialog([L('Un pregonero','(subido a un cajón, con voz de pito) ¡Bando de la Sanità! ¡Escuchad, venecianos!'),L('Bando de la Sanità','«La Magistratura de la Sanidad pagará MIL DUCADOS de oro a quien libre la ciudad de la plaga de ratas, desde el Lido hasta Cannaregio, sin que quede una sola.»'),
+        N('Cada vez que el pregonero dice «mil ducados», alguien se ríe.'),L('El Flautista','¿Quién firma esto?'),
+        L('Un pregonero','El Ilustrísimo Provveditore, Alvise Morosin. De la Magistratura della Sanità.'),L('El Flautista','¿Y dónde se le encuentra?'),
+        L('Un pregonero','No se le encuentra. Se le pide audiencia. Junto a San Marcos, en el Molo. Recibe a la gente de calidad por las mañanas… y a la de ninguna calidad, nunca.'),
+        L('Una lavandera','Mira el de rojo. Este se cree que va a cobrar.'),L('El Flautista','Mil ducados. Venecia siempre promete en grande.')])},
       {id:'sacos',x:150,y:440,label:'Sacos',once:true,fn:()=>dialog([N('Las ratas roen el grano a plena luz. Nadie se atreve a espantarlas: dicen que muerden a los niños mientras duermen.')])},
       {id:'agua',x:790,y:245,label:'Laguna',once:true,fn:()=>dialog([N('Al fondo, la isla de San Michele. Las campanas suenan para nadie.')])}
     ]});
@@ -1277,8 +1287,13 @@ async function scene1(){
   await fade(1,.8);still('tano',{z0:1.05,z1:1.14,x0:.6,x1:.45,dur:12});await fade(0,1);
   musicPlay('cuna');
   await dialog([N('En un puente, un niño cojo toca una melodía para ganarse unas monedas. Una canción de cuna.'),N('Tú la conoces. No sabes de qué.'),
-    N('Sobre su hombro dormita una rata pequeña con una oreja mordida.'),
-    N('El niño deja de tocar al verte pasar. Te mira como si te conociera. Como si llevara mucho tiempo esperándote. La rata abre los ojos y no te los quita de encima.')]);
+    N('Del bolsillo de su chaqueta asoma el hocico de una rata pequeña con una oreja mordida.'),
+    N('El niño deja de tocar al verte pasar. Te mira como si te conociera. Como si llevara mucho tiempo esperándote. La rata abre los ojos y no te los quita de encima.'),
+    L('Tano','¿Vas a cazar las ratas?'),L('El Flautista','No las cazo. Me las llevo.'),L('Tano','¿Adónde?'),L('El Flautista','…Lejos.'),
+    L('Tano','Los de la Sanità pagan tarde. Al padre de Nane le deben el aceite de las lámparas desde Navidad. Y pagan menos de lo que dicen.'),
+    L('El Flautista','Siempre me pagan. Antes o después.'),
+    L('Pulce','Se fue hacia San Marcos. Tano se quedó mucho rato quieto en el puente. Luego me sacó del bolsillo y me dijo muy bajito: «Se ha parado a oírla. Nadie se para nunca».'),
+    L('Pulce','Esa misma noche, el Provveditore lo recibió.')]);
   await fade(1,1);musicPlay('game');
 }
 async function scene2(){
@@ -2537,7 +2552,18 @@ function panel(id){document.querySelectorAll('.mpanel').forEach(x=>x.classList.t
 document.querySelectorAll('.mBack').forEach(b=>b.onclick=()=>{panel(null);menuUI();});
 $('mCont').onclick=()=>{const sv=getSave();if(!sv)return;START=sv.scene;loadStats(sv.stats);panel('pMode');};
 $('mLoad').onclick=()=>{loadUI();panel('pLoad');};
-$('mNew').onclick=()=>{try{localStorage.removeItem('ptp_save');}catch(e){}START=0;panel('pMode');};
+$('mNew').onclick=()=>{try{localStorage.removeItem('ptp_save');}catch(e){}START=0;playIntroCin(()=>panel('pMode'));};
+// Cinemática de inicio (hilo Cinemáticas, 2026-12-07): se ve al pulsar «Nueva partida»; botón Saltar, Esc o Enter la cortan.
+function playIntroCin(done){
+  if($('cinFrame'))return;
+  window.__cinMute=muted;
+  try{if(!muted){if(!window.__cinAC)window.__cinAC=new (window.AudioContext||window.webkitAudioContext)();if(window.__cinAC.state==='suspended')window.__cinAC.resume();}}catch(e){window.__cinAC=null;}
+  const prevM=curM;curM='none';
+  const f=document.createElement('iframe');f.id='cinFrame';f.src='cinematica.html';f.title='Cinemática de inicio';f.allow='autoplay';
+  f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#000';
+  const end=e=>{if(e.data!=='cin-end')return;removeEventListener('message',end);f.remove();curM=prevM;done&&done();};
+  addEventListener('message',end);document.body.appendChild(f);f.onload=()=>{try{f.contentWindow.focus();}catch(e){}};
+}
 $('mOpt').onclick=()=>{$('freeT2').checked=$('freeT').checked;panel('pOpt');};
 $('freeT2').onchange=()=>{$('freeT').checked=$('freeT2').checked;};
 $('oDiff').value=DIFF_MODE;$('oDiff').onchange=()=>{DIFF_MODE=$('oDiff').value;try{localStorage.setItem('ptp_diff',DIFF_MODE);}catch(e){}};
