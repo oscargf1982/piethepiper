@@ -29,6 +29,7 @@ canvas{width:100%;height:100%;display:block;border:2px solid #3a2a20;border-radi
 .hud.left{left:2%}.hud.right{right:2%;text-align:right}
 .bar{height:clamp(6px,1.25cqw,18px);background:#2a1d18;border:1px solid #5b4434;border-radius:3px;overflow:hidden}
 .bar>i{display:block;height:100%;background:linear-gradient(#d23a2d,#7a1410);transition:width .4s}
+.bar.mana{height:clamp(4px,.8cqw,12px)}.bar.mana>i{background:linear-gradient(#7fb3e8,#1f4e8a)}.hud .mtxt{font-size:.8em;color:#9cc4ee}
 .hud.right .bar>i{background:linear-gradient(#9fc489,#4b6b3a);margin-left:auto}
 #msg{position:absolute;left:50%;top:1.5%;transform:translateX(-50%);width:40%;text-align:center;font-size:clamp(10px,1.9cqw,26px);line-height:1.25;text-shadow:0 1px 3px #000,0 0 8px #000;color:var(--bone);pointer-events:none}
 #msg:empty{display:none}
@@ -217,7 +218,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <div id="wrap">
   <div id="stage"><div id="screen">
     <canvas id="cv" width="1920" height="1080"></canvas>
-    <div class="hud left hidden" id="hudL"><div>El Flautista <span id="php"></span></div><div class="bar"><i id="pbar"></i></div></div>
+    <div class="hud left hidden" id="hudL"><div>El Flautista <span id="php"></span></div><div class="bar"><i id="pbar"></i></div><div class="mrow hidden" id="mrow"><div class="bar mana"><i id="mbar"></i></div><span class="mtxt" id="mtxt"></span></div></div>
     <div id="msg"></div>
     <div class="hud right hidden" id="hudR"><div><span id="ename"></span> <span id="ehp"></span></div><div class="bar"><i id="ebar"></i></div></div>
     <div id="tuner" class="hidden"><div id="tNote">–</div><div class="cents"><i id="tNeedle"></i></div><div class="tlbl">nota que oigo</div></div>
@@ -1121,6 +1122,7 @@ function drawCombatIn(t,dt,PZ){
   if(a&&a.type==='attack'&&at/a.dur>.45&&!a.done){a.done=true;if(a.dmg>0){C.ehp=Math.max(0,C.ehp-a.dmg);C.ehurt=1;thud();popup('−'+a.dmg,'#ff6a55',690,200);}else{popup('Sin efecto','#b9d89a',690,200);}hud();}
 }
 function hud(){const C=S.cb;if(!C)return;$('php').textContent=C.php+'/'+C.pmax;$('pbar').style.width=C.php/C.pmax*100+'%';
+  $('mrow').classList.toggle('hidden',C.mana==null);if(C.mana!=null){$('mbar').style.width=C.mana/C.mmax*100+'%';$('mtxt').textContent='Maná '+Math.floor(C.mana)+'/'+C.mmax;}
   $('ename').textContent=C.name;$('ehp').textContent=C.ehpShow?C.ehp+'/'+C.emax:'';$('ebar').style.width=C.ehp/C.emax*100+'%';}
 function animWait(a){S.cb.anim={...a,t0:gt};return wait(a.dur).then(()=>{S.cb.anim=null;});}
 // Un turno del jugador: tocar SI-LA-SOL (directamente o con la partitura)
@@ -1461,16 +1463,17 @@ function playerTurn1(){
   return new Promise(res=>{let seq=[];
     const fin=(s,p)=>{noteHandler=null;C.pick=null;cardsOn(false);staffHint='';C.state='anim';res({s,p});};
     /*SPEEDRUN*/C.srRes=()=>fin(avail[0],SR.perfect(avail[0].notes));if(SR.on)return C.srRes();
+    if(needRest(C,avail.map(s=>s.id)))return fin({id:'rest'},null);
     noteHandler=(name,t)=>{const l=seq[seq.length-1];if(l&&t-l.t>2.4)seq=[];seq.push({n:name,t});if(seq.length>3)seq.shift();
-      const m=seq.length===3&&avail.find(s=>s.notes.every((n,i)=>n===seq[i].n));if(m){popup('¡'+m.name+'!','#e0b04a',HITX+150,395);fin(m,directPerf(seq));}};
-    C.pick=async s=>{if(C.state!=='choose')return;noteHandler=null;cardsOn(false);C.state='perform';staffHint='';
+      const m=seq.length===3&&avail.find(s=>s.notes.every((n,i)=>n===seq[i].n));if(m&&!canPay(C,m.id)){noMana(C,m.id);seq=[];return;}if(m){popup('¡'+m.name+'!','#e0b04a',HITX+150,395);fin(m,directPerf(seq));}};
+    C.pick=async s=>{if(C.state!=='choose')return;if(!canPay(C,s.id)){noMana(C,s.id);return;}noteHandler=null;cardsOn(false);C.state='perform';staffHint='';
       say(`<b>${s.name}</b>: ${pills(s.notes)}<br>Escucha cómo suena y luego tócala tú.`);wantNotes(s.notes);const p=await perform(s.notes);wantNotes([]);fin(s,p);};
   });
 }
 async function resolveSpell(s,p){ensureNotes(['DO']);
   /*SPEEDRUN*/if(SR.on){const C=S.cb;return SR.hit(C.ehp-(C.phase===1?45:0),hud1);}
-  const C=S.cb;let pw=scorePerf(p);if(C.burn&&s.id==='enjambre'){pw*=.75;C.burn=false;}
-  if(pw<=0){say('Las ratas no entienden la melodía...');await animWait({type:'fizzle',dur:1.2});return;}
+  const C=S.cb;if(s.id==='rest')return restTurn(C);payMana(C,s.id);let pw=scorePerf(p);if(C.burn&&s.id==='enjambre'){pw*=.75;C.burn=false;}
+  if(pw<=0){if(C.mana!=null){C.mana=Math.min(C.mmax,C.mana+manaCost(s.id));hud();}say('Las ratas no entienden la melodía... (no gastas maná)');await animWait({type:'fizzle',dur:1.2});return;}
   squeaks();{const md=spellMod(C,s.id,s.id==='eco'&&C.lastSp?C.lastSp.id:s.id);pw*=md.k;if(md.txt){say(md.txt);await wait(1.4);}}
   if(s.id==='eco'){const last=C.lastSp;if(!last){say('Las ratas no tienen nada que repetir.');await animWait({type:'fizzle',dur:1.2});return;}say('Las ratas repiten tu último hechizo: '+last.name+'.');await wait(.8);s=last;}else C.lastSp=s;
   if(s.id==='enjambre'){let dmg=Math.round((stats.c1.freed?16:14)*pw),crit=false;if(C.weak){dmg*=2;C.weak=false;crit=true;}
@@ -1482,15 +1485,15 @@ async function resolveSpell(s,p){ensureNotes(['DO']);
 async function echo1(atk){
   /*SPEEDRUN*/if(SR.on)return;
   const C=S.cb,D=diff();atk=varyAtk(atk,D);C.state='echo';C.echo=true;say(`Il Dottore prepara <b>${atk.name}</b>${atk.vtag}.<br>Escucha su melodía y repítela para esquivar.`);
-  const p=await perform(atk.notes,{bpm:D.bpm,countIn:D.countIn});C.echo=false;const hits=p.notes.filter(n=>n.j&&n.j!=='fallo').length;scorePerf(p);
+  const p=await perform(atk.notes,{bpm:D.bpm,countIn:D.countIn});gainMana(C,p);C.echo=false;const hits=p.notes.filter(n=>n.j&&n.j!=='fallo').length;scorePerf(p);
   let dmg=Math.round(atk.dmg*(1-hits/p.notes.length)),txt=hits===p.notes.length?'¡Esquiva total! ':hits?`Esquivas a medias (${hits}/${p.notes.length}). `:'';
   if(dmg>0&&C.shield){const ab=Math.min(C.shield,dmg);dmg-=ab;txt+=`La muralla para ${ab}. `;C.shield=0;C.wallFall=gt;}
   if(dmg>0){txt+=`${atk.name}: ${dmg} de daño.`;if(atk.fire){C.burn=true;txt+=' Algunas ratas arden.';}}else if(!txt)txt='Sin daño.';
   say(txt);await animWait({type:'enemy',dur:1.5,dmg,id:atk.id});hud1();
 }
 async function phaseShift(){
-  const C=S.cb;say('');C.state='cut';
-  await dialog([N('Il Dottore retrocede hasta lo alto del puente. Abre la portezuela del farol.'),L('Il Dottore del Ponte','¡Ardan! ¡Que ardan como ardían en Hamelin!',{sfx:()=>{C.fire=gt;noise(1.5,.3,500);}})]);
+  const C=S.cb;say('');C.state='cut';popup('Segunda fase','#e0b04a',690,150);
+  await dialog([L('Il Dottore del Ponte','La triaca tenía que borrarte, forastero. ¡Venecia no les paga a los brujos!'),N('Il Dottore retrocede hasta lo alto del puente. Abre la portezuela del farol.'),L('Il Dottore del Ponte','¡Ardan! ¡Que ardan como ardían en Hamelin!',{sfx:()=>{C.fire=gt;noise(1.5,.3,500);}})]);
   await wait(.6);C.pulce=gt;squeaks(5);await wait(1.6);
   await dialog([N('Pulce salta entre las llamas y le muerde la mano. El Dottore grita.'),N('Algo cae de su cinturón y rueda escalones abajo hasta tus botas: un trozo de madera con anillas de latón.'),
     L('El Flautista','Esto es mío.')]);
@@ -1506,7 +1509,7 @@ async function phaseShift(){
 async function combatC1(){
   S.mode='combat1';$('hudL').classList.remove('hidden');$('hudR').classList.remove('hidden');$('spells1').classList.remove('hidden');$('spells').classList.add('hidden');
   const C=S.cb={foe:'dottore',name:'Il Dottore del Ponte',php:50,pmax:50,ehp:90,emax:90,ehpShow:true,phurt:0,ehurt:0,anim:null,enter:gt,phase:1,shield:0,weak:false,burn:false};unlockDO();
-  if(C.phase===2)C.ehp=45;buildCards();hud1();await wait(1.4);C.enter=null;
+  if(C.phase===2)C.ehp=45;manaInit(C);buildCards();hud1();await wait(1.4);C.enter=null;
   if(C.phase===1&&!stats.c1.combatHelp){stats.c1.combatHelp=true;await dialog([N('Toca <b>Enjambre</b> en tu turno. Cuando el Dottore ataque, escucha su melodía y repítela para esquivar.')]);}
   let k=0;
   while(C.ehp>0){
@@ -1516,7 +1519,7 @@ async function combatC1(){
     const pool=C.phase===1?[ATK1.baston,ATK1.incienso]:[ATK1.farol,ATK1.baston,ATK1.farol,ATK1.incienso];
     await echo1(pool[k++%pool.length]);
     if(C.php<=0){stats.tries++;say('');await dialog([N('Caes de rodillas sobre la piedra mojada. Pulce te muerde el dedo, fuerte.'),L('El Flautista','No... Todavía me deben algo.')]);
-      C.php=50;C.ehp=C.phase===1?90:45;C.shield=0;C.weak=false;C.burn=false;hud1();}
+      C.php=50;manaInit(C);C.ehp=C.phase===1?90:45;C.shield=0;C.weak=false;C.burn=false;hud1();}
   }
   C.kneel=gt;say('La máscara se agrieta. Il Dottore cae de rodillas en lo alto del puente.');squeaks(10);await wait(2.2);say('');
   $('spells1').classList.add('hidden');
@@ -1855,7 +1858,7 @@ function drawGuardians(x,y,o){const C=o.C,id=o.id;
 }
 async function c2s4(){ // La puerta del Ghetto: combate
   ensureNotes(['DO']);musicPlay('guardianes');S.fade=1;
-  await bossFight({name:'Los Guardianes de las Puertas',short:'Los Guardianes',hp:70,shiftAt:35,
+  await bossFight({name:'Los Guardianes de las Puertas',short:'Los Guardianes',hp:70,shiftAt:35,cry:['Bastian','¡De las Prigioni no sale nadie, brujo! ¡Ni los vivos ni los muertos!'],
     sp1:['enjambre','muralla','ojos'],sp2:['enjambre','muralla','ojos','eco'],
     atk1:[{id:'alabarda',name:'Golpe de alabarda',notes:['LA','SOL','LA'],dmg:8},{id:'redoble',name:'Redoble',notes:['SOL','SOL','SI'],dmg:9,fx:'song'}],
     atk2:[{id:'cerrojo',name:'Cerrojo',notes:['DO','LA','SOL'],dmg:10},{id:'cierre',name:'Canción de cierre',notes:['RE2','DO','SI'],dmg:11,confuse:true,fx:'song'}],
@@ -1957,12 +1960,25 @@ function spellMod(C,id,tgt){const D=diff();let k=1,txt='';if(!D.L)return {k,txt}
 function tagCards(ids){const C=S.cb,D=diff();if(!C)return;const R=D.L?resistOf(C):{},many=ids.length>=3;
   [...$('spells1').children].forEach((b,i)=>{const id=ids[i];let t=b.querySelector('.tg');if(!t){t=document.createElement('span');t.className='tg';b.querySelector('b').after(t);}
     const r=R[id];let h='',c='';if(D.L&&many&&C.rep&&C.rep.id===id){h=C.rep.n>=1?'cansadas 35 %':'cansadas 60 %';c='cans';}
-    else if(r&&r<1){h='▼ resiste';c='res';}else if(r&&r>1){h='▲ eficaz';c='efi';}t.textContent=h;t.className='tg '+c;});}
+    else if(r&&r<1){h='▼ resiste';c='res';}else if(r&&r>1){h='▲ eficaz';c='efi';}
+    if(C.mana!=null){h=('◆'+manaCost(id)+' '+h).trim();b.style.opacity=canPay(C,id)?'':'.45';}else b.style.opacity='';t.textContent=h;t.className='tg '+c;});}
 // Ataques del enemigo: más rápidos, con una nota más o al revés según el capítulo
 function varyAtk(atk,D){let notes=atk.notes.slice(),tag='';
   if(D.reverse&&notes.length>2&&Math.random()<.3){notes.reverse();if(notes.join()!==atk.notes.join())tag=' <i>¡al revés!</i>';}
   if(D.extra){const last=notes[notes.length-1];notes.push(notes.slice(0,-1).reverse().find(n=>n!==last)||notes[0]);}
   return {...atk,notes,dmg:Math.round(atk.dmg*D.dmg),vtag:tag};}
+// MANÁ (pedido por Oscar 2026-12-07): se carga esquivando (perfecta +1,25, bien +0,5, esquiva total +1) y cada hechizo cuesta; si la melodía falla del todo, se devuelve. Fácil y prólogo: sin maná.
+const MANA_COST={enjambre:2,muralla:1,ojos:2,eco:3,marea:3,roedoras:3,contra:2,compas:3,coro:4,escala:4},MANA_MAX=10,MANA_START=5;
+function manaInit(C){if(diff().L>0){C.mana=MANA_START;C.mmax=MANA_MAX;}else{C.mana=null;}}
+const manaCost=id=>MANA_COST[id]||2;
+function canPay(C,id){return C.mana==null||C.mana>=manaCost(id);}
+function noMana(C,id){const nm=SPELLS[id]?SPELLS[id].name:id;popup('Falta maná','#7fb3e8',HITX+150,395);say(`Te falta maná para <b>${nm}</b> (cuesta ${manaCost(id)}). Toca otro hechizo o esquiva bien para cargarlo.`);}
+function payMana(C,id){if(C.mana==null)return;C.mana=Math.max(0,C.mana-manaCost(id));hud();}
+function gainMana(C,p){if(C.mana==null)return;let g=0;p.notes.forEach(n=>{g+=n.j==='perfecta'?1.25:n.j==='bien'?.5:0;});if(p.notes.every(n=>n.j==='perfecta'||n.j==='bien'))g+=1;g=Math.round(g*4)/4;if(!g)return;
+  C.mana=Math.min(C.mmax,C.mana+g);popup('+'+String(g).replace('.',',')+' maná','#7fb3e8',270,150);hud();}
+// Sin maná para nada: las ratas descansan y se pierde el turno
+function needRest(C,ids){return C.mana!=null&&!ids.some(id=>canPay(C,id));}
+async function restTurn(C){say('Tus ratas están agotadas: recuperan el aliento. <b>+4 maná</b>.');C.mana=Math.min(C.mmax,C.mana+4);hud();await wait(2);}
 function pickAtk(C,pl,k){if(!diff().shuffle||pl.length<2)return pl[k%pl.length];let a;do{a=pl[Math.floor(Math.random()*pl.length)];}while(C.lastAtk&&a.id===C.lastAtk);return a;}
 
 // ----- Hechizos -----
@@ -1984,18 +2000,19 @@ function playerTurnG(){
   return new Promise(res=>{let seq=[];
     const fin=(id,p)=>{noteHandler=null;C.pick=null;cardsOn(false);staffHint='';C.state='anim';res({s:id,p});};
     /*SPEEDRUN*/C.srRes=()=>fin(avail[0],SR.perfect(SPELLS[avail[0]].notes));if(SR.on)return C.srRes();
+    if(needRest(C,avail))return fin('rest',null);
     noteHandler=(name,t)=>{const l=seq[seq.length-1];if(l&&t-l.t>2.4)seq=[];seq.push({n:name,t});if(seq.length>5)seq.shift();
       for(const id of avail){const m=SPELLS[id].notes;if(seq.length<m.length)continue;const tail=seq.slice(-m.length);
-        if(tail.every((c,i)=>c.n===m[i])){popup('¡'+SPELLS[id].name+'!','#e0b04a',HITX+150,395);fin(id,directPerf(tail));return;}}};
-    C.pick=async id=>{if(C.state!=='choose')return;noteHandler=null;cardsOn(false);C.state='perform';staffHint='';const s=SPELLS[id];
+        if(tail.every((c,i)=>c.n===m[i])){if(!canPay(C,id)){noMana(C,id);seq=[];return;}popup('¡'+SPELLS[id].name+'!','#e0b04a',HITX+150,395);fin(id,directPerf(tail));return;}}};
+    C.pick=async id=>{if(C.state!=='choose')return;if(!canPay(C,id)){noMana(C,id);return;}noteHandler=null;cardsOn(false);C.state='perform';staffHint='';const s=SPELLS[id];
       say(`<b>${s.name}</b>: ${pills(s.notes)}<br>Escucha cómo suena y luego tócala tú.`);wantNotes(s.notes);const p=await perform(s.notes);wantNotes([]);fin(id,p);};
   });
 }
 async function resolveG(id,p){
   /*SPEEDRUN*/if(SR.on){const C=S.cb;return SR.hit(C.ehp-(C.phase===1?C.cfg.shiftAt:0),hudG);}
-  const C=S.cb;let pw=scorePerf(p),pre='';
+  const C=S.cb;if(id==='rest')return restTurn(C);payMana(C,id);let pw=scorePerf(p),pre='';
   if(C.conf&&id!=='marea'){if(pw>=1.45){pre='Tu melodía suena más clara que su canto. ';}else{pw*=.5;pre='Las ratas siguen confundidas: media fuerza. ';}C.conf=false;}
-  if(pw<=0){say(pre+'Las ratas no entienden la melodía...');await animWait({type:'fizzle',dur:1.2});hudG();return;}
+  if(pw<=0){if(C.mana!=null){C.mana=Math.min(C.mmax,C.mana+manaCost(id));hud();}say(pre+'Las ratas no entienden la melodía... (no gastas maná)');await animWait({type:'fizzle',dur:1.2});hudG();return;}
   squeaks();const md=spellMod(C,id,id==='eco'&&C.last?C.last.id:id);
   if(id==='eco'){if(!C.last){say('El eco no tiene nada que repetir.');await animWait({type:'fizzle',dur:1});return;}
     say(pre+'Las ratas repiten tu última orden: '+SPELLS[C.last.id].name+'.');await wait(1);return effectG(C.last.id,Math.min(pw,C.last.pw)*md.k,md.txt);}
@@ -2017,7 +2034,7 @@ async function effectG(id,pw,pre){
 async function echoG(atk){
   /*SPEEDRUN*/if(SR.on)return;
   const C=S.cb,D=diff();atk=varyAtk(atk,D);C.lastAtk=atk.id;C.state='echo';C.echo=true;C.cur=atk;say(`${C.short||C.name} prepara <b>${atk.name}</b>${atk.vtag}.<br>Escucha su melodía y repítela para esquivar.`);
-  const p=await perform(atk.notes,{bpm:D.bpm,countIn:D.countIn});C.echo=false;const hits=p.notes.filter(n=>n.j&&n.j!=='fallo').length;scorePerf(p);
+  const p=await perform(atk.notes,{bpm:D.bpm,countIn:D.countIn});gainMana(C,p);C.echo=false;const hits=p.notes.filter(n=>n.j&&n.j!=='fallo').length;scorePerf(p);
   let dmg=Math.round(atk.dmg*(1-hits/p.notes.length)),txt=hits===p.notes.length?'¡Esquiva total! ':hits?`Esquivas a medias (${hits}/${p.notes.length}). `:'';
   if(dmg>0&&C.shield){const ab=Math.min(C.shield,dmg);dmg-=ab;txt+=`La muralla para ${ab}. `;C.shield=0;C.wallFall=gt;}
   if(dmg>0){txt+=`${atk.name}: ${dmg} de daño.`;if(atk.fire){C.burn=true;txt+=' Algunas ratas arden.';}if(atk.confuse){C.conf=true;txt+=' Las ratas, confundidas, se muerden entre ellas.';}}else if(!txt)txt='Sin daño.';
@@ -2028,12 +2045,13 @@ async function bossFight(cfg){
   const C=S.cb={generic:true,cfg,name:cfg.name,short:cfg.short,php:50,pmax:50,ehp:cfg.hp,emax:cfg.hp,ehpShow:true,phurt:0,ehurt:0,anim:null,enter:gt,phase:1,shield:0,weak:false,burn:false,conf:false,last:null,state:'anim'};
   S.mode='stillstaff';S.img=null;S.kb=null;S.fx=(t,dt)=>drawBoss(t,dt);
   $('hudL').classList.remove('hidden');$('hudR').classList.remove('hidden');$('spells1').classList.remove('hidden');$('spells').classList.add('hidden');
-  buildCardsG();hudG();await fade(0,.8);await wait(.8);C.enter=null;
+  manaInit(C);buildCardsG();hudG();await fade(0,.8);await wait(.8);C.enter=null;
   if(cfg.preIntro)await cfg.preIntro(C);
   if(cfg.intro)await dialog(cfg.intro);
   let k=0;
   while(true){
-    if(C.phase===1&&C.ehp<=cfg.shiftAt){C.ehp=cfg.shiftAt;hudG();C.state='cut';say('');await cfg.onShift(C);C.phase=2;buildCardsG();hudG();k=0;}
+    if(C.phase===1&&C.ehp<=cfg.shiftAt){C.ehp=cfg.shiftAt;hudG();C.state='cut';say('');popup('Segunda fase','#e0b04a',(cfg.ex||700),150);
+      if(cfg.cry)await dialog([L(cfg.cry[0],cfg.cry[1])]);await cfg.onShift(C);C.phase=2;buildCardsG();hudG();k=0;}
     if(C.ehp<=0)break;
     {const pl=C.phase===1?cfg.atk1:cfg.atk2;C.next=pickAtk(C,pl,k);}
     const {s,p}=await playerTurnG();await resolveG(s,p);
@@ -2045,7 +2063,7 @@ async function bossFight(cfg){
       if(cfg.onBreak)await cfg.onBreak(C);await wait(2);hudG();continue;}
     C.interrupt=false;await echoG(atk);
     if(C.php<=0){stats.tries++;say('');await dialog(cfg.fall||[N('Caes de rodillas. Pulce te muerde el dedo, fuerte.'),L('El Flautista','Todavía no. Todavía me deben algo.')]);
-      C.php=50;C.ehp=C.phase===1?cfg.hp:cfg.shiftAt;C.interrupt=false;C.shield=0;C.weak=false;C.burn=false;C.conf=false;hudG();}
+      C.php=50;manaInit(C);C.ehp=C.phase===1?cfg.hp:cfg.shiftAt;C.interrupt=false;C.shield=0;C.weak=false;C.burn=false;C.conf=false;hudG();}
   }
   C.state='end';say('');if(cfg.finale)await cfg.finale(C);
   C.kneel=gt;say(cfg.winText||'');squeaks(10);await wait(2.2);say('');
@@ -2245,7 +2263,7 @@ function cryptFx(t,dt,oy){const C=S.cb||{},h=Math.max(C.phurt||0,C.ehurt||0),D=C
 async function c3s3(){ // Combate: la Monaca delle Ossa
   ensureNotes(['DO','RE2']);S.fade=1;musicPlay('monaca');
   const COY=()=>document.body.classList.contains('staffOut')?0:-62;
-  await bossFight({name:'La Monaca delle Ossa',short:'La Monaca',hp:100,shiftAt:50,floor:()=>398+COY(),ex:705,lunge:18,shadow:44,
+  await bossFight({name:'La Monaca delle Ossa',short:'La Monaca',cry:['La Monaca delle Ossa','Cada nombre de este registro es un muerto que tú trajiste. ¡Y aún queda sitio para el tuyo!'],hp:100,shiftAt:50,floor:()=>398+COY(),ex:705,lunge:18,shadow:44,
     sp1:['enjambre','muralla','ojos','eco'],sp2:['enjambre','muralla','ojos','eco','marea'],
     atk1:[ATK3.salmo,ATK3.candelabro,ATK3.rosario],atk2:[ATK3.coro,ATK3.candelabro,ATK3.salmo,ATK3.rosario],
     weakText:'Las exploradoras ven que, cuando toma aire, el canto se le rompe.',
@@ -2385,7 +2403,7 @@ async function c4finale(C){
 }
 async function c4s3(){ // Combate: Il Re dei Ratti
   ensureNotes(['DO','RE2','MI']);S.fade=1;musicPlay('re');
-  await bossFight({name:'Il Re dei Ratti · nudo',short:'Il Re dei Ratti',hp:110,shiftAt:55,floor:335,ex:700,lunge:60,shadow:70,chains:true,
+  await bossFight({name:'Il Re dei Ratti · nudo',short:'Il Re dei Ratti',cry:['Il Re dei Ratti','(Mil chillidos a la vez) ¡Tú nos sacaste de Hamelin con tu música… y nos dejaste aquí, encadenados!'],hp:110,shiftAt:55,floor:335,ex:700,lunge:60,shadow:70,chains:true,
     sp1:['enjambre','muralla','ojos','eco','marea'],sp2:['enjambre','muralla','ojos','eco','marea','roedoras'],
     atk1:[ATK4.chillido,ATK4.avalancha,ATK4.coletazo],atk2:[ATK4.cadenazo,ATK4.avalancha,ATK4.chillido,ATK4.coletazo],
     enjMult:()=>.5,enjText:()=>'Tus ratas no quieren morder a otras ratas: tiran de las colas con cuidado',weakText:'Las exploradoras encuentran por dónde empieza el nudo.',
@@ -2618,7 +2636,7 @@ async function c5finale(C){
 }
 async function c5s3(){ // Combate: Il Proto dell'Arsenale
   ensureNotes(C5N);S.fade=1;
-  await bossFight({name:"Il Proto dell'Arsenale",short:'El Proto',hp:120,shiftAt:60,floor:453,ex:720,lunge:110,shadow:60,chains:true,
+  await bossFight({name:"Il Proto dell'Arsenale",short:'El Proto',cry:['Il Proto','Yo forjé tus cadenas con estas manos, brujo. ¡Y puedo forjar otras!'],hp:120,shiftAt:60,floor:453,ex:720,lunge:110,shadow:60,chains:true,
     sp1:['enjambre','muralla','ojos','eco','roedoras'],sp2:['enjambre','muralla','ojos','eco','roedoras','contra'],
     atk1:[ATK5.mazazo,ATK5.chispas,ATK5.cadenas],atk2:[ATK5.canto,ATK5.mazazo,ATK5.cadenas,ATK5.canto,ATK5.chispas],
     weakText:'Las exploradoras encuentran la luz de la fragua entre las tablas: por ahí entra el mordisco.',
@@ -2873,7 +2891,7 @@ async function c6finale(C){
 async function c6s3(){ // Combate: La Tarantella
   ensureNotes(['DO','RE2','MI','RE']);c6st();S.fade=1;musicPlay('tarantella');
   const opt=a=>a.filter(id=>SPELLS[id]&&id!=='contra');
-  await bossFight({c6:true,name:'La Tarantella',short:'La Tarantella',hp:100,shiftAt:50,floor:has('teatro_esc')?458:335,ex:700,lunge:40,shadow:50,
+  await bossFight({c6:true,name:'La Tarantella',short:'La Tarantella',cry:['Una voz desde la tramoya','¡Baila! ¡Aquí se baila hasta que la música se acaba… y yo no la oigo acabar nunca!'],hp:100,shiftAt:50,floor:has('teatro_esc')?458:335,ex:700,lunge:40,shadow:50,
     sp1:opt(['compas','enjambre','muralla','ojos','contra']),sp2:opt(['coro','compas','enjambre','muralla','ojos','contra']),
     atk1:[ATK6.pandereta,ATK6.giro,ATK6.cintas],atk2:[ATK6.macabra,ATK6.giro,ATK6.pandereta,ATK6.cintas],
     get weakText(){const C=S.cb;return C&&C.broken!=null?'Las exploradoras ven que a Greta le tiemblan las piernas.':'Las exploradoras trepan por los hilos hasta la tramoya.';},
@@ -3138,7 +3156,7 @@ async function c7finale(C){
 async function c7s4(){ // Combate: Il Priore del Lazzaretto
   c7notes();c7st();S.fade=1;const opt=a=>a.filter(id=>SPELLS[id]);
   musicPlay(TR.priore&&!TR.priore._bad?'priore':'game');
-  await bossFight({c7:true,name:'Il Priore del Lazzaretto',short:'El Priore',hp:110,shiftAt:55,floor:has('c7_capilla')?470:335,ex:720,lunge:50,shadow:46,
+  await bossFight({c7:true,name:'Il Priore del Lazzaretto',short:'El Priore',cry:['Il Priore','Venecia necesitaba un culpable, y tú llevabas el abrigo rojo. ¡Alguien tenía que cargar con los muertos!'],hp:110,shiftAt:55,floor:has('c7_capilla')?470:335,ex:720,lunge:50,shadow:46,
     sp1:opt(['enjambre','ojos','muralla','marea','contra']),sp2:opt(['escala','coro','ojos','muralla','marea','contra']),
     atk1:[ATK7.campanas,ATK7.niebla,ATK7.baculo],atk2:[ATK7.tanido,ATK7.niebla,ATK7.baculo,ATK7.campanas],
     weakText:'Las exploradoras abren un hueco en la niebla: por un momento le ves entero.',
@@ -3410,7 +3428,7 @@ async function c8finale(C){
 async function c8s3(){ // Combate: Morosin y la Sombra de la Deuda
   c8notes();c8st();S.fade=1;const lz=lorenz8()==='castigo';
   const opt=a=>a.filter(id=>SPELLS[id]);
-  await bossFight({c8:true,name:'Alvise Morosin',short:'Morosin',hp:120,shiftAt:60,floor:has('c8_andamio')?455:335,ex:700,lunge:50,shadow:44,
+  await bossFight({c8:true,name:'Alvise Morosin',short:'Morosin',cry:['Alvise Morosin','¡Os prometí una basílica, venecianos, no la verdad! ¡Y la basílica se queda!'],hp:120,shiftAt:60,floor:has('c8_andamio')?455:335,ex:700,lunge:50,shadow:44,
     sp1:opt(['enjambre','muralla','ojos','marea','contra','coro']),sp2:opt(['compas','coro','enjambre','muralla','contra','marea']),
     atk1:[ATK8.alabardas,ATK8.pregon,ATK8.mentira,...(lz?[ATK8.campanas]:[])],atk2:[ATK8.juramento,ATK8.hamelin,ATK8.rencor],
     weakText:'Las exploradoras huelen el miedo: Morosin no ha luchado nunca con sus propias manos.',
@@ -3677,7 +3695,7 @@ const PR_OY=()=>document.body.classList.contains('staffOut')?0:-75;function pris
   lanternGlow(905,150,t,60);}
 async function a1s2(){ // La puerta de agua: combate contra los Guardianes
   musicPlay('guardianes');S.fade=1;
-  await bossFight({name:'Los Guardianes de las Puertas',short:'Los Guardianes',hp:70,shiftAt:35,
+  await bossFight({name:'Los Guardianes de las Puertas',short:'Los Guardianes',hp:70,shiftAt:35,cry:['Bastian','¡De las Prigioni no sale nadie, brujo! ¡Ni los vivos ni los muertos!'],
     sp1:['enjambre'],sp2:['enjambre','muralla','ojos'],
     atk1:[{id:'alabarda',name:'Golpe de alabarda',notes:['LA','SOL','LA'],dmg:8},{id:'redoble',name:'Redoble',notes:['SOL','SOL','SI'],dmg:9,fx:'song'}],
     atk2:[{id:'cerrojo',name:'Cerrojo',notes:['DO','LA','SOL'],dmg:10},{id:'cierre',name:'Canción de cierre',notes:['DO','SI','LA'],dmg:11,confuse:true,fx:'song'}],
@@ -3881,7 +3899,7 @@ function taraCrowd(t,k){if(!ready(PUB_IMG))return;const PUB_DK=baked(PUB_IMG,PUB
 async function a1tara(){ // Primer combate contra la Tarantella (1637): interrumpido
   ensureNotes(['DO','RE2','MI','RE']);c6st();S.fade=1;COSTUME='bauta';
   const opt=a=>a.filter(id=>SPELLS[id]);
-  const SCE=has('sc_escenario');await bossFight({name:'La Tarantella',short:'La Tarantella',hp:80,shiftAt:40,floor:SCE?452:335,ex:700,lunge:40,shadow:50,
+  const SCE=has('sc_escenario');await bossFight({name:'La Tarantella',short:'La Tarantella',cry:['Una voz desde la tramoya','¡Que nadie se pare! ¡En el San Cassiano la música no termina hasta que yo lo diga!'],hp:80,shiftAt:40,floor:SCE?452:335,ex:700,lunge:40,shadow:50,
     sp1:opt(['enjambre','muralla','ojos','roedoras']),sp2:opt(['enjambre','muralla','ojos','eco','marea','roedoras']),
     atk1:[ATK6.pandereta,ATK6.giro,ATK6.cintas],atk2:[ATK6.giro,ATK6.pandereta,ATK6.macabra,ATK6.cintas],
     weakText:'Las exploradoras ven que algo tiembla bajo el vestido.',
