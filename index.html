@@ -415,6 +415,21 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_mer_2" data-src="assets/spr_mer_2.webp?v=5b9b4a86"></script>
 <script type="text/plain" id="spr_mer_3" data-src="assets/spr_mer_3.webp?v=859f7205"></script>
 <script type="text/plain" id="img_pr_puerta_agua" data-src="assets/img_pr_puerta_agua.jpg?v=2c35162a"></script>
+<script type="text/plain" id="spr_ven_0" data-src="assets/spr_ven_0.webp?v=601d1f96"></script>
+<script type="text/plain" id="spr_ven_1" data-src="assets/spr_ven_1.webp?v=ce282044"></script>
+<script type="text/plain" id="spr_ven_2" data-src="assets/spr_ven_2.webp?v=2d2af5f3"></script>
+<script type="text/plain" id="spr_ven_3" data-src="assets/spr_ven_3.webp?v=b13ffec7"></script>
+<script type="text/plain" id="face_ventana" data-src="assets/face_ventana.webp?v=6102ddc7"></script>
+<script type="text/plain" id="spr_bar_0" data-src="assets/spr_bar_0.webp?v=e95992a9"></script>
+<script type="text/plain" id="spr_bar_1" data-src="assets/spr_bar_1.webp?v=21956573"></script>
+<script type="text/plain" id="spr_bar_2" data-src="assets/spr_bar_2.webp?v=2bf4c0bc"></script>
+<script type="text/plain" id="spr_bar_3" data-src="assets/spr_bar_3.webp?v=2aa08414"></script>
+<script type="text/plain" id="face_barquero" data-src="assets/face_barquero.webp?v=0b9095a7"></script>
+<script type="text/plain" id="spr_nin_0" data-src="assets/spr_nin_0.webp?v=a8c800f6"></script>
+<script type="text/plain" id="spr_nin_1" data-src="assets/spr_nin_1.webp?v=e8d0a443"></script>
+<script type="text/plain" id="spr_nin_2" data-src="assets/spr_nin_2.webp?v=2ffe302a"></script>
+<script type="text/plain" id="spr_nin_3" data-src="assets/spr_nin_3.webp?v=691cf738"></script>
+<script type="text/plain" id="face_nina" data-src="assets/face_nina.webp?v=6d65717b"></script>
 <script type="text/plain" id="img_acusacion" data-src="assets/img_acusacion.jpg?v=047f0223"></script>
 <script type="text/plain" id="img_flauta" data-src="assets/img_flauta.jpg?v=fcae537d"></script>
 <script type="text/plain" id="img_barca" data-src="assets/img_barca.jpg?v=d8577941"></script>
@@ -819,7 +834,7 @@ function updatePerf(){
 let D=null;
 // Caras de los personajes en los diálogos (recortes de las hojas de personaje)
 const FACES={};document.querySelectorAll('script[id^="face_"]').forEach(s=>{FACES[s.id.slice(5)]=SRC(s,'image/webp');});
-const FACE_RULES=[[/^Pulce/,'pulce'],[/lavandera/i,'lavandera'],[/Flautista/,'flautista'],[/^Ester/,'ester'],[/^Tano/,'tano'],[/Monaca/,'monaca'],[/Dottore/,'dottore'],[/Morosin/,'morosin'],[/Bettina/,'bettina'],
+const FACE_RULES=[[/^Pulce/,'pulce'],[/tras una ventana/,'ventana'],[/^Un barquero$/,'barquero'],[/^Una niña$/,'nina'],[/lavandera/i,'lavandera'],[/Flautista/,'flautista'],[/^Ester/,'ester'],[/^Tano/,'tano'],[/Monaca/,'monaca'],[/Dottore/,'dottore'],[/Morosin/,'morosin'],[/Bettina/,'bettina'],
   [/^(Bastian|El guardia|Un guardia|Los Guardianes)/,'guardia'],[/^(El médico|Un médico|Otro médico|Los médicos)/,'medico']];
 function setFace(who){const r=who&&FACE_RULES.find(([re])=>re.test(who)),src=r&&FACES[r[1]];const f=$('dFace');
   if(src){if(f.getAttribute('src')!==src)f.src=src;$('dlg').classList.add('hasface');}else{$('dlg').classList.remove('hasface');f.removeAttribute('src');}}
@@ -1416,13 +1431,19 @@ async function scene4(){
 async function scene5(){
   setMoveUI(true);bell();let bellT=gt;
   const knock=()=>{thud(.25);setTimeout(()=>thud(.25),260);setTimeout(()=>thud(.25),520);};
+  const V={st:'idle',t:0},B={fr:0},G={st:'sit'};const vset=st=>{V.st=st;V.t=gt;};
   const p=walkScene({img:'castello',y:520,s:.7,start:60,exitX:905,need:['v1','v2','v3'],fog:.8,blocked:'Escucha lo que dice la gente antes de seguir.',
     hint:'Dos semanas después. Barrio de Castello. Camina y escucha.',
-    extra:(t)=>{if(gt-bellT>9){bellT=gt;bell();}const fl=.6+.4*Math.sin(t*9)*Math.sin(t*4.1);const rg=ctx.createRadialGradient(505,385,2,505,385,60);rg.addColorStop(0,`rgba(255,140,50,${.35*fl})`);rg.addColorStop(1,'rgba(255,140,50,0)');ctx.fillStyle=rg;ctx.fillRect(445,325,120,120);},
+    extra:(t)=>{if(gt-bellT>9){bellT=gt;bell();}const fl=.6+.4*Math.sin(t*9)*Math.sin(t*4.1);const rg=ctx.createRadialGradient(505,385,2,505,385,60);rg.addColorStop(0,`rgba(255,140,50,${.35*fl})`);rg.addColorStop(1,'rgba(255,140,50,0)');ctx.fillStyle=rg;ctx.fillRect(445,325,120,120);
+      // mujer de la ventana (sobre el carro): se asoma, cuchichea, se asusta con el barquero y cierra
+      if(!(V.st==='close'&&gt-V.t>1.3)){const fr=V.st==='talk'?1:V.st==='fear'?2:V.st==='close'?3:(Math.sin(t*.7)>.6?1:0);const a=V.st==='close'?Math.max(0,1-(gt-V.t)/1.3):1;
+        ctx.save();ctx.beginPath();ctx.rect(306,70,52,121);ctx.clip();sprite('ven_'+fr,332,196,{s:.26,alpha:a});ctx.restore();}
+      shadowAt(480,518,38);sprite('bar_'+B.fr,480,518,{s:.5,flip:B.fr===2});
+      {const W=S.walk,fr=G.st==='talk'?1:G.st==='stand'?(W&&W.x>735?3:2):0;shadowAt(835,505,26);sprite('nin_'+fr,835,505,{s:.33});}},
     spots:[
-      {id:'v1',x:250,auto:true,fn:()=>dialog([L('Una mujer, tras una ventana','Dicen que empezó en San Clemente. Con un carpintero.')])},
-      {id:'v2',x:470,auto:true,fn:()=>dialog([L('Un barquero','Mentira. Empezó cuando llegó el de la flauta. Las ratas se fueron, pero dejaron la peste.')])},
-      {id:'v3',x:700,auto:true,fn:()=>dialog([L('Una niña','Mi madre dice que el de rojo es el mismo de la leyenda. Que no envejece nunca.')])},
+      {id:'v1',x:250,auto:true,fn:async()=>{vset('talk');await dialog([L('Una mujer, tras una ventana','Dicen que empezó en San Clemente. Con un carpintero.')]);vset('idle');}},
+      {id:'v2',x:385,auto:true,fn:async()=>{B.fr=1;await dialog([L('Un barquero','¡Mentira!'),L('Un barquero','Empezó cuando llegó ese. El de la flauta. Las ratas se fueron, pero dejaron la peste.',{sfx:()=>{B.fr=2;vset('fear');}})]);B.fr=3;vset('close');}},
+      {id:'v3',x:700,auto:true,fn:async()=>{G.st='talk';await dialog([L('Una niña','Mi madre dice que el de rojo es el mismo de la leyenda. Que no envejece nunca.')]);G.st='stand';}},
       {id:'puerta',x:752,y:370,label:'Puerta clavada',once:true,fn:()=>dialog([N('Tablones clavados desde fuera. Una cruz roja pintada.',{sfx:knock}),N('Desde dentro, alguien sigue golpeando.',{sfx:knock})])},
       {id:'carro',x:268,y:345,label:'Carro',once:true,fn:()=>dialog([N('Bultos bajo sábanas blancas. Nadie se acerca a recogerlos.')])}
     ]});
