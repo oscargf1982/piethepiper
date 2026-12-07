@@ -1262,12 +1262,21 @@ async function scene0(){
   await fade(1,1);S.title=null;
 }
 async function scene1(){
+  S.mode='black';S.fade=0;S.fadeTo=0;
+  await dialog([N('Una barca de pescadores de Burano te deja en la Fondamenta Nove. El pescador te señala la ciudad con la barbilla y se santigua.'),
+    L('Pulce','Aquella mañana yo dormía en el bolsillo de Tano. Le vi bajar de la barca con su capucha roja, una flauta oscura en el cinto y una moneda vieja colgada del cuello.'),
+    L('Pulce','En cuanto pisó las losas, todas las ratas del muelle se volvieron hacia él. Y todavía no había sacado la flauta.')]);
+  await fade(1,.4);
   setMoveUI(true);S.fade=1;
   const p=walkScene({img:'fondamenta',y:515,s:.7,start:70,exitX:905,need:['bando'],blocked:'Antes de buscar trabajo, mira el bando del tablón.',
-    hint:'Haz clic (o toca) donde quieras ir. Toca el rombo dorado para mirar. También puedes usar ◀ ▶ y E.',
+    hint:'Has venido a trabajar: averigua quién paga por librar a Venecia de las ratas. Haz clic (o toca) donde quieras ir y toca el rombo dorado para mirar. También puedes usar ◀ ▶ (o J L) y F.',
     extra:(t)=>{[[120,470],[300,500],[540,520],[760,505]].forEach(([x,y],i)=>{const k=(t*.25+i*.3)%1;spr(runF(t,i),x+((k*240)%240)-120,y,.7,i%2===0);});},
     spots:[
-      {id:'bando',x:158,y:245,label:'Bando',once:true,fn:()=>dialog([L('Bando de la Sanità','«La Magistratura de la Sanidad pagará MIL DUCADOS de oro a quien libre la ciudad de la plaga de ratas.»'),L('El Flautista','Mil ducados. Venecia siempre promete en grande.')])},
+      {id:'bando',x:158,y:245,label:'Bando',once:true,fn:()=>dialog([L('Un pregonero','(subido a un cajón, con voz de pito) ¡Bando de la Sanità! ¡Escuchad, venecianos!'),L('Bando de la Sanità','«La Magistratura de la Sanidad pagará MIL DUCADOS de oro a quien libre la ciudad de la plaga de ratas, desde el Lido hasta Cannaregio, sin que quede una sola.»'),
+        N('Cada vez que el pregonero dice «mil ducados», alguien se ríe.'),L('El Flautista','¿Quién firma esto?'),
+        L('Un pregonero','El Ilustrísimo Provveditore, Alvise Morosin. De la Magistratura della Sanità.'),L('El Flautista','¿Y dónde se le encuentra?'),
+        L('Un pregonero','No se le encuentra. Se le pide audiencia. Junto a San Marcos, en el Molo. Recibe a la gente de calidad por las mañanas… y a la de ninguna calidad, nunca.'),
+        L('Una lavandera','Mira el de rojo. Este se cree que va a cobrar.'),L('El Flautista','Mil ducados. Venecia siempre promete en grande.')])},
       {id:'sacos',x:150,y:440,label:'Sacos',once:true,fn:()=>dialog([N('Las ratas roen el grano a plena luz. Nadie se atreve a espantarlas: dicen que muerden a los niños mientras duermen.')])},
       {id:'agua',x:790,y:245,label:'Laguna',once:true,fn:()=>dialog([N('Al fondo, la isla de San Michele. Las campanas suenan para nadie.')])}
     ]});
@@ -1275,8 +1284,13 @@ async function scene1(){
   await fade(1,.8);still('tano',{z0:1.05,z1:1.14,x0:.6,x1:.45,dur:12});await fade(0,1);
   musicPlay('cuna');
   await dialog([N('En un puente, un niño cojo toca una melodía para ganarse unas monedas. Una canción de cuna.'),N('Tú la conoces. No sabes de qué.'),
-    N('Sobre su hombro dormita una rata pequeña con una oreja mordida.'),
-    N('El niño deja de tocar al verte pasar. Te mira como si te conociera. Como si llevara mucho tiempo esperándote. La rata abre los ojos y no te los quita de encima.')]);
+    N('Del bolsillo de su chaqueta asoma el hocico de una rata pequeña con una oreja mordida.'),
+    N('El niño deja de tocar al verte pasar. Te mira como si te conociera. Como si llevara mucho tiempo esperándote. La rata abre los ojos y no te los quita de encima.'),
+    L('Tano','¿Vas a cazar las ratas?'),L('El Flautista','No las cazo. Me las llevo.'),L('Tano','¿Adónde?'),L('El Flautista','…Lejos.'),
+    L('Tano','Los de la Sanità pagan tarde. Al padre de Nane le deben el aceite de las lámparas desde Navidad. Y pagan menos de lo que dicen.'),
+    L('El Flautista','Siempre me pagan. Antes o después.'),
+    L('Pulce','Se fue hacia San Marcos. Tano se quedó mucho rato quieto en el puente. Luego me sacó del bolsillo y me dijo muy bajito: «Se ha parado a oírla. Nadie se para nunca».'),
+    L('Pulce','Esa misma noche, el Provveditore lo recibió.')]);
   await fade(1,1);musicPlay('game');
 }
 async function scene2(){
