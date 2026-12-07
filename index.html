@@ -1010,7 +1010,7 @@ function drawTut(t,dt){
   const T=S.tut;drawCover(IMG.granero);
   // luz de las ventanas
   ctx.fillStyle=`rgba(255,200,120,${.05+.03*Math.sin(t)})`;ctx.fillRect(0,0,960,540);
-  if(T.mer!=null){const k=Math.min(1,(gt-(T.merT||0))/.8),x=120,y=508;ctx.save();ctx.globalAlpha=k;const g=ctx.createRadialGradient(x-40,y-170,4,x-40,y-170,150);g.addColorStop(0,'rgba(255,190,90,.35)');g.addColorStop(1,'rgba(255,190,90,0)');ctx.fillStyle=g;ctx.fillRect(x-200,y-330,320,330);shadowAt(x,y,40);sprite('mer_'+T.mer,x,y,{s:.6,flip:true,alpha:k});ctx.restore();}
+  if(T.mer!=null){const k=Math.min(1,(gt-(T.merT||0))/.8),x=770,y=508,fl=T.px>x,lx=x+(fl?40:-40);ctx.save();ctx.globalAlpha=k;const g=ctx.createRadialGradient(lx,y-170,4,lx,y-170,150);g.addColorStop(0,'rgba(255,190,90,.35)');g.addColorStop(1,'rgba(255,190,90,0)');ctx.fillStyle=g;ctx.fillRect(x-200,y-330,320,330);shadowAt(x,y,40);sprite('mer_'+T.mer,x,y,{s:.6,flip:fl,alpha:k});ctx.restore();}
   T.rats.forEach(r=>{
     if(r.st==='hid'){if(Math.sin(t*1.3+r.ph)>-.6)redEyes(r.hx,r.hy-6,1);return;}
     const dx=r.tx-r.x,dy=r.ty-r.y,d=Math.hypot(dx,dy);const sp=T.speed||220;
@@ -1043,7 +1043,7 @@ function waitNotes(seq,top,{onWrong,onEach}={}){
 }
 
 // ---------- Éxodo (ritmo) ----------
-const EXO_LANES=[[259,219,66,266,0.28,0.42],[46,294,371,320,0.5,0.68],[20,340,381,357,0.72,0.88],[10,391,249,401,1.0,1.1],[10,442,371,469,1.25,1.4]];
+const EXO_LANES=[[107,282,513,313,0.5,0.65],[76,303,553,331,0.6,0.75],[127,325,431,347,0.7,0.82],[228,292,574,321,0.55,0.7]];
 function drawExodo(t,dt){
   const E=S.ex;drawCover(IMG.exodo,{z:1.04,oy:-60+Math.sin(t*.3)*4,cx:.5+Math.sin(t*.2)*.02});
   // ondas en el agua
@@ -1389,10 +1389,10 @@ async function scene3(){
   T.face=1;say('');
   await dialog([N('Bien. Ahora las tres seguidas, sin parar: SI, LA, SOL. Es la orden completa.')]);
   await waitNotes(['SI','LA','SOL'],'Toca SI, LA, SOL seguidas',{onWrong:n=>say('Vuelve a empezar desde el '+pill('SI')+'.'),onEach:()=>{T.playing=gt+.6;}});
-  say('');T.playing=gt+3;squeaks(12);T.walkTo=900;T.speed=150;T.rats.forEach((r,i)=>{r.st='come';r.tx=1000+i*18;r.ty=470+(i%3)*14;});
+  say('');T.playing=gt+3;squeaks(12);T.walkTo=620;T.speed=150;T.rats.forEach((r,i)=>{r.st='come';r.tx=1000+i*18;r.ty=470+(i%3)*14;});
   await wait(2.5);T.mer=2;
   await dialog([L('Messer Anzolo','(En camisa de dormir, con el farol temblando, escupe al suelo) Brujería. Así se llevaron a los niños de Hamelin.'),L('El Flautista','Hamelin...'),L('Pulce','No le contestó. Y eso fue peor que cualquier respuesta. El nombre se le quedó en la boca como un sabor amargo, y no sabía por qué.')]);
-  T.mer=3;await wait(1.4);await fade(1,1);
+  T.mer=3;await wait(1);T.walkTo=1010;await wait(2.4);await fade(1,1);
 }
 async function scene4(){
   S.mode='exodo';S.ex={count:0,shown:0,sw:[...Array(50)].map((_,i)=>({u:Math.random(),v:.045+Math.random()*.025,off:(Math.random()-.5)*2,ph:Math.random()*6}))};
