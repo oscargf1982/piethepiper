@@ -109,19 +109,24 @@ const capEl=$('cap'),whoEl=capEl.querySelector('.who'),txtEl=capEl.querySelector
 const imgs={};let W=0,H=0,DPR=1;
 
 /* ---------- tamaño del escenario 16:9 ---------- */
+let fitW=0,fitH=0;
+function vp(){try{if(parent!==window&&parent.innerWidth)return[parent.innerWidth,parent.innerHeight]}catch(e){}return[innerWidth,innerHeight]}
 function fit(){
-  const vw=innerWidth,vh=innerHeight;let w=vw,h=vw*9/16;if(h>vh){h=vh;w=vh*16/9}
+  const [vw,vh]=vp();fitW=vw;fitH=vh;let w=vw,h=vw*9/16;if(h>vh){h=vh;w=vh*16/9}
   W=Math.round(w);H=Math.round(h);stage.style.width=W+'px';stage.style.height=H+'px';
   stage.style.setProperty('--u',(W/100)+'px');
   DPR=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
   capEl.style.height=barFinal()+'px';
 }
 const barFinal=()=>Math.max(0,(H-W/2.39)/2);
-addEventListener('resize',fit);fit();
+addEventListener('resize',fit);addEventListener('orientationchange',()=>{fit();setTimeout(fit,300);setTimeout(fit,800)});
+if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+setInterval(()=>{const[a,b]=vp();if(a!==fitW||b!==fitH)fit()},400);fit();
 
 /* ---------- carga ---------- */
 const b64ToBuf=s=>{const b=atob(s.split(',')[1]);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
 let AC=null,musicBuf=null,ready=0;
+const getMusic=async()=>await (await fetch(MUSIC_SRC)).arrayBuffer();
 function loaded(){ready++;const NI=Object.keys(IMG_SRC).length;$('load').textContent=ready<NI?'Preparando la cinemática… '+Math.round(ready/NI*100)+' %':'';if(ready>=NI){$('play').disabled=false;autoGo()}}
 for(const k in IMG_SRC){const im=new Image();im.onload=loaded;im.onerror=loaded;im.src=IMG_SRC[k];imgs[k]=im}
 
@@ -291,17 +296,22 @@ function schedule(from){
 function stopAudio(){if(master){try{master.disconnect()}catch(e){}master=null}if(musicSrc){try{musicSrc.stop()}catch(e){}musicSrc=null}}
 
 /* ---------- reloj y bucle ---------- */
-let running=false,perfT0=0,last=0;
+let running=false,perfT0=0,last=0,wd0=0,wdA=0,wdFrom=0;
 const clock=()=>AC?AC.currentTime-T0:(performance.now()-perfT0)/1000;
 function start(from){
   stopAudio();
   if(AC){if(!noiseBuf)noiseBuf=mkNoise();schedule(from)}else perfT0=performance.now()-from*1000;
+  wd0=performance.now();wdA=AC?AC.currentTime:0;wdFrom=from;
   running=true;$('start').style.display='none';last=0;requestAnimationFrame(loop);
 }
 let inkShown=false;
 function loop(ts){
   if(!running)return;
   const dt=last?Math.min(.1,(ts-last)/1000):.016;last=ts;
+  if(AC&&wd0&&performance.now()-wd0>1500){
+    if(AC.currentTime-wdA<.05){const tt=wdFrom+(performance.now()-wd0)/1000;stopAudio();AC=null;perfT0=performance.now()-tt*1000}
+    wd0=0;
+  }
   const t=clock();render(t,dt);
   if(t>=END){running=false;showEnd();return}
   requestAnimationFrame(loop);
@@ -353,8 +363,8 @@ $('play').addEventListener('click',async()=>{
     if(mute)throw 0;
     if(!AC){try{AC=parent.__cinAC||null}catch(e){}}
     if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();}
-    if(AC.state==='suspended')await AC.resume();
-    if(!musicBuf){$('load').textContent='Cargando música…';musicBuf=await AC.decodeAudioData(await (await fetch(MUSIC_SRC)).arrayBuffer())}
+    if(AC.state!=='running')await Promise.race([AC.resume(),new Promise(r=>setTimeout(r,1200))]);
+    if(!musicBuf){$('load').textContent='Cargando música…';const ab=await getMusic();musicBuf=await new Promise((res,rej)=>{const pr=AC.decodeAudioData(ab,res,rej);if(pr&&pr.catch)pr.catch(rej)})}
   }catch(e){AC=null}
   reset();start(0);
 });
