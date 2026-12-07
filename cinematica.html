@@ -78,7 +78,7 @@ const SHOTS=[
  {img:'ref8',t:77,d:6, from:{s:1.30,x:.51,y:.32},to:{s:1.50,x:.51,y:.29},fx:['embers'],glow:[[.445,.262],[.578,.286]]},
  {img:'ref9',t:83,d:5, from:{s:1.30,x:.50,y:.34},to:{s:1.45,x:.50,y:.32},fx:['embers'],cut:true},
  {img:'ref10',t:88,d:2.3,from:{s:1.14,x:.50,y:.52},to:{s:1.02,x:.50,y:.50},fx:[],fade:.05,cut:true,shake:1},
- {img:'ref6',t:92,d:15,from:{s:1.30,x:.55,y:.05},to:{s:1.06,x:.52,y:.55},fx:['bubbles'],fade:3,cut:true,glow:[[.546,.370],[.558,.368]],glowT:10,glowR:.32,glowD:3},
+ {img:'ref6',t:92,d:15,from:{s:1.30,x:.55,y:.05},to:{s:1.06,x:.52,y:.55},fx:['bubbles'],fade:3,cut:true,glow:[[.546,.370],[.558,.368]],glowT:10,glowR:.32,glowD:3,glow2:[[0.260,0.210],[0.358,0.124],[0.419,0.295],[0.326,0.402],[0.212,0.506],[0.221,0.509],[0.636,0.255],[0.798,0.295],[0.720,0.531]],glow2T:4,glow2D:7.5,glow2R:.2},
  {img:'ref7',t:108,d:13,from:{s:1.00,x:.50,y:.50},to:{s:1.30,x:.53,y:.47},fx:[],fade:2.5,fire:[[.447,.42,.030],[.50,.505,.025],[.555,.49,.022],[.60,.50,.020],[.52,.45,.035]]}
 ];
 /* Subtítulos: t, d, texto, quién (vacío = voz en off de Pulce) */
@@ -155,10 +155,11 @@ function drawShot(sh,now,alpha){
     });
     cx.globalCompositeOperation='source-over';
   }
-  if(sh.glow){ /* los ojos brillan cada vez más */
-    const k=ease((now-sh.t-(sh.glowD||0))/(sh.glowT||3.5))*alpha*(.85+.15*Math.sin(now*9)),gr=sh.glowR||1;
+  const GL=[];if(sh.glow)GL.push([sh.glow,sh.glowT,sh.glowD,sh.glowR,9]);if(sh.glow2)GL.push([sh.glow2,sh.glow2T,sh.glow2D,sh.glow2R,6.3]);
+  for(const[pts,gT,gD,gR,gf]of GL){ /* los ojos brillan cada vez más (glow2: las ratas, algo después) */
+    const k=ease((now-sh.t-(gD||0))/(gT||3.5))*alpha*(.85+.15*Math.sin(now*gf)),gr=gR||1;
     cx.globalCompositeOperation='lighter';
-    for(const[gx,gy]of sh.glow){
+    for(const[gx,gy]of pts){
       const x=ox+gx*iw,y=oy+gy*ih;
       for(const[r,a2]of[[.07,.35],[.025,.9]]){
         const R=r*gr*iw,g=cx.createRadialGradient(x,y,0,x,y,R);
