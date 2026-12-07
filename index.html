@@ -82,6 +82,7 @@ select{font-family:inherit;font-size:15px;background:#2a221d;color:var(--bone);b
 .card:disabled{background-image:url(interfaz/tarjeta.webp);opacity:.6;filter:saturate(.7)}
 .card:hover:not(:disabled){filter:brightness(1.1)}
 .card b{color:#3a140c}.card .d{color:#4a3424}
+.card .tg{font-size:.78em;font-weight:bold;margin-left:4px;white-space:nowrap}.card .tg.res{color:#7a1a10}.card .tg.efi{color:#2f5a1e}.card .tg.cans{color:#5a4a3a;font-style:italic}
 .pill{border-radius:0;padding:1px 9px;margin:1px 2px;background-position:center;background-size:100% 100%;background-repeat:no-repeat;text-shadow:0 1px 2px #000;font-weight:bold}
 .pill.pill-SI{background:url(interfaz/sello-si.webp) center/100% 100% no-repeat !important}
 .pill.pill-LA{background:url(interfaz/sello-la.webp) center/100% 100% no-repeat !important}
@@ -303,6 +304,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
     <h2>Opciones</h2>
     <label class="small"><input type="checkbox" id="oMusic" checked> Música</label>
     <label class="small"><input type="checkbox" id="freeT2"> Modo sin ritmo (solo cuenta el orden de las notas)</label>
+    <label class="small">Dificultad de los combates: <select id="oDiff"><option value="facil">Fácil (ritmo lento en todo el juego)</option><option value="normal">Normal (más rápido en cada capítulo)</option><option value="dificil">Difícil</option></select></label>
     <p class="small">Ir a una escena (útil en clase): <select id="startAt">
         <option value="0">Escena 0 · El fondo de la laguna</option>
         <option value="1">Escena 1 · Llegada a Venecia</option>
@@ -742,8 +744,9 @@ function judge(name,t){
   if(P.free){const n=P.notes[P.idx];if(!n)return false;
     if(n.n===name){n.j='bien';n.jt=gt;P.idx++;popup('¡Bien!','#efe3c8');}else popup('Prueba otra vez','#c9a');return true;}
   let best=null,bd=1e9,near=false;
-  for(const n of P.notes){if(n.j)continue;const d=Math.abs(t-n.t);if(d<=GOOD){near=true;if(n.n===name&&d<bd){bd=d;best=n;}}}
-  if(best){best.j=bd<=PERFECT?'perfecta':'bien';best.jt=gt;popup(best.j==='perfecta'?'¡Perfecta!':'Bien',best.j==='perfecta'?'#e0b04a':'#efe3c8');return true;}
+  const G=P.good||GOOD,PF=P.perfect||PERFECT;
+  for(const n of P.notes){if(n.j)continue;const d=Math.abs(t-n.t);if(d<=G){near=true;if(n.n===name&&d<bd){bd=d;best=n;}}}
+  if(best){best.j=bd<=PF?'perfecta':'bien';best.jt=gt;popup(best.j==='perfecta'?'¡Perfecta!':'Bien',best.j==='perfecta'?'#e0b04a':'#efe3c8');return true;}
   if(near)popup('Esa no','#c98');return false;
 }
 function pressKey(name){if(!useMic||!analyser)tone(NOTES[name].f,.3,.15);onNote(name,gt);flashPad(name);}
@@ -756,18 +759,18 @@ function wantNotes(arr){NOTE_ORDER.forEach(k=>$('pad_'+k).classList.toggle('want
 
 // ---------- Interpretación con ritmo (éxodo y combate) ----------
 let ticks=[],demo=[];
-function perform(notes,{countIn=2,withDemo=true}={}){
+function perform(notes,{countIn=2,withDemo=true,bpm=BPM}={}){
   /*SPEEDRUN*/if(SR.on&&SR.fight>0)return Promise.resolve(SR.perfect(notes));
-  const free=$('free').checked;const st=gt+0.6;
-  demo=withDemo?notes.map((n,i)=>({n,t:st+BEAT+i*BEAT,played:false})):[];
+  const free=$('free').checked;const st=gt+0.6,B=60/bpm,G=Math.min(GOOD,B*.45),PF=Math.min(PERFECT,B*.22);
+  demo=withDemo?notes.map((n,i)=>({n,t:st+B+i*B,played:false,d:B*.8})):[];
   if(withDemo)ticks.push({t:st,hi:true});
-  const listenAt=withDemo?st+BEAT*(notes.length+1):gt+0.3;
-  const p={notes:[],free,idx:0};
-  if(free){p.notes=notes.map(n=>({n,j:null}));p.listenFrom=listenAt;p.deadline=listenAt+5+notes.length*2.5;}
-  else{const start=listenAt+countIn*BEAT;p.notes=notes.map((n,i)=>({n,t:start+i*BEAT,j:null}));p.listenFrom=start-GOOD-0.05;
-    for(let i=0;i<countIn;i++)ticks.push({t:start-(countIn-i)*BEAT,hi:i===0});
-    for(let i=0;i<notes.length;i++)ticks.push({t:start+i*BEAT,hi:false,soft:true});
-    p.deadline=start+(notes.length-1)*BEAT+GOOD+0.1;}
+  const listenAt=withDemo?st+B*(notes.length+1):gt+0.3;
+  const p={notes:[],free,idx:0,beat:B,good:G,perfect:PF};
+  if(free){p.notes=notes.map(n=>({n,j:null}));p.listenFrom=listenAt;p.deadline=listenAt+(bpm===BPM?5+notes.length*2.5:2.5+notes.length*2.5*B/BEAT);}
+  else{const start=listenAt+countIn*B;p.notes=notes.map((n,i)=>({n,t:start+i*B,j:null}));p.listenFrom=start-G-0.05;
+    for(let i=0;i<countIn;i++)ticks.push({t:start-(countIn-i)*B,hi:i===0});
+    for(let i=0;i<notes.length;i++)ticks.push({t:start+i*B,hi:false,soft:true});
+    p.deadline=start+(notes.length-1)*B+G+0.1;}
   P=p;
   return new Promise(res=>{p.res=res;});
 }
@@ -778,11 +781,11 @@ function directPerf(seq){ // melodía tocada sin esperar a la partitura
 function scorePerf(p){let sum=0;for(const n of p.notes){const v=n.j==='perfecta'?1.5:n.j==='bien'?1:0;sum+=v;if(n.j==='perfecta')stats.perf++;else if(n.j==='bien')stats.good++;else stats.miss++;}return sum/p.notes.length;}
 function updatePerf(){
   ticks=ticks.filter(k=>{if(gt>=k.t){if(!k.soft||$('metro').checked)click(k.hi);return false;}return true;});
-  demo.forEach(e=>{if(!e.played&&gt>=e.t){e.played=true;tone(NOTES[e.n].f,BEAT*.8,.2);}});
+  demo.forEach(e=>{if(!e.played&&gt>=e.t){e.played=true;tone(NOTES[e.n].f,e.d||BEAT*.8,.2);}});
   if(demo.length&&demo.every(e=>e.played&&gt>e.t+2.5))demo=[];
   const p=P;if(!p)return;
-  if(!p.free){for(const n of p.notes){if(!n.j&&gt>n.t+GOOD){n.j='fallo';n.jt=gt;popup('Fallo','#999');}}
-    if(useMic&&mic.held&&mic.heldConsumed){for(const n of p.notes){if(!n.j&&n.n===mic.held&&Math.abs(gt-n.t)<=0.12&&p.notes.some(m=>m.j&&m.n===mic.held&&gt-m.t<BEAT*1.2)){n.j='bien';n.jt=gt;popup('Bien','#efe3c8');break;}}}}
+  if(!p.free){for(const n of p.notes){if(!n.j&&gt>n.t+(p.good||GOOD)){n.j='fallo';n.jt=gt;popup('Fallo','#999');}}
+    if(useMic&&mic.held&&mic.heldConsumed){for(const n of p.notes){if(!n.j&&n.n===mic.held&&Math.abs(gt-n.t)<=0.12&&p.notes.some(m=>m.j&&m.n===mic.held&&gt-m.t<(p.beat||BEAT)*1.2)){n.j='bien';n.jt=gt;popup('Bien','#efe3c8');break;}}}}
   if(p.notes.every(n=>n.j)&&!p.doneAt)p.doneAt=gt;
   if((p.doneAt&&gt-p.doneAt>0.4)||gt>p.deadline+(p.free?0:0.3)){p.notes.forEach(n=>{if(!n.j)n.j='fallo';});P=null;p.res(p);}
 }
@@ -883,12 +886,12 @@ function drawStaffIn(t){
   const p=P;
   if(p&&p.free){p.notes.forEach((n,i)=>{const x=HITX+30+i*90;if(i===p.idx){ctx.fillStyle=`rgba(224,176,74,${.25+.15*Math.sin(t*6)})`;ctx.fillRect(x-22,STAFF_BOT-80,44,96);}drawHead(x,n.n,n.j,n.j?.5:1);});}
   else{ctx.strokeStyle='#e0b04a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(HITX,STAFF_BOT-84);ctx.lineTo(HITX,STAFF_BOT+18);ctx.stroke();
-    ctx.fillStyle='rgba(224,176,74,.12)';ctx.fillRect(HITX-GOOD*SPEED,STAFF_BOT-84,GOOD*SPEED*2,102);
+    ctx.fillStyle='rgba(224,176,74,.12)';{const G=(p&&p.good)||GOOD;ctx.fillRect(HITX-G*SPEED,STAFF_BOT-84,G*SPEED*2,102);}
     if(p)p.notes.forEach(n=>{const x=HITX+(n.t-gt)*SPEED;if(x<-30||x>990)return;drawHead(n.j&&n.j!=='fallo'?HITX:x,n.n,n.j,n.j&&n.j!=='fallo'?Math.max(0,1-(gt-n.jt)*2):1);});}
   if(!(p&&p.free))demo.forEach(e=>{const x=HITX+(e.t-gt)*SPEED;if(x<-30||x>990)return;drawHead(x,e.n,null,1,true);});
   ctx.font='italic 22px Georgia';
   if(p&&p.free&&gt<p.listenFrom){ctx.fillStyle='#9fe08a';ctx.fillText('Escucha...',HITX+300,STAFF_BOT-90);}
-  else if(p&&!p.free&&gt<p.notes[0].t){const beats=Math.ceil((p.notes[0].t-gt)/BEAT);const listening=demo.some(e=>e.t+0.3>gt);
+  else if(p&&!p.free&&gt<p.notes[0].t){const beats=Math.ceil((p.notes[0].t-gt)/(p.beat||BEAT));const listening=demo.some(e=>e.t+0.3>gt);
     ctx.fillStyle=listening?'#9fe08a':'#e0b04a';ctx.fillText(listening?(S.cb&&S.cb.echo?'Escucha al enemigo...':'Escucha cómo suena...'):(beats<=2?'¡Ahora tú! '+beats:'Prepárate... '+beats),HITX+280,STAFF_BOT-90);}
   else if(!p&&staffHint){ctx.fillStyle='rgba(216,204,176,.7)';ctx.fillText(staffHint,HITX+150,STAFF_BOT-90);}
   if(useMic&&mic.cur){const y=noteY(mic.cur),c=NOTES[mic.cur].color;ctx.save();ctx.globalAlpha=.85;ctx.strokeStyle=c;ctx.lineWidth=3;ctx.shadowColor=c;ctx.shadowBlur=12;ctx.beginPath();ctx.ellipse(HITX,y,13,9.5,-.35,0,7);ctx.stroke();ctx.restore();}
@@ -1444,7 +1447,7 @@ function buildCards(){const box=$('spells1'),C=S.cb;box.innerHTML='';SP1.filter(
 function cardsOn(v){[...$('spells1').children].forEach(b=>b.disabled=!v);}
 function hud1(){hud();const C=S.cb,tg=[];if(C.shield)tg.push('Muralla '+C.shield);if(C.burn)tg.push('Ratas quemadas');if(C.weak)tg.push('Punto débil');$('php').textContent=C.php+'/'+C.pmax+(tg.length?' · '+tg.join(' · '):'');}
 function playerTurn1(){
-  const C=S.cb;C.state='choose';const avail=SP1.filter(s=>!s.ph||C.phase>=s.ph);cardsOn(true);wantNotes([]);
+  const C=S.cb;C.state='choose';const avail=SP1.filter(s=>!s.ph||C.phase>=s.ph);cardsOn(true);wantNotes([]);tagCards(avail.map(s=>s.id));
   staffHint='Toca la melodía de un hechizo o pulsa su tarjeta';
   say('Tu turno: '+avail.map(s=>`<b>${s.name}</b> ${pills(s.notes)}`).join(' · '));
   return new Promise(res=>{let seq=[];
@@ -1460,7 +1463,7 @@ async function resolveSpell(s,p){ensureNotes(['DO']);
   /*SPEEDRUN*/if(SR.on){const C=S.cb;return SR.hit(C.ehp-(C.phase===1?45:0),hud1);}
   const C=S.cb;let pw=scorePerf(p);if(C.burn&&s.id==='enjambre'){pw*=.75;C.burn=false;}
   if(pw<=0){say('Las ratas no entienden la melodía...');await animWait({type:'fizzle',dur:1.2});return;}
-  squeaks();
+  squeaks();{const md=spellMod(C,s.id,s.id==='eco'&&C.lastSp?C.lastSp.id:s.id);pw*=md.k;if(md.txt){say(md.txt);await wait(1.4);}}
   if(s.id==='eco'){const last=C.lastSp;if(!last){say('Las ratas no tienen nada que repetir.');await animWait({type:'fizzle',dur:1.2});return;}say('Las ratas repiten tu último hechizo: '+last.name+'.');await wait(.8);s=last;}else C.lastSp=s;
   if(s.id==='enjambre'){let dmg=Math.round((stats.c1.freed?16:14)*pw),crit=false;if(C.weak){dmg*=2;C.weak=false;crit=true;}
     say(`Potencia ${Math.round(pw*100)} %. `+(crit?'¡Al punto débil! ':'')+`Las ratas muerden: ${dmg} de daño.`);await animWait({type:'attack',dur:1.8,dmg,crit});}
@@ -1470,8 +1473,8 @@ async function resolveSpell(s,p){ensureNotes(['DO']);
 }
 async function echo1(atk){
   /*SPEEDRUN*/if(SR.on)return;
-  const C=S.cb;C.state='echo';C.echo=true;say(`Il Dottore prepara <b>${atk.name}</b>.<br>Escucha su melodía y repítela para esquivar.`);
-  const p=await perform(atk.notes);C.echo=false;const hits=p.notes.filter(n=>n.j&&n.j!=='fallo').length;scorePerf(p);
+  const C=S.cb,D=diff();atk=varyAtk(atk,D);C.state='echo';C.echo=true;say(`Il Dottore prepara <b>${atk.name}</b>${atk.vtag}.<br>Escucha su melodía y repítela para esquivar.`);
+  const p=await perform(atk.notes,{bpm:D.bpm,countIn:D.countIn});C.echo=false;const hits=p.notes.filter(n=>n.j&&n.j!=='fallo').length;scorePerf(p);
   let dmg=Math.round(atk.dmg*(1-hits/p.notes.length)),txt=hits===p.notes.length?'¡Esquiva total! ':hits?`Esquivas a medias (${hits}/${p.notes.length}). `:'';
   if(dmg>0&&C.shield){const ab=Math.min(C.shield,dmg);dmg-=ab;txt+=`La muralla para ${ab}. `;C.shield=0;C.wallFall=gt;}
   if(dmg>0){txt+=`${atk.name}: ${dmg} de daño.`;if(atk.fire){C.burn=true;txt+=' Algunas ratas arden.';}}else if(!txt)txt='Sin daño.';
@@ -1926,6 +1929,34 @@ const SPR={};document.querySelectorAll('script[id^="spr_"]').forEach(s=>LAZY(SPR
 function sprite(k,x,y,{s=1,flip=false,alpha=1,flash=0,filter='',sy=1}={}){const im=SPR[k];if(!ready(im))return;const w=im.naturalWidth,h=im.naturalHeight;ctx.save();ctx.translate(x,y);ctx.scale((flip?-1:1)*s,s*sy);ctx.globalAlpha=alpha;
   if(flash>0)ctx.filter=`brightness(${1+flash*1.6}) sepia(${flash*.6})`;else if(filter)ctx.filter=filter;ctx.drawImage(im,-w/2,-h,w,h);ctx.restore();}
 
+// ----- DIFICULTAD de los combates (pedido por Oscar 2026-12-07) -----
+// Nivel = capítulo de la escena actual (prólogo 0, fin del acto I 4.5). «Fácil» deja todo como estaba antes.
+let DIFF_MODE=(()=>{try{return localStorage.getItem('ptp_diff')||'normal';}catch(e){return 'normal';}})();
+function lvlNow(){const n=SCN[S.scene]||'';if(/^Prólogo/.test(n))return 0;const m=n.match(/^Cap\. (\d)/);if(m)return +m[1];if(/^(Fin del acto I|Acto II)/.test(n))return 4.5;return 0;}
+const DIFF_BPM={0:66,1:76,2:82,3:88,4:92,4.5:96,5:100,6:104,7:108,8:112};
+function diff(){const L=DIFF_MODE==='facil'?0:lvlNow(),hard=DIFF_MODE==='dificil'&&L>0;let bpm=DIFF_BPM[L]||66;if(hard)bpm=Math.round(bpm*1.1);
+  return {L,bpm,countIn:L>=4?1:2,shuffle:L>=3,extra:L>=5,reverse:L>=6,dmg:L>0?1+.05*(L-1)+(hard?.1:0):1};}
+// Resistencias (<1) y debilidades (>1) de cada jefe, por su nombre corto
+const RESIST={'La Monaca':{enjambre:.8,marea:1.3},'Il Re dei Ratti':{marea:1.25},'El Proto':{enjambre:.6},'La Tarantella':{enjambre:.7,contra:1.5,roedoras:1.4}};
+function resistOf(C){return (C.cfg&&C.cfg.resist)||RESIST[C.short]||{};}
+function availIds(C){return C.generic?curSpells():SP1.filter(s=>!s.ph||C.phase>=s.ph).map(s=>s.id);}
+// Cansancio: el mismo hechizo seguido pierde fuerza (solo si hay al menos 3 hechizos para elegir)
+function spellMod(C,id,tgt){const D=diff();let k=1,txt='';if(!D.L)return {k,txt};
+  if(C.rep&&C.rep.id===id)C.rep.n++;else C.rep={id,n:0};
+  if(C.rep.n>0&&availIds(C).length>=3){const f=C.rep.n===1?.6:.35;k*=f;txt+=`Las ratas se cansan de la misma orden (${Math.round(f*100)} %). `;}
+  const r=resistOf(C)[tgt],nm=SPELLS[tgt]?SPELLS[tgt].name:tgt;if(r&&r!==1){k*=r;txt+=r<1?`${C.short||C.name} resiste ${nm}. `:`¡${nm} le hace mucho daño! `;}
+  return {k,txt};}
+function tagCards(ids){const C=S.cb,D=diff();if(!C)return;const R=D.L?resistOf(C):{},many=ids.length>=3;
+  [...$('spells1').children].forEach((b,i)=>{const id=ids[i];let t=b.querySelector('.tg');if(!t){t=document.createElement('span');t.className='tg';b.querySelector('b').after(t);}
+    const r=R[id];let h='',c='';if(D.L&&many&&C.rep&&C.rep.id===id){h=C.rep.n>=1?'cansadas 35 %':'cansadas 60 %';c='cans';}
+    else if(r&&r<1){h='▼ resiste';c='res';}else if(r&&r>1){h='▲ eficaz';c='efi';}t.textContent=h;t.className='tg '+c;});}
+// Ataques del enemigo: más rápidos, con una nota más o al revés según el capítulo
+function varyAtk(atk,D){let notes=atk.notes.slice(),tag='';
+  if(D.reverse&&notes.length>2&&Math.random()<.3){notes.reverse();if(notes.join()!==atk.notes.join())tag=' <i>¡al revés!</i>';}
+  if(D.extra){const last=notes[notes.length-1];notes.push(notes.slice(0,-1).reverse().find(n=>n!==last)||notes[0]);}
+  return {...atk,notes,dmg:Math.round(atk.dmg*D.dmg),vtag:tag};}
+function pickAtk(C,pl,k){if(!diff().shuffle||pl.length<2)return pl[k%pl.length];let a;do{a=pl[Math.floor(Math.random()*pl.length)];}while(C.lastAtk&&a.id===C.lastAtk);return a;}
+
 // ----- Hechizos -----
 const SPELLS={
   enjambre:{name:'Enjambre',notes:['SI','LA','SOL'],desc:'Las ratas muerden.'},
@@ -1939,7 +1970,7 @@ function buildCardsG(){const box=$('spells1');box.innerHTML='';box.classList.tog
   b.innerHTML=`<b>${i+1}. ${s.name}</b> ${pills(s.notes)} <span class="d">${s.desc}</span>`;b.disabled=true;b.onclick=()=>S.cb.pick&&S.cb.pick(id);box.appendChild(b);});}
 function hudG(){hud();const C=S.cb,tg=[];if(C.shield)tg.push('Muralla '+C.shield);if(C.burn)tg.push('Ratas quemadas');if(C.conf)tg.push('Confusión');if(C.weak)tg.push('Punto débil');$('php').textContent=C.php+'/'+C.pmax+(tg.length?' · '+tg.join(' · '):'');}
 function playerTurnG(){
-  const C=S.cb;C.state='choose';const avail=curSpells();cardsOn(true);wantNotes([]);
+  const C=S.cb;C.state='choose';const avail=curSpells();cardsOn(true);wantNotes([]);tagCards(avail);
   staffHint='Toca la melodía de un hechizo o pulsa su tarjeta';
   say('Tu turno. Toca la melodía de un hechizo.'+(C.conf?'<br><span style="color:#b9d89a">Ratas confundidas: tócalo perfecto o usa Marea.</span>':'')+(C.next&&C.next.song?'<br><span style="color:#e0b04a">'+(C.short||C.name)+' va a cantar <b>'+C.next.name+'</b>'+(avail.includes('contra')?': rómpelo con Contramelodía.':'.')+'</span>':''));
   return new Promise(res=>{let seq=[];
@@ -1957,10 +1988,10 @@ async function resolveG(id,p){
   const C=S.cb;let pw=scorePerf(p),pre='';
   if(C.conf&&id!=='marea'){if(pw>=1.45){pre='Tu melodía suena más clara que su canto. ';}else{pw*=.5;pre='Las ratas siguen confundidas: media fuerza. ';}C.conf=false;}
   if(pw<=0){say(pre+'Las ratas no entienden la melodía...');await animWait({type:'fizzle',dur:1.2});hudG();return;}
-  squeaks();
+  squeaks();const md=spellMod(C,id,id==='eco'&&C.last?C.last.id:id);
   if(id==='eco'){if(!C.last){say('El eco no tiene nada que repetir.');await animWait({type:'fizzle',dur:1});return;}
-    say(pre+'Las ratas repiten tu última orden: '+SPELLS[C.last.id].name+'.');await wait(1);return effectG(C.last.id,Math.min(pw,C.last.pw),'');}
-  C.last={id,pw};return effectG(id,pw,pre);
+    say(pre+'Las ratas repiten tu última orden: '+SPELLS[C.last.id].name+'.');await wait(1);return effectG(C.last.id,Math.min(pw,C.last.pw)*md.k,md.txt);}
+  C.last={id,pw};return effectG(id,pw*md.k,pre+md.txt);
 }
 async function effectG(id,pw,pre){
   const C=S.cb,cfg=C.cfg;const dmgSpell=(base,kind,extra='')=>{let dmg=Math.round(base*pw),crit=false;if(C.weak){dmg*=2;C.weak=false;crit=true;}
@@ -1977,8 +2008,8 @@ async function effectG(id,pw,pre){
 }
 async function echoG(atk){
   /*SPEEDRUN*/if(SR.on)return;
-  const C=S.cb;C.state='echo';C.echo=true;C.cur=atk;say(`${C.short||C.name} prepara <b>${atk.name}</b>.<br>Escucha su melodía y repítela para esquivar.`);
-  const p=await perform(atk.notes);C.echo=false;const hits=p.notes.filter(n=>n.j&&n.j!=='fallo').length;scorePerf(p);
+  const C=S.cb,D=diff();atk=varyAtk(atk,D);C.lastAtk=atk.id;C.state='echo';C.echo=true;C.cur=atk;say(`${C.short||C.name} prepara <b>${atk.name}</b>${atk.vtag}.<br>Escucha su melodía y repítela para esquivar.`);
+  const p=await perform(atk.notes,{bpm:D.bpm,countIn:D.countIn});C.echo=false;const hits=p.notes.filter(n=>n.j&&n.j!=='fallo').length;scorePerf(p);
   let dmg=Math.round(atk.dmg*(1-hits/p.notes.length)),txt=hits===p.notes.length?'¡Esquiva total! ':hits?`Esquivas a medias (${hits}/${p.notes.length}). `:'';
   if(dmg>0&&C.shield){const ab=Math.min(C.shield,dmg);dmg-=ab;txt+=`La muralla para ${ab}. `;C.shield=0;C.wallFall=gt;}
   if(dmg>0){txt+=`${atk.name}: ${dmg} de daño.`;if(atk.fire){C.burn=true;txt+=' Algunas ratas arden.';}if(atk.confuse){C.conf=true;txt+=' Las ratas, confundidas, se muerden entre ellas.';}}else if(!txt)txt='Sin daño.';
@@ -1996,11 +2027,11 @@ async function bossFight(cfg){
   while(true){
     if(C.phase===1&&C.ehp<=cfg.shiftAt){C.ehp=cfg.shiftAt;hudG();C.state='cut';say('');await cfg.onShift(C);C.phase=2;buildCardsG();hudG();k=0;}
     if(C.ehp<=0)break;
-    {const pl=C.phase===1?cfg.atk1:cfg.atk2;C.next=pl[k%pl.length];}
+    {const pl=C.phase===1?cfg.atk1:cfg.atk2;C.next=pickAtk(C,pl,k);}
     const {s,p}=await playerTurnG();await resolveG(s,p);
     if(C.ehp<=0&&C.phase===2)break;
     if(C.phase===1&&C.ehp<=cfg.shiftAt){C.interrupt=false;continue;}
-    const pool=C.phase===1?cfg.atk1:cfg.atk2;const atk=pool[k++%pool.length];
+    const pool=C.phase===1?cfg.atk1:cfg.atk2;const atk=C.next||pool[k%pool.length];k++;
     // Contramelodía: un ataque con song:true se cancela y deja al enemigo con el punto débil al descubierto
     if(C.interrupt&&atk.song){C.interrupt=false;C.weak=true;C.broke=gt;say(`${C.short||C.name} empieza <b>${atk.name}</b>… y pierde el compás. Su canto se rompe: punto débil al descubierto.`);
       if(cfg.onBreak)await cfg.onBreak(C);await wait(2);hudG();continue;}
@@ -2483,6 +2514,7 @@ $('mLoad').onclick=()=>{loadUI();panel('pLoad');};
 $('mNew').onclick=()=>{try{localStorage.removeItem('ptp_save');}catch(e){}START=0;panel('pMode');};
 $('mOpt').onclick=()=>{$('freeT2').checked=$('freeT').checked;panel('pOpt');};
 $('freeT2').onchange=()=>{$('freeT').checked=$('freeT2').checked;};
+$('oDiff').value=DIFF_MODE;$('oDiff').onchange=()=>{DIFF_MODE=$('oDiff').value;try{localStorage.setItem('ptp_diff',DIFF_MODE);}catch(e){}};
 $('bGoScene').onclick=()=>{START=+$('startAt').value;panel('pMode');};
 $('mCred').onclick=()=>panel('pCred');
 $('mExit').onclick=()=>{panel('pExit');try{window.close();}catch(e){}};
