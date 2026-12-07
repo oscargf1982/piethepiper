@@ -1604,7 +1604,7 @@ async function c1s0(){ // La barca
   await fade(1,1.2);S.fx=null;
 }
 async function c1s1(){ // Fondamenta de Cannaregio
-  musicPlay('cannaregio');setMoveUI(true);S.fade=1;const R=has('c1_fondamenta'),FY=R?428:515,MX=R?700:820;let med={x:MX,gone:null,face:-1},runRats=null;const pf=pulceFollow();
+  musicPlay('cannaregio');setMoveUI(true);S.fade=1;const R=has('c1_fondamenta'),FY=R?428:515,MX=R?700:820;let med={x:MX,gone:null,face:1},runRats=null;const pf=pulceFollow();
   const p=walkScene({img:R?'c1_fondamenta':'fondamenta',y:FY,s:R?.62:.7,start:R?200:70,maxX:R?745:905,exitX:R?745:905,need:['medico'],blocked:'Un médico vigila el final del muelle. No puedes pasar así.',
     hint:'Cannaregio. Camina, mira y busca la forma de pasar.',
     extra:(t,dt)=>{pf(t,dt);
@@ -1616,7 +1616,7 @@ async function c1s1(){ // Fondamenta de Cannaregio
       {id:'bando',x:R?95:158,y:R?278:245,label:'Bando nuevo',once:true,fn:()=>dialog([L('Bando de la Sanità','«Mientras dure el contagio, se prohíbe tocar música en calles, puentes y fondamenta.»'),L('El Flautista','Venecia tiene miedo hasta de las canciones.')])},
       {id:'voces',x:R?360:470,auto:true,r:30,fn:()=>dialog([L('Un médico, al otro lado del canal','Il Dottore jura que lo vio pasar en una barca bajo el puente cerrado de las prigioni. Al amanecer.'),L('Otro médico','Nadie sale de las Prigioni Nuove.'),L('Un médico','Este sí. Por eso ha mandado quemar todas las ratas del barrio.')])},
       {id:'medico',x:R?700:820,wx:R?620:720,y:FY-185,label:'Médico de guardia',once:true,fn:async()=>{
-        await dialog([N('Un médico del pico vigila el final del muelle con un farol. No te ha visto todavía.'),N(`Llama a las ratas de los sacos con ${pill('SI')} («venid») y mándalas lejos con ${pill('SOL')} («seguidme»).`)]);
+        await dialog([N('Un médico del pico vigila el final del muelle con un farol, de espaldas a ti, mirando hacia el puente. No te ha visto todavía.'),N(`Llama a las ratas de los sacos con ${pill('SI')} («venid») y mándalas lejos con ${pill('SOL')} («seguidme»).`)]);
         await waitNotes(['SI','SOL'],'Toca SI y luego SOL',{onWrong:n=>say(`Eso es un ${pill(n)}. Empieza por ${pill('SI')}.`)});say('');
         runRats=gt;squeaks(10);await wait(.8);
         await dialog([L('El médico','¡Ratas! ¡Por allí! ¡Traed fuego!',{sfx:()=>{med.gone=gt;}})]);await wait(1.2);}},
