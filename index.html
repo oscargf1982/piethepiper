@@ -410,6 +410,10 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_lav_2" data-src="assets/spr_lav_2.webp?v=022171cd"></script>
 <script type="text/plain" id="spr_lav_3" data-src="assets/spr_lav_3.webp?v=b7ac3183"></script>
 <script type="text/plain" id="face_lavandera" data-src="assets/face_lavandera.webp?v=db483225"></script>
+<script type="text/plain" id="spr_mer_0" data-src="assets/spr_mer_0.webp?v=6a7362cd"></script>
+<script type="text/plain" id="spr_mer_1" data-src="assets/spr_mer_1.webp?v=b0a387df"></script>
+<script type="text/plain" id="spr_mer_2" data-src="assets/spr_mer_2.webp?v=5b9b4a86"></script>
+<script type="text/plain" id="spr_mer_3" data-src="assets/spr_mer_3.webp?v=859f7205"></script>
 <script type="text/plain" id="img_acusacion" data-src="assets/img_acusacion.jpg?v=047f0223"></script>
 <script type="text/plain" id="img_flauta" data-src="assets/img_flauta.jpg?v=fcae537d"></script>
 <script type="text/plain" id="img_barca" data-src="assets/img_barca.jpg?v=d8577941"></script>
@@ -1003,6 +1007,7 @@ function drawTut(t,dt){
   const T=S.tut;drawCover(IMG.granero);
   // luz de las ventanas
   ctx.fillStyle=`rgba(255,200,120,${.05+.03*Math.sin(t)})`;ctx.fillRect(0,0,960,540);
+  if(T.mer!=null){const k=Math.min(1,(gt-(T.merT||0))/.8),x=120,y=508;ctx.save();ctx.globalAlpha=k;const g=ctx.createRadialGradient(x-40,y-170,4,x-40,y-170,150);g.addColorStop(0,'rgba(255,190,90,.35)');g.addColorStop(1,'rgba(255,190,90,0)');ctx.fillStyle=g;ctx.fillRect(x-200,y-330,320,330);shadowAt(x,y,40);sprite('mer_'+T.mer,x,y,{s:.6,flip:true,alpha:k});ctx.restore();}
   T.rats.forEach(r=>{
     if(r.st==='hid'){if(Math.sin(t*1.3+r.ph)>-.6)redEyes(r.hx,r.hy-6,1);return;}
     const dx=r.tx-r.x,dy=r.ty-r.y,d=Math.hypot(dx,dy);const sp=T.speed||220;
@@ -1360,11 +1365,11 @@ async function scene3(){
   // SI: venid
   say('El <b>SI</b> se toca con '+NOTES.SI.finger+'.');
   await waitNotes(['SI'],'Toca SI: «Venid»',{onWrong:wrong});
-  T.playing=gt+1.2;squeaks(8);T.rats.forEach((r,i)=>{r.st='come';r.tx=330+(i%5)*46;r.ty=470+Math.floor(i/5)*28;});await wait(2.2);
+  T.playing=gt+1.2;squeaks(8);T.rats.forEach((r,i)=>{r.st='come';r.tx=330+(i%5)*46;r.ty=470+Math.floor(i/5)*28;});await wait(1.2);T.mer=0;T.merT=gt;await wait(1);
   // LA: quietas
   say('El <b>LA</b>: '+NOTES.LA.finger+'.');
   await waitNotes(['LA'],'Toca LA: «Quietas»',{onWrong:wrong});
-  T.playing=gt+1;T.rats.forEach(r=>{r.st='sit';});await wait(1.4);
+  T.playing=gt+1;T.rats.forEach(r=>{r.st='sit';});T.mer=1;await wait(1.4);
   // SOL: seguidme
   say('El <b>SOL</b>: '+NOTES.SOL.finger+'.');
   await waitNotes(['SOL'],'Toca SOL: «Seguidme»',{onWrong:wrong});
@@ -1374,9 +1379,9 @@ async function scene3(){
   await dialog([N('Bien. Ahora las tres seguidas, sin parar: SI, LA, SOL. Es la orden completa.')]);
   await waitNotes(['SI','LA','SOL'],'Toca SI, LA, SOL seguidas',{onWrong:n=>say('Vuelve a empezar desde el '+pill('SI')+'.'),onEach:()=>{T.playing=gt+.6;}});
   say('');T.playing=gt+3;squeaks(12);T.walkTo=900;T.speed=150;T.rats.forEach((r,i)=>{r.st='come';r.tx=1000+i*18;r.ty=470+(i%3)*14;});
-  await wait(2.5);
-  await dialog([L('Messer Anzolo','(Desde la escalera, en camisa de dormir, escupe al suelo) Brujería. Así se llevaron a los niños de Hamelin.'),L('El Flautista','Hamelin...'),L('Pulce','No le contestó. Y eso fue peor que cualquier respuesta. El nombre se le quedó en la boca como un sabor amargo, y no sabía por qué.')]);
-  await fade(1,1);
+  await wait(2.5);T.mer=2;
+  await dialog([L('Messer Anzolo','(En camisa de dormir, con el farol temblando, escupe al suelo) Brujería. Así se llevaron a los niños de Hamelin.'),L('El Flautista','Hamelin...'),L('Pulce','No le contestó. Y eso fue peor que cualquier respuesta. El nombre se le quedó en la boca como un sabor amargo, y no sabía por qué.')]);
+  T.mer=3;await wait(1.4);await fade(1,1);
 }
 async function scene4(){
   S.mode='exodo';S.ex={count:0,shown:0,sw:[...Array(10)].map((_,i)=>({x:-60-i*70,y:290+(i%4)*14,v:60+Math.random()*30,ph:Math.random()*6}))};
