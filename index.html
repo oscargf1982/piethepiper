@@ -400,6 +400,10 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_pr_pulce" data-src="assets/img_pr_pulce.jpg?v=e9de34e0"></script>
 <script type="text/plain" id="img_pr_suspiros" data-src="assets/img_pr_suspiros.jpg?v=dd2e616a"></script>
 <script type="text/plain" id="img_pr_llegada" data-src="assets/img_pr_llegada.jpg?v=c30c7525"></script>
+<script type="text/plain" id="spr_preg_0" data-src="assets/spr_preg_0.webp?v=cda94728"></script>
+<script type="text/plain" id="spr_preg_1" data-src="assets/spr_preg_1.webp?v=9956fa28"></script>
+<script type="text/plain" id="spr_preg_2" data-src="assets/spr_preg_2.webp?v=f6e0abec"></script>
+<script type="text/plain" id="spr_preg_3" data-src="assets/spr_preg_3.webp?v=399f87fb"></script>
 <script type="text/plain" id="img_acusacion" data-src="assets/img_acusacion.jpg?v=047f0223"></script>
 <script type="text/plain" id="img_flauta" data-src="assets/img_flauta.jpg?v=fcae537d"></script>
 <script type="text/plain" id="img_barca" data-src="assets/img_barca.jpg?v=d8577941"></script>
@@ -1273,7 +1277,8 @@ async function scene1(){
   setMoveUI(true);S.fade=1;
   const p=walkScene({img:'fondamenta',y:515,s:.7,start:70,exitX:905,need:['bando'],blocked:'Antes de buscar trabajo, mira el bando del tablón.',
     hint:'Has venido a trabajar: averigua quién paga por librar a Venecia de las ratas. Haz clic (o toca) donde quieras ir y toca el rombo dorado para mirar. También puedes usar ◀ ▶ (o J L) y F.',
-    extra:(t)=>{[[120,470],[300,500],[540,520],[760,505]].forEach(([x,y],i)=>{const k=(t*.25+i*.3)%1;spr(runF(t,i),x+((k*240)%240)-120,y,.7,i%2===0);});},
+    extra:(t)=>{{const fr=[0,0,1,2,2,1,0,3][Math.floor(t/.9)%8];shadowAt(250,512,40);sprite('preg_'+fr,250,512,{s:.56});}
+      [[120,470],[300,500],[540,520],[760,505]].forEach(([x,y],i)=>{const k=(t*.25+i*.3)%1;spr(runF(t,i),x+((k*240)%240)-120,y,.7,i%2===0);});},
     spots:[
       {id:'bando',x:158,y:245,label:'Bando',once:true,fn:()=>dialog([L('Un pregonero','(subido a un cajón, con voz de pito) ¡Bando de la Sanità! ¡Escuchad, venecianos!'),L('Bando de la Sanità','«La Magistratura de la Sanidad pagará MIL DUCADOS de oro a quien libre la ciudad de la plaga de ratas, desde el Lido hasta Cannaregio, sin que quede una sola.»'),
         N('Cada vez que el pregonero dice «mil ducados», alguien se ríe.'),L('El Flautista','¿Quién firma esto?'),
