@@ -414,6 +414,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_mer_1" data-src="assets/spr_mer_1.webp?v=b0a387df"></script>
 <script type="text/plain" id="spr_mer_2" data-src="assets/spr_mer_2.webp?v=5b9b4a86"></script>
 <script type="text/plain" id="spr_mer_3" data-src="assets/spr_mer_3.webp?v=859f7205"></script>
+<script type="text/plain" id="img_pr_puerta_agua" data-src="assets/img_pr_puerta_agua.jpg?v=4648f053"></script>
 <script type="text/plain" id="img_acusacion" data-src="assets/img_acusacion.jpg?v=047f0223"></script>
 <script type="text/plain" id="img_flauta" data-src="assets/img_flauta.jpg?v=fcae537d"></script>
 <script type="text/plain" id="img_barca" data-src="assets/img_barca.jpg?v=d8577941"></script>
@@ -1365,9 +1366,12 @@ async function scene2(){
   await fade(1,1);
 }
 async function scene3(){
+  if(has('pr_puerta_agua')){still('pr_puerta_agua',{z0:1.0,z1:1.1,x0:.45,x1:.6,y0:.5,y1:.5,dur:22});await fade(0,1.2);}
+  await dialog([L('Pulce','Empezó por los graneros de Rialto. El primero fue el de messer Anzolo Dal Forno, un mercader de trigo que dormía junto a sus sacos con un farol y un bastón.'),L('Pulce','Llegó por la puerta de agua pasada la medianoche. No forzó la cerradura: tocó los barrotes y la puerta se abrió sola. Yo me quedé fuera, en el escalón, sin atreverme a entrar.')]);
+  await fade(1,1);
   S.mode='tut';S.tut={rats:tutRats(),px:250,py:500,face:1,prompt:null};const T=S.tut;
   await fade(0,1.2);
-  await dialog([L('Pulce','Empezó por los graneros de Rialto. El primero fue el de messer Anzolo Dal Forno, un mercader de trigo que dormía junto a sus sacos con un farol y un bastón.'),L('Pulce','Entró por la puerta de agua pasada la medianoche. No forzó la cerradura: tocó los barrotes y la puerta se abrió sola. Yo me quedé fuera, en el escalón, sin atreverme a entrar.'),L('Pulce','Los sacos estaban llenos de nosotras.'),L('El Flautista','Escuchad. Solo tres palabras.')]);
+  await dialog([L('Pulce','Los sacos estaban llenos de nosotras.'),L('El Flautista','Escuchad. Solo tres palabras.')]);
   const wrong=n=>{say(`Eso es un ${pill(n)}.`);};
   // SI: venid
   say('El <b>SI</b> se toca con '+NOTES.SI.finger+'.');
