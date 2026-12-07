@@ -1042,15 +1042,16 @@ function waitNotes(seq,top,{onWrong,onEach}={}){
 }
 
 // ---------- Éxodo (ritmo) ----------
-const EXO_PATH=[[262,218,.25],[180,235,.35],[90,262,.5],[30,300,.65],[60,345,.85],[160,375,1.05],[260,395,1.2],[350,415,1.3],[420,428,1.35]];
+const EXO_LANES=[[259,219,66,266,0.28,0.42],[46,294,371,320,0.5,0.68],[20,340,381,357,0.72,0.88],[10,391,249,401,1.0,1.1],[10,442,371,469,1.25,1.4]];
 function drawExodo(t,dt){
   const E=S.ex;drawCover(IMG.exodo,{z:1.04,oy:-60+Math.sin(t*.3)*4,cx:.5+Math.sin(t*.2)*.02});
   // ondas en el agua
   ctx.strokeStyle='rgba(255,120,90,.10)';ctx.lineWidth=1.5;for(let i=0;i<10;i++){const y=250+i*11,o=(t*30+i*97)%960;ctx.beginPath();ctx.moveTo(o,y);ctx.lineTo(o+50,y);ctx.stroke();}
   // ratas extra que se unen nadando
   // ratas que se unen siguiendo el río de ratas de la imagen (de la ciudad, por la izquierda, hacia la barca)
-  {const n=Math.round(10+34*Math.min(1,E.count/14000)),P=EXO_PATH;const pt=u=>{const f=u*(P.length-1),i=Math.min(P.length-2,Math.floor(f)),k=f-i;return [P[i][0]+(P[i+1][0]-P[i][0])*k,P[i][1]+(P[i+1][1]-P[i][1])*k,P[i][2]+(P[i+1][2]-P[i][2])*k];};
-   const L=[];E.sw.forEach((r,i)=>{if(i>=n)return;r.u+=r.v*dt;if(r.u>1)r.u-=1;const [x,y,sc]=pt(r.u),[x2]=pt(Math.min(1,r.u+.01));L.push({x:x+r.off*14*sc,y:y+r.off*6*sc+Math.sin(t*4+r.ph)*1.5*sc,sc,f:x2<x,i,a:Math.min(1,r.u*8,(1-r.u)*8)});});
+  {const n=Math.round(15+35*Math.min(1,E.count/14000)),LN=EXO_LANES;
+   const L=[];E.sw.forEach((r,i)=>{if(i>=n)return;const ln=LN[i%LN.length];r.u+=r.v*.6*dt;if(r.u>1)r.u-=1;const u=r.u,sc=ln[4]+(ln[5]-ln[4])*u;
+     L.push({x:ln[0]+(ln[2]-ln[0])*u,y:ln[1]+(ln[3]-ln[1])*u+r.off*5*sc+Math.sin(t*4+r.ph)*1.2*sc,sc,f:ln[2]<ln[0],i,a:Math.min(1,u*6,(1-u)*6)});});
    RAT_DARKEN=true;L.sort((a,b)=>a.y-b.y).forEach(o=>spr(runF(t,o.i),o.x,o.y,o.sc,o.f,0,o.a));RAT_DARKEN=false;}
   ctx.save();ctx.textAlign='right';ctx.font='bold 26px Georgia';ctx.fillStyle='#efe3c8';ctx.shadowColor='#000';ctx.shadowBlur=8;
   E.shown+=(E.count-E.shown)*Math.min(1,dt*3);ctx.fillText(Math.round(E.shown).toLocaleString('es-ES')+' ratas te siguen',940,36);ctx.restore();
@@ -1390,7 +1391,7 @@ async function scene3(){
   T.mer=3;await wait(1.4);await fade(1,1);
 }
 async function scene4(){
-  S.mode='exodo';S.ex={count:0,shown:0,sw:[...Array(44)].map((_,i)=>({u:Math.random(),v:.045+Math.random()*.025,off:(Math.random()-.5)*2,ph:Math.random()*6}))};
+  S.mode='exodo';S.ex={count:0,shown:0,sw:[...Array(50)].map((_,i)=>({u:Math.random(),v:.045+Math.random()*.025,off:(Math.random()-.5)*2,ph:Math.random()*6}))};
   await fade(0,1.5);
   await dialog([L('Pulce','Habían aprendido sus tres notas. Y una noche salió un bando: desde la puesta del sol hasta el alba, ninguna barca podía navegar por el Canal Grande. No decía nada de ratas. No hacía falta.'),
     L('Pulce','Empezó en San Marcos. Una nota alta, fina como un hilo, desde el otro extremo de la ciudad. Y Venecia entera empezó a crujir.'),
