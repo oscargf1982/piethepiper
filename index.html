@@ -1314,7 +1314,7 @@ async function scene1(){
       {const W=S.walk,rd=W&&W.done&&W.done.has('bando'),q=Math.floor(t/1.1)%8;const fr=rd?[2,3,3,0,2,3,0,1][q]:[0,0,3,0,1,0,0,3][q];shadowAt(570,515,38);sprite('lav_'+fr,570,515,{s:.54,flip:!!(W&&W.x>570)});}
       [[120,470],[300,500],[540,520],[760,505]].forEach(([x,y],i)=>{const k=(t*.25+i*.3)%1;const dir=i%2===0?-1:1;spr(runF(t,i),x+dir*(((k*240)%240)-120),y,.7,dir<0);});},
     spots:[
-      {id:'bando',x:158,y:245,label:'Bando',once:true,fn:()=>dialog([L('Un pregonero','(subido a un cajón, con voz de pito) ¡Bando de la Sanità! ¡Escuchad, venecianos!'),L('Bando de la Sanità','«La Magistratura de la Sanidad pagará MIL DUCADOS de oro a quien libre la ciudad de la plaga de ratas, desde el Lido hasta Cannaregio, sin que quede una sola.»'),
+      {id:'bando',x:158,y:245,label:'Bando',once:true,fn:()=>dialog([L('Pulce','El pregonero se subió a un cajón. Tenía voz de pito.'),L('Un pregonero','¡Bando de la Sanità! ¡Escuchad, venecianos!'),L('Bando de la Sanità','«La Magistratura de la Sanidad pagará MIL DUCADOS de oro a quien libre la ciudad de la plaga de ratas, desde el Lido hasta Cannaregio, sin que quede una sola.»'),
         L('Pulce','Cada vez que el pregonero decía «mil ducados», alguien se reía.'),L('El Flautista','¿Quién firma esto?'),
         L('Un pregonero','El Ilustrísimo Provveditore, Alvise Morosin. De la Magistratura della Sanità.'),L('El Flautista','¿Y dónde se le encuentra?'),
         L('Un pregonero','No se le encuentra. Se le pide audiencia. Junto a San Marcos, en el Molo. Recibe a la gente de calidad por las mañanas… y a la de ninguna calidad, nunca.'),
@@ -1323,7 +1323,7 @@ async function scene1(){
         if(!leido)return dialog([L('Un pregonero','¡Primero lee el bando, forastero! No lo voy a cantar otra vez solo para ti.')]);
         const R=[[L('Un pregonero','¿Todavía aquí? Sigue la Fondamenta hacia allá, cruza a San Marcos y busca la Magistratura, en el Molo. Pide audiencia al Provveditore.')],
           [L('Un pregonero','Hacia allá, por el muelle. Y no digas que vas a cobrar, que te echan antes de abrir la boca.')],
-          [L('Un pregonero','Mil ducados… (Se ríe.) Anda, ve a verle. Me gustará oír cómo te va.')]];
+          [L('Un pregonero','Mil ducados… ¡Ja! Anda, ve a verle. Me gustará oír cómo te va.')]];
         W.preg=(W.preg||0)+1;return dialog(R[(W.preg-1)%R.length]);}},
       {id:'lavandera',x:570,y:330,label:'Lavandera',nomark:true,fn:()=>{const W=S.walk;
         const R=[[L('Una lavandera','¿Y tú qué miras? Tres días lleva ese gritando lo de los mil ducados. A mi hermano le deben cuarenta sueldos desde Pascua.')],
@@ -1355,10 +1355,10 @@ async function scene2(){
     L('El Flautista','Sé llevármelas.'),
     L('Alvise Morosin','¿Y cuál es la diferencia?'),
     L('El Flautista','Las que se matan vuelven. Las que me llevo, no.'),
-    L('Alvise Morosin','¿Todas? Esta ciudad tiene más ratas que almas, maestro. En los pilotes, en los graneros, en los conventos. En los palacios. (Sonríe.) Algunas, sin duda, en este mismo edificio.'),
+    L('Alvise Morosin','¿Todas? Esta ciudad tiene más ratas que almas, maestro. En los pilotes, en los graneros, en los conventos. En los palacios. Algunas, sin duda, en este mismo edificio.'),
     L('El Flautista','Lo sé. Están escuchando.'),
     L('Pulce','Morosin miró hacia el rincón. No me vio. Cuando volvió la vista, él no había dejado de mirarle.'),
-    L('Alvise Morosin','(Más seco) Mil ducados de oro. Cuando no quede una sola rata entre el Lido y Cannaregio.'),
+    L('Alvise Morosin','Mil ducados de oro. Cuando no quede una sola rata entre el Lido y Cannaregio.'),
     L('El Flautista','Y vuestra palabra.'),
     L('Alvise Morosin','¿Cómo decís?'),
     L('El Flautista','Mil ducados. Y vuestra palabra de que se pagarán.'),
@@ -1366,8 +1366,8 @@ async function scene2(){
     L('Pulce','Al fondo, en la sombra, una figura altísima con máscara de pico no decía nada. Ladeaba la cabeza cuando él hablaba, como si escuchara más que mirara.'),
     L('Alvise Morosin','Os daré una carta con el sello de la Magistratura, para que ningún guardia os moleste mientras trabajáis. Y si queréis un adelanto, una parte…')]);
   const c=await choice('','¿Qué le contesta?',['«Los músicos cobran después de tocar.»','Aceptar el adelanto']);stats.choice=c;
-  if(c===0)await dialog([L('El Flautista','Los músicos cobran después de tocar.'),L('Alvise Morosin','(Despacio) Como queráis. Venecia siempre paga sus deudas.')]);
-  else await dialog([L('Alvise Morosin','(Empuja la bolsa hasta la mitad de la mesa. Luego la retiene con dos dedos.) Pensándolo mejor… al terminar. Así me aseguro de que volveréis.'),L('El Flautista','Volveré.')]);
+  if(c===0)await dialog([L('El Flautista','Los músicos cobran después de tocar.'),L('Alvise Morosin','Como queráis. Venecia siempre paga sus deudas.')]);
+  else await dialog([L('Pulce','Morosin empujó la bolsa hasta la mitad de la mesa. Luego la retuvo con dos dedos.'),L('Alvise Morosin','Pensándolo mejor… al terminar. Así me aseguro de que volveréis.'),L('El Flautista','Volveré.')]);
   S.overlay=(t)=>{const im=IMG.carta;if(!ready(im))return;const k=Math.min(1,(gt-S.ovT)/1);ctx.save();ctx.globalAlpha=.85*k;ctx.fillStyle='#000';ctx.fillRect(0,0,960,540);ctx.globalAlpha=k;
     const w=700,h=w*im.naturalHeight/im.naturalWidth;ctx.drawImage(im,480-w/2,250-h/2+(1-k)*30,w,h);ctx.restore();};S.ovT=gt;
   await dialog([L('Pulce','Guardó la carta. Luego sacó un cuaderno pequeño, de tapas negras gastadas, lleno de nombres en tintas de muchos colores, y escribió una línea más: «Alvise Morosin. 1.000 ducados. Una promesa».'),
@@ -1375,7 +1375,7 @@ async function scene2(){
   S.overlay=null;await fade(1,.7);still('pacto',{z0:1.9,z1:2.0,x0:.4,x1:.37,y0:.3,y1:.28,dur:30});await fade(0,1);
   await dialog([L('Pulce','Cuando se fue, Morosin no se movió en un buen rato. Después habló hacia el rincón más oscuro, sin volverse.'),
     L('Alvise Morosin','¿Y bien?'),
-    L('La figura del rincón','(Una voz aguda, limpia, de niño de coro) Le late el corazón demasiado despacio. Como un hombre que lleva mucho tiempo dormido. Hará lo que ha prometido. Se llevará las ratas. Todas.'),
+    L('Pulce','La sombra del rincón se movió. Tenía una voz aguda, limpia, de niño de coro.'),L('La figura del rincón','Le late el corazón demasiado despacio. Como un hombre que lleva mucho tiempo dormido. Hará lo que ha prometido. Se llevará las ratas. Todas.'),
     L('La figura del rincón','Y luego vendrá a cobrar. No el dinero.'),
     L('Pulce','Se fue sin que nadie le oyera abrir la puerta. Solo unos cascabeles, tres veces, cada vez más lejos.'),
     L('Pulce','Yo salí de debajo de la mesa cuando se apagó la última vela. Y fui tras él.')]);
@@ -1407,7 +1407,7 @@ async function scene3(){
   await waitNotes(['SI','LA','SOL'],'Toca SI, LA, SOL seguidas',{onWrong:n=>say('Vuelve a empezar desde el '+pill('SI')+'.'),onEach:()=>{T.playing=gt+.6;}});
   say('');T.playing=gt+3;squeaks(12);T.walkTo=620;T.speed=150;T.rats.forEach((r,i)=>{r.st='come';r.tx=1000+i*18;r.ty=470+(i%3)*14;});
   await wait(2.5);T.mer=2;
-  await dialog([L('Messer Anzolo','(En camisa de dormir, con el farol temblando, escupe al suelo) Brujería. Así se llevaron a los niños de Hamelin.'),L('El Flautista','Hamelin...'),L('Pulce','No le contestó. Y eso fue peor que cualquier respuesta. El nombre se le quedó en la boca como un sabor amargo, y no sabía por qué.')]);
+  await dialog([L('Pulce','Messer Anzolo, en camisa de dormir y con el farol temblando, escupió al suelo.'),L('Messer Anzolo','Brujería. Así se llevaron a los niños de Hamelin.'),L('El Flautista','Hamelin...'),L('Pulce','No le contestó. Y eso fue peor que cualquier respuesta. El nombre se le quedó en la boca como un sabor amargo, y no sabía por qué.')]);
   T.mer=3;await wait(1);T.walkTo=1010;await wait(2.4);await fade(1,1);
 }
 async function scene4(){
@@ -1826,8 +1826,8 @@ async function c1s7(){ // La carta, el recuerdo y el libro
   if(c===0){await dialog([N('Toca una sola nota. Las ratas caen sobre el médico.',{sfx:()=>squeaks(14)}),N('Le arrancan la máscara, parten el bastón, apagan el farol. Lo deja sin rostro en mitad del puente, delante de las ventanas.'),
       N('Nadie sale a ayudarle.'),N('En el dorso de su mano aparece una mancha negra nueva, del tamaño de una moneda. Il Segno del Debito.'),L('El Flautista',(MARKW[marks()-1]||'Otra')+'.')]);}
   else{await dialog([N('Lo levanta del cuello del abrigo y lo lleva a lo alto del puente.'),L('El Flautista','Díselo a ellos.'),
-      L('Il Dottore del Ponte','(Gritando hacia las ventanas) ¡Fue el Provveditore! ¡Morosin nos mandó callar! ¡Sabíamos lo de San Clemente desde el principio!'),
-      L('Il Dottore del Ponte','(Más bajo) Y la triaca… él me dio el frasco. Yo te la hice beber.'),
+      L('Il Dottore del Ponte','¡Fue el Provveditore! ¡Morosin nos mandó callar! ¡Sabíamos lo de San Clemente desde el principio!'),
+      L('Il Dottore del Ponte','Y la triaca… él me dio el frasco. Yo te la hice beber.'),
       N('Las contraventanas se cierran una a una. Pero detrás de alguna, alguien ha oído.'),N('El médico se aleja cojeando hacia el Lazzaretto. No mira atrás.')]);}
   await fade(1,1.2);
 }
@@ -1921,7 +1921,7 @@ async function c2s3(){ // El cuaderno cifrado + la promesa
     if(pw<.6)say('Ester niega con la cabeza: algo no suena bien. Otra vez.');await wait(1.2);}
   got=4;say('');
   await dialog([N('Al sonar la última nota, Ester pasa el dedo por las letras de debajo, que hasta ahora no tenían sentido. Ahora sí.'),
-    L('Ester','(Leyendo) «Primeros casos: San Clemente. Nave de Mantua, julio. La Sanità lo sabe. Me han ordenado callar.»'),
+    L('Ester','«Primeros casos: San Clemente. Nave de Mantua, julio. La Sanità lo sabe. Me han ordenado callar.»'),
     L('Ester','Lo sabían. Desde julio. Y nos encerraron a nosotros para que nadie mirase hacia allí.'),
     L('Ester','La puerta grande la cerraron los Guardianes, con su llave. Mientras siga cerrada, aquí dentro nos morimos de hambre.')]);
   S.mode='still';
@@ -3066,7 +3066,7 @@ async function c6s5(){ // Tobias
     L('Tano','Tardaste mucho.'),
     N('Saca la moneda del bolsillo, la del niño con muleta, y se la pone en la mano.'),
     L('El Flautista','Y tú me pagaste. Fuiste el único de Hamelin que me pagó.'),
-    L('Tano','(mirando el grabado) Lo hice yo. Con la navaja de mi padre. Me salió la muleta torcida.'),
+    L('Tano','Lo hice yo. Con la navaja de mi padre. Me salió la muleta torcida.'),
     N('Tano se la devuelve, cerrándole los dedos encima. «Todavía no. Cuando acabes».'),
     N('Trepo por la muleta hasta su hombro, como he hecho siempre.'),
     L('Tano','Ella vino conmigo desde Hamelin. Nunca se ha ido. Cuando se corrió la voz de que habían encerrado al brujo de las ratas, le di la moneda y le dije: «Ve a buscarle. Y dale esto, para que se acuerde de que prometió volver».'),
@@ -3205,7 +3205,7 @@ async function c7s2(){ // El Lazzaretto
       {id:'medicos',x:700,auto:true,r:30,fn:async()=>{
         await dialog([N('Suenan campanas, muy cerca. La niebla verde entra por el fondo del pasillo y lo llena todo hasta la cintura.'),
           N('Dentro de la niebla se mueven picos blancos. Médicos. Muchos. Caminan despacio, con la cabeza ladeada, escuchando.'),
-          L('Tano','(Greta dice que vienen hacia aquí. Que no hagamos ruido.)'),
+          L('Tano','Greta dice que vienen hacia aquí. Que no hagamos ruido.'),
           Ns(`Tus exploradoras pueden guiaros sin que os oigan. Toca <b>Ojos en la niebla</b> ${pills(SPELLS.ojos.notes)}. Sin fallar: aquí cada nota cuenta.`)]);
         let tries=0;await waitNotes(SPELLS.ojos.notes,"Ojos en la niebla: LA, SI, DO'",{onWrong:n=>{tries++;bell();say(`Eso es un ${pill(n)}. Una campana suena más cerca: te han oído. Empieza por ${pill('LA')}.`);}});say('');
         lead=gt;squeaks(4);
@@ -3787,7 +3787,7 @@ async function a1s1(){ // El pasillo de las celdas: sigilo
       {id:'reja',x:HB?408:360,y:HB?398:440,label:'Desagüe (Pulce)',once:true,fn:async()=>{
         await dialog([N('Araño una rejilla en el suelo. Por debajo corre un desagüe que pasa por detrás del guardia y sale a las escaleras.'),
           N('Sin su flauta no puede llamar a las ratas. Pero yo lo miro como si esperara una orden.'),
-          L('El Flautista','(en voz muy baja) Las escaleras, Pulce. Que te oiga.'),
+          L('El Flautista','Las escaleras, Pulce. Que te oiga.'),
           N('Me cuelo entre los barrotes de la rejilla. Al poco, por el desagüe, empiezan a correr más ratas detrás de mí: no le obedecen a él, me siguen a mí.')]);
         rats=gt;squeaks(12);await wait(1.4);squeaks(8);
         await dialog([L('El guardia','¿Qué es eso? ¡Ratas en las escaleras! ¡Como suban a las celdas, Morosin nos cuelga!'),N('El guardia baja corriendo con el farol en alto.',{sfx:()=>{g.gone=gt;}})]);
