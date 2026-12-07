@@ -2567,7 +2567,7 @@ const C34_SCN=[[c3s0,'Cap. 3 · El pozo de San Zaccaria'],[c3s1,'Cap. 3 · La cr
 
 const SCENES=[scene0,scene1,scene2,scene3,scene4,scene5,scene6,scene7,scene8,c1s0,c1s1,c1s2,c1s3,c1s4,c1s5,c1s6,c1s7,c1s8,c2s0,c2s1,c2s2,c2s3,c2s4,c2s5,c2s6];
 async function story(from=0){
-  for(let i=from;i<SCENES.length;i++){putSave(i);if(i<7)window.fluteCracked=false;ZONE=zoneOf(SCENES[i]);musicPlay(i===0||i===7?null:'game');S.scene=i;S.caption=null;S.title=null;S.overlay=null;S.fx=null;{const _m=[];try{_m.push(IMG,SPR,PAR);}catch(e){}const _l=n=>eval(n);await needImgs(SCENES[i],0,_m,_l);needImgs(SCENES[i+1],1,_m,_l);}await SCENES[i]();}
+  for(let i=from;i<SCENES.length;i++){putSave(i);if(i<7)window.fluteCracked=false;window.fluteGone=(i>=7&&i<=9);fluteDraw();ZONE=zoneOf(SCENES[i]);musicPlay(i===0||i===7?null:'game');S.scene=i;S.caption=null;S.title=null;S.overlay=null;S.fx=null;{const _m=[];try{_m.push(IMG,SPR,PAR);}catch(e){}const _l=n=>eval(n);await needImgs(SCENES[i],0,_m,_l);needImgs(SCENES[i+1],1,_m,_l);}await SCENES[i]();}
   const tot=stats.perf+stats.good+stats.miss,acc=tot?Math.round((stats.perf+stats.good)/tot*100):0;
   $('endS').textContent=`Notas acertadas: ${acc} % · Perfectas: ${stats.perf}`+(stats.rats?` · Ratas en el éxodo: ${stats.rats.toLocaleString('es-ES')}`:'');
   {const bk=[];if(stats.c1&&stats.c1.book)bk.push('Il Dottore del Ponte: '+(stats.c1.book==='castigo'?'castigado.':'confesó la verdad.'));
@@ -2846,7 +2846,8 @@ function fluteOpen(k){const b=$('pad_'+k);return !!(b&&!b.classList.contains('hi
 function fluteBroken(){return window.fluteCracked||!(S.scene>=1&&S.scene<=6);}
 let fluteSig='',fluteNote=null,fluteNoteT=0;
 function fluteShow(n){fluteNote=n;fluteNoteT=performance.now();fluteDraw();}
-function fluteDraw(){const br=fluteBroken(),open=FL_ORDER.map(fluteOpen);
+function fluteDraw(){{const g=!!window.fluteGone;$('flute').style.visibility=g?'hidden':'';$('pad').style.visibility=g?'hidden':'';}
+  const br=fluteBroken(),open=FL_ORDER.map(fluteOpen);
   if(fluteNote&&!(mic&&mic.cur===fluteNote)&&performance.now()-fluteNoteT>900)fluteNote=null;
   const nk=open.filter((o,i)=>o&&!FL_BASE.includes(FL_ORDER[i])).length,cut=br?(nk>=6?FL_H:FL_PIECES[nk]):FL_H;
   const sig=cut+'|'+fluteNote;if(sig===fluteSig)return;fluteSig=sig;
@@ -3790,7 +3791,7 @@ async function a1s1(){ // El pasillo de las celdas: sigilo
         rats=gt;squeaks(12);await wait(1.4);squeaks(8);
         await dialog([L('El guardia','¿Qué es eso? ¡Ratas en las escaleras! ¡Como suban a las celdas, Morosin nos cuelga!'),N('El guardia baja corriendo con el farol en alto.',{sfx:()=>{g.gone=gt;}})]);
         say('');}},
-      {id:'flauta',x:HB?795:830,y:HB?312:360,label:'Mesa de la guardia',once:true,fn:async()=>{flute=true;
+      {id:'flauta',x:HB?795:830,y:HB?312:360,label:'Mesa de la guardia',once:true,fn:async()=>{flute=true;window.fluteGone=false;fluteDraw();
         await dialog([N('Sobre la mesa del cuerpo de guardia, entre dados y migas, hay un trozo de madera oscura con anillas de latón.'),
           N('Es una flauta. Tu flauta. Le faltan piezas: la han desmontado como quien despluma un pollo.'),
           N('Te la llevas a los labios. Solo suenan tres notas. SI, LA, SOL. Pero suenan.'),
