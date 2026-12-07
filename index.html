@@ -1260,10 +1260,8 @@ function setMoveUI(on){$('bLeft').disabled=!on;$('bRight').disabled=!on;}
 const N=(text,extra={})=>({text,...extra});         // narración
 const L=(who,text,extra={})=>({who,text,...extra});  // personaje
 async function scene0(){
-  S.fade=1;still('hundido',{z0:1.0,z1:1.12,y0:.3,y1:.55,dur:16});S.fx=(t,dt)=>drawBubbles(dt);
-  noise(3,.08,300);await fade(0,2.5);await wait(1);
-  await dialog([L('El Flautista','Me debían algo.'),L('El Flautista','Siempre me deben algo.')]);
-  await fade(1,1.6);S.fx=null;S.mode='black';
+  // (La imagen del Flautista hundido se quitó: ahora la cinemática de inicio cuenta ese momento)
+  S.fx=null;S.mode='black';
   S.title={t0:gt,sub:'Venecia. Primavera de 1630. Siete años antes.'};S.fade=0;S.fadeTo=0;bell();await wait(4.5);
   await dialog([N('Pulsa F o Espacio, toca el cuadro o el botón «Seguir» para continuar.')]);
   await fade(1,1);S.title=null;
