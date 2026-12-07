@@ -882,8 +882,9 @@ function gspr(n,x,y,{flip=false,flash=0,alpha=1,s=.62}={}){
   if(n==='guardia-frente'&&guaAnim('reposo',x,y,{flip,flash,alpha,s,ph:x*.01}))return;
   const m=G_META[n];if(!m||!ready(G_IMG))return;ctx.save();ctx.translate(x,y);ctx.scale((flip?-1:1)*s,s);ctx.globalAlpha=alpha;
   if(flash>0)ctx.filter=`brightness(${1+flash*1.6}) sepia(${flash*.6})`;ctx.drawImage(G_IMG,m.x,m.y,m.w,m.h,-m.ax,-m.ay,m.w,m.h);ctx.restore();}
+let RAT_DARKEN=false;function ratDark(){if(!RAT_IMG._dk){const c=document.createElement('canvas');c.width=RAT_IMG.naturalWidth;c.height=RAT_IMG.naturalHeight;const x=c.getContext('2d');x.filter='brightness(.5) sepia(.7) saturate(1.3)';x.drawImage(RAT_IMG,0,0);RAT_IMG._dk=c;}return RAT_IMG._dk;}
 function spr(n,x,y,s=1,flip=false,rot=0,alpha=1){const m=RAT_META[n];if(!m||!ready(RAT_IMG))return;ctx.save();ctx.translate(x,y);if(rot)ctx.rotate(rot);ctx.scale((flip?-1:1)*s*.68,s*.68);ctx.globalAlpha=alpha;
-  ctx.drawImage(RAT_IMG,m.x,m.y,m.w,m.h,-m.ax,-m.ay,m.w,m.h);ctx.restore();}
+  ctx.drawImage(RAT_DARKEN?ratDark():RAT_IMG,m.x,m.y,m.w,m.h,-m.ax,-m.ay,m.w,m.h);ctx.restore();}
 function shadowAt(x,y,w){ctx.save();ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(x,y,w,6,0,0,7);ctx.fill();ctx.restore();}
 function redEyes(x,y,s=1){ctx.save();ctx.shadowColor='#ff2a1a';ctx.shadowBlur=8;ctx.fillStyle='#ff3b24';ctx.beginPath();ctx.arc(x-3*s,y,1.6*s,0,7);ctx.arc(x+3*s,y,1.6*s,0,7);ctx.fill();ctx.restore();}
 const popups=[];function popup(text,color,x=HITX,y=395){popups.push({text,color,x,y,t0:gt});}
@@ -979,6 +980,7 @@ function drawWalk(t,dt){
   // marcas de interés (sobre el elemento del dibujo al que se refieren)
   const labels=[];
   W.spots.forEach(s=>{if(!spotOK(s))return;const near=spotNear(s),hov=W.hover===s||W.goSpot===s;const p=spotPos(s);const x=p.x,y=p.y+Math.sin(t*3+p.x)*3;
+    if(s.nomark){if(near||hov)labels.push([s.label+(near&&!TOUCH?' (F)':''),x,y]);return;}
     ctx.save();const pul=.5+.5*Math.sin(t*4+p.x);
     ctx.globalAlpha=near||hov?.9:.35+.25*pul;ctx.strokeStyle='#e0b04a';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,14+pul*4,0,7);ctx.stroke();
     ctx.globalAlpha=near||hov?1:.7;ctx.shadowColor='#e0b04a';ctx.shadowBlur=near||hov?14:8;ctx.fillStyle='#e0b04a';ctx.beginPath();ctx.moveTo(x,y-9);ctx.lineTo(x+7,y);ctx.lineTo(x,y+9);ctx.lineTo(x-7,y);ctx.closePath();ctx.fill();
@@ -1040,12 +1042,16 @@ function waitNotes(seq,top,{onWrong,onEach}={}){
 }
 
 // ---------- Éxodo (ritmo) ----------
+const EXO_PATH=[[262,218,.25],[180,235,.35],[90,262,.5],[30,300,.65],[60,345,.85],[160,375,1.05],[260,395,1.2],[350,415,1.3],[420,428,1.35]];
 function drawExodo(t,dt){
   const E=S.ex;drawCover(IMG.exodo,{z:1.04,oy:-60+Math.sin(t*.3)*4,cx:.5+Math.sin(t*.2)*.02});
   // ondas en el agua
   ctx.strokeStyle='rgba(255,120,90,.10)';ctx.lineWidth=1.5;for(let i=0;i<10;i++){const y=250+i*11,o=(t*30+i*97)%960;ctx.beginPath();ctx.moveTo(o,y);ctx.lineTo(o+50,y);ctx.stroke();}
   // ratas extra que se unen nadando
-  E.sw.forEach(r=>{r.x+=r.v*dt;r.y+=Math.sin(t*3+r.ph)*.2;if(r.x>700){r.x=-40-Math.random()*200;}spr(runF(t,r.ph*10|0),r.x,r.y,.55,false,0,.9);});
+  // ratas que se unen siguiendo el río de ratas de la imagen (de la ciudad, por la izquierda, hacia la barca)
+  {const n=Math.round(10+34*Math.min(1,E.count/14000)),P=EXO_PATH;const pt=u=>{const f=u*(P.length-1),i=Math.min(P.length-2,Math.floor(f)),k=f-i;return [P[i][0]+(P[i+1][0]-P[i][0])*k,P[i][1]+(P[i+1][1]-P[i][1])*k,P[i][2]+(P[i+1][2]-P[i][2])*k];};
+   const L=[];E.sw.forEach((r,i)=>{if(i>=n)return;r.u+=r.v*dt;if(r.u>1)r.u-=1;const [x,y,sc]=pt(r.u),[x2]=pt(Math.min(1,r.u+.01));L.push({x:x+r.off*14*sc,y:y+r.off*6*sc+Math.sin(t*4+r.ph)*1.5*sc,sc,f:x2<x,i,a:Math.min(1,r.u*8,(1-r.u)*8)});});
+   RAT_DARKEN=true;L.sort((a,b)=>a.y-b.y).forEach(o=>spr(runF(t,o.i),o.x,o.y,o.sc,o.f,0,o.a));RAT_DARKEN=false;}
   ctx.save();ctx.textAlign='right';ctx.font='bold 26px Georgia';ctx.fillStyle='#efe3c8';ctx.shadowColor='#000';ctx.shadowBlur=8;
   E.shown+=(E.count-E.shown)*Math.min(1,dt*3);ctx.fillText(Math.round(E.shown).toLocaleString('es-ES')+' ratas te siguen',940,36);ctx.restore();
   drawFog(dt,.7,-150);
@@ -1287,7 +1293,7 @@ async function scene1(){
   const p=walkScene({img:'fondamenta',y:515,s:.7,start:70,exitX:905,need:['bando'],blocked:'Antes de buscar trabajo, mira el bando del tablón.',
     hint:'Has venido a trabajar: averigua quién paga por librar a Venecia de las ratas. Haz clic (o toca) donde quieras ir y toca el rombo dorado para mirar. También puedes usar ◀ ▶ (o J L) y F.',
     extra:(t)=>{{const fr=[0,0,1,2,2,1,0,3][Math.floor(t/.9)%8];shadowAt(250,512,40);sprite('preg_'+fr,250,512,{s:.56});}
-      {const W=S.walk,rd=W&&W.done&&W.done.has('bando'),q=Math.floor(t/1.1)%8;const fr=rd?[2,3,3,0,2,3,0,1][q]:[0,0,3,0,1,0,0,3][q];shadowAt(430,512,38);sprite('lav_'+fr,430,512,{s:.54,flip:!!(W&&W.x>430)});}
+      {const W=S.walk,rd=W&&W.done&&W.done.has('bando'),q=Math.floor(t/1.1)%8;const fr=rd?[2,3,3,0,2,3,0,1][q]:[0,0,3,0,1,0,0,3][q];shadowAt(570,515,38);sprite('lav_'+fr,570,515,{s:.54,flip:!!(W&&W.x>570)});}
       [[120,470],[300,500],[540,520],[760,505]].forEach(([x,y],i)=>{const k=(t*.25+i*.3)%1;const dir=i%2===0?-1:1;spr(runF(t,i),x+dir*(((k*240)%240)-120),y,.7,dir<0);});},
     spots:[
       {id:'bando',x:158,y:245,label:'Bando',once:true,fn:()=>dialog([L('Un pregonero','(subido a un cajón, con voz de pito) ¡Bando de la Sanità! ¡Escuchad, venecianos!'),L('Bando de la Sanità','«La Magistratura de la Sanidad pagará MIL DUCADOS de oro a quien libre la ciudad de la plaga de ratas, desde el Lido hasta Cannaregio, sin que quede una sola.»'),
@@ -1295,13 +1301,13 @@ async function scene1(){
         L('Un pregonero','El Ilustrísimo Provveditore, Alvise Morosin. De la Magistratura della Sanità.'),L('El Flautista','¿Y dónde se le encuentra?'),
         L('Un pregonero','No se le encuentra. Se le pide audiencia. Junto a San Marcos, en el Molo. Recibe a la gente de calidad por las mañanas… y a la de ninguna calidad, nunca.'),
         L('Una lavandera','Mira el de rojo. Este se cree que va a cobrar.'),L('El Flautista','Mil ducados. Venecia siempre promete en grande.')])},
-      {id:'pregonero',x:250,y:300,label:'Pregonero',fn:()=>{const W=S.walk,leido=W&&W.done&&W.done.has('bando');
+      {id:'pregonero',x:250,y:330,label:'Pregonero',nomark:true,fn:()=>{const W=S.walk,leido=W&&W.done&&W.done.has('bando');
         if(!leido)return dialog([L('Un pregonero','¡Primero lee el bando, forastero! No lo voy a cantar otra vez solo para ti.')]);
         const R=[[L('Un pregonero','¿Todavía aquí? Sigue la Fondamenta hacia allá, cruza a San Marcos y busca la Magistratura, en el Molo. Pide audiencia al Provveditore.')],
           [L('Un pregonero','Hacia allá, por el muelle. Y no digas que vas a cobrar, que te echan antes de abrir la boca.')],
           [L('Un pregonero','Mil ducados… (Se ríe.) Anda, ve a verle. Me gustará oír cómo te va.')]];
         W.preg=(W.preg||0)+1;return dialog(R[(W.preg-1)%R.length]);}},
-      {id:'lavandera',x:430,y:300,label:'Lavandera',fn:()=>{const W=S.walk;
+      {id:'lavandera',x:570,y:330,label:'Lavandera',nomark:true,fn:()=>{const W=S.walk;
         const R=[[L('Una lavandera','¿Y tú qué miras? Tres días lleva ese gritando lo de los mil ducados. A mi hermano le deben cuarenta sueldos desde Pascua.')],
           [L('Una lavandera','Las ratas se comen hasta el jabón. Y tú, con esa flautita, ¿qué vas a hacer? ¿Tocarles una canción para que se duerman?')],
           [L('Una lavandera','Si vas a ver al Provveditore, lávate antes la cara. Aunque, con esa capa, ni lavado te dejan pasar.')]];
@@ -1384,19 +1390,22 @@ async function scene3(){
   T.mer=3;await wait(1.4);await fade(1,1);
 }
 async function scene4(){
-  S.mode='exodo';S.ex={count:0,shown:0,sw:[...Array(10)].map((_,i)=>({x:-60-i*70,y:290+(i%4)*14,v:60+Math.random()*30,ph:Math.random()*6}))};
+  S.mode='exodo';S.ex={count:0,shown:0,sw:[...Array(44)].map((_,i)=>({u:Math.random(),v:.045+Math.random()*.025,off:(Math.random()-.5)*2,ph:Math.random()*6}))};
   await fade(0,1.5);
-  await dialog([N('Medianoche. Las ratas de toda Venecia salen de los canales y esperan tu melodía.'),N('Toca la melodía del éxodo tres veces. Cuanto mejor suene, más ratas te seguirán hasta la laguna.')]);
+  await dialog([L('Pulce','Habían aprendido sus tres notas. Y una noche salió un bando: desde la puesta del sol hasta el alba, ninguna barca podía navegar por el Canal Grande. No decía nada de ratas. No hacía falta.'),
+    L('Pulce','Empezó en San Marcos. Una nota alta, fina como un hilo, desde el otro extremo de la ciudad. Y Venecia entera empezó a crujir.'),
+    L('Pulce','De los sótanos, de los desagües, de debajo de las puertas cerradas salieron todas las ratas de Venecia. Todas a la vez, hacia la música. Él las esperaba en una barca, para llevárselas por el Canal Grande hasta la laguna.'),
+    L('Pulce','Yo sentí el anzuelo más que nunca. Tano me apretaba contra el pecho. No me fui.')]);
   const MEL=['SI','LA','SOL','LA','SI'];
   for(let r=0;r<3;r++){
     say(`Melodía del éxodo (${r+1}/3): `+pills(MEL));wantNotes(MEL);
-    const p=await perform(MEL);wantNotes([]);const pw=scorePerf(p);
+    const p=await perform(MEL,{withDemo:false});wantNotes([]);const pw=scorePerf(p);
     S.ex.count+=Math.round(2000+pw*4200+Math.random()*300);squeaks(4+Math.round(pw*6));
     say(pw>=1.2?'¡La laguna entera hierve de ratas!':pw>=.6?'Las ratas te siguen en una larga estela.':'Algunas ratas dudan en la orilla...');
     await wait(1.4);
   }
   stats.rats=S.ex.count;say('');
-  await dialog([N(`${S.ex.count.toLocaleString('es-ES')} ratas te siguen mar adentro.`),N('Al amanecer no queda ni una sola en Venecia.')]);
+  await dialog([L('Pulce',`Tardó casi tres horas. El notario de la Sanità, en el muelle, apuntó en su libro ${S.ex.count.toLocaleString('es-ES')} ratas. Se las llevó mar adentro, hacia la laguna.`),L('Pulce','Al amanecer no quedaba ni una sola rata en Venecia.')]);
   await fade(1,1.5);
 }
 async function scene5(){
@@ -1677,7 +1686,7 @@ async function c1s2(){ // El puente de Tano: dúo
   musicPlay('cannaregio');S.mode='stillstaff';
   await dialog([N('Tano toca el comienzo de la canción de cuna. Escucha su frase y repítela.')]);
   const MEL=['SOL','LA','SI','LA','SOL'];let best=0;
-  for(let r=0;r<2;r++){say(`La frase de Tano (${r+1}/2): `+pills(MEL));wantNotes(MEL);const p=await perform(MEL);wantNotes([]);const pw=scorePerf(p);best=Math.max(best,pw);
+  for(let r=0;r<2;r++){say(`La frase de Tano (${r+1}/2): `+pills(MEL));wantNotes(MEL);const p=await perform(MEL,{withDemo:false});wantNotes([]);const pw=scorePerf(p);best=Math.max(best,pw);
     say(pw>=1.2?'Suena como si la hubieras tocado mil veces.':pw>=.6?'Tano sonríe: casi igual que él.':'Tano frunce el ceño. Lo intentáis otra vez.');await wait(1.4);}
   say('');S.mode='still';musicPlay('cuna');
   await dialog([L('Tano','¿Ves? Te la sabes. Es la canción de mi abuela.'),N('Tano mira hacia una ventana con la contraventana cerrada.'),
@@ -1881,7 +1890,7 @@ async function c2s3(){ // El cuaderno cifrado + la promesa
   await dialog([N('Ester abre el cuaderno junto a una vela. Notas de médico, dibujos de bubones, un mapa pequeño de una isla.'),
     N('En la última página hay un pentagrama con cinco notas y nada más.'),L('Ester','El maestro decía que lo importante lo escribía «para que solo lo entienda quien sepa escuchar».'),
     N(`Lee el pentagrama y tócalo: ${pills(MEL)}.`)]);
-  let pw=0;for(let r=0;r<3&&pw<.6;r++){say(`El cuaderno (${r+1}/3): `+pills(MEL));wantNotes(MEL);const p=await perform(MEL);wantNotes([]);pw=scorePerf(p);
+  let pw=0;for(let r=0;r<3&&pw<.6;r++){say(`El cuaderno (${r+1}/3): `+pills(MEL));wantNotes(MEL);const p=await perform(MEL,{withDemo:false});wantNotes([]);pw=scorePerf(p);
     if(pw<.6)say('Ester niega con la cabeza: algo no suena bien. Otra vez.');await wait(1.2);}
   got=4;say('');
   await dialog([N('Al sonar la última nota, Ester pasa el dedo por las letras de debajo, que hasta ahora no tenían sentido. Ahora sí.'),
@@ -2457,7 +2466,7 @@ async function c4finale(C){
   await dialog([N('La cadena cae al agua. El nudo se afloja… pero el rey sigue aterrado, chillando con todas sus bocas.'),
     N('Toca la canción de Tano. La que se saben todas las ratas de Venecia.')]);
   const MEL=['SOL','LA','SI','LA','SOL'];let ok=false;C.playing=true;musicPlay('cuna');
-  while(!ok){say('La canción de cuna: '+pills(MEL));wantNotes(MEL);const p=await perform(MEL);wantNotes([]);ok=p.notes.filter(n=>n.j&&n.j!=='fallo').length>=3;scorePerf(p);
+  while(!ok){say('La canción de cuna: '+pills(MEL));wantNotes(MEL);const p=await perform(MEL,{withDemo:false});wantNotes([]);ok=p.notes.filter(n=>n.j&&n.j!=='fallo').length>=3;scorePerf(p);
     if(!ok){say('El rey sigue chillando. Vuelve a empezar, despacio.');await wait(1.2);}}
   say('');C.playing=false;C.calm=gt;
   await dialog([N('Una a una, las cabezas se callan. Las colas se sueltan como cuerdas mojadas.')]);C.untie=gt;squeaks(16);await wait(2.6);musicPlay('game');
@@ -2954,7 +2963,7 @@ async function c6finale(C){
     N('No es un monstruo. Es una niña de doce años que lleva siglos sin crecer, temblando en medio de un escenario.'),
     L('Tano','Tiene miedo. Tócale la canción. Yo marco el ritmo para que la sienta.')]);
   const MEL=['SOL','LA','SI','LA','SOL'];let ok=false;C.playing=true;musicPlay('cuna');
-  while(!ok){say('La canción de cuna, al compás de la muleta: '+pills(MEL));wantNotes(MEL);const p=await perform(MEL);wantNotes([]);ok=p.notes.filter(n=>n.j&&n.j!=='fallo').length>=3;scorePerf(p);
+  while(!ok){say('La canción de cuna, al compás de la muleta: '+pills(MEL));wantNotes(MEL);const p=await perform(MEL,{withDemo:false});wantNotes([]);ok=p.notes.filter(n=>n.j&&n.j!=='fallo').length>=3;scorePerf(p);
     if(!ok){say('Greta no la siente todavía. Más despacio, siguiendo los golpes de Tano.');await wait(1.2);}}
   say('');C.playing=false;C.calm=gt;
   await dialog([N('Greta pone las manos en las tablas. Siente cada nota en las palmas.'),N('La pandereta se le cae de las manos. En todo el teatro, los bailarines se paran a la vez.')]);
@@ -3490,7 +3499,7 @@ async function c8finale(C){
   await dialog([N('La sombra se deshace en humo… y vuelve a juntarse. Una y otra vez.'),
     L('Tano','No se le pega a una sombra. Tócale la canción. Yo marco el ritmo.')]);
   const MEL=['SOL','LA','SI','LA','SOL'];let ok=false;C.playing=true;musicPlay('cuna');
-  while(!ok){say('La canción de cuna, al compás de la muleta: '+pills(MEL));wantNotes(MEL);const p=await perform(MEL);wantNotes([]);ok=p.notes.filter(n=>n.j&&n.j!=='fallo').length>=3;scorePerf(p);
+  while(!ok){say('La canción de cuna, al compás de la muleta: '+pills(MEL));wantNotes(MEL);const p=await perform(MEL,{withDemo:false});wantNotes([]);ok=p.notes.filter(n=>n.j&&n.j!=='fallo').length>=3;scorePerf(p);
     if(!ok){say('La sombra no la reconoce todavía. Más despacio, con Tano.');await wait(1.2);}}
   say('');C.playing=false;C.calm=gt;
   await dialog([N('La sombra se encoge. Se queda quieta detrás de ti, a tu espalda, como un perro que espera.'),
