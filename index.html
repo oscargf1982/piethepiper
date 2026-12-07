@@ -1284,6 +1284,12 @@ async function scene1(){
         L('Un pregonero','El Ilustrísimo Provveditore, Alvise Morosin. De la Magistratura della Sanità.'),L('El Flautista','¿Y dónde se le encuentra?'),
         L('Un pregonero','No se le encuentra. Se le pide audiencia. Junto a San Marcos, en el Molo. Recibe a la gente de calidad por las mañanas… y a la de ninguna calidad, nunca.'),
         L('Una lavandera','Mira el de rojo. Este se cree que va a cobrar.'),L('El Flautista','Mil ducados. Venecia siempre promete en grande.')])},
+      {id:'pregonero',x:250,y:300,label:'Pregonero',fn:()=>{const W=S.walk,leido=W&&W.done&&W.done.has('bando');
+        if(!leido)return dialog([L('Un pregonero','¡Primero lee el bando, forastero! No lo voy a cantar otra vez solo para ti.')]);
+        const R=[[L('Un pregonero','¿Todavía aquí? Sigue la Fondamenta hacia allá, cruza a San Marcos y busca la Magistratura, en el Molo. Pide audiencia al Provveditore.')],
+          [L('Un pregonero','Hacia allá, por el muelle. Y no digas que vas a cobrar, que te echan antes de abrir la boca.')],
+          [L('Un pregonero','Mil ducados… (Se ríe.) Anda, ve a verle. Me gustará oír cómo te va.')]];
+        W.preg=(W.preg||0)+1;return dialog(R[(W.preg-1)%R.length]);}},
       {id:'sacos',x:150,y:440,label:'Sacos',once:true,fn:()=>dialog([N('Las ratas roen el grano a plena luz. Nadie se atreve a espantarlas: dicen que muerden a los niños mientras duermen.')])},
       {id:'agua',x:790,y:245,label:'Laguna',once:true,fn:()=>dialog([N('Al fondo, la isla de San Michele. Las campanas suenan para nadie.')])}
     ]});
