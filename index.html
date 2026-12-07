@@ -404,6 +404,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_preg_1" data-src="assets/spr_preg_1.webp?v=9956fa28"></script>
 <script type="text/plain" id="spr_preg_2" data-src="assets/spr_preg_2.webp?v=f6e0abec"></script>
 <script type="text/plain" id="spr_preg_3" data-src="assets/spr_preg_3.webp?v=399f87fb"></script>
+<script type="text/plain" id="face_pulce" data-src="assets/face_pulce.webp?v=484d6629"></script>
 <script type="text/plain" id="img_acusacion" data-src="assets/img_acusacion.jpg?v=047f0223"></script>
 <script type="text/plain" id="img_flauta" data-src="assets/img_flauta.jpg?v=fcae537d"></script>
 <script type="text/plain" id="img_barca" data-src="assets/img_barca.jpg?v=d8577941"></script>
@@ -808,7 +809,7 @@ function updatePerf(){
 let D=null;
 // Caras de los personajes en los diálogos (recortes de las hojas de personaje)
 const FACES={};document.querySelectorAll('script[id^="face_"]').forEach(s=>{FACES[s.id.slice(5)]=SRC(s,'image/webp');});
-const FACE_RULES=[[/Flautista/,'flautista'],[/^Ester/,'ester'],[/^Tano/,'tano'],[/Monaca/,'monaca'],[/Dottore/,'dottore'],[/Morosin/,'morosin'],[/Bettina/,'bettina'],
+const FACE_RULES=[[/^Pulce/,'pulce'],[/Flautista/,'flautista'],[/^Ester/,'ester'],[/^Tano/,'tano'],[/Monaca/,'monaca'],[/Dottore/,'dottore'],[/Morosin/,'morosin'],[/Bettina/,'bettina'],
   [/^(Bastian|El guardia|Un guardia|Los Guardianes)/,'guardia'],[/^(El médico|Un médico|Otro médico|Los médicos)/,'medico']];
 function setFace(who){const r=who&&FACE_RULES.find(([re])=>re.test(who)),src=r&&FACES[r[1]];const f=$('dFace');
   if(src){if(f.getAttribute('src')!==src)f.src=src;$('dlg').classList.add('hasface');}else{$('dlg').classList.remove('hasface');f.removeAttribute('src');}}
@@ -916,7 +917,7 @@ const keys={left:false,right:false};
 function walkScene(cfg){
   S.mode='walk';S.img=cfg.img;
   S.walk={x:cfg.start??90,y:cfg.y,s:cfg.s??.62,minX:cfg.minX??60,maxX:cfg.maxX??905,face:1,moving:false,spots:cfg.spots,busy:false,exitX:cfg.exitX??900,need:cfg.need||[],done:new Set(),extra:cfg.extra,fog:cfg.fog,par:cfg.par,blocked:cfg.blocked||'Todavía no.'};
-  say(cfg.hint||'');
+  say(''); // Oscar: sin indicaciones en pantalla; lo que hay que hacer se cuenta en diálogos u objetos
   return new Promise(res=>{S.walk.res=res;});
 }
 // Puntos de interés: x,y = dónde está la marca en el dibujo; wx = hasta dónde camina el Flautista (por defecto x);
@@ -1263,7 +1264,7 @@ async function scene0(){
   // (La imagen del Flautista hundido se quitó: ahora la cinemática de inicio cuenta ese momento)
   S.fx=null;S.mode='black';
   S.title={t0:gt,sub:'Venecia. Primavera de 1630. Siete años antes.'};S.fade=0;S.fadeTo=0;bell();await wait(4.5);
-  await dialog([N('Pulsa F o Espacio, toca el cuadro o el botón «Seguir» para continuar.')]);
+  await wait(1);
   await fade(1,1);S.title=null;
 }
 async function scene1(){
@@ -1796,7 +1797,7 @@ async function c2s1(){ // Fondamenta degli Ormesini: pasar sin que te vea el gua
           ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(lx-380,FY-190);ctx.lineTo(lx-380,FY+10);ctx.closePath();ctx.fill();ctx.restore();}
         if(L==='turn'){ctx.save();ctx.fillStyle='#e0b04a';ctx.font='bold 34px Georgia';ctx.textAlign='center';ctx.fillText('!',gx,FY-215+Math.sin(t*20)*2);ctx.restore();}
         if(faceL&&W&&!W.busy&&!D&&W.moving&&W.x>gx-390&&W.x<gx&&gt-g.caught>2){g.caught=gt;thud();W.x=150;stopMove();
-          say('<b>«¡Alto! ¿Quién anda ahí?»</b> Te escondes a tiempo en un portal y vuelves atrás. Espera a que el guardia mire hacia el otro lado.');}}
+          say('<b>«¡Alto! ¿Quién anda ahí?»</b>');}}
       if(rats!=null){const q=gt-rats;for(let i=0;i<8;i++){const x=470+q*220+i*20;if(x<760)spr(runF(t,i),x,FY-4+(i%3)*5,.62,false);}}},
     spots:[
       {id:'bando',x:R?120:95,y:R?undefined:278,label:'Bando',once:true,fn:()=>dialog([L('Bando de la Sanità','«El Ghetto permanece cerrado de día y de noche. Sus habitantes son sospechosos de traer el contagio. Quien les dé comida o agua será castigado.»'),
@@ -1808,9 +1809,9 @@ async function c2s1(){ // Fondamenta degli Ormesini: pasar sin que te vea el gua
         rats=gt;squeaks(12);await wait(1.4);squeaks(8);
         await dialog([L('El guardia','¿Qué es eso? ¡Ratas dentro del Ghetto! ¡Lo que faltaba!'),N('El guardia abre el postigo de la puerta y entra a mirar con el farol en alto.',{sfx:()=>{g.gone=gt;}}),
           N('El postigo se queda entornado.')]);
-        say('El postigo está abierto. Entra en el Ghetto.');}}
+        say('');}}
     ]});
-  await fade(0,1.2);await p;setMoveUI(false);say('');await fade(1,.8);
+  await fade(0,1.2);await dialog([L('Pulce','El guardia de la puerta se vuelve con el farol cada poco. Cuando mira al canal, él avanza. Cuando el farol nos busca, se queda quieto como una estatua.')]);await p;setMoveUI(false);say('');await fade(1,.8);
 }
 async function c2s2(){ // Campo del Ghetto Nuovo: Ester
   const R=has('c2_campo');if(R)still('c2_campo',{z0:2.6,z1:2.4,x0:1,x1:1,y0:0,y1:.05,dur:30});else still('castello',{z0:1.04,z1:1.12,dur:30});
@@ -3691,7 +3692,7 @@ async function a1s1(){ // El pasillo de las celdas: sigilo
           ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(lx-380,FY-190);ctx.lineTo(lx-380,FY+10);ctx.closePath();ctx.fill();ctx.restore();}
         if(Lk==='turn'&&g.gone==null){ctx.save();ctx.fillStyle='#e0b04a';ctx.font='bold 34px Georgia';ctx.textAlign='center';ctx.fillText('!',gx,FY-215+Math.sin(t*20)*2);ctx.restore();}
         if(g.gone==null&&faceL&&W&&!W.busy&&!D&&W.moving&&W.x>gx-390&&W.x<gx&&gt-g.caught>2){g.caught=gt;thud();W.x=110;stopMove();
-          say('<b>«¡Alto! ¿Quién anda ahí?»</b> Te pegas a la pared de tu celda y vuelves atrás. Espera a que el guardia mire hacia el otro lado.');}}
+          say('<b>«¡Alto! ¿Quién anda ahí?»</b>');}}
       if(rats!=null){const q=gt-rats;for(let i=0;i<8;i++){const x=(HB?400:360)+q*220+i*20;if(x<1000)spr(runF(t,i),x,FY-4+(i%3)*5,.62,false);}}},
     spots:[
       {id:'preso',x:408,y:HB?232:300,label:'Otra celda',once:true,fn:()=>dialog([N('Detrás de una reja, un hombre flaco te mira sin moverse.'),
@@ -3703,7 +3704,7 @@ async function a1s1(){ // El pasillo de las celdas: sigilo
           N('Pulce se cuela entre los barrotes de la rejilla. Al poco, por el desagüe, empiezan a correr más ratas detrás de ella: no te obedecen a ti, la siguen a ella.')]);
         rats=gt;squeaks(12);await wait(1.4);squeaks(8);
         await dialog([L('El guardia','¿Qué es eso? ¡Ratas en las escaleras! ¡Como suban a las celdas, Morosin nos cuelga!'),N('El guardia baja corriendo con el farol en alto.',{sfx:()=>{g.gone=gt;}})]);
-        say('El pasillo está despejado. Busca tu flauta.');}},
+        say('');}},
       {id:'flauta',x:HB?795:830,y:HB?312:360,label:'Mesa de la guardia',once:true,fn:async()=>{flute=true;
         await dialog([N('Sobre la mesa del cuerpo de guardia, entre dados y migas, hay un trozo de madera oscura con anillas de latón.'),
           N('Es una flauta. Tu flauta. Le faltan piezas: la han desmontado como quien despluma un pollo.'),
