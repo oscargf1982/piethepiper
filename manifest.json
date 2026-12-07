@@ -1,0 +1,25 @@
+{
+  "name": "Pay the Piper",
+  "short_name": "Pay the Piper",
+  "description": "Aventura oscura en la Venecia de 1630: toca la flauta de verdad para guiar a las ratas.",
+  "id": "./",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#0d0b0a",
+  "theme_color": "#0d0b0a",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["games", "education", "music"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "icons/screenshot-wide.jpg", "sizes": "1280x720", "type": "image/jpeg", "form_factor": "wide", "label": "Menú principal de Pay the Piper" }
+  ]
+}
