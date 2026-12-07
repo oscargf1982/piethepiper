@@ -1302,7 +1302,7 @@ async function scene0(){
 }
 async function scene1(){
   if(has('pr_llegada')){S.fade=1;still('pr_llegada',{z0:1.0,z1:1.08,x0:.55,x1:.45,y0:.5,y1:.45,dur:22});await fade(0,1.4);}else{S.mode='black';S.fade=0;S.fadeTo=0;}
-  await dialog([N('Una barca de pescadores de Burano te deja en la Fondamenta Nove. El pescador te señala la ciudad con la barbilla y se santigua.'),
+  await dialog([L('Pulce','Una barca de pescadores de Burano lo dejó en la Fondamenta Nove. El pescador le señaló la ciudad con la barbilla y se santiguó.'),
     L('Pulce','Aquella mañana yo dormía en el bolsillo de Tano. Le vi bajar de la barca con su capucha roja hecha jirones y una flauta de madera y latón en la mano.'),
     L('Pulce','En cuanto pisó las losas, todas las ratas del muelle se volvieron hacia él. Y todavía no había sacado la flauta.')]);
   await fade(1,.4);
@@ -1314,7 +1314,7 @@ async function scene1(){
       [[120,470],[300,500],[540,520],[760,505]].forEach(([x,y],i)=>{const k=(t*.25+i*.3)%1;const dir=i%2===0?-1:1;spr(runF(t,i),x+dir*(((k*240)%240)-120),y,.7,dir<0);});},
     spots:[
       {id:'bando',x:158,y:245,label:'Bando',once:true,fn:()=>dialog([L('Un pregonero','(subido a un cajón, con voz de pito) ¡Bando de la Sanità! ¡Escuchad, venecianos!'),L('Bando de la Sanità','«La Magistratura de la Sanidad pagará MIL DUCADOS de oro a quien libre la ciudad de la plaga de ratas, desde el Lido hasta Cannaregio, sin que quede una sola.»'),
-        N('Cada vez que el pregonero dice «mil ducados», alguien se ríe.'),L('El Flautista','¿Quién firma esto?'),
+        L('Pulce','Cada vez que el pregonero decía «mil ducados», alguien se reía.'),L('El Flautista','¿Quién firma esto?'),
         L('Un pregonero','El Ilustrísimo Provveditore, Alvise Morosin. De la Magistratura della Sanità.'),L('El Flautista','¿Y dónde se le encuentra?'),
         L('Un pregonero','No se le encuentra. Se le pide audiencia. Junto a San Marcos, en el Molo. Recibe a la gente de calidad por las mañanas… y a la de ninguna calidad, nunca.'),
         L('Una lavandera','Mira el de rojo. Este se cree que va a cobrar.'),L('El Flautista','Mil ducados. Venecia siempre promete en grande.')])},
@@ -1335,9 +1335,9 @@ async function scene1(){
   await fade(0,1.2);await p;setMoveUI(false);say('');
   await fade(1,.8);still('tano',{z0:1.05,z1:1.14,x0:.6,x1:.45,dur:12});await fade(0,1);
   musicPlay('cuna');
-  await dialog([N('En un puente, un niño cojo toca una melodía para ganarse unas monedas. Una canción de cuna.'),N('Tú la conoces. No sabes de qué.'),
-    N('Del bolsillo de su chaqueta asoma el hocico de una rata pequeña con una oreja mordida.'),
-    N('El niño deja de tocar al verte pasar. Te mira como si te conociera. Como si llevara mucho tiempo esperándote. La rata abre los ojos y no te los quita de encima.'),
+  await dialog([L('Pulce','En un puente, un niño cojo tocaba una melodía para ganarse unas monedas. Una canción de cuna. Era Tano. Y yo iba con él.'),L('Pulce','Él se paró a escucharla. La conocía, y no sabía de qué.'),
+    L('Pulce','Yo asomé el hocico del bolsillo de su chaqueta. Una rata pequeña, con una oreja mordida.'),
+    L('Pulce','Tano dejó de tocar. Le miró como si le conociera. Como si llevara mucho tiempo esperándole. Yo no le quité los ojos de encima.'),
     L('Tano','¿Vas a cazar las ratas?'),L('El Flautista','No las cazo. Me las llevo.'),L('Tano','¿Adónde?'),L('El Flautista','…Lejos.'),
     L('Tano','Los de la Sanità pagan tarde. Al padre de Nane le deben el aceite de las lámparas desde Navidad. Y pagan menos de lo que dicen.'),
     L('El Flautista','Siempre me pagan. Antes o después.'),
@@ -3689,31 +3689,39 @@ function maskers(t,y,{n=9,x0=40,x1=920,s=1,dark=.8}={}){for(let i=0;i<n;i++){con
 // ---------- PRÓLOGO (nuevo final): el veneno del Dottore y la celda ----------
 async function scene6b(){
   still('pacto',{z0:1.0,z1:1.1,x0:.55,x1:.35,dur:20});await fade(0,1.2);
-  await dialog([N('Dos semanas después. La Magistratura de la Sanidad, al anochecer. Vienes a cobrar.'),
-    L('Alvise Morosin','Maestro. Venecia os está muy agradecida.'),
-    L('El Flautista','Mil ducados. Y vuestra palabra.'),
-    L('Alvise Morosin','Mañana, mañana. Hoy la ciudad tiene otras cuentas: la gente ha empezado a morir.'),
-    L('Alvise Morosin','Sería una pena que alguien os viera salir de aquí con una bolsa de oro, ¿no os parece? Hay quien dice que las ratas se fueron, pero dejaron la fiebre.'),
-    N('Detrás de ti se cierra la puerta. Pasos de botas en el pasillo.'),
-    L('Alvise Morosin','Prendedlo. Sin ruido.')]);
+  await dialog([L('Pulce','Veinte días después fue a cobrar. Yo entré por las cocinas, que es por donde se entra en todas partes, y salí detrás de un tapiz.'),
+    L('Pulce','Junto a la puerta había cuatro guardias con alabardas. No estaban allí por casualidad: los guardias que están por casualidad miran el techo.'),
+    L('Alvise Morosin','Maestro. Os esperaba.'),
+    L('El Flautista','Vengo por lo acordado. Mil ducados. Y vuestra palabra, que ya tengo. Las ratas se han ido de Venecia. He cumplido.'),
+    L('Alvise Morosin','Habéis cumplido. Nadie lo discute. Toda Venecia os vio aquella noche. Fue… prodigioso. Lo digo de corazón.'),
+    L('El Flautista','Entonces pagadme.'),
+    L('Alvise Morosin','Mañana.'),
+    L('Pulce','Lo dijo como se dice «buenos días». Él no se movió. Pero algo en la sala cambió de temperatura.'),
+    L('El Flautista','Me dijisteis «mañana» hace veinte días.'),
+    L('Alvise Morosin','La gente ha empezado a morir, maestro. Unas fiebres. Y hay quien dice que las ratas se fueron, pero dejaron la fiebre. Que todo empezó cuando llegó el de la flauta. Que no envejecéis.'),
+    L('Alvise Morosin','Comprenderéis que la República no puede ser vista entregando mil ducados al hombre al que el pueblo culpa de sus muertos. No sería prudente. Ni para la República ni, os lo aseguro, para vos.'),
+    L('El Flautista','La fiebre no la traje yo. Vos sabéis de dónde vino. Lo he olido: de una isla del sur, con un campanario y un huerto de monjes. Y vos firmasteis un papel la misma noche que me disteis la mano.'),
+    L('Pulce','Morosin se quedó muy quieto. Luego se volvió hacia el secretario, sin prisa, como quien pide que le traigan otra vela.'),
+    L('Alvise Morosin','Prendedlo. Sin ruido.'),
+    L('Pulce','No fue sin ruido.')]);
   await fade(1,.8);musicPlay('guardianes');S.mode='combat';S.cb={foe:'guardias',php:50,pmax:50,ehp:28,emax:28,phurt:0,ehurt:0,name:'',tilt0:gt+.3};await fade(0,.8);
-  await dialog([N('Huyes escaleras abajo hasta la Piazzetta. Está llena de gente con antorchas: entre las dos columnas han levantado un tablado para rezar por los primeros muertos de la fiebre.'),
-    N('Subes al tablado para cruzar por encima de la multitud. Los guardias te cortan el paso allí arriba, delante de todos. Nadie grita. Nadie te ayuda. Solo miran.'),
+  await dialog([L('Pulce','Bajó la escalera de tres en tres y salió a la Piazzetta, a la gente. Entre las dos columnas habían levantado un tablado para rezar por los primeros muertos de la fiebre.'),
+    L('Pulce','Se subió al tablado para cruzar por encima de la multitud, y allí arriba le cortaron el paso, delante de todos. Nadie gritó. Nadie le ayudó. Solo miraban.'),
     N('Las ratas te obedecen con una sola melodía: <b>Enjambre</b>, SI-LA-SOL. Tócala cuando sea tu turno.'),N('Cuando ataquen los guardias, escucha su melodía y repítela para esquivar.')]);
-  while(!(await combatGuards())){stats.tries++;say('');await dialog([N('Los guardias te derriban... pero te levantas otra vez.')]);}
+  while(!(await combatGuards())){stats.tries++;say('');await dialog([L('Pulce','Le derribaron… y se levantó otra vez.')]);}
   say('');musicPlay('dottore');
-  await dialog([N('De la sombra de los soportales sale un médico de la peste. Farol, bastón, incensario.'),L('Il Dottore del Ponte','Basta de trucos, forastero.')]);
+  await dialog([L('Pulce','Y entonces, por entre la gente, despacio, golpeando el suelo con el bastón, llegó el médico del pico. Il Dottore del Ponte. La máscara le brillaba con un blanco de hueso que hacía daño a los ojos.'),L('Il Dottore del Ponte','Basta de trucos, forastero.')]);
   await combatDottore();
   say('');$('hudL').classList.add('hidden');$('hudR').classList.add('hidden');$('spells').classList.add('hidden');
   await fade(1,.4);musicPlay(null);S.fx=null;window.fluteCracked=true;
   // Imagen 1: lo sujetan y le dan la triaca (si aún no existe, pantalla negra)
   if(has('pr_triaca')){still('pr_triaca',{z0:1.0,z1:1.1,x0:.5,x1:.45,dur:14});}else S.mode='black';await fade(0,.6);
-  await dialog([N('Te sujetan entre cuatro. Il Dottore destapa un frasco y te lo mete entre los dientes.'),
-    L('Il Dottore del Ponte','Triaca. La mejor medicina de Venecia. Bebed, maestro: os sentará bien.'),
-    N('Sabe a miel y, debajo, a algo muy amargo. Mandrágora. Beleño. Las caras se alargan como velas derretidas.')]);
+  await dialog([L('Pulce','Le sujetaron entre cuatro. El médico destapó un frasco y el olor me llegó a mí, que estaba a veinte pasos: miel. Miel espesa, demasiado dulce, y debajo algo amargo y verde.'),
+    L('Il Dottore del Ponte','Triaca. La mejor medicina de Venecia. Cura las fiebres, los venenos, las melancolías. Y la memoria, maestro. Cura también la memoria, si se toma la dosis adecuada. Bebed.'),
+    L('Pulce','Yo lo vi tragar. Una vez. Dos. Y dejó de pelear.')]);
   // Imagen 2: visión drogada, Morosin coge la flauta (con ondulación de mareo)
   await fade(1,.5);if(has('pr_morosin_flauta')){still('pr_morosin_flauta',{z0:1.08,z1:1.0,dur:12});S.fx=t=>{ctx.fillStyle=`rgba(40,60,20,${.06+.06*Math.sin(t*1.7)})`;ctx.fillRect(0,0,960,540);};}else S.mode='black';await fade(0,.8);
-  await dialog([N('Lo último que ves es a Morosin cogiendo tu flauta.'),
+  await dialog([L('Pulce','Morosin bajó cuando ya había pasado todo. Los hombres como él nunca están donde pasan las cosas. Le abrió los dedos uno por uno hasta quitarle la flauta.'),
     L('Alvise Morosin','Desmontadla. Que cada pieza la guarde uno de los nuestros. Que no vuelva a sonar nunca.')]);
   // La flauta se rompe: imagen de la flauta, crujido, y se queda en pantalla
   await fade(1,.4);S.fx=null;still('flauta',{z0:1.12,z1:1.0,dur:9});await fade(0,.35);crack();await wait(4);await fade(1,1.6);
