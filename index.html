@@ -430,6 +430,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_nin_2" data-src="assets/spr_nin_2.webp?v=2ffe302a"></script>
 <script type="text/plain" id="spr_nin_3" data-src="assets/spr_nin_3.webp?v=691cf738"></script>
 <script type="text/plain" id="face_nina" data-src="assets/face_nina.webp?v=6d65717b"></script>
+<script type="text/plain" id="img_pr_pacto_sombra" data-src="assets/img_pr_pacto_sombra.jpg?v=2fe945b7"></script>
 <script type="text/plain" id="img_acusacion" data-src="assets/img_acusacion.jpg?v=047f0223"></script>
 <script type="text/plain" id="img_flauta" data-src="assets/img_flauta.jpg?v=fcae537d"></script>
 <script type="text/plain" id="img_barca" data-src="assets/img_barca.jpg?v=d8577941"></script>
@@ -1372,7 +1373,7 @@ async function scene2(){
     const w=700,h=w*im.naturalHeight/im.naturalWidth;ctx.drawImage(im,480-w/2,250-h/2+(1-k)*30,w,h);ctx.restore();};S.ovT=gt;
   await dialog([L('Pulce','Guardó la carta. Luego sacó un cuaderno pequeño, de tapas negras gastadas, lleno de nombres en tintas de muchos colores, y escribió una línea más: «Alvise Morosin. 1.000 ducados. Una promesa».'),
     L('Alvise Morosin','¿Qué es eso?'),L('El Flautista','Un libro de cuentas.'),L('Alvise Morosin','¿De quién?'),L('El Flautista','De lo que me deben.')]);
-  S.overlay=null;await fade(1,.7);still('pacto',{z0:1.9,z1:2.0,x0:.4,x1:.37,y0:.3,y1:.28,dur:30});await fade(0,1);
+  S.overlay=null;await fade(1,.7);if(has('pr_pacto_sombra'))still('pr_pacto_sombra',{z0:1.0,z1:1.15,x0:.5,x1:.62,y0:.5,y1:.42,dur:30});else still('pacto',{z0:1.9,z1:2.0,x0:.4,x1:.37,y0:.3,y1:.28,dur:30});await fade(0,1);
   await dialog([L('Pulce','Cuando se fue, Morosin no se movió en un buen rato. Después habló hacia el rincón más oscuro, sin volverse.'),
     L('Alvise Morosin','¿Y bien?'),
     L('Pulce','La sombra del rincón se movió. Tenía una voz aguda, limpia, de niño de coro.'),L('La figura del rincón','Le late el corazón demasiado despacio. Como un hombre que lleva mucho tiempo dormido. Hará lo que ha prometido. Se llevará las ratas. Todas.'),
