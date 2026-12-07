@@ -2519,7 +2519,18 @@ function panel(id){document.querySelectorAll('.mpanel').forEach(x=>x.classList.t
 document.querySelectorAll('.mBack').forEach(b=>b.onclick=()=>{panel(null);menuUI();});
 $('mCont').onclick=()=>{const sv=getSave();if(!sv)return;START=sv.scene;loadStats(sv.stats);panel('pMode');};
 $('mLoad').onclick=()=>{loadUI();panel('pLoad');};
-$('mNew').onclick=()=>{try{localStorage.removeItem('ptp_save');}catch(e){}START=0;panel('pMode');};
+$('mNew').onclick=()=>{try{localStorage.removeItem('ptp_save');}catch(e){}START=0;playIntroCin(()=>panel('pMode'));};
+// Cinemática de inicio (hilo Cinemáticas, 2026-12-07): se ve al pulsar «Nueva partida»; botón Saltar, Esc o Enter la cortan.
+function playIntroCin(done){
+  if($('cinFrame'))return;
+  window.__cinMute=muted;
+  try{if(!muted){if(!window.__cinAC)window.__cinAC=new (window.AudioContext||window.webkitAudioContext)();if(window.__cinAC.state==='suspended')window.__cinAC.resume();}}catch(e){window.__cinAC=null;}
+  const prevM=curM;curM='none';
+  const f=document.createElement('iframe');f.id='cinFrame';f.src='cinematica.html';f.title='Cinemática de inicio';f.allow='autoplay';
+  f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#000';
+  const end=e=>{if(e.data!=='cin-end')return;removeEventListener('message',end);f.remove();curM=prevM;done&&done();};
+  addEventListener('message',end);document.body.appendChild(f);f.onload=()=>{try{f.contentWindow.focus();}catch(e){}};
+}
 $('mOpt').onclick=()=>{$('freeT2').checked=$('freeT').checked;panel('pOpt');};
 $('freeT2').onchange=()=>{$('freeT').checked=$('freeT2').checked;};
 $('oDiff').value=DIFF_MODE;$('oDiff').onchange=()=>{DIFF_MODE=$('oDiff').value;try{localStorage.setItem('ptp_diff',DIFF_MODE);}catch(e){}};
