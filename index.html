@@ -431,6 +431,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_nin_3" data-src="assets/spr_nin_3.webp?v=691cf738"></script>
 <script type="text/plain" id="face_nina" data-src="assets/face_nina.webp?v=6d65717b"></script>
 <script type="text/plain" id="img_pr_pacto_sombra" data-src="assets/img_pr_pacto_sombra.jpg?v=2fe945b7"></script>
+<script type="text/plain" id="img_pr_viento" data-src="assets/img_pr_viento.jpg?v=1ee0253f"></script>
 <script type="text/plain" id="img_pr_orden" data-src="assets/img_pr_orden.jpg?v=9993fcde"></script>
 <script type="text/plain" id="img_acusacion" data-src="assets/img_acusacion.jpg?v=047f0223"></script>
 <script type="text/plain" id="img_flauta" data-src="assets/img_flauta.jpg?v=fcae537d"></script>
@@ -610,6 +611,9 @@ const IMG={};
 document.querySelectorAll('script[id^="img_"]').forEach(s=>LAZY(IMG,s.id.slice(4),SRC(s,'image/jpeg')));
 // Antorchas y fuegos pintados en las imágenes: titilan con flameGlow (fx,fy en fracción de la imagen; r = radio en fracción del ancho)
 const FLAMES={
+  pacto:[[.025,.36,.035],[.056,.42,.035],[.494,.51,.04]],
+  pr_orden:[[.154,.085,.06]],
+  pr_pacto_sombra:[[.444,.6,.04]],
   pr_triaca:[[.017,.33],[.045,.31],[.13,.31],[.175,.335],[.065,.33,.03],[.143,.375,.035],[.19,.43,.03],[.82,.42],[.95,.43],[.985,.43],[.913,.505],[.76,.47,.03]],
   pr_morosin_flauta:[[.26,.06,.07],[.085,.14,.07],[.165,.17,.045],[.205,.33,.035],[.87,.2,.07],[.97,.2,.07],[.935,.33,.05],[.775,.42,.05],[.815,.48,.04],[.765,.51,.045]],
   acusacion:[[.007,.35,.05],[.405,.44,.03],[.51,.49,.035],[.72,.49,.035],[.75,.48,.035],[.96,.46,.045],[.29,.54,.025],[.43,.53,.025],[.55,.52,.025],[.84,.53,.025],[.885,.53,.025]],
@@ -1411,11 +1415,13 @@ async function scene3(){
   await waitNotes(['SI','LA','SOL'],'Toca SI, LA, SOL seguidas',{onWrong:n=>say('Vuelve a empezar desde el '+pill('SI')+'.'),onEach:()=>{T.playing=gt+.6;}});
   say('');T.playing=gt+3;squeaks(12);T.walkTo=620;T.speed=150;T.rats.forEach((r,i)=>{r.st='come';r.tx=1000+i*18;r.ty=470+(i%3)*14;});
   await wait(2.5);T.mer=2;
-  await dialog([L('Pulce','Messer Anzolo, en camisa de dormir y con el farol temblando, escupió al suelo.'),L('Messer Anzolo','Brujería. Así se llevaron a los niños de Hamelin.'),L('El Flautista','Hamelin...'),L('Pulce','No le contestó. Y eso fue peor que cualquier respuesta. El nombre se le quedó en la boca como un sabor amargo, y no sabía por qué.'),
-    L('Pulce','Al salir del granero, el viento cambió y empezó a soplar del sur, desde las islas de la laguna. Él se paró en seco y levantó la cara.'),
+  await dialog([L('Pulce','Messer Anzolo, en camisa de dormir y con el farol temblando, escupió al suelo.'),L('Messer Anzolo','Brujería. Así se llevaron a los niños de Hamelin.'),L('El Flautista','Hamelin...'),L('Pulce','No le contestó. Y eso fue peor que cualquier respuesta. El nombre se le quedó en la boca como un sabor amargo, y no sabía por qué.')]);
+  T.mer=3;await wait(1);T.walkTo=1010;await wait(2.4);
+  if(has('pr_viento')){await fade(1,1);still('pr_viento',{z0:1.0,z1:1.12,x0:.4,x1:.55,y0:.5,y1:.45,dur:22});await fade(0,1);}
+  await dialog([L('Pulce','Al salir del granero, el viento cambió y empezó a soplar del sur, desde las islas de la laguna. Él se paró en seco y levantó la cara.'),
     L('Pulce','Olía dulzón, espeso, como fruta que se pudre al sol. Yo también lo olí. Las ratas conocemos ese olor desde siempre: es el de la fiebre.'),
     L('El Flautista','Viene de allí. De esa isla con campanario.')]);
-  T.mer=3;await wait(1);T.walkTo=1010;await wait(2.4);await fade(1,1);
+  await wait(.8);await fade(1,1);
 }
 async function scene4(){
   S.mode='exodo';S.ex={count:0,shown:0,sw:[...Array(50)].map((_,i)=>({u:Math.random(),v:.045+Math.random()*.025,off:(Math.random()-.5)*2,ph:Math.random()*6}))};
