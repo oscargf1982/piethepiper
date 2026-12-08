@@ -436,6 +436,9 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_lav_2" data-src="assets/spr_lav_2.webp?v=50f94aeb"></script>
 <script type="text/plain" id="spr_lav_3" data-src="assets/spr_lav_3.webp?v=d2e43cca"></script>
 <script type="text/plain" id="face_lavandera" data-src="assets/face_lavandera.webp?v=db483225"></script>
+<script type="text/plain" id="spr_sacos" data-src="assets/spr_sacos.webp?v=4e1a19e9"></script>
+<script type="text/plain" id="spr_barriles" data-src="assets/spr_barriles.webp?v=763f0b73"></script>
+<script type="text/plain" id="spr_hatillo" data-src="assets/spr_hatillo.webp?v=f1419a5a"></script>
 <script type="text/plain" id="spr_mer_0" data-src="assets/spr_mer_0.webp?v=735c9478"></script>
 <script type="text/plain" id="spr_mer_1" data-src="assets/spr_mer_1.webp?v=5a8400fd"></script>
 <script type="text/plain" id="spr_mer_2" data-src="assets/spr_mer_2.webp?v=10e7d508"></script>
@@ -3855,8 +3858,8 @@ async function a1s1(){ // El pasillo de las celdas: sigilo en dos tiempos (sin f
   musicPlay('carcel');setMoveUI(true);S.fade=1;window.fluteGone=true;fluteDraw();
   const HB=has('pr_pasillo'),FY=HB?395:472;
   // disposición (fondo nuevo, izquierda → derecha): celda · preso · reja · pilar · mesa · barriles · guardia · escalera
-  const X={preso:268,reja:405,pilar:465,mesa:600,barr:712,gx:822,esc:880,reja2:905};
-  const LIT=[[120,215],[500,690],[728,870]],HID=[[X.pilar-28,X.pilar+28],[X.barr-26,X.barr+26]];
+  const X={preso:268,reja:405,pilar:470,mesa:576,barr:720,gx:822,esc:880,reja2:905};
+  const LIT=[[120,215],[500,690],[728,870]],HID=[[X.pilar-38,X.pilar+38],[X.barr-40,X.barr+40]];
   const lit=x=>LIT.some(([a,b])=>x>=a&&x<=b),hid=x=>HID.some(([a,b])=>x>=a&&x<=b);
   const pf=pulceFollow();
   const g={x:X.gx,st:'post',t:0,clk:0,caught:0},P={st:'follow',t:0};let flute=false,rats=null,phase=1;
@@ -3873,9 +3876,9 @@ async function a1s1(){ // El pasillo de las celdas: sigilo en dos tiempos (sin f
     await dialog([L('El guardia','¿Otra vez? ¡Malditas! ¡Por la reja de las celdas!'),N('El guardia fue hacia el otro extremo del pasillo con el farol por delante, dándonos la espalda.',{sfx:()=>gset('toL')})]);
     W.done.add('llamada');W.busy=false;};
   const drawProps=()=>{ // pilar y barriles delante del Flautista (si no hay sprites, provisionales)
-    if(SPR.pilar)sprite('pilar',X.pilar,FY+6,{s:.6});else{const w=64,h=300;ctx.save();const gr=ctx.createLinearGradient(X.pilar-w/2,0,X.pilar+w/2,0);gr.addColorStop(0,'#141010');gr.addColorStop(1,'#2a2420');ctx.fillStyle=gr;ctx.fillRect(X.pilar-w/2,FY-h+6,w,h);ctx.strokeStyle='rgba(0,0,0,.5)';for(let y=FY-h+30;y<FY;y+=30){ctx.beginPath();ctx.moveTo(X.pilar-w/2,y);ctx.lineTo(X.pilar+w/2,y);ctx.stroke();}ctx.restore();}
-    if(SPR.barriles)sprite('barriles',X.barr,FY+6,{s:.6});else{ctx.save();[[-22,0],[22,0],[0,-50]].forEach(([dx,dy])=>{const x=X.barr+dx,y=FY+dy;ctx.fillStyle='#3a2616';ctx.fillRect(x-22,y-58,44,58);ctx.fillStyle='#1d130b';ctx.fillRect(x-22,y-46,44,4);ctx.fillRect(x-22,y-16,44,4);});ctx.restore();}
-    if(!flute){ctx.save();ctx.translate(X.mesa,FY-122);if(SPR.hatillo)sprite('hatillo',0,8,{s:.35});else{ctx.fillStyle='#7a6a55';ctx.beginPath();ctx.ellipse(0,0,22,8,0,0,7);ctx.fill();ctx.fillStyle='#6b4423';ctx.fillRect(14,-3,24,5);ctx.fillStyle='#b8a070';ctx.fillRect(30,-4,3,7);}ctx.restore();}};
+    if(SPR.sacos)sprite('sacos',X.pilar,367,{s:.264});else{const w=64,h=300;ctx.save();const gr=ctx.createLinearGradient(X.pilar-w/2,0,X.pilar+w/2,0);gr.addColorStop(0,'#141010');gr.addColorStop(1,'#2a2420');ctx.fillStyle=gr;ctx.fillRect(X.pilar-w/2,FY-h+6,w,h);ctx.strokeStyle='rgba(0,0,0,.5)';for(let y=FY-h+30;y<FY;y+=30){ctx.beginPath();ctx.moveTo(X.pilar-w/2,y);ctx.lineTo(X.pilar+w/2,y);ctx.stroke();}ctx.restore();}
+    if(SPR.barriles)sprite('barriles',X.barr,362,{s:.241});else{ctx.save();[[-22,0],[22,0],[0,-50]].forEach(([dx,dy])=>{const x=X.barr+dx,y=FY+dy;ctx.fillStyle='#3a2616';ctx.fillRect(x-22,y-58,44,58);ctx.fillStyle='#1d130b';ctx.fillRect(x-22,y-46,44,4);ctx.fillRect(x-22,y-16,44,4);});ctx.restore();}
+    if(!flute){ctx.save();ctx.translate(X.mesa,FY-122);if(SPR.hatillo)sprite('hatillo',0,277.6-(FY-122),{s:.0976});else{ctx.fillStyle='#7a6a55';ctx.beginPath();ctx.ellipse(0,0,22,8,0,0,7);ctx.fill();ctx.fillStyle='#6b4423';ctx.fillRect(14,-3,24,5);ctx.fillStyle='#b8a070';ctx.fillRect(30,-4,3,7);}ctx.restore();}};
   const p=walkScene({img:aimg('pr_pasillo','c3_cripta'),y:FY,s:.62,start:60,maxX:905,exitX:905,need:['llamada'],blocked:'',
     post:()=>drawProps(),
     extra:(t,dt)=>{const W=S.walk;if(!D&&!(W&&W.busy))g.clk+=dt;const k=g.clk-g.t;
