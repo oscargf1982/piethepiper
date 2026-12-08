@@ -92,7 +92,9 @@ select{font-family:inherit;font-size:15px;background:#2a221d;color:var(--bone);b
 .card:disabled{background-image:url(interfaz/tarjeta.webp);opacity:.6;filter:saturate(.7)}
 .card:hover:not(:disabled){filter:brightness(1.1)}
 .card b{color:#3a140c}.card .d{color:#4a3424}
-.card .tg{display:block;font-size:.78em;font-weight:bold;white-space:nowrap}.card .tg:empty{display:none}.card .tg.res{color:#7a1a10}.card .tg.efi{color:#2f5a1e}.card .tg.cans{color:#5a4a3a;font-style:italic}
+.card .tg{display:block;font-size:.95em;font-weight:bold;white-space:normal;line-height:1.1;color:#7a1a10}
+#optBox{width:100%}#optBox summary{cursor:pointer;color:var(--bone2);padding:4px 2px;list-style:none;font-weight:bold}#optBox summary::-webkit-details-marker{display:none}#optBox .optIn{display:flex;flex-direction:column;gap:6px;padding:6px 0 2px}
+#spells1 .card b{font-size:1.12em}#spells1 .card .d{font-size:.92em}.card .tg:empty{display:none}.card .tg.res{color:#7a1a10}.card .tg.efi{color:#2f5a1e}.card .tg.cans{color:#5a4a3a;font-style:italic}
 .pill{border-radius:0;padding:1px 9px;margin:1px 2px;background-position:center;background-size:100% 100%;background-repeat:no-repeat;text-shadow:0 1px 2px #000;font-weight:bold}
 .pill.pill-SI{background:url(interfaz/sello-si.webp) center/100% 100% no-repeat !important}
 .pill.pill-LA{background:url(interfaz/sello-la.webp) center/100% 100% no-repeat !important}
@@ -263,14 +265,16 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
     <button class="mv act" id="bAct">Mirar / Seguir (F)</button>
     <div id="panel">
       <span>Nota oída: <span id="det">–</span></span>
+      <button class="btn alt" id="bPauseG" style="width:auto;margin:0;padding:4px 10px;font-size:14px" ><img class="ico" src="interfaz/boton-libro.webp" alt=""> Guardar / Pausa</button>
+      <details id="optBox"><summary>⚙ Opciones</summary><div class="optIn">
       <span>Volumen <span id="lvl"><i></i></span></span>
       <label>Sensibilidad <input type="range" id="sens" min="1" max="40" value="20"></label>
       <label><input type="checkbox" id="free"> Sin ritmo</label>
       <label><input type="checkbox" id="metro" checked> Metrónomo</label>
       <label><input type="checkbox" id="gMusic" checked> Música</label>
       <span id="src"></span>
-      <button class="btn alt" id="bPauseG" style="width:auto;margin:0;padding:4px 10px;font-size:14px" ><img class="ico" src="interfaz/boton-libro.webp" alt=""> Guardar / Pausa</button>
       <button class="btn alt hidden" id="bRecal" style="width:auto;margin:0;padding:4px 10px;font-size:14px">Afinar micrófono</button>
+      </div></details>
     </div>
   </div>
 
@@ -2142,7 +2146,7 @@ function tagCards(ids){const C=S.cb,D=diff();if(!C)return;const R=D.L?resistOf(C
   [...$('spells1').children].forEach((b,i)=>{const id=ids[i];let t=b.querySelector('.tg');if(!t){t=document.createElement('span');t.className='tg';b.querySelector('b').after(t);}
     const r=R[id];let h='',c='';if(D.L&&many&&C.rep&&C.rep.id===id){h=C.rep.n>=1?'repetido 35 %':'repetido 60 %';c='cans';}
     else if(r&&r<1){h='▼ resiste';c='res';}else if(r&&r>1){h='▲ eficaz';c='efi';}
-    if(C.mana!=null){h=('◆'+manaCost(id)+' '+h).trim();b.style.opacity=canPay(C,id)?'':'.45';}else b.style.opacity='';t.textContent=h;t.className='tg '+c;});}
+    if(C.mana!=null){h='◆ '+manaCost(id)+' frenesí'+(h?' · '+h:'');b.style.opacity=canPay(C,id)?'':'.45';}else b.style.opacity='';t.textContent=h;t.className='tg '+c;});}
 // Ataques del enemigo: más rápidos, con una nota más o al revés según el capítulo
 function varyAtk(atk,D){let notes=atk.notes.slice(),tag='';
   if(D.reverse&&notes.length>2&&Math.random()<.3){notes.reverse();if(notes.join()!==atk.notes.join())tag=' <i>¡al revés!</i>';}
@@ -2174,7 +2178,7 @@ function drawCoinProv(x,y,r,k,t){ctx.save();ctx.translate(x,y);
   if(k==='agrietada'||k==='partida'){ctx.strokeStyle='rgba(20,12,8,.9)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(r*.2,-r*.95);ctx.lineTo(-r*.1,-r*.3);ctx.lineTo(r*.15,r*.1);ctx.lineTo(-r*.2,r*.7);ctx.stroke();}
   ctx.restore();}
 function drawPHud(t){const C=S.cb,on=C&&C.php!=null&&!$('hudL').classList.contains('hidden');document.body.classList.toggle('phud',!!on);if(!on)return;
-  const R=17,cx=30,cy=30;
+  const R=17,cx=30,cy=42;
   ctx.save();
   const sh=C.phurt>0?Math.sin(gt*60)*C.phurt*4:0;
   const f=Math.max(0,C.php/C.pmax),k=coinState(f),im=COIN_IMG[k];
@@ -2189,6 +2193,7 @@ function drawPHud(t){const C=S.cb,on=C&&C.php!=null&&!$('hudL').classList.contai
     ctx.restore();}
   else drawCoinProv(cx+sh,cy,R,k,t);
   ctx.font='bold 17px Georgia';ctx.textBaseline='middle';ctx.lineWidth=3.5;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.fillStyle=f>.3?'#efe3c8':'#ff7a5a';
+  ctx.save();NOBOOST=true;ctx.font='italic 12px Georgia';NOBOOST=false;ctx.fillStyle='#efe3c8';ctx.strokeText('Vitalidad',cx-R,14);ctx.fillText('Vitalidad',cx-R,14);ctx.restore();
   const ht=C.php+'/'+C.pmax;ctx.strokeText(ht,cx+R+6,cy);ctx.fillText(ht,cx+R+6,cy);
   if(C.mana!=null){const lv=C.mana/C.mmax,mood=frzMood(lv),src=FRZ_IMG[mood];let ri=FRZ_BIG[mood];if(!ri){ri=new Image();ri.src=src;FRZ_BIG[mood]=ri;}
     const rx=122,full=lv>=1,jit=full?Math.sin(t*40)*1:0;
@@ -2196,7 +2201,7 @@ function drawPHud(t){const C=S.cb,on=C&&C.php!=null&&!$('hudL').classList.contai
       if(full){const g=ctx.createRadialGradient(rx+w/2,by-h/2,4,rx+w/2,by-h/2,w*.7);g.addColorStop(0,`rgba(255,40,20,${.35+.2*Math.sin(t*9)})`);g.addColorStop(1,'rgba(255,40,20,0)');ctx.fillStyle=g;ctx.fillRect(rx-10,by-h-10,w+20,h+16);}
       ctx.drawImage(ri,rx+jit,by-h,w,h);
       const tx=rx+w+6,txt=Math.round(lv*100)+' %';ctx.font='bold 17px Georgia';ctx.fillStyle=full?'#ff5a3a':'#e8a090';ctx.strokeText(txt,tx,cy);ctx.fillText(txt,tx,cy);
-      ctx.font='italic 11px Georgia';const lb=full?'¡Frenesí!':'Frenesí';ctx.strokeText(lb,tx,cy+15);ctx.fillText(lb,tx,cy+15);}}
+      NOBOOST=true;ctx.font='italic 12px Georgia';NOBOOST=false;const lb=full?'¡Frenesí de la Plaga!':'Frenesí de la Plaga';ctx.strokeText(lb,rx,14);ctx.fillText(lb,rx,14);}}
   ctx.restore();}
 const frzMood=lv=>lv>=.8?'furia':lv>=.6?'agresiva':lv>=.4?'olfatea':lv>=.2?'bostezo':'enroscada';
 const MANA_COST={enjambre:3,muralla:1,ojos:2,eco:4,marea:4,roedoras:4,contra:3,compas:4,coro:5,escala:5},MANA_MAX=10,MANA_START=10;
