@@ -3867,13 +3867,13 @@ async function a1s1(){ // El pasillo de las celdas: sigilo en dos tiempos (sin f
   const g={x:X.gx,st:'post',t:0,clk:0,caught:0},P={st:'follow',t:0};let flute=false,rats=null,phase=1;
   const gset=st=>{g.st=st;g.t=g.clk;};
   const watching=()=>g.st==='post'||g.st==='back';
-  const reset=()=>{const W=S.walk;W.x=60;W.face=1;g.x=X.gx;gset('post');P.st='follow';flute=false;phase=1;rats=null;window.fluteGone=true;fluteDraw();['reja','flauta'].forEach(k=>W.done.delete(k));};
+  const reset=()=>{dropNH();const W=S.walk;W.x=60;W.face=1;g.x=X.gx;gset('post');P.st='follow';flute=false;phase=1;rats=null;window.fluteGone=true;fluteDraw();['reja','flauta'].forEach(k=>W.done.delete(k));};
   const caught=async()=>{const W=S.walk;W.busy=true;stopMove();thud();
     await dialog([L('El guardia','¡Eh! ¿Quién anda ahí? Vuelve a tu celda, forastero.'),N(['Nos devolvió a la celda a empujones. Pegado a la pared, entre farol y farol, nadie es nadie. Pero solo si no te mueves.','Otra vez a la celda. La luz de los faroles no perdona.','Volvimos a empezar.'][Math.min(2,(g.n=(g.n||0)+1)-1)])]);
     await fade(1,.4);reset();await fade(0,.6);W.busy=false;};
-  const call=async()=>{const W=S.walk;W.busy=true;stopMove();phase=3;
-    await dialog([N('Desde su escondite se llevó la flauta a los labios y tocó tan bajo que solo pudimos oírlo nosotras.')]);
-    await waitNotes(['SI'],'Toca SI, muy bajo: «Venid»',{onWrong:n=>say(`Eso es un ${pill(n)}.`)});say('');
+  let myNH=null;const dropNH=()=>{if(myNH&&noteHandler===myNH)noteHandler=null;myNH=null;};
+  const call=async()=>{const W=S.walk;W.busy=true;stopMove();phase=3;dropNH();
+    await dialog([N('Desde su escondite tocó tan bajo que solo pudimos oírlo nosotras.')]);
     rats=g.clk;squeaks(14);setTimeout(()=>squeaks(10),700);await wait(1.2);
     await dialog([L('El guardia','¿Otra vez? ¡Malditas! ¡Por la reja de las celdas!'),N('El guardia fue hacia el otro extremo del pasillo con el farol por delante, dándonos la espalda.',{sfx:()=>gset('toL')})]);
     W.done.add('llamada');W.busy=false;};
@@ -3903,7 +3903,9 @@ async function a1s1(){ // El pasillo de las celdas: sigilo en dos tiempos (sin f
       // te ven
       if(W&&!W.busy&&!D&&watching()&&W.x<g.x-10&&W.x>g.x-400&&!hid(W.x)&&(lit(W.x)||W.moving))caught();
       // con la flauta, escondido y el guardia en su puesto: segundo tiempo
-      if(W&&!W.busy&&!D&&phase===2&&g.st==='post'&&hid(W.x))call();},
+      if(phase===2&&W&&!W.busy&&!D&&hid(W.x)){if(!g.hint){g.hint=1;W.busy=true;stopMove();dialog([N('Agachado en la sombra, con la flauta en la mano. Bastaría una llamada, muy baja, para que las de la reja le oyeran.')]).then(()=>{W.busy=false;});}
+        else if(!myNH){myNH=(n)=>{if(phase===2)call();};noteHandler=myNH;}}
+      else if(myNH&&!(W&&hid(W.x)&&phase===2))dropNH();},
     spots:[
       {id:'preso',x:X.preso,y:HB?185:300,label:'La mirilla',nomark:true,fn:async()=>{const Q=[
           [N('Detrás de la mirilla de la puerta de al lado había un viejo. Le brillaban los ojos en la oscuridad.'),
@@ -3923,7 +3925,7 @@ async function a1s1(){ // El pasillo de las celdas: sigilo en dos tiempos (sin f
         await dialog([N('Entre los dados y las migas había un hatillo atado con un trapo sucio. Dentro, su flauta. Lo que quedaba de ella.'),
           Ns('Con lo que queda de la flauta solo suenan tres notas: SI, LA y SOL.')]);}}
     ]});
-  await fade(0,1.2);await p;setMoveUI(false);say('');await fade(1,.8);
+  await fade(0,1.2);await p;dropNH();setMoveUI(false);say('');await fade(1,.8);
 }
 const PR_OY=()=>document.body.classList.contains('staffOut')?0:-75;function prisonBg(t,dt){if(has('pr_puerta')){const oy=PR_OY();drawCover(IMG.pr_puerta,{oy});lanternGlow(893,88+oy,t,40);return;}else{drawCover(IMG.c1_fondamenta,{oy:-90});nightTint(.45)();}
   ctx.fillStyle='#2a1c12';ctx.fillRect(WALK2.x0,WALK2.y,WALK2.x1-WALK2.x0,10);ctx.fillStyle='#1a110b';for(let x=WALK2.x0;x<=WALK2.x1;x+=38)ctx.fillRect(x,WALK2.y-34,5,34);ctx.fillRect(WALK2.x0,WALK2.y-36,WALK2.x1-WALK2.x0,5);
