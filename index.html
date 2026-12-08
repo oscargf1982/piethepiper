@@ -29,7 +29,7 @@ canvas{width:100%;height:100%;display:block;border:2px solid #3a2a20;border-radi
 .hud.left{left:2%}.hud.right{right:2%;text-align:right}
 .bar{height:clamp(6px,1.25cqw,18px);background:#2a1d18;border:1px solid #5b4434;border-radius:3px;overflow:hidden}
 .bar>i{display:block;height:100%;background:linear-gradient(#d23a2d,#7a1410);transition:width .4s}
-.mrow{display:flex;align-items:center;gap:.5em}.mrow .bar.mana{flex:1;height:clamp(6px,1.1cqw,16px);border-color:#4a78a8;box-shadow:0 0 6px rgba(90,150,220,.5)}.bar.mana>i{background:linear-gradient(#a9d2ff,#2a64b0)}.hud .mtxt{font-size:.9em;color:#b8dbff;white-space:nowrap}
+.mrow{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}.eyes{display:flex;gap:.28em;padding:.25em .4em;background:rgba(10,4,4,.72);border:1px solid #4a1612;border-radius:3px}.eyes i{display:block;width:1.25em;height:.6em;background:radial-gradient(circle at 27% 50%,var(--e) 0 22%,transparent 26%),radial-gradient(circle at 73% 50%,var(--e) 0 22%,transparent 26%);--e:#3a1210;transition:filter .3s}.eyes i.on{--e:#ff3a22;filter:drop-shadow(0 0 3px #ff2a10)}.eyes i.half{--e:#a0241a}.mrow.agit .eyes{border-color:#ff3a22;animation:agit .45s infinite alternate}.mrow.agit .mtxt{color:#ff6a4a}@keyframes agit{from{box-shadow:0 0 4px #ff2a10}to{box-shadow:0 0 14px #ff2a10;transform:translateX(1px)}}.hud .mtxt{font-size:.85em;color:#e8a090;white-space:nowrap}
 .hud.right .bar>i{background:linear-gradient(#9fc489,#4b6b3a);margin-left:auto}
 #msg{position:absolute;left:50%;top:1.5%;transform:translateX(-50%);width:40%;text-align:center;font-size:clamp(10px,1.9cqw,26px);line-height:1.25;text-shadow:0 1px 3px #000,0 0 8px #000;color:var(--bone);pointer-events:none}
 #msg:empty{display:none}
@@ -218,7 +218,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <div id="wrap">
   <div id="stage"><div id="screen">
     <canvas id="cv" width="1920" height="1080"></canvas>
-    <div class="hud left hidden" id="hudL"><div>El Flautista <span id="php"></span></div><div class="bar"><i id="pbar"></i></div><div class="mrow hidden" id="mrow"><div class="bar mana"><i id="mbar"></i></div><span class="mtxt" id="mtxt"></span></div></div>
+    <div class="hud left hidden" id="hudL"><div>El Flautista <span id="php"></span></div><div class="bar"><i id="pbar"></i></div><div class="mrow hidden" id="mrow"><span class="eyes" id="meyes"></span><span class="mtxt" id="mtxt"></span></div></div>
     <div id="msg"></div>
     <div class="hud right hidden" id="hudR"><div><span id="ename"></span> <span id="ehp"></span></div><div class="bar"><i id="ebar"></i></div></div>
     <div id="tuner" class="hidden"><div id="tNote">–</div><div class="cents"><i id="tNeedle"></i></div><div class="tlbl">nota que oigo</div></div>
@@ -1159,7 +1159,7 @@ function drawCombatIn(t,dt,PZ){
       else{const q=Math.min(1,Math.max(0,(at-backT-i*.01)/(D-backT)));if(q>=1)continue;x=tx-24+(i%5)*12+(x0-60-tx)*q;y=CB_FLOOR+lane;n=runF(at,i);f=true;}
       L.push({n,x,y,s,f});}
     if(a.bounce&&at>goT*.6&&at<backT){for(let i=0;i<5;i++){const px=ex-50+i*14,py=CB_FLOOR-40+Math.sin(t*3+i)*6;const gg=ctx.createRadialGradient(px,py,0,px,py,30);gg.addColorStop(0,'rgba(140,200,100,.4)');gg.addColorStop(1,'rgba(140,200,100,0)');ctx.fillStyle=gg;ctx.fillRect(px-30,py-30,60,60);}}
-  }else if(!C.noFlute){const scared=a&&a.type==='enemy'&&a.dmg>0&&at>a.dur*.45;
+  }else if(!C.noFlute){const scared=(a&&a.type==='enemy'&&a.dmg>0&&at>a.dur*.45)||(C.mana!=null&&C.mana>=C.mmax);
     for(let i=0;i<6;i++){const x=180+i*22,lane=(i%3)*3;let n=['reposo-sentada','reposo-alerta','exploradora-olfatea'][(Math.floor((t+i)/2.4)+i)%3];let y=CB_FLOOR+lane;if(scared){n='reposo-chillido';y-=Math.abs(Math.sin(t*14+i))*3;}L.push({n,x,y,s:.74,f:i%3===2});}}
   L.sort((p,q)=>p.y-q.y).forEach(r=>spr(r.n,r.x,r.y,r.s,r.f));
   // efectos del ataque enemigo
@@ -1169,7 +1169,9 @@ function drawCombatIn(t,dt,PZ){
   if(a&&a.type==='attack'&&at/a.dur>.45&&!a.done){a.done=true;if(a.dmg>0){C.ehp=Math.max(0,C.ehp-a.dmg);C.ehurt=1;thud();popup('−'+a.dmg,'#ff6a55',690,200);}else{popup('Sin efecto','#b9d89a',690,200);}hud();}
 }
 function hud(){const C=S.cb;if(!C)return;$('php').textContent=C.php+'/'+C.pmax;$('pbar').style.width=C.php/C.pmax*100+'%';
-  $('mrow').classList.toggle('hidden',C.mana==null);if(C.mana!=null){$('mbar').style.width=C.mana/C.mmax*100+'%';$('mtxt').textContent='Maná '+Math.floor(C.mana)+'/'+C.mmax;}
+  $('mrow').classList.toggle('hidden',C.mana==null);if(C.mana!=null){const E=$('meyes');if(E.children.length!==C.mmax){E.innerHTML='';for(let i=0;i<C.mmax;i++)E.appendChild(document.createElement('i'));}
+    [...E.children].forEach((e,i)=>{e.className=C.mana>=i+1?'on':C.mana>i?'half':'';});const full=C.mana>=C.mmax;$('mrow').classList.toggle('agit',full);
+    $('mtxt').textContent=full?BRIO_NAME+': ¡agitación!':BRIO_NAME+' '+Math.round(C.mana/C.mmax*100)+' %';}
   $('ename').textContent=C.name;$('ehp').textContent=C.ehpShow?C.ehp+'/'+C.emax:'';$('ebar').style.width=C.ehp/C.emax*100+'%';}
 function animWait(a){S.cb.anim={...a,t0:gt};return wait(a.dur).then(()=>{S.cb.anim=null;});}
 // Un turno del jugador: tocar SI-LA-SOL (directamente o con la partitura)
@@ -1189,20 +1191,20 @@ function playerTurn(){
 async function enemyEcho(atk){
   /*SPEEDRUN*/if(SR.on)return;
   const C=S.cb;C.state='echo';C.echo=true;say(`${C.name} prepara <b>${atk.name}</b>.<br>Escucha su melodía y repítela para esquivar.`);
-  const p=await perform(atk.notes);C.echo=false;const hits=p.notes.filter(n=>n.j&&n.j!=='fallo').length;scorePerf(p);
+  const p=await perform(atk.notes);gainMana(C,p);C.echo=false;const hits=p.notes.filter(n=>n.j&&n.j!=='fallo').length;scorePerf(p);
   const dmg=Math.round(atk.dmg*(1-hits/p.notes.length));
   say(hits===p.notes.length?'¡Esquiva total!':hits?`Esquivas a medias (${hits}/${p.notes.length}). ${atk.name}: ${dmg} de daño.`:`${atk.name}: ${dmg} de daño.`);
   await animWait({type:'enemy',dur:1.5,dmg,id:atk.id});
 }
 async function combatGuards(){
   S.mode='combat';$('hudL').classList.remove('hidden');$('hudR').classList.remove('hidden');$('spells').classList.remove('hidden');
-  const C=S.cb={foe:'guardias',name:'Guardias de la Sanità',php:50,pmax:50,ehp:28,emax:28,ehpShow:true,phurt:0,ehurt:0,anim:null,enter:gt};hud();
-  await wait(1.4);C.enter=null;
+  const C=S.cb={foe:'guardias',name:'Guardias de la Sanità',php:50,pmax:50,ehp:28,emax:28,ehpShow:true,phurt:0,ehurt:0,anim:null,enter:gt};manaInit(C);hud();
+  await wait(1.4);C.enter=null;await frenzyHelp(C);
   const ATK=[{id:'alabarda',name:'Golpe de alabarda',dmg:9,notes:['LA','SOL','LA']},{id:'empujon',name:'Empujón',dmg:7,notes:['SI','SOL','SI']}];let k=0;
   while(true){
     const p=await playerTurn();/*SPEEDRUN*/if(SR.on){await SR.hit(C.ehp,hud);C.flee=gt;say('Los guardias huyen entre la multitud.');await wait(1.6);return true;}
-    const pw=scorePerf(p);const dmg=Math.round(14*pw);
-    say(pw>0?`Potencia ${Math.round(pw*100)} %. Las ratas muerden: ${dmg} de daño.`:'Las ratas no entienden la melodía...');if(pw>0)squeaks();
+    const bk=brioK(C,'enjambre'),bt=brioTxt(C,'enjambre');let pw=scorePerf(p);if(pw>0)payMana(C,'enjambre');pw*=bk;const dmg=Math.round(14*pw);
+    say(pw>0?bt+`Potencia ${Math.round(pw*100)} %. Las ratas muerden: ${dmg} de daño.`:'Las ratas no entienden la melodía...');if(pw>0)squeaks();
     await animWait({type:'attack',dur:1.8,dmg});
     if(C.ehp<=0){C.flee=gt;say('Los guardias huyen entre la multitud.');await wait(1.6);return true;}
     await enemyEcho(ATK[k++%2]);
@@ -1210,11 +1212,11 @@ async function combatGuards(){
   }
 }
 async function combatDottore(){
-  const C=S.cb={foe:'dottore',name:'Il Dottore del Ponte',php:S.cb?S.cb.php:50,pmax:50,ehp:90,emax:90,ehpShow:false,phurt:0,ehurt:0,anim:null,enter:gt,minHp:8};hud();
+  const C0=S.cb,C=S.cb={foe:'dottore',name:'Il Dottore del Ponte',php:S.cb?S.cb.php:50,pmax:50,ehp:90,emax:90,ehpShow:false,phurt:0,ehurt:0,anim:null,enter:gt,minHp:8};manaInit(C);if(C0&&C0.mana!=null&&C.mana!=null)C.mana=C0.mana;hud();
   await wait(1.5);C.enter=null;
   for(let turn=0;turn<2;turn++){
     /*SPEEDRUN*/if(SR.on)return;
-    const p=await playerTurn();const pw=scorePerf(p);if(pw>0)squeaks();
+    const p=await playerTurn();const pw=scorePerf(p);if(pw>0){squeaks();payMana(C,'enjambre');}
     say('El humo verde del incensario aturde a las ratas. Rebotan contra el abrigo encerado.');
     await animWait({type:'attack',dur:1.8,dmg:0,bounce:true});
     await enemyEcho({id:'incienso',name:'Incensario',dmg:12,notes:['SI','SI','SOL']});
@@ -1584,9 +1586,9 @@ function playerTurn1(){
 }
 async function resolveSpell(s,p){ensureNotes(['DO']);
   /*SPEEDRUN*/if(SR.on){const C=S.cb;return SR.hit(C.ehp-(C.phase===1?45:0),hud1);}
-  const C=S.cb;if(s.id==='rest')return restTurn(C);payMana(C,s.id);let pw=scorePerf(p);if(C.burn&&s.id==='enjambre'){pw*=.75;C.burn=false;}
-  if(pw<=0){if(C.mana!=null){C.mana=Math.min(C.mmax,C.mana+manaCost(s.id));hud();}say('Las ratas no entienden la melodía... (no gastas maná)');await animWait({type:'fizzle',dur:1.2});return;}
-  squeaks();{const md=spellMod(C,s.id,s.id==='eco'&&C.lastSp?C.lastSp.id:s.id);pw*=md.k;if(md.txt){say(md.txt);await wait(1.4);}}
+  const C=S.cb;if(s.id==='rest')return restTurn(C);const tg0=s.id==='eco'&&C.lastSp?C.lastSp.id:s.id,bk=brioK(C,tg0),bt=brioTxt(C,tg0);payMana(C,s.id);let pw=scorePerf(p);if(C.burn&&s.id==='enjambre'){pw*=.75;C.burn=false;}
+  if(pw<=0){if(C.mana!=null){C.mana=Math.min(C.mmax,C.mana+manaCost(s.id));hud();}say('Las ratas no entienden la melodía... (no se cansan)');await animWait({type:'fizzle',dur:1.2});return;}
+  squeaks();{const md=spellMod(C,s.id,tg0);pw*=md.k*bk;if(bt+md.txt){say(bt+md.txt);await wait(1.4);}}
   if(s.id==='eco'){const last=C.lastSp;if(!last){say('Las ratas no tienen nada que repetir.');await animWait({type:'fizzle',dur:1.2});return;}say('Las ratas repiten tu último hechizo: '+last.name+'.');await wait(.8);s=last;}else C.lastSp=s;
   if(s.id==='enjambre'){let dmg=Math.round((stats.c1.freed?16:14)*pw),crit=false;if(C.weak){dmg*=2;C.weak=false;crit=true;}
     say(`Potencia ${Math.round(pw*100)} %. `+(crit?'¡Al punto débil! ':'')+`Las ratas muerden: ${dmg} de daño.`);await animWait({type:'attack',dur:1.8,dmg,crit});}
@@ -1621,7 +1623,7 @@ async function phaseShift(){
 async function combatC1(){
   S.mode='combat1';$('hudL').classList.remove('hidden');$('hudR').classList.remove('hidden');$('spells1').classList.remove('hidden');$('spells').classList.add('hidden');
   const C=S.cb={foe:'dottore',name:'Il Dottore del Ponte',php:50,pmax:50,ehp:90,emax:90,ehpShow:true,phurt:0,ehurt:0,anim:null,enter:gt,phase:1,shield:0,weak:false,burn:false};unlockDO();
-  if(C.phase===2)C.ehp=45;manaInit(C);buildCards();hud1();await wait(1.4);C.enter=null;
+  if(C.phase===2)C.ehp=45;manaInit(C);buildCards();hud1();await wait(1.4);C.enter=null;await frenzyHelp(C);
   if(C.phase===1&&!stats.c1.combatHelp){stats.c1.combatHelp=true;await dialog([Ns('Toca <b>Enjambre</b> en tu turno. Cuando el Dottore ataque, escucha su melodía y repítela para esquivar.')]);}
   let k=0;
   while(C.ehp>0){
@@ -1664,7 +1666,7 @@ function drawCombat1(t,dt){
       else{const q=Math.min(1,Math.max(0,(at-backT-i*.01)/(D-backT)));if(q>=1)continue;x=tx-24+(i%5)*12+(x0-60-tx)*q;y=F(x)+lane;n=runF(at,i);f=true;}
       L.push({n,x,y,s,f});}
   }else if(a&&a.type==='scout'){for(let i=0;i<4;i++){const ang=at*3+i*Math.PI/2,x=ex+Math.cos(ang)*70,y=F(x)+Math.sin(ang)*6;L.push({n:'exploradora-olfatea',x,y,s:.7,f:Math.sin(ang)>0});}}
-  else{const n0=C.burn?3:6,scared=(a&&a.type==='enemy'&&a.dmg>0&&at>a.dur*.45)||C.fire;
+  else{const n0=C.burn?3:6,scared=(a&&a.type==='enemy'&&a.dmg>0&&at>a.dur*.45)||C.fire||(C.mana!=null&&C.mana>=C.mmax);
     for(let i=0;i<n0;i++){const x=180+i*22,lane=(i%3)*3;let n=['reposo-sentada','reposo-alerta','exploradora-olfatea'][(Math.floor((t+i)/2.4)+i)%3];let y=F(x)+lane;if(scared){n='reposo-chillido';y-=Math.abs(Math.sin(t*14+i))*3;}L.push({n,x,y,s:.74,f:i%3===2});}}
   // muralla
   const wallUp=C.shield>0||(a&&a.type==='wall'),fall=C.wallFall&&gt-C.wallFall<1;
@@ -2066,12 +2068,12 @@ function availIds(C){return C.generic?curSpells():SP1.filter(s=>!s.ph||C.phase>=
 // Cansancio: el mismo hechizo seguido pierde fuerza (solo si hay al menos 3 hechizos para elegir)
 function spellMod(C,id,tgt){const D=diff();let k=1,txt='';if(!D.L)return {k,txt};
   if(C.rep&&C.rep.id===id)C.rep.n++;else C.rep={id,n:0};
-  if(C.rep.n>0&&availIds(C).length>=3){const f=C.rep.n===1?.6:.35;k*=f;txt+=`Las ratas se cansan de la misma orden (${Math.round(f*100)} %). `;}
+  if(C.rep.n>0&&availIds(C).length>=3){const f=C.rep.n===1?.6:.35;k*=f;txt+=`La misma orden otra vez: las ratas obedecen a desgana (${Math.round(f*100)} %). `;}
   const r=resistOf(C)[tgt],nm=SPELLS[tgt]?SPELLS[tgt].name:tgt;if(r&&r!==1){k*=r;txt+=r<1?`${C.short||C.name} resiste ${nm}. `:`¡${nm} le hace mucho daño! `;}
   return {k,txt};}
 function tagCards(ids){const C=S.cb,D=diff();if(!C)return;const R=D.L?resistOf(C):{},many=ids.length>=3;
   [...$('spells1').children].forEach((b,i)=>{const id=ids[i];let t=b.querySelector('.tg');if(!t){t=document.createElement('span');t.className='tg';b.querySelector('b').after(t);}
-    const r=R[id];let h='',c='';if(D.L&&many&&C.rep&&C.rep.id===id){h=C.rep.n>=1?'cansadas 35 %':'cansadas 60 %';c='cans';}
+    const r=R[id];let h='',c='';if(D.L&&many&&C.rep&&C.rep.id===id){h=C.rep.n>=1?'repetido 35 %':'repetido 60 %';c='cans';}
     else if(r&&r<1){h='▼ resiste';c='res';}else if(r&&r>1){h='▲ eficaz';c='efi';}
     if(C.mana!=null){h=('◆'+manaCost(id)+' '+h).trim();b.style.opacity=canPay(C,id)?'':'.45';}else b.style.opacity='';t.textContent=h;t.className='tg '+c;});}
 // Ataques del enemigo: más rápidos, con una nota más o al revés según el capítulo
@@ -2079,15 +2081,23 @@ function varyAtk(atk,D){let notes=atk.notes.slice(),tag='';
   if(D.reverse&&notes.length>2&&Math.random()<.3){notes.reverse();if(notes.join()!==atk.notes.join())tag=' <i>¡al revés!</i>';}
   if(D.extra){const last=notes[notes.length-1];notes.push(notes.slice(0,-1).reverse().find(n=>n!==last)||notes[0]);}
   return {...atk,notes,dmg:Math.round(atk.dmg*D.dmg),vtag:tag};}
-// MANÁ (pedido por Oscar 2026-12-07): se carga esquivando (perfecta +1,25, bien +0,5, esquiva total +1) y cada hechizo cuesta; si la melodía falla del todo, se devuelve. Fácil y prólogo: sin maná.
-const MANA_COST={enjambre:2,muralla:1,ojos:2,eco:3,marea:3,roedoras:3,contra:2,compas:3,coro:4,escala:4},MANA_MAX=10,MANA_START=5;
-function manaInit(C){if(diff().L>0){C.mana=MANA_START;C.mmax=MANA_MAX;}else{C.mana=null;}}
+// FRENESÍ DE LA PLAGA (nombre de Oscar 2026-12-08; antes «maná»): medidor del cansancio de las ratas.
+// El hechizo hace daño proporcional al brío (mínimo 30 %); lanzarlo gasta brío y esquivar lo recupera (perfecta +1,25, bien +0,5, esquiva total +1).
+// Nunca bloquea un hechizo. Si la melodía falla del todo, no gasta. Fácil y prólogo: sin brío. (Las variables siguen llamándose mana.)
+const BRIO_NAME='Frenesí de la Plaga',BRIO_MIN=.3;
+const MANA_COST={enjambre:3,muralla:1,ojos:2,eco:4,marea:4,roedoras:4,contra:3,compas:4,coro:5,escala:5},MANA_MAX=10,MANA_START=10;
+function manaInit(C){if(DIFF_MODE!=='facil'){C.mana=MANA_START;C.mmax=MANA_MAX;}else{C.mana=null;}}
+async function frenzyHelp(C){if(C.mana==null||stats.frenzyHelp)return;stats.frenzyHelp=true;
+  await dialog([N(`Arriba, bajo tu vida, están los ojos rojos del <b>${BRIO_NAME}</b>: las ganas de morder del enjambre. Con todos encendidos, tus hechizos hacen el máximo daño; cuantos menos queden, menos daño.`),
+    N('Cada hechizo los va apagando. Para volver a encenderlos, esquiva bien los ataques: las notas perfectas son las que más los encienden.')]);}
 const manaCost=id=>MANA_COST[id]||2;
-function canPay(C,id){return C.mana==null||C.mana>=manaCost(id);}
+function canPay(C,id){return true;}
+function brioK(C,id){return C.mana==null||id==='ojos'?1:Math.max(BRIO_MIN,C.mana/C.mmax);}
+function brioTxt(C,id){const k=brioK(C,id);return C.mana==null||id==='ojos'||k>=1?'':`Frenesí ${Math.round(k*100)} %: `;}
 function noMana(C,id){const nm=SPELLS[id]?SPELLS[id].name:id;popup('Falta maná','#7fb3e8',HITX+150,395);say(`Te falta maná para <b>${nm}</b> (cuesta ${manaCost(id)}). Toca otro hechizo o esquiva bien para cargarlo.`);}
 function payMana(C,id){if(C.mana==null)return;C.mana=Math.max(0,C.mana-manaCost(id));hud();}
 function gainMana(C,p){if(C.mana==null)return;let g=0;p.notes.forEach(n=>{g+=n.j==='perfecta'?1.25:n.j==='bien'?.5:0;});if(p.notes.every(n=>n.j==='perfecta'||n.j==='bien'))g+=1;g=Math.round(g*4)/4;if(!g)return;
-  C.mana=Math.min(C.mmax,C.mana+g);popup('+'+String(g).replace('.',',')+' maná','#7fb3e8',270,150);hud();}
+  C.mana=Math.min(C.mmax,C.mana+g);popup('+'+String(g).replace('.',',')+' frenesí','#ff6a4a',270,150);hud();}
 // Sin maná para nada: las ratas descansan y se pierde el turno
 function needRest(C,ids){return C.mana!=null&&!ids.some(id=>canPay(C,id));}
 async function restTurn(C){say('Tus ratas están agotadas: recuperan el aliento. <b>+4 maná</b>.');C.mana=Math.min(C.mmax,C.mana+4);hud();await wait(2);}
@@ -2122,13 +2132,13 @@ function playerTurnG(){
 }
 async function resolveG(id,p){
   /*SPEEDRUN*/if(SR.on){const C=S.cb;return SR.hit(C.ehp-(C.phase===1?C.cfg.shiftAt:0),hudG);}
-  const C=S.cb;if(id==='rest')return restTurn(C);payMana(C,id);let pw=scorePerf(p),pre='';
+  const C=S.cb;if(id==='rest')return restTurn(C);const tg0=id==='eco'&&C.last?C.last.id:id,bk=brioK(C,tg0),bt=brioTxt(C,tg0);payMana(C,id);let pw=scorePerf(p),pre='';
   if(C.conf&&id!=='marea'){if(pw>=1.45){pre='Tu melodía suena más clara que su canto. ';}else{pw*=.5;pre='Las ratas siguen confundidas: media fuerza. ';}C.conf=false;}
-  if(pw<=0){if(C.mana!=null){C.mana=Math.min(C.mmax,C.mana+manaCost(id));hud();}say(pre+'Las ratas no entienden la melodía... (no gastas maná)');await animWait({type:'fizzle',dur:1.2});hudG();return;}
+  if(pw<=0){if(C.mana!=null){C.mana=Math.min(C.mmax,C.mana+manaCost(id));hud();}say(pre+'Las ratas no entienden la melodía... (no se cansan)');await animWait({type:'fizzle',dur:1.2});hudG();return;}
   squeaks();const md=spellMod(C,id,id==='eco'&&C.last?C.last.id:id);
   if(id==='eco'){if(!C.last){say('El eco no tiene nada que repetir.');await animWait({type:'fizzle',dur:1});return;}
-    say(pre+'Las ratas repiten tu última orden: '+SPELLS[C.last.id].name+'.');await wait(1);return effectG(C.last.id,Math.min(pw,C.last.pw)*md.k,md.txt);}
-  C.last={id,pw};return effectG(id,pw*md.k,pre+md.txt);
+    say(pre+'Las ratas repiten tu última orden: '+SPELLS[C.last.id].name+'.');await wait(1);return effectG(C.last.id,Math.min(pw,C.last.pw)*md.k*bk,bt+md.txt);}
+  C.last={id,pw};return effectG(id,pw*md.k*bk,pre+bt+md.txt);
 }
 async function effectG(id,pw,pre){
   const C=S.cb,cfg=C.cfg;const dmgSpell=(base,kind,extra='')=>{let dmg=Math.round(base*pw),crit=false;if(C.weak){dmg*=2;C.weak=false;crit=true;}
@@ -2157,7 +2167,7 @@ async function bossFight(cfg){
   const C=S.cb={generic:true,cfg,name:cfg.name,short:cfg.short,php:50,pmax:50,ehp:cfg.hp,emax:cfg.hp,ehpShow:true,phurt:0,ehurt:0,anim:null,enter:gt,phase:1,shield:0,weak:false,burn:false,conf:false,last:null,state:'anim'};
   S.mode='stillstaff';S.img=null;S.kb=null;S.fx=(t,dt)=>drawBoss(t,dt);
   $('hudL').classList.remove('hidden');$('hudR').classList.remove('hidden');$('spells1').classList.remove('hidden');$('spells').classList.add('hidden');
-  manaInit(C);buildCardsG();hudG();await fade(0,.8);await wait(.8);C.enter=null;
+  manaInit(C);buildCardsG();hudG();await fade(0,.8);await wait(.8);C.enter=null;await frenzyHelp(C);
   if(cfg.preIntro)await cfg.preIntro(C);
   if(cfg.intro)await dialog(cfg.intro);
   let k=0;
@@ -2213,7 +2223,7 @@ function drawBoss(t,dt){
       if(l<.45){const q=l/.45;x=tx+(i%3-1)*8;y=FL+12-q*14-Math.sin(q*Math.PI)*16;n='ataque-salto';al=Math.min(1,q*2.5);}
       else{const q=Math.min(1,(l-.45)/(ex6?1.6:1.1));if(ex6&&q>=1)continue;x=tx+(fx-tx)*q;y=FL+lane+(ex6?6+(i%4)*4:0);n=q<1?runF(l,i):['reposo-sentada','reposo-alerta','exploradora-olfatea'][i%3];}
       R.push({n,x,y,s:.74,f:x>fx+1,al});}}
-  else{const n0=C.burn?3:6,scared=(a&&a.type==='enemy'&&a.dmg>0&&at>a.dur*.45);
+  else{const n0=C.burn?3:6,scared=(a&&a.type==='enemy'&&a.dmg>0&&at>a.dur*.45)||(C.mana!=null&&C.mana>=C.mmax);
     for(let i=0;i<n0;i++){const x=180+i*22,lane=(i%3)*3;let n=['reposo-sentada','reposo-alerta','exploradora-olfatea'][(Math.floor((t+i)/2.4)+i)%3];let y=FL+lane,f=i%3===2;
       if(C.conf){n=runF(t,i);f=Math.sin(t*3+i)>0;y-=Math.abs(Math.sin(t*7+i))*4;}else if(scared){n='reposo-chillido';y-=Math.abs(Math.sin(t*14+i))*3;}R.push({n,x,y,s:.74,f});}}
   const wallUp=C.shield>0||(a&&a.type==='wall'),fall=C.wallFall&&gt-C.wallFall<1;
