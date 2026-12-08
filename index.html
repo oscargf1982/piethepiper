@@ -2182,6 +2182,12 @@ function drawCoinProv(x,y,r,k,t){ctx.save();ctx.translate(x,y);
 function drawPHud(t){const C=S.cb,on=C&&C.php!=null&&!$('hudL').classList.contains('hidden');document.body.classList.toggle('phud',!!on);if(!on)return;
   const R=17,cx=30,cy=42;
   ctx.save();
+  { // panel translúcido detrás de los iconos, para que no se camuflen con el fondo
+    ctx.font='bold 17px Georgia';const tw=ctx.measureText('100 %').width;NOBOOST=true;ctx.font='italic 12px Georgia';const lw=ctx.measureText('¡Frenesí de la Plaga!').width;NOBOOST=false;
+    const px=4,py=2,pw=Math.max(122+40+6+tw,122+lw)+10-px,ph=cy+26-py;
+    ctx.beginPath();ctx.roundRect?ctx.roundRect(px,py,pw,ph,8):ctx.rect(px,py,pw,ph);
+    const g=ctx.createLinearGradient(0,py,0,py+ph);g.addColorStop(0,'rgba(12,8,6,.72)');g.addColorStop(1,'rgba(12,8,6,.58)');
+    ctx.fillStyle=g;ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle='rgba(201,160,90,.55)';ctx.stroke();}
   const sh=C.phurt>0?Math.sin(gt*60)*C.phurt*4:0;
   const f=Math.max(0,C.php/C.pmax),k=coinState(f),im=COIN_IMG[k];
   const okI=i=>ready(i)&&!i._bad,ORD=['limpia','empanada','oxidada','agrietada','partida'];let L0=COIN_IMG.limpia;for(const q of ORD.slice(0,ORD.indexOf(k)+1))if(okI(COIN_IMG[q]))L0=COIN_IMG[q];const h=R*2.2;
