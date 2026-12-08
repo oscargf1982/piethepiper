@@ -190,6 +190,31 @@ body.ingame #bMute{display:none}
 #pressStart.hidden{display:none}#menuNav.hidden{display:none}
 @keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
 @media (orientation:portrait){#pressStart{position:static;width:100%;margin:28px 0;font-size:22px}#title{justify-content:flex-start;overflow:auto}#mstage{aspect-ratio:auto;width:100vw}#menuBg{position:static;height:auto;aspect-ratio:16/9}#menuNav{position:static;width:auto;margin:14px 16px}.mi{font-size:22px;padding:10px 0}}
+/* MÓVIL: todos los textos +4 px (pantallas pequeñas: móvil en horizontal o vertical) */
+@media (orientation:landscape) and (max-height:560px),(orientation:portrait) and (max-width:820px){
+  .hud{font-size:calc(clamp(10px,1.7cqw,24px) + 4px)}
+  #msg{font-size:calc(clamp(10px,1.9cqw,26px) + 4px);width:56%}
+  #dlg{font-size:calc(clamp(13px,2.15cqw,30px) + 4px);padding:1cqw 1.6cqw 1.3cqw;bottom:2.5%;left:2.5%;right:2.5%}
+  #dlg .who{font-size:.8em}#dlg .more{font-size:.75em}
+  #tNote{font-size:calc(clamp(16px,3cqw,44px) + 4px)}.tlbl{font-size:calc(clamp(9px,1cqw,13px) + 4px)}#tuner{min-width:86px}
+  .card b,#spells1 .card b,#spells1.many .card b{font-size:18px !important}.card .d{font-size:17px}.pill{font-size:17px}.card .tg{font-size:.85em}
+  #panel{font-size:15px}#det{font-size:19px}#panel .btn,#bPauseG,#bRecal{font-size:18px !important}
+  .mv{font-size:26px}.mv.act{font-size:20px}
+  .sub{font-size:19px}.small{font-size:18px}.btn{font-size:21px}select{font-size:19px}#err{font-size:18px}
+  h1{font-size:calc(clamp(28px,5vw,64px) + 4px)}h2{font-size:calc(clamp(20px,3.4vw,40px) + 4px)}
+  .mi{font-size:calc(2.35cqw + 4px)}#pressStart{font-size:calc(1.9cqw + 4px)}
+  #fluteHoles .note{font-size:calc(clamp(8px,1.4dvh,15px) + 4px)}
+}
+@media (orientation:portrait) and (max-width:820px){
+  #dlg{font-size:calc(clamp(12px,3cqw,20px) + 4px)}#msg{width:66%}
+  .mi{font-size:26px}#pressStart{font-size:26px}.note{font-size:28px}#panel{font-size:17px}#panel{padding-top:36px !important}
+}
+@media (orientation:landscape) and (max-height:560px){
+  #panel{font-size:15px}#det{font-size:19px}
+  .mv{font-size:20px}.mv.act{font-size:18px}
+  .card,#spells1 .card{padding:6px 6px 6px 19%}.card b,#spells1 .card b,#spells1.many .card b{font-size:18px !important}
+  #controls{width:clamp(130px,19vw,190px)}
+}
 </style>
 <script id="aligerar">
 // Imágenes en archivos aparte (tools/aligerar.py). SRC: base64 si el bloque lo trae, si no el archivo.
@@ -874,6 +899,12 @@ function say(t){$('msg').innerHTML=t||'';}
 
 // ---------- Dibujo ----------
 const cv=$('cv'),ctx=cv.getContext('2d');ctx.setTransform(2,0,0,2,0,0);
+// MÓVIL: los textos del canvas crecen para que en pantalla se vean al menos 4 px más grandes.
+const MOB_MQ=matchMedia('(orientation:landscape) and (max-height:560px),(orientation:portrait) and (max-width:820px)');
+let FBv=0,NOBOOST=false;function fbUpd(){const w=cv.getBoundingClientRect().width;FBv=MOB_MQ.matches&&w>0?Math.min(14,Math.round(4*960/w)):0;}
+setTimeout(fbUpd,0);addEventListener('resize',()=>setTimeout(fbUpd,60));addEventListener('orientationchange',()=>setTimeout(fbUpd,250));setInterval(fbUpd,2000);
+(()=>{const d=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'font');if(!d)return;
+  Object.defineProperty(ctx,'font',{configurable:true,get(){return d.get.call(ctx);},set(v){if(FBv&&!NOBOOST)v=String(v).replace(/(\d+(?:\.\d+)?)px/,(m,n)=>{n=+n;return(n>=10&&n<60?n+FBv:n)+'px';});d.set.call(ctx,v);}});})();
 // En horizontal el pentagrama va DEBAJO del juego (franja de 170 px extra en el lienzo)
 let STAFF_OFF=0,CVH=540;
 function staffLayout(){const off=matchMedia('(orientation:landscape)').matches?170:0;if(off===STAFF_OFF)return;STAFF_OFF=off;CVH=540+off;
@@ -1241,15 +1272,16 @@ function loop(now){
   else if(S.mode==='combat'){drawCombat(rt,dt);drawStaff(rt);}
   else if(S.mode==='combat1'){drawCombat1(rt,dt);if(S.cb.kneel==null)drawStaff(rt);}
   else if(S.mode==='stillstaff'){drawCover(IMG[S.img],kbParams());if(S.fx)S.fx(rt,dt);drawStaff(rt);}
-  drawPrompt();
+  if(FBv){const m=1+FBv/22;ctx.save();ctx.translate(480,66);ctx.scale(m,m);ctx.translate(-480,-66);NOBOOST=true;try{drawPrompt();}finally{NOBOOST=false;ctx.restore();}}else drawPrompt();
   drawMark();
-  if(S.overlay)S.overlay(rt,dt);
+  if(S.overlay){if(FBv){const m=1+FBv/22;ctx.save();ctx.beginPath();ctx.rect(0,0,960,540);ctx.clip();ctx.translate(480,270);ctx.scale(m,m);ctx.translate(-480,-270);NOBOOST=true;
+    try{S.overlay(rt,dt);}finally{NOBOOST=false;ctx.restore();}}else S.overlay(rt,dt);}
   if(S.title){const tt=S.title,a=Math.min(1,(gt-tt.t0)/1.5);ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';
     ctx.fillStyle='#efe3c8';ctx.shadowColor='#6e1410';ctx.shadowOffsetX=4;ctx.shadowOffsetY=4;ctx.font='bold 72px "Cinzel Decorative", Georgia';ctx.fillText(tt.main||'PAY THE PIPER',480,250);
     ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;ctx.globalAlpha=Math.max(0,Math.min(1,(gt-tt.t0-1.8)/1.2));ctx.font='italic 26px "IM Fell English", Georgia';ctx.fillStyle='#b9ab8e';ctx.fillText(tt.sub,480,320);ctx.restore();}
   if(S.fade>0){ctx.fillStyle=`rgba(0,0,0,${S.fade})`;ctx.fillRect(0,0,960,CVH);}
   if(S.caption){ctx.save();ctx.textAlign='center';ctx.font='italic 24px "IM Fell English", Georgia';ctx.fillStyle='#efe3c8';ctx.shadowColor='#000';ctx.shadowBlur=10;
-    S.caption.split('\n').forEach((l,i)=>ctx.fillText(l,480,60+i*32));ctx.restore();}
+    S.caption.split('\n').forEach((l,i)=>ctx.fillText(l,480,60+i*(32+FBv)));ctx.restore();}
   drawPopups();
   requestAnimationFrame(loop);
 }

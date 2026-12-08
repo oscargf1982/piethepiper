@@ -45,7 +45,12 @@ button:hover,button:focus-visible{background:rgba(142,27,20,.35);border-color:va
 body.idle #ui{opacity:0;pointer-events:none}
 #rot{display:none;position:fixed;inset:0;z-index:9;background:#000;align-items:center;justify-content:center;text-align:center;padding:24px;font-style:italic;font-size:18px;color:#b9a27e}
 @media (orientation:portrait) and (max-width:700px){#rot{display:flex}}
-#play{display:none}#start h2{display:none}body.idle #ui{opacity:.55!important;pointer-events:auto!important}#ui{opacity:1}</style>
+#play{display:none}#start h2{display:none}body.idle #ui{opacity:.55!important;pointer-events:auto!important}#ui{opacity:1}/* MÓVIL: subtítulos y textos +4 px */
+@media (orientation:landscape) and (max-height:560px),(orientation:portrait) and (max-width:820px){
+  #cap{font-size:calc(var(--u)*1.75 + 4px)}#ink .l2{font-size:calc(var(--u)*1.6 + 4px)}#ttl p{font-size:calc(var(--u)*1.5 + 4px)}
+  #start .sub{font-size:calc(var(--u)*1.4 + 4px)}#play{font-size:calc(var(--u)*1.9 + 4px)}#ui button{font-size:19px}#rot{font-size:22px}
+}
+</style>
 </head>
 <body>
 <div id="stage">
