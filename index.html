@@ -3874,13 +3874,17 @@ async function a1s3(){ // La deuda de los Guardianes y la huida
   await memoryScene(c2img('c2_recuerdo','c1_recuerdo'),'Hamelin, 1284',[N('Túneles bajo una ciudad. Antorchas. Niños tumbados sobre paja, tosiendo, sin nadie que los cuide.'),
     N('Un concejal con gorro negro y cuello de piel lo agarra del brazo y le habla al oído.'),
     L('El concejal','Ni una palabra, músico. Si los mercaderes se enteran, Hamelin muere.'),N('Él mira a los niños. Uno de ellos tararea una canción que conoce.')],{why:'Al encajar en su flauta el trozo que llevaban los Guardianes, la madera se calienta y late como un corazón. Le zumban los oídos, el suelo se inclina y se lleva la mano a la cabeza.'});
-  musicPlay('carcel');S.fx=null;still(aimg('pr_puerta','c1_fondamenta'),{z0:1.06,z1:1.0,dur:20});S.fx=has('pr_puerta')?null:nightTint(.45);await fade(0,1);
+  musicPlay('carcel');S.fx=null;still(aimg('pr_puerta','c1_fondamenta'),{z0:1.0,z1:1.0,dur:20});
+  const GQ={gone:null,C:{phase:2,frag:1,kneel:-99,anim:null}};
+  S.fx=(t,dt)=>{prisonBg(t,dt);const F=has('pr_puerta')?412+PR_OY():338,al=GQ.gone==null?1:Math.max(0,1-(gt-GQ.gone)/1.2);
+    if(al>0){shadowAt(640,F,36);drawGuardians(640,F,{C:GQ.C,id:null,alpha:al,kneel:true});}
+    shadowAt(270,F,34);if(!flaAnim('reposo',270,F,{s:.62}))cspr('flautista-lado',270,F,{s:.62});};await fade(0,1);
   await dialog([L('El Flautista','En Hamelin también hubo una enfermedad. Y también la escondieron.'),N('No sabía de dónde le había salido aquel recuerdo. Pero supo que era suyo.')]);
   bookPage(['Los Guardianes','Un trozo de flauta.','La llave.']);await wait(1.2);
   await dialog([N('El cuaderno se le abrió solo. En una página que una hora antes estaba en blanco había nombres nuevos, con una tinta roja que todavía brillaba. Su letra. Y debajo, una línea vacía, esperando.')]);
   const c=await choice('','¿Cómo cobras esta deuda?',['Castigarlos','Exigir la verdad']);stats.c2.book=c===0?'castigo':'verdad';S.overlay=null;
   if(c===0){await dialog([N('Tocó una sola nota. Las ratas salieron de los desagües, de las rejas, de debajo de las puertas.',{sfx:()=>squeaks(16)}),
-      N('Los dos hermanos echaron a correr por la pasarela. Bastian tropezó y el llavero entero cayó al canal.'),N('Con él se hundió la llave grande del Ghetto. Ya nadie podría abrirlo.'),
+      N('Los dos hermanos echaron a correr por la pasarela. Bastian tropezó y el llavero entero cayó al canal.',{sfx:()=>{GQ.gone=gt;}}),N('Con él se hundió la llave grande del Ghetto. Ya nadie podría abrirlo.'),
       N('En el dorso de la mano le apareció una mancha negra, como tinta derramada bajo la piel. Il Segno del Debito.'),L('El Flautista',(MARKW[marks()-1]||'Otra')+'.'),
       N('Las ratas royeron la cuerda de la reja hasta que subió con un chirrido.')]);}
   else{stats.c2.llave=true;await dialog([L('El Flautista','¿Quién os mandó encerrarme?'),
