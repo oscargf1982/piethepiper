@@ -27,6 +27,7 @@ html,body{margin:0;height:100%;background:var(--ink);color:var(--bone);font-fami
 canvas{width:100%;height:100%;display:block;border:2px solid #3a2a20;border-radius:6px;background:#000;touch-action:manipulation}
 .hud{position:absolute;top:1.5%;display:flex;flex-direction:column;gap:.3cqw;width:28%;font-size:clamp(10px,1.7cqw,24px);text-shadow:0 1px 2px #000,0 0 6px #000}
 .hud.left{left:2%}.hud.right{right:2%;text-align:right}
+.debt{position:relative;display:block;padding:.35em .9em .45em;background:radial-gradient(ellipse at 50% 40%,#efe0bd,#cdb486 70%,#a88a5a);border-radius:3px 6px 4px 7px;box-shadow:0 2px 8px rgba(0,0,0,.7),inset 0 0 12px rgba(90,60,20,.5);text-align:center;text-shadow:none}.debt .dl{display:block;font-size:.55em;letter-spacing:.12em;text-transform:uppercase;color:#7a1a10;opacity:.85}.debt .dn{position:relative;display:inline-block;font-style:italic;color:#2b1a0e;font-size:1.05em;line-height:1.2;padding:0 .2em}#estrike{position:absolute;left:-.2em;top:52%;height:.42em;width:0;max-width:calc(100% + .4em);transform:translateY(-50%) rotate(-1.5deg);background:linear-gradient(90deg,rgba(20,8,6,.92),rgba(30,10,8,.85) 92%,rgba(30,10,8,.4));border-radius:40% 10% 60% 20%/50% 30% 70% 40%;transition:width .5s ease-out;pointer-events:none}#estrike:after{content:'';position:absolute;right:-.25em;top:50%;width:.55em;height:.55em;transform:translateY(-50%);border-radius:50% 40% 55% 45%;background:rgba(20,8,6,.9)}#estrike[style*='width: 0']:after{display:none}.dnum{font-size:.75em;color:#e8dcc4;margin-top:2px}
 .bar{height:clamp(6px,1.25cqw,18px);background:#2a1d18;border:1px solid #5b4434;border-radius:3px;overflow:hidden}
 .bar>i{display:block;height:100%;background:linear-gradient(#d23a2d,#7a1410);transition:width .4s}
 .mrow{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}.eyes{display:flex;flex-wrap:nowrap;width:100%;box-sizing:border-box;gap:.12em;padding:.25em .4em;background:rgba(10,4,4,.72);border:1px solid #4a1612;border-radius:3px}.eyes i{display:block;flex:1 1 0;min-width:0;height:1.15em}.eyes img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .3s,filter .3s;opacity:.55;filter:brightness(.7)}.eyes i.on img{opacity:1;filter:none}.eyes i.half img{opacity:.85;filter:brightness(.85)}.mrow.agit .eyes img{filter:drop-shadow(0 0 3px #ff2a10)}body.phud #hudL{display:none}
@@ -145,6 +146,7 @@ select{font-family:inherit;font-size:15px;background:#2a221d;color:var(--bone);b
   #dlg{font-size:clamp(12px,3cqw,20px)}#msg{width:60%}
 }
 #flute{display:none}
+@media (orientation:landscape) and (min-height:561px){#wrap{column-gap:8px!important}#controls{width:clamp(132px,11.5vw,205px)!important}}
 @media (orientation:landscape){
   #wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);gap:8px 12px}
   #stage{grid-column:2;grid-row:1;align-items:flex-start}
@@ -249,7 +251,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
     <canvas id="cv" width="1920" height="1080"></canvas>
     <div class="hud left hidden" id="hudL"><div>El Flautista <span id="php"></span></div><div class="bar"><i id="pbar"></i></div><div class="mrow hidden" id="mrow"><span class="eyes" id="meyes"></span><span class="mtxt" id="mtxt"></span></div></div>
     <div id="msg"></div>
-    <div class="hud right hidden" id="hudR"><div><span id="ename"></span> <span id="ehp"></span></div><div class="bar"><i id="ebar"></i></div></div>
+    <div class="hud right hidden" id="hudR"><div class="debt"><span class="dl">Libro de las Deudas</span><span class="dn"><span id="ename"></span><i id="estrike"></i></span></div><div class="dnum"><span id="ehp"></span><i id="ebar" hidden></i></div></div>
     <div id="tuner" class="hidden"><div id="tNote">–</div><div class="cents"><i id="tNeedle"></i></div><div class="tlbl">nota que oigo</div></div>
     <div id="dlg" class="hidden"><img id="dFace" alt=""><div class="who" id="dWho"></div><div class="txt" id="dTxt"></div><div class="opts" id="dOpts"></div><div class="more" id="dMore">▼</div></div>
   </div></div>
@@ -1227,13 +1229,13 @@ function hud(){const C=S.cb;if(!C)return;$('php').textContent=C.php+'/'+C.pmax;$
   $('mrow').classList.toggle('hidden',C.mana==null);if(C.mana!=null){const E=$('meyes');if(E.children.length!==C.mmax){E.innerHTML='';for(let i=0;i<C.mmax;i++){const r=document.createElement('i');r.innerHTML='<img alt="" src="'+FRZ_IMG.enroscada+'">';E.appendChild(r);}}
     const lv=C.mana/C.mmax;[...E.children].forEach((e,i)=>{const st=C.mana>=i+1?'on':C.mana>i?'half':'';e.className=st;const k=st?frzMood(lv):'enroscada',im=e.firstChild;if(im&&im.dataset.k!==k){im.dataset.k=k;im.src=FRZ_IMG[k];}});const full=C.mana>=C.mmax;$('mrow').classList.toggle('agit',full);
     $('mtxt').textContent=full?BRIO_NAME+': ¡agitación!':BRIO_NAME+' '+Math.round(C.mana/C.mmax*100)+' %';}
-  $('ename').textContent=C.name;$('ehp').textContent=C.ehpShow?C.ehp+'/'+C.emax:'';$('ebar').style.width=C.ehp/C.emax*100+'%';}
+  $('ename').textContent=C.name;$('ehp').textContent=C.ehpShow?C.ehp+'/'+C.emax:'';$('ebar').style.width=C.ehp/C.emax*100+'%';$('estrike').style.width=C.ehpShow===false&&C.ehp>=C.emax?'0':(Math.max(0,1-C.ehp/C.emax)*100)+'%';}
 function animWait(a){S.cb.anim={...a,t0:gt};return wait(a.dur).then(()=>{S.cb.anim=null;});}
 // Un turno del jugador: tocar SI-LA-SOL (directamente o con la partitura)
 const ENJ=['SI','LA','SOL'];
 function playerTurn(){
   const C=S.cb;C.state='choose';$('spCard').disabled=false;wantNotes(ENJ);staffHint='Toca SI, LA, SOL o pulsa la tarjeta';
-  say('Tu turno. Toca <b>Enjambre</b>: '+pills(ENJ));
+  say('');
   return new Promise(res=>{let seq=[];
     const done=async p=>{noteHandler=null;$('spCard').disabled=true;wantNotes([]);staffHint='';C.state='anim';res(p);};
     /*SPEEDRUN*/C.srRes=()=>done(SR.perfect(ENJ));if(SR.on)return C.srRes();
@@ -1644,7 +1646,7 @@ function hud1(){hud();const C=S.cb,tg=[];if(C.shield)tg.push('Muralla '+C.shield
 function playerTurn1(){
   const C=S.cb;C.state='choose';const avail=SP1.filter(s=>!s.ph||C.phase>=s.ph);cardsOn(true);wantNotes([]);tagCards(avail.map(s=>s.id));
   staffHint='Toca la melodía de un hechizo o pulsa su tarjeta';
-  say('Tu turno: '+avail.map(s=>`<b>${s.name}</b> ${pills(s.notes)}`).join(' · '));
+  say('');
   return new Promise(res=>{let seq=[];
     const fin=(s,p)=>{noteHandler=null;C.pick=null;cardsOn(false);staffHint='';C.state='anim';res({s,p});};
     /*SPEEDRUN*/C.srRes=()=>fin(avail[0],SR.perfect(avail[0].notes));if(SR.on)return C.srRes();
@@ -2237,7 +2239,7 @@ function hudG(){hud();const C=S.cb,tg=[];if(C.shield)tg.push('Muralla '+C.shield
 function playerTurnG(){
   const C=S.cb;C.state='choose';const avail=curSpells();cardsOn(true);wantNotes([]);tagCards(avail);
   staffHint='Toca la melodía de un hechizo o pulsa su tarjeta';
-  say('Tu turno. Toca la melodía de un hechizo.'+(C.conf?'<br><span style="color:#b9d89a">Ratas confundidas: tócalo perfecto o usa Marea.</span>':'')+(C.next&&C.next.song?'<br><span style="color:#e0b04a">'+(C.short||C.name)+' va a cantar <b>'+C.next.name+'</b>'+(avail.includes('contra')?': rómpelo con Contramelodía.':'.')+'</span>':''));
+  say(((C.conf?'<br><span style="color:#b9d89a">Ratas confundidas: tócalo perfecto o usa Marea.</span>':'')+(C.next&&C.next.song?'<br><span style="color:#e0b04a">'+(C.short||C.name)+' va a cantar <b>'+C.next.name+'</b>'+(avail.includes('contra')?': rómpelo con Contramelodía.':'.')+'</span>':'')).replace(/^<br>/,''));
   return new Promise(res=>{let seq=[];
     const fin=(id,p)=>{noteHandler=null;C.pick=null;cardsOn(false);staffHint='';C.state='anim';res({s:id,p});};
     /*SPEEDRUN*/C.srRes=()=>fin(avail[0],SR.perfect(SPELLS[avail[0]].notes));if(SR.on)return C.srRes();
@@ -4443,7 +4445,7 @@ requestAnimationFrame(loop);
   addEventListener('blur',()=>{ctrlR=false;});
 }
 // ==================== FIN DEBUG / SPEEDRUN ====================
-window.__ptp={S:()=>S,gt:()=>gt,press:n=>pressKey(n),act,keys,D:()=>D,P:()=>P,stats};
+window.__ptp={S:()=>S,gt:()=>gt,press:n=>pressKey(n),act,keys,D:()=>D,hud:()=>hud(),P:()=>P,stats};
 })();
 </script>
 <script>
