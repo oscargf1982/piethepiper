@@ -1409,7 +1409,10 @@ async function scene3(){
   await waitNotes(['SI','LA','SOL'],'Toca SI, LA, SOL seguidas',{onWrong:n=>say('Vuelve a empezar desde el '+pill('SI')+'.'),onEach:()=>{T.playing=gt+.6;}});
   say('');T.playing=gt+3;squeaks(12);T.walkTo=620;T.speed=150;T.rats.forEach((r,i)=>{r.st='come';r.tx=1000+i*18;r.ty=470+(i%3)*14;});
   await wait(2.5);T.mer=2;
-  await dialog([L('Pulce','Messer Anzolo, en camisa de dormir y con el farol temblando, escupió al suelo.'),L('Messer Anzolo','Brujería. Así se llevaron a los niños de Hamelin.'),L('El Flautista','Hamelin...'),L('Pulce','No le contestó. Y eso fue peor que cualquier respuesta. El nombre se le quedó en la boca como un sabor amargo, y no sabía por qué.')]);
+  await dialog([L('Pulce','Messer Anzolo, en camisa de dormir y con el farol temblando, escupió al suelo.'),L('Messer Anzolo','Brujería. Así se llevaron a los niños de Hamelin.'),L('El Flautista','Hamelin...'),L('Pulce','No le contestó. Y eso fue peor que cualquier respuesta. El nombre se le quedó en la boca como un sabor amargo, y no sabía por qué.'),
+    L('Pulce','Al salir del granero, el viento cambió y empezó a soplar del sur, desde las islas de la laguna. Él se paró en seco y levantó la cara.'),
+    L('Pulce','Olía dulzón, espeso, como fruta que se pudre al sol. Yo también lo olí. Las ratas conocemos ese olor desde siempre: es el de la fiebre.'),
+    L('El Flautista','Viene de allí. De esa isla con campanario.')]);
   T.mer=3;await wait(1);T.walkTo=1010;await wait(2.4);await fade(1,1);
 }
 async function scene4(){
