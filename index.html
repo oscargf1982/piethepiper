@@ -436,6 +436,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_lav_2" data-src="assets/spr_lav_2.webp?v=50f94aeb"></script>
 <script type="text/plain" id="spr_lav_3" data-src="assets/spr_lav_3.webp?v=d2e43cca"></script>
 <script type="text/plain" id="face_lavandera" data-src="assets/face_lavandera.webp?v=db483225"></script>
+<script type="text/plain" id="spr_pilar" data-src="assets/spr_pilar.webp?v=c85052e0"></script>
 <script type="text/plain" id="spr_sacos" data-src="assets/spr_sacos.webp?v=4e1a19e9"></script>
 <script type="text/plain" id="spr_barriles" data-src="assets/spr_barriles.webp?v=763f0b73"></script>
 <script type="text/plain" id="spr_hatillo" data-src="assets/spr_hatillo.webp?v=f1419a5a"></script>
@@ -3860,8 +3861,8 @@ async function a1s1(){ // El pasillo de las celdas: sigilo en dos tiempos (sin f
   musicPlay('carcel');setMoveUI(true);S.fade=1;window.fluteGone=true;fluteDraw();
   const HB=has('pr_pasillo'),FY=HB?395:472;
   // disposición (fondo nuevo, izquierda → derecha): celda · preso · reja · pilar · mesa · barriles · guardia · escalera
-  const X={preso:268,reja:405,pilar:470,mesa:576,barr:720,gx:822,esc:880,reja2:905};
-  const LIT=[[120,215],[500,690],[728,870]],HID=[[X.pilar-38,X.pilar+38],[X.barr-40,X.barr+40]];
+  const X={col:175,celda:70,preso:268,reja:405,pilar:470,mesa:576,barr:720,gx:822,esc:880,reja2:905};
+  const LIT=[[120,215],[500,690],[728,870]],HID=[[X.col-40,X.col+40],[X.pilar-38,X.pilar+38],[X.barr-40,X.barr+40]];
   const lit=x=>LIT.some(([a,b])=>x>=a&&x<=b),hid=x=>HID.some(([a,b])=>x>=a&&x<=b);
   const pf=pulceFollow();
   const g={x:X.gx,st:'post',t:0,clk:0,caught:0},P={st:'follow',t:0};let flute=false,rats=null,phase=1;
@@ -3872,12 +3873,15 @@ async function a1s1(){ // El pasillo de las celdas: sigilo en dos tiempos (sin f
     await dialog([L('El guardia','¡Eh! ¿Quién anda ahí? Vuelve a tu celda, forastero.'),N(['Nos devolvió a la celda a empujones. Pegado a la pared, entre farol y farol, nadie es nadie. Pero solo si no te mueves.','Otra vez a la celda. La luz de los faroles no perdona.','Volvimos a empezar.'][Math.min(2,(g.n=(g.n||0)+1)-1)])]);
     await fade(1,.4);reset();await fade(0,.6);W.busy=false;};
   let myNH=null;const dropNH=()=>{if(myNH&&noteHandler===myNH)noteHandler=null;myNH=null;};
+  const heard=async()=>{const W=S.walk;W.busy=true;stopMove();dropNH();thud();
+    await dialog([L('El guardia','¿Música? ¿Aquí dentro? ¡Tú! ¡Quieto ahí!'),N('Estaba demasiado cerca. Hasta la nota más baja le llegó.')]);
+    await fade(1,.4);reset();await fade(0,.6);W.busy=false;};
   const call=async()=>{const W=S.walk;W.busy=true;stopMove();phase=3;dropNH();
     await dialog([N('Desde su escondite tocó tan bajo que solo pudimos oírlo nosotras.')]);
     rats=g.clk;squeaks(14);setTimeout(()=>squeaks(10),700);await wait(1.2);
-    await dialog([L('El guardia','¿Otra vez? ¡Malditas! ¡Por la reja de las celdas!'),N('El guardia fue hacia el otro extremo del pasillo con el farol por delante, dándonos la espalda.',{sfx:()=>gset('toL')})]);
+    await dialog([L('El guardia','¿Otra vez? ¡Malditas! ¡Se meten en la celda del brujo!'),N('Las ratas corrieron hacia la celda vacía y el guardia fue detrás, con el farol por delante. Pasó junto a la columna sin vernos y se metió dentro.',{sfx:()=>gset('toL')})]);
     W.done.add('llamada');W.busy=false;};
-  const drawProps=()=>{ // pilar y barriles delante del Flautista (si no hay sprites, provisionales)
+  const drawProps=()=>{if(SPR.pilar)sprite('pilar',X.col,FY+12,{s:.3}); // pilar y barriles delante del Flautista (si no hay sprites, provisionales)
     {const W=S.walk;if(W&&hid(W.x)){const hx=W.x,gr=ctx.createRadialGradient(hx,FY-90,10,hx,FY-90,110);gr.addColorStop(0,'rgba(0,0,0,.5)');gr.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gr;ctx.fillRect(hx-120,FY-220,240,240);}}
     if(SPR.sacos)sprite('sacos',X.pilar,FY+12,{s:.34});else{const w=64,h=300;ctx.save();const gr=ctx.createLinearGradient(X.pilar-w/2,0,X.pilar+w/2,0);gr.addColorStop(0,'#141010');gr.addColorStop(1,'#2a2420');ctx.fillStyle=gr;ctx.fillRect(X.pilar-w/2,FY-h+6,w,h);ctx.strokeStyle='rgba(0,0,0,.5)';for(let y=FY-h+30;y<FY;y+=30){ctx.beginPath();ctx.moveTo(X.pilar-w/2,y);ctx.lineTo(X.pilar+w/2,y);ctx.stroke();}ctx.restore();}
     if(SPR.barriles)sprite('barriles',X.barr,FY+12,{s:.33});else{ctx.save();[[-22,0],[22,0],[0,-50]].forEach(([dx,dy])=>{const x=X.barr+dx,y=FY+dy;ctx.fillStyle='#3a2616';ctx.fillRect(x-22,y-58,44,58);ctx.fillStyle='#1d130b';ctx.fillRect(x-22,y-46,44,4);ctx.fillRect(x-22,y-16,44,4);});ctx.restore();}
@@ -3887,25 +3891,24 @@ async function a1s1(){ // El pasillo de las celdas: sigilo en dos tiempos (sin f
     extra:(t,dt)=>{const W=S.walk;if(!D&&!(W&&W.busy))g.clk+=dt;const k=g.clk-g.t;
       // guardia
       if(g.st==='toR'){g.x=Math.min(X.esc,g.x+60*dt);if(g.x>=X.esc)gset('look');}
-      else if(g.st==='look'&&k>8.5){gset('back');squeaks(2);}
+      else if(g.st==='look'&&k>11){gset('back');squeaks(2);}
       else if(g.st==='back'){g.x=Math.max(X.gx,g.x-45*dt);if(g.x<=X.gx)gset('post');}
-      else if(g.st==='toL'){g.x=Math.max(X.reja+40,g.x-70*dt);if(g.x<=X.reja+40)gset('search');}
+      else if(g.st==='toL'){g.x=Math.max(X.celda,g.x-85*dt);if(g.x<=X.celda)gset('gone');}
       const walkL=g.st==='back'||g.st==='toL',walkR=g.st==='toR',faceL=!(walkR||g.st==='look');
-      shadowAt(g.x,FY,30);
+      if(g.st!=='gone'){shadowAt(g.x,FY,30);
       if(!((walkL||walkR)&&guaAnim('caminar',g.x,FY,{s:.66,flip:walkR})))gspr('guardia-frente',g.x,FY,{s:.66,flip:!faceL});
-      const lx=g.x+(faceL?-30:30),ly=FY-95;lanternGlow(lx,ly,t,50);
+      const lx=g.x+(faceL?-30:30),ly=FY-95;lanternGlow(lx,ly,t,50);}
       if(watching()){ctx.save();const cg=ctx.createRadialGradient(g.x-200,FY,10,g.x-200,FY,230);cg.addColorStop(0,'rgba(255,200,110,.2)');cg.addColorStop(1,'rgba(255,200,110,0)');ctx.fillStyle=cg;ctx.beginPath();ctx.ellipse(g.x-200,FY+4,230,26,0,0,7);ctx.fill();ctx.restore();}
       // Pulce
       if(P.st==='follow')pf(t,dt);
       else if(P.st==='noise'){const q=g.clk-P.t;if(q>1.2&&q<5){const x=X.reja2+Math.sin(q*4)*25;spr(runF(t,0),x,FY-14,.45,Math.cos(q*4)<0);}if(q>5)P.st=g.st==='back'||g.st==='post'?'follow':'noise';}
       // ratas de la llamada
-      if(rats!=null){const q=g.clk-rats;for(let i=0;i<12;i++){const a=q*2.2+i*.52,x=X.reja-10+Math.sin(a)*(60+i*6),y=FY-2+((i%4)*6);if(q>i*.08)spr(runF(t,i),x,y,.5,Math.cos(a)<0);}}
+      if(rats!=null){const q=g.clk-rats;for(let i=0;i<12;i++){const qi=q-i*.12;if(qi<0)continue;const x=X.reja-qi*160-(i%3)*8,y=FY-2+((i%4)*6);if(x>X.celda-30)spr(runF(t,i),x,y,.5,true);}}
       // te ven
       if(W&&!W.busy&&!D&&watching()&&W.x<g.x-10&&W.x>g.x-400&&!hid(W.x)&&(lit(W.x)||W.moving))caught();
       // con la flauta, escondido y el guardia en su puesto: segundo tiempo
-      if(phase===2&&W&&!W.busy&&!D&&hid(W.x)){if(!g.hint){g.hint=1;W.busy=true;stopMove();dialog([N('Agachado en la sombra, con la flauta en la mano. Bastaría una llamada, muy baja, para que las de la reja le oyeran.')]).then(()=>{W.busy=false;});}
-        else if(!myNH){myNH=(n)=>{if(phase===2)call();};noteHandler=myNH;}}
-      else if(myNH&&!(W&&hid(W.x)&&phase===2))dropNH();},
+      if(phase===2&&W&&!W.busy&&!D){if(!myNH){myNH=(n)=>{const W=S.walk;if(phase!==2||!W||W.busy||D)return;if(W.x<=X.col+40)call();else heard();};noteHandler=myNH;}}
+      else if(myNH)dropNH();},
     spots:[
       {id:'preso',x:X.preso,y:HB?185:300,label:'La mirilla',nomark:true,fn:async()=>{const Q=[
           [N('Detrás de la mirilla de la puerta de al lado había un viejo. Le brillaban los ojos en la oscuridad.'),
@@ -3923,7 +3926,8 @@ async function a1s1(){ // El pasillo de las celdas: sigilo en dos tiempos (sin f
         await dialog([L('El guardia','¿Qué ha sido eso? ¿Quién anda en la escalera?'),N('Se dio la vuelta y fue hacia la escalera con el farol en alto.',{sfx:()=>gset('toR')})]);}},
       {id:'flauta',x:X.mesa,y:FY-128,label:'Mesa de la guardia',once:true,fn:async()=>{flute=true;phase=2;window.fluteGone=false;fluteDraw();
         await dialog([N('Entre los dados y las migas había un hatillo atado con un trapo sucio. Dentro, su flauta. Lo que quedaba de ella.'),
-          Ns('Con lo que queda de la flauta solo suenan tres notas: SI, LA y SOL.')]);}}
+          Ns('Con lo que queda de la flauta solo suenan tres notas: SI, LA y SOL.'),
+          N('Pero allí, tan cerca del guardia, cualquier nota le llegaría. Detrás de la columna, junto a la celda, quizá no.')]);}}
     ]});
   await fade(0,1.2);await p;dropNH();setMoveUI(false);say('');await fade(1,.8);
 }
