@@ -3986,7 +3986,7 @@ async function a1s3(){ // La deuda de los Guardianes y la huida
       L('Bastian','…Morosin. Encerrarte, desmontar tu flauta y repartir los trozos. Dijo que eras el brujo de Hamelin.'),
       L('Bastian','También nos mandó cerrar el Ghetto. Decir que la fiebre la traían ellos. Así nadie preguntaba por San Clemente.'),
       L('Matteo','Mi hija murió la semana pasada. Nos dijeron que era por los judíos. Y yo me lo creí.'),
-      N('Matteo bajó de la pasarela, recogió el llavero del suelo y sacó una llave grande, de hierro negro.'),
+      N('Matteo bajó de la pasarela, recogió el llavero del suelo y sacó una llave grande, de hierro negro.',{sfx:()=>{if(has('pr_matteo_llave')){S.fx=null;still('pr_matteo_llave',{z0:1.0,z1:1.12,x0:.5,x1:.55,y0:.5,y1:.45,dur:18});}}}),
       L('Matteo','La de la puerta del Ghetto. Llévatela. Yo ya no quiero cerrar nada.'),
       N('Luego tiró de la cadena, y la reja de la puerta de agua subió despacio.')]);}
   await fade(1,1);
