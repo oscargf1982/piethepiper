@@ -29,7 +29,8 @@ canvas{width:100%;height:100%;display:block;border:2px solid #3a2a20;border-radi
 .hud.left{left:2%}.hud.right{right:2%;text-align:right}
 .bar{height:clamp(6px,1.25cqw,18px);background:#2a1d18;border:1px solid #5b4434;border-radius:3px;overflow:hidden}
 .bar>i{display:block;height:100%;background:linear-gradient(#d23a2d,#7a1410);transition:width .4s}
-.mrow{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}.eyes{display:flex;flex-wrap:nowrap;width:100%;box-sizing:border-box;gap:.12em;padding:.25em .4em;background:rgba(10,4,4,.72);border:1px solid #4a1612;border-radius:3px}.eyes i{display:block;flex:1 1 0;min-width:0;height:1.15em}.eyes img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .3s,filter .3s;opacity:.55;filter:brightness(.7)}.eyes i.on img{opacity:1;filter:none}.eyes i.half img{opacity:.85;filter:brightness(.85)}.mrow.agit .eyes img{filter:drop-shadow(0 0 3px #ff2a10)}.mrow.agit .eyes{border-color:#ff3a22;animation:agit .45s infinite alternate}.mrow.agit .mtxt{color:#ff6a4a}@keyframes agit{from{box-shadow:0 0 4px #ff2a10}to{box-shadow:0 0 14px #ff2a10;transform:translateX(1px)}}.hud .mtxt{font-size:.85em;color:#e8a090;white-space:nowrap}
+.mrow{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}.eyes{display:flex;flex-wrap:nowrap;width:100%;box-sizing:border-box;gap:.12em;padding:.25em .4em;background:rgba(10,4,4,.72);border:1px solid #4a1612;border-radius:3px}.eyes i{display:block;flex:1 1 0;min-width:0;height:1.15em}.eyes img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .3s,filter .3s;opacity:.55;filter:brightness(.7)}.eyes i.on img{opacity:1;filter:none}.eyes i.half img{opacity:.85;filter:brightness(.85)}.mrow.agit .eyes img{filter:drop-shadow(0 0 3px #ff2a10)}body.phud #hudL{display:none}
+.mrow.agit .eyes{border-color:#ff3a22;animation:agit .45s infinite alternate}.mrow.agit .mtxt{color:#ff6a4a}@keyframes agit{from{box-shadow:0 0 4px #ff2a10}to{box-shadow:0 0 14px #ff2a10;transform:translateX(1px)}}.hud .mtxt{font-size:.85em;color:#e8a090;white-space:nowrap}
 .hud.right .bar>i{background:linear-gradient(#9fc489,#4b6b3a);margin-left:auto}
 #msg{position:absolute;left:50%;top:1.5%;transform:translateX(-50%);width:40%;text-align:center;font-size:clamp(10px,1.9cqw,26px);line-height:1.25;text-shadow:0 1px 3px #000,0 0 8px #000;color:var(--bone);pointer-events:none}
 #msg:empty{display:none}
@@ -1288,9 +1289,10 @@ function loop(now){
   else if(S.mode==='walk')drawWalk(rt,dt);
   else if(S.mode==='tut')drawTut(rt,dt);
   else if(S.mode==='exodo'){drawExodo(rt,dt);drawStaff(rt);}
-  else if(S.mode==='combat'){drawCombat(rt,dt);drawStaff(rt);}
-  else if(S.mode==='combat1'){drawCombat1(rt,dt);if(S.cb.kneel==null)drawStaff(rt);}
-  else if(S.mode==='stillstaff'){drawCover(IMG[S.img],kbParams());if(S.fx)S.fx(rt,dt);drawStaff(rt);}
+  else if(S.mode==='combat'){drawCombat(rt,dt);drawPHud(rt);drawStaff(rt);}
+  else if(S.mode==='combat1'){drawCombat1(rt,dt);drawPHud(rt);if(S.cb.kneel==null)drawStaff(rt);}
+  else if(S.mode==='stillstaff'){drawCover(IMG[S.img],kbParams());if(S.fx)S.fx(rt,dt);drawPHud(rt);drawStaff(rt);}
+  if(!['combat','combat1','stillstaff'].includes(S.mode))document.body.classList.remove('phud');
   if(FBv){const m=1+FBv/22;ctx.save();ctx.translate(480,66);ctx.scale(m,m);ctx.translate(-480,-66);NOBOOST=true;try{drawPrompt();}finally{NOBOOST=false;ctx.restore();}}else drawPrompt();
   drawMark();
   if(S.overlay){if(FBv){const m=1+FBv/22;ctx.save();ctx.beginPath();ctx.rect(0,0,960,540);ctx.clip();ctx.translate(480,270);ctx.scale(m,m);ctx.translate(-480,-270);NOBOOST=true;
@@ -2153,6 +2155,49 @@ const BRIO_NAME='Frenesí de la Plaga',BRIO_MIN=.3;
 // Cada punto = una rata (dibujos de Oscar 2026-12-08). Las encendidas muestran el ánimo del enjambre según el %:
 // <20 % enroscada · 20-40 % bostezo · 40-60 % olfatea (de pie, alerta) · 60-80 % agresiva (agazapada) · 80-100 % furia roja con aura. (dormida/alerta.webp de reserva) Las apagadas, enroscadas y en sombra.
 const FRZ_IMG={enroscada:'interfaz/frenesi-rata-enroscada.webp',bostezo:'interfaz/frenesi-rata-bostezo.webp',olfatea:'interfaz/frenesi-rata-olfatea.webp',agresiva:'interfaz/frenesi-rata-agresiva.webp',dormida:'interfaz/frenesi-rata-dormida.webp',alerta:'interfaz/frenesi-rata-alerta.webp',furia:'interfaz/frenesi-rata-furia.webp'};
+// HUD del Flautista dentro del escenario (Oscar 2026-12-08): abajo, sobre el suelo. Moneda = vida (5 estados) · rata grande = Frenesí (5 estados).
+// Moneda: interfaz/moneda-{limpia,empanada,oxidada,agrietada,partida}.webp cuando lleguen; mientras, se dibuja en código.
+const COIN_K=['partida','agrietada','oxidada','empanada','limpia'],COIN_IMG={};
+COIN_K.forEach(k=>{const im=new Image();im.onerror=()=>{im._bad=true;};im.src='interfaz/moneda-'+k+'.webp';COIN_IMG[k]=im;});
+const FRZ_BIG={};
+function coinState(f){return f>.8?'limpia':f>.6?'empanada':f>.4?'oxidada':f>.2?'agrietada':'partida';}
+function drawCoinProv(x,y,r,k,t){ctx.save();ctx.translate(x,y);
+  const tone={limpia:['#f2f2ee','#9a9a96'],empanada:['#c9c7bd','#7d7a70'],oxidada:['#a8946e','#5e4a2e'],agrietada:['#8a7e6a','#4a3e30'],partida:['#6e6458','#332a22']}[k];
+  const g=ctx.createRadialGradient(-r*.35,-r*.35,r*.1,0,0,r);g.addColorStop(0,tone[0]);g.addColorStop(1,tone[1]);
+  ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=8;ctx.fillStyle=g;ctx.beginPath();
+  if(k==='partida'){ctx.moveTo(0,-r);ctx.arc(0,0,r,-Math.PI/2,Math.PI/2,true);ctx.lineTo(3,r*.5);ctx.lineTo(-2,0);ctx.lineTo(4,-r*.5);ctx.closePath();}else ctx.arc(0,0,r,0,7);ctx.fill();ctx.shadowBlur=0;
+  ctx.strokeStyle='rgba(40,30,20,.55)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,r*.82,0,7);ctx.stroke();
+  // niño con muleta (grabado sencillo)
+  ctx.strokeStyle='rgba(50,40,30,.75)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(-2,-r*.38,r*.12,0,7);ctx.moveTo(-2,-r*.26);ctx.lineTo(-2,r*.18);ctx.lineTo(-r*.2,r*.5);ctx.moveTo(-2,r*.18);ctx.lineTo(r*.12,r*.5);
+  ctx.moveTo(-2,-r*.12);ctx.lineTo(r*.25,r*.05);ctx.moveTo(r*.28,-r*.22);ctx.lineTo(r*.28,r*.52);ctx.stroke();
+  if(k==='oxidada'||k==='agrietada'||k==='partida'){ctx.fillStyle='rgba(90,140,90,.35)';for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(Math.cos(i*2.1)*r*.6,Math.sin(i*1.7)*r*.6,r*.12,0,7);ctx.fill();}}
+  if(k==='agrietada'||k==='partida'){ctx.strokeStyle='rgba(20,12,8,.9)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(r*.2,-r*.95);ctx.lineTo(-r*.1,-r*.3);ctx.lineTo(r*.15,r*.1);ctx.lineTo(-r*.2,r*.7);ctx.stroke();}
+  ctx.restore();}
+function drawPHud(t){const C=S.cb,on=C&&C.php!=null&&!$('hudL').classList.contains('hidden');document.body.classList.toggle('phud',!!on);if(!on)return;
+  const base=STAFF_OFF?532:398,R=33,cx=60,cy=base-R-2;
+  ctx.save();
+  const sh=C.phurt>0?Math.sin(gt*60)*C.phurt*4:0;
+  const f=Math.max(0,C.php/C.pmax),k=coinState(f),im=COIN_IMG[k];
+  const okI=i=>ready(i)&&!i._bad,L0=okI(COIN_IMG.empanada)&&k!=='limpia'?COIN_IMG.empanada:COIN_IMG.limpia,h=R*2.2;
+  if(ready(im)&&!im._bad){const w=h*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,cx-w/2+sh,cy-h/2,w,h);}
+  else if(ready(L0)&&!L0._bad){ // mientras faltan los otros estados: la moneda de Oscar envejecida en código
+    const w=h*L0.naturalWidth/L0.naturalHeight,x0=cx-w/2+sh,y0=cy-h/2;ctx.save();
+    ctx.filter={empanada:L0===COIN_IMG.empanada?'none':'grayscale(.45) brightness(.85)',oxidada:'sepia(.5) hue-rotate(45deg) saturate(.8) brightness(.7)',agrietada:'sepia(.4) brightness(.55)',partida:'sepia(.4) brightness(.45)'}[k]||'none';
+    if(k==='partida'){ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(cx+sh+4,y0);ctx.lineTo(cx+sh-3,cy-6);ctx.lineTo(cx+sh+5,cy+8);ctx.lineTo(cx+sh-2,y0+h);ctx.lineTo(x0,y0+h);ctx.closePath();ctx.clip();}
+    ctx.drawImage(L0,x0,y0,w,h);ctx.filter='none';
+    if(k==='agrietada'||k==='partida'){ctx.strokeStyle='rgba(15,8,5,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx+sh+8,y0+4);ctx.lineTo(cx+sh-4,cy-8);ctx.lineTo(cx+sh+6,cy+6);ctx.lineTo(cx+sh-6,y0+h-6);ctx.stroke();}
+    ctx.restore();}
+  else drawCoinProv(cx+sh,cy,R,k,t);
+  ctx.font='bold 22px Georgia';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.fillStyle=f>.3?'#efe3c8':'#ff7a5a';
+  const ht=C.php+'/'+C.pmax;ctx.strokeText(ht,cx+R+10,cy);ctx.fillText(ht,cx+R+10,cy);
+  if(C.mana!=null){const lv=C.mana/C.mmax,mood=frzMood(lv),src=FRZ_IMG[mood];let ri=FRZ_BIG[mood];if(!ri){ri=new Image();ri.src=src;FRZ_BIG[mood]=ri;}
+    const rx=200,full=lv>=1,jit=full?Math.sin(t*40)*1.5:0;
+    if(ready(ri)){const h=mood==='furia'?78:mood==='olfatea'?70:56,w=h*ri.naturalWidth/ri.naturalHeight,by=base-2;
+      if(full){const g=ctx.createRadialGradient(rx+w/2,by-h/2,4,rx+w/2,by-h/2,w*.7);g.addColorStop(0,`rgba(255,40,20,${.35+.2*Math.sin(t*9)})`);g.addColorStop(1,'rgba(255,40,20,0)');ctx.fillStyle=g;ctx.fillRect(rx-20,by-h-20,w+40,h+30);}
+      ctx.drawImage(ri,rx+jit,by-h,w,h);
+      const tx=rx+w+10,txt=Math.round(lv*100)+' %';ctx.font='bold 22px Georgia';ctx.fillStyle=full?'#ff5a3a':'#e8a090';ctx.strokeText(txt,tx,cy);ctx.fillText(txt,tx,cy);
+      ctx.font='italic 13px Georgia';const lb=full?'¡Frenesí!':'Frenesí';ctx.strokeText(lb,tx,cy+20);ctx.fillText(lb,tx,cy+20);}}
+  ctx.restore();}
 const frzMood=lv=>lv>=.8?'furia':lv>=.6?'agresiva':lv>=.4?'olfatea':lv>=.2?'bostezo':'enroscada';
 const MANA_COST={enjambre:3,muralla:1,ojos:2,eco:4,marea:4,roedoras:4,contra:3,compas:4,coro:5,escala:5},MANA_MAX=10,MANA_START=10;
 function manaInit(C){if(DIFF_MODE!=='facil'){C.mana=MANA_START;C.mmax=MANA_MAX;}else{C.mana=null;}}
