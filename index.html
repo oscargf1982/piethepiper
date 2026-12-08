@@ -436,7 +436,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_lav_2" data-src="assets/spr_lav_2.webp?v=50f94aeb"></script>
 <script type="text/plain" id="spr_lav_3" data-src="assets/spr_lav_3.webp?v=d2e43cca"></script>
 <script type="text/plain" id="face_lavandera" data-src="assets/face_lavandera.webp?v=db483225"></script>
-<script type="text/plain" id="spr_pilar" data-src="assets/spr_pilar.webp?v=c85052e0"></script>
+<script type="text/plain" id="spr_pilar" data-src="assets/spr_pilar.webp?v=064ec92e"></script>
 <script type="text/plain" id="spr_sacos" data-src="assets/spr_sacos.webp?v=4e1a19e9"></script>
 <script type="text/plain" id="spr_barriles" data-src="assets/spr_barriles.webp?v=763f0b73"></script>
 <script type="text/plain" id="spr_hatillo" data-src="assets/spr_hatillo.webp?v=f1419a5a"></script>
@@ -3864,7 +3864,7 @@ async function a1s1(){ // El pasillo de las celdas: sigilo en dos tiempos (sin f
   const HB=has('pr_pasillo'),FY=HB?395:472;
   // disposición (fondo nuevo, izquierda → derecha): celda · preso · reja · pilar · mesa · barriles · guardia · escalera
   const X={col:175,celda:70,preso:268,reja:405,pilar:470,mesa:576,barr:720,gx:822,esc:880,reja2:905};
-  const LIT=[[120,215],[500,690],[728,870]],HID=[[X.col-40,X.col+40],[X.pilar-38,X.pilar+38],[X.barr-40,X.barr+40]];
+  const LIT=[[120,215],[500,690],[728,870]],HID=[[X.col-30,X.col+30],[X.pilar-38,X.pilar+38],[X.barr-40,X.barr+40]];
   const lit=x=>LIT.some(([a,b])=>x>=a&&x<=b),hid=x=>HID.some(([a,b])=>x>=a&&x<=b);
   const pf=pulceFollow();
   const g={x:X.gx,st:'post',t:0,clk:0,caught:0},P={st:'follow',t:0};let flute=false,rats=null,phase=1;
@@ -3883,7 +3883,7 @@ async function a1s1(){ // El pasillo de las celdas: sigilo en dos tiempos (sin f
     rats=g.clk;squeaks(14);setTimeout(()=>squeaks(10),700);await wait(1.2);
     await dialog([L('El guardia','¿Otra vez? ¡Malditas! ¡Se meten en la celda del brujo!'),N('Las ratas corrieron hacia la celda vacía y el guardia fue detrás, con el farol por delante. Pasó junto a la columna sin vernos y se metió dentro.',{sfx:()=>gset('toL')})]);
     W.done.add('llamada');W.busy=false;};
-  const drawProps=()=>{if(SPR.pilar)sprite('pilar',X.col,FY+12,{s:.3}); // pilar y barriles delante del Flautista (si no hay sprites, provisionales)
+  const drawProps=()=>{if(SPR.pilar)sprite('pilar',X.col,FY+12,{s:.5}); // pilar y barriles delante del Flautista (si no hay sprites, provisionales)
     {const W=S.walk;if(W&&hid(W.x)){const hx=W.x,gr=ctx.createRadialGradient(hx,FY-90,10,hx,FY-90,110);gr.addColorStop(0,'rgba(0,0,0,.5)');gr.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gr;ctx.fillRect(hx-120,FY-220,240,240);}}
     if(SPR.sacos)sprite('sacos',X.pilar,FY+12,{s:.34});else{const w=64,h=300;ctx.save();const gr=ctx.createLinearGradient(X.pilar-w/2,0,X.pilar+w/2,0);gr.addColorStop(0,'#141010');gr.addColorStop(1,'#2a2420');ctx.fillStyle=gr;ctx.fillRect(X.pilar-w/2,FY-h+6,w,h);ctx.strokeStyle='rgba(0,0,0,.5)';for(let y=FY-h+30;y<FY;y+=30){ctx.beginPath();ctx.moveTo(X.pilar-w/2,y);ctx.lineTo(X.pilar+w/2,y);ctx.stroke();}ctx.restore();}
     if(SPR.barriles)sprite('barriles',X.barr,FY+12,{s:.33});else{ctx.save();[[-22,0],[22,0],[0,-50]].forEach(([dx,dy])=>{const x=X.barr+dx,y=FY+dy;ctx.fillStyle='#3a2616';ctx.fillRect(x-22,y-58,44,58);ctx.fillStyle='#1d130b';ctx.fillRect(x-22,y-46,44,4);ctx.fillRect(x-22,y-16,44,4);});ctx.restore();}
