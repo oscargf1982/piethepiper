@@ -432,6 +432,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="face_nina" data-src="assets/face_nina.webp?v=6d65717b"></script>
 <script type="text/plain" id="img_pr_pacto_sombra" data-src="assets/img_pr_pacto_sombra.jpg?v=2fe945b7"></script>
 <script type="text/plain" id="img_pr_viento" data-src="assets/img_pr_viento.jpg?v=1ee0253f"></script>
+<script type="text/plain" id="img_pr_vela" data-src="assets/img_pr_vela.jpg?v=97dca3f0"></script>
 <script type="text/plain" id="img_pr_orden" data-src="assets/img_pr_orden.jpg?v=9993fcde"></script>
 <script type="text/plain" id="img_acusacion" data-src="assets/img_acusacion.jpg?v=047f0223"></script>
 <script type="text/plain" id="img_flauta" data-src="assets/img_flauta.jpg?v=fcae537d"></script>
@@ -611,6 +612,7 @@ const IMG={};
 document.querySelectorAll('script[id^="img_"]').forEach(s=>LAZY(IMG,s.id.slice(4),SRC(s,'image/jpeg')));
 // Antorchas y fuegos pintados en las imágenes: titilan con flameGlow (fx,fy en fracción de la imagen; r = radio en fracción del ancho)
 const FLAMES={
+  pr_vela:[[.688,.135,.04]],
   pacto:[[.025,.36,.035],[.056,.42,.035],[.494,.51,.04]],
   pr_orden:[[.154,.085,.06]],
   pr_pacto_sombra:[[.444,.6,.04]],
@@ -3742,10 +3744,11 @@ async function scene6b(){
   await fade(1,.4);S.fx=null;still('flauta',{z0:1.12,z1:1.0,dur:9});await fade(0,.35);crack();await wait(4);await fade(1,1.6);
 }
 async function scene7b(){
-  still(aimg('pr_celda','despertar'),{z0:1.12,z1:1.0,dur:16});S.fx=()=>{ctx.fillStyle='rgba(0,0,0,.12)';ctx.fillRect(0,0,960,540);};await fade(0,2.5);
+  const PV=has('pr_vela');if(PV)still('pr_vela',{z0:1.85,z1:1.75,x0:.2,x1:.22,y0:.62,y1:.6,dur:30});else{still(aimg('pr_celda','despertar'),{z0:1.12,z1:1.0,dur:16});S.fx=()=>{ctx.fillStyle='rgba(0,0,0,.12)';ctx.fillRect(0,0,960,540);};}await fade(0,2.5);
+  const open=()=>{if(PV){const c=kbParams();S.kb={z0:c.z,z1:1.0,x0:c.cx,x1:.5,y0:c.cy,y1:.5,dur:7,t0:gt};}};
   await dialog([N('Le llevaron a hombros por un puente cerrado de piedra blanca hasta las Prigioni Nuove, al otro lado del río de Palazzo. No podía andar. Yo fui detrás, por dentro de las paredes, por un desagüe que tuve que cruzar a nado.'),
     N('Le dejaron sobre la paja de una celda del piso más bajo. Respiraba despacio. El aliento le olía a miel rancia.'),
-    N('Ya de noche se abrió la puerta. Era Morosin, solo, con una vela. No sé por qué bajó. A lo mejor por lo mismo que la gente se asoma a los pozos.'),
+    N('Ya de noche se abrió la puerta. Era Morosin, solo, con una vela. No sé por qué bajó. A lo mejor por lo mismo que la gente se asoma a los pozos.',{sfx:open}),
     N('Él no abrió los ojos. La voz le salió de muy hondo, de debajo de la triaca, de un sitio que la medicina no había alcanzado todavía.'),
     L('El Flautista','Una promesa no desaparece porque olvidéis haberla hecho.'),
     L('El Flautista','No descansaré hasta que paguéis, Morosin. Aunque no me acuerde de por qué.'),
