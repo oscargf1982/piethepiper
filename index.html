@@ -557,7 +557,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_priore_ataque" data-src="assets/spr_priore_ataque.webp?v=539b0e85"></script>
 <script type="text/plain" id="face_priore" data-src="assets/face_priore.webp?v=8ff192f9"></script>
 <script type="text/plain" id="img_pr_celda" data-src="assets/img_pr_celda.jpg?v=bb97421b"></script>
-<script type="text/plain" id="img_pr_pasillo" data-src="assets/img_pr_pasillo.jpg?v=4b63c0e0"></script>
+<script type="text/plain" id="img_pr_pasillo" data-src="assets/img_pr_pasillo.jpg?v=3e47b3a7"></script>
 <script type="text/plain" id="img_pr_puerta" data-src="assets/img_pr_puerta.jpg?v=0d15ae5e"></script>
 <script type="text/plain" id="img_c4_piazzetta" data-src="assets/img_c4_piazzetta.jpg?v=2feabe87"></script>
 <script type="text/plain" id="img_c4_re_calmo" data-src="assets/img_c4_re_calmo.jpg?v=e4b256b1"></script>
@@ -640,6 +640,7 @@ const IMG={};
 document.querySelectorAll('script[id^="img_"]').forEach(s=>LAZY(IMG,s.id.slice(4),SRC(s,'image/jpeg')));
 // Antorchas y fuegos pintados en las imágenes: titilan con flameGlow (fx,fy en fracción de la imagen; r = radio en fracción del ancho)
 const FLAMES={
+  pr_pasillo:[[.175,.31,.05],[.542,.31,.05],[.797,.31,.05],[.670,.458,.02],[.822,.52,.035],[.921,.48,.035]],
   pr_quieto:[[.148,.4,.04]],
   pr_papel:[[.129,.085,.05]],
   pr_vela:[[.688,.135,.04]],
@@ -3850,51 +3851,71 @@ async function a1s0(){ // Despertar en la celda
     N('Tardé casi todo el día. Me mellé un diente, que todavía tengo mellado. Al atardecer, la madera cedió.'),N('Clic.')]);
   await fade(1,1);
 }
-async function a1s1(){ // El pasillo de las celdas: sigilo
-  musicPlay('carcel');setMoveUI(true);S.fade=1;const HB=has('pr_pasillo'),FY=HB?440:472,GX=600;const pf=pulceFollow();
-  const g={gone:null,caught:0,cue:-1},cyc=7,HIDE2=[[140,215],[360,440]];const inHide=x=>HIDE2.some(([a,b])=>x>=a&&x<=b);let rats=null,flute=false;
-  const look=()=>{if(g.gone!=null)return 'away';const q=gt%cyc;return q<3.8?'away':q<4.6?'turn':'watch';};
-  const p=walkScene({img:aimg('pr_pasillo','c3_cripta'),y:FY,s:.62,start:110,maxX:905,exitX:905,need:['flauta'],blocked:'Sin tu flauta no vas a ninguna parte.',
-    hint:'Las Prigioni Nuove, junto al Palacio Ducal. Avanza cuando el guardia mire a otro lado. Si su farol te apunta, quédate quieto.',
-    post:()=>{HIDE2.forEach(([a,b])=>{const cx=(a+b)/2,gr=ctx.createRadialGradient(cx,FY-110,10,cx,FY-110,(b-a)*.9);gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gr;ctx.fillRect(a-60,FY-260,b-a+120,290);});},
-    extra:(t,dt)=>{if(!(rats!=null&&gt-rats<5))pf(t,dt);const W=S.walk,Lk=look();
-      if(g.gone==null){const q=gt%cyc,cy=Math.floor(gt/cyc);if(q>2.5&&g.cue<cy*3+1){g.cue=cy*3+1;[0,90,170,260].forEach((d,k)=>setTimeout(()=>tone(3000+k*350,.07,.035,'triangle'),d));}
-        if(q>3.1&&g.cue<cy*3+2){g.cue=cy*3+2;setTimeout(()=>tone(2600,.05,.05,'triangle'),0);setTimeout(()=>tone(2900,.05,.05,'triangle'),90);}
-        if(q>3.8&&g.cue<cy*3+3){g.cue=cy*3+3;thud(.12);setTimeout(()=>thud(.12),280);}}
-      if(HB){if(!flute){ctx.save();ctx.translate(790,321);ctx.rotate(-.05);ctx.fillStyle='#6b4423';ctx.fillRect(-30,-3,60,6);ctx.fillStyle='#b8a070';ctx.fillRect(-16,-4,3,8);ctx.fillRect(10,-4,3,8);ctx.restore();}}
-      else if(!flute){ctx.fillStyle='#2a1c12';ctx.fillRect(770,392,120,10);ctx.fillRect(780,402,8,70);ctx.fillRect(872,402,8,70);ctx.save();ctx.translate(830,388);ctx.rotate(-.08);ctx.fillStyle='#6b4423';ctx.fillRect(-38,-4,76,7);ctx.fillStyle='#b8a070';ctx.fillRect(-20,-5,4,9);ctx.fillRect(12,-5,4,9);ctx.restore();}
-      else{ctx.fillStyle='#2a1c12';ctx.fillRect(770,392,120,10);ctx.fillRect(780,402,8,70);ctx.fillRect(872,402,8,70);}
-      if(!HB){ctx.fillStyle='#111';for(let i=0;i<5;i++)ctx.fillRect(338+i*10,462,5,12);}
-      let gx=GX;if(g.gone!=null)gx=GX+(gt-g.gone)*80;
-      if(gx<1000){const faceL=Lk==='watch';shadowAt(gx,FY,30);if(!(g.gone!=null&&guaAnim('caminar',gx,FY,{s:.66,flip:true})))gspr('guardia-frente',gx,FY,{s:.66,flip:!faceL});
-        const lx=gx+(faceL?-30:30),ly=FY-95;lanternGlow(lx,ly,t,50);
-        if(faceL&&g.gone==null){ctx.save();const cg=ctx.createLinearGradient(lx,0,lx-380,0);cg.addColorStop(0,'rgba(255,200,110,.32)');cg.addColorStop(1,'rgba(255,200,110,0)');ctx.fillStyle=cg;
-          ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(lx-380,FY-190);ctx.lineTo(lx-380,FY+10);ctx.closePath();ctx.fill();ctx.restore();}
-        if(faceL&&g.gone==null){ctx.save();const pg2=ctx.createRadialGradient(gx-200,FY,10,gx-200,FY,220);pg2.addColorStop(0,'rgba(255,200,110,.22)');pg2.addColorStop(1,'rgba(255,200,110,0)');ctx.fillStyle=pg2;ctx.beginPath();ctx.ellipse(gx-200,FY+4,220,26,0,0,7);ctx.fill();ctx.restore();}
-        if(g.gone==null&&faceL&&W&&!W.busy&&!D&&W.moving&&!inHide(W.x)&&W.x>gx-390&&W.x<gx&&gt-g.caught>2){g.caught=gt;thud();stopMove();W.busy=true;
-          (async()=>{await dialog([L('El guardia','¡Alto! ¿Quién anda ahí? ¡A tu celda, brujo!'),N(['Nos devolvió a la celda a empujones. Esta vez esperaríamos a que mirase hacia las escaleras.','Otra vez a la celda. Él se frotó el hombro. Yo me pegué a la sombra de las puertas.','La luz del farol nos encontró. Volvimos a empezar.'][Math.min(2,(g.n=(g.n||0)+1)-1)])]);
-            await fade(1,.4);W.x=110;W.face=1;await fade(0,.6);W.busy=false;})();}}
-      if(rats!=null){const q=gt-rats;for(let i=0;i<8;i++){const x=(HB?400:360)+q*220+i*20;if(x<1000)spr(runF(t,i),x,FY-4+(i%3)*5,.62,false);}}},
+async function a1s1(){ // El pasillo de las celdas: sigilo en dos tiempos (sin flauta / con flauta)
+  musicPlay('carcel');setMoveUI(true);S.fade=1;window.fluteGone=true;fluteDraw();
+  const HB=has('pr_pasillo'),FY=HB?395:472;
+  // disposición (fondo nuevo, izquierda → derecha): celda · preso · reja · pilar · mesa · barriles · guardia · escalera
+  const X={preso:268,reja:405,pilar:465,mesa:600,barr:712,gx:822,esc:880,reja2:905};
+  const LIT=[[120,215],[500,690],[728,870]],HID=[[X.pilar-28,X.pilar+28],[X.barr-26,X.barr+26]];
+  const lit=x=>LIT.some(([a,b])=>x>=a&&x<=b),hid=x=>HID.some(([a,b])=>x>=a&&x<=b);
+  const pf=pulceFollow();
+  const g={x:X.gx,st:'post',t:0,clk:0,caught:0},P={st:'follow',t:0};let flute=false,rats=null,phase=1;
+  const gset=st=>{g.st=st;g.t=g.clk;};
+  const watching=()=>g.st==='post'||g.st==='back';
+  const reset=()=>{const W=S.walk;W.x=60;W.face=1;g.x=X.gx;gset('post');P.st='follow';flute=false;phase=1;rats=null;window.fluteGone=true;fluteDraw();['reja','flauta'].forEach(k=>W.done.delete(k));};
+  const caught=async()=>{const W=S.walk;W.busy=true;stopMove();thud();
+    await dialog([L('El guardia','¡Eh! ¿Quién anda ahí? Vuelve a tu celda, forastero.'),N(['Nos devolvió a la celda a empujones. Pegado a la pared, entre farol y farol, nadie es nadie. Pero solo si no te mueves.','Otra vez a la celda. La luz de los faroles no perdona.','Volvimos a empezar.'][Math.min(2,(g.n=(g.n||0)+1)-1)])]);
+    await fade(1,.4);reset();await fade(0,.6);W.busy=false;};
+  const call=async()=>{const W=S.walk;W.busy=true;stopMove();phase=3;
+    await dialog([N('Desde su escondite se llevó la flauta a los labios y tocó tan bajo que solo pudimos oírlo nosotras.')]);
+    await waitNotes(['SI'],'Toca SI, muy bajo: «Venid»',{onWrong:n=>say(`Eso es un ${pill(n)}.`)});say('');
+    rats=g.clk;squeaks(14);setTimeout(()=>squeaks(10),700);await wait(1.2);
+    await dialog([L('El guardia','¿Otra vez? ¡Malditas! ¡Por la reja de las celdas!'),N('El guardia fue hacia el otro extremo del pasillo con el farol por delante, dándonos la espalda.',{sfx:()=>gset('toL')})]);
+    W.done.add('llamada');W.busy=false;};
+  const drawProps=()=>{ // pilar y barriles delante del Flautista (si no hay sprites, provisionales)
+    if(SPR.pilar)sprite('pilar',X.pilar,FY+6,{s:.6});else{const w=64,h=300;ctx.save();const gr=ctx.createLinearGradient(X.pilar-w/2,0,X.pilar+w/2,0);gr.addColorStop(0,'#141010');gr.addColorStop(1,'#2a2420');ctx.fillStyle=gr;ctx.fillRect(X.pilar-w/2,FY-h+6,w,h);ctx.strokeStyle='rgba(0,0,0,.5)';for(let y=FY-h+30;y<FY;y+=30){ctx.beginPath();ctx.moveTo(X.pilar-w/2,y);ctx.lineTo(X.pilar+w/2,y);ctx.stroke();}ctx.restore();}
+    if(SPR.barriles)sprite('barriles',X.barr,FY+6,{s:.6});else{ctx.save();[[-22,0],[22,0],[0,-50]].forEach(([dx,dy])=>{const x=X.barr+dx,y=FY+dy;ctx.fillStyle='#3a2616';ctx.fillRect(x-22,y-58,44,58);ctx.fillStyle='#1d130b';ctx.fillRect(x-22,y-46,44,4);ctx.fillRect(x-22,y-16,44,4);});ctx.restore();}
+    if(!flute){ctx.save();ctx.translate(X.mesa,FY-122);if(SPR.hatillo)sprite('hatillo',0,8,{s:.35});else{ctx.fillStyle='#7a6a55';ctx.beginPath();ctx.ellipse(0,0,22,8,0,0,7);ctx.fill();ctx.fillStyle='#6b4423';ctx.fillRect(14,-3,24,5);ctx.fillStyle='#b8a070';ctx.fillRect(30,-4,3,7);}ctx.restore();}};
+  const p=walkScene({img:aimg('pr_pasillo','c3_cripta'),y:FY,s:.62,start:60,maxX:905,exitX:905,need:['llamada'],blocked:'',
+    post:()=>drawProps(),
+    extra:(t,dt)=>{const W=S.walk;if(!D&&!(W&&W.busy))g.clk+=dt;const k=g.clk-g.t;
+      // guardia
+      if(g.st==='toR'){g.x=Math.min(X.esc,g.x+60*dt);if(g.x>=X.esc)gset('look');}
+      else if(g.st==='look'&&k>8.5){gset('back');squeaks(2);}
+      else if(g.st==='back'){g.x=Math.max(X.gx,g.x-45*dt);if(g.x<=X.gx)gset('post');}
+      else if(g.st==='toL'){g.x=Math.max(X.reja+40,g.x-70*dt);if(g.x<=X.reja+40)gset('search');}
+      const walkL=g.st==='back'||g.st==='toL',walkR=g.st==='toR',faceL=!(walkR||g.st==='look');
+      shadowAt(g.x,FY,30);
+      if(!((walkL||walkR)&&guaAnim('caminar',g.x,FY,{s:.66,flip:walkR})))gspr('guardia-frente',g.x,FY,{s:.66,flip:!faceL});
+      const lx=g.x+(faceL?-30:30),ly=FY-95;lanternGlow(lx,ly,t,50);
+      if(watching()){ctx.save();const cg=ctx.createRadialGradient(g.x-200,FY,10,g.x-200,FY,230);cg.addColorStop(0,'rgba(255,200,110,.2)');cg.addColorStop(1,'rgba(255,200,110,0)');ctx.fillStyle=cg;ctx.beginPath();ctx.ellipse(g.x-200,FY+4,230,26,0,0,7);ctx.fill();ctx.restore();}
+      // Pulce
+      if(P.st==='follow')pf(t,dt);
+      else if(P.st==='noise'){const q=g.clk-P.t;if(q>1.2&&q<5){const x=X.reja2+Math.sin(q*4)*25;spr(runF(t,0),x,FY-14,.45,Math.cos(q*4)<0);}if(q>5)P.st=g.st==='back'||g.st==='post'?'follow':'noise';}
+      // ratas de la llamada
+      if(rats!=null){const q=g.clk-rats;for(let i=0;i<12;i++){const a=q*2.2+i*.52,x=X.reja-10+Math.sin(a)*(60+i*6),y=FY-2+((i%4)*6);if(q>i*.08)spr(runF(t,i),x,y,.5,Math.cos(a)<0);}}
+      // te ven
+      if(W&&!W.busy&&!D&&watching()&&W.x<g.x-10&&W.x>g.x-400&&!hid(W.x)&&(lit(W.x)||W.moving))caught();
+      // con la flauta, escondido y el guardia en su puesto: segundo tiempo
+      if(W&&!W.busy&&!D&&phase===2&&g.st==='post'&&hid(W.x))call();},
     spots:[
-      {id:'preso',x:408,y:HB?232:300,label:'Otra celda',once:true,fn:()=>dialog([N('Detrás de una reja, un hombre flaco le miraba sin moverse.'),
-        L('Un preso','A ti te trajeron a hombros, de madrugada. Ibas tarareando una nana.'),L('Un preso','Aquí nadie canta. Aquí todos esperan.'),
-        L('Un preso','Lo que traías se lo llevaron a la mesa de la guardia, al fondo. Y no se lo han jugado a los dados todavía.')])},
-      {id:'reja',x:HB?408:360,y:HB?398:440,label:'Desagüe (Pulce)',once:true,fn:async()=>{
-        await dialog([N('Encontré una rejilla en el suelo. Por debajo corría un desagüe que pasaba por detrás del guardia y salía a las escaleras.'),
-          N('Sin su flauta no podía llamar a las ratas. Pero me miró como se mira a alguien a quien se le va a pedir un favor.'),
-          L('El Flautista','Las escaleras, Pulce. Que te oiga.'),
-          N('Me colé entre los barrotes. Al poco, por el desagüe, corrían otras ratas detrás de mí. A él no le conocían. Me seguían a mí.')]);
-        rats=gt;squeaks(12);await wait(1.4);squeaks(8);
-        await dialog([L('El guardia','¿Qué es eso? ¡Ratas en las escaleras! ¡Como suban a las celdas, Morosin nos cuelga!'),N('El guardia bajó corriendo con el farol en alto.',{sfx:()=>{g.gone=gt;}})]);
-        say('');}},
-      {id:'flauta',x:HB?795:830,y:HB?312:360,label:'Mesa de la guardia',once:true,fn:async()=>{flute=true;window.fluteGone=false;fluteDraw();
-        await dialog([N('Sobre la mesa del cuerpo de guardia, entre dados y migas, había un trozo de madera oscura con anillas de latón.'),
-          N('Era su flauta. Lo que quedaba de ella: la habían desmontado como quien despluma un pollo.'),
-          N('Se la llevó a los labios sin pensarlo. Los dedos supieron dónde ir antes que él.'),
-          Ns('Con lo que queda de la flauta solo suenan tres notas: SI, LA y SOL.'),
-          N('Debajo había una lista escrita con prisa:'),
-          L('La lista','«Un trozo: Il Dottore del Ponte, en Cannaregio. Otro: los Guardianes de las Puertas. Los demás, donde diga el Provveditore».'),
-          L('El Flautista','Los Guardianes. Entonces están aquí.')]);}}
+      {id:'preso',x:X.preso,y:HB?185:300,label:'La mirilla',nomark:true,fn:async()=>{const Q=[
+          [N('Detrás de la mirilla de la puerta de al lado había un viejo. Le brillaban los ojos en la oscuridad.'),
+           L('Un preso','A ti te trajeron a hombros. Ibas tarareando una nana.'),
+           L('Un preso','Yo levanté estas paredes, ¿sabes? Treinta años de cantero para la República. Y aquí me tienen, dentro de mi obra.'),
+           L('Un preso','Esa reja del suelo da a un caño que sale al agua, al pie de la escalera del fondo. Lo que entra por ella, sale allí.'),
+           L('Un preso','Y el de la puerta no mira lo que está quieto. Entre farol y farol, si no te mueves, eres una piedra más.')],
+          [L('Un preso','Lo que te quitaron está en la mesa de la guardia, envuelto en un trapo. Todavía no se lo han jugado a los dados.')],
+          [L('Un preso','Junto a un farol, hasta una piedra tiene cara. Acuérdate.')]];
+        g.pq=(g.pq||0);const q=Q[Math.min(g.pq,Q.length-1)];g.pq++;await dialog(q);}},
+      {id:'reja',x:X.reja,y:FY-6,label:'Reja del suelo',once:true,fn:async()=>{
+        await dialog([N('No tenía flauta. Así que me lo pidió con un dedo: señaló la reja, luego la escalera del fondo. Y yo lo entendí.'),
+          N('Me colé entre los barrotes. El caño olía a canal y a siglos, y salía al agua, al pie de la escalera.')]);
+        P.st='noise';P.t=g.clk;await wait(1.4);squeaks(10);thud(.25);setTimeout(()=>thud(.2),300);
+        await dialog([L('El guardia','¿Qué ha sido eso? ¿Quién anda en la escalera?'),N('Se dio la vuelta y fue hacia la escalera con el farol en alto.',{sfx:()=>gset('toR')})]);}},
+      {id:'flauta',x:X.mesa,y:FY-128,label:'Mesa de la guardia',once:true,fn:async()=>{flute=true;phase=2;window.fluteGone=false;fluteDraw();
+        await dialog([N('Entre los dados y las migas había un hatillo atado con un trapo sucio. Dentro, su flauta. Lo que quedaba de ella.'),
+          Ns('Con lo que queda de la flauta solo suenan tres notas: SI, LA y SOL.')]);}}
     ]});
   await fade(0,1.2);await p;setMoveUI(false);say('');await fade(1,.8);
 }
