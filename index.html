@@ -3887,7 +3887,7 @@ async function a1s1(){ // El pasillo de las celdas: sigilo en dos tiempos (sin f
     if(SPR.barriles)sprite('barriles',X.barr,FY+12,{s:.33});else{ctx.save();[[-22,0],[22,0],[0,-50]].forEach(([dx,dy])=>{const x=X.barr+dx,y=FY+dy;ctx.fillStyle='#3a2616';ctx.fillRect(x-22,y-58,44,58);ctx.fillStyle='#1d130b';ctx.fillRect(x-22,y-46,44,4);ctx.fillRect(x-22,y-16,44,4);});ctx.restore();}
     if(!flute){ctx.save();ctx.translate(X.mesa,FY-122);if(SPR.hatillo)sprite('hatillo',0,277.6-(FY-122),{s:.0976});else{ctx.fillStyle='#7a6a55';ctx.beginPath();ctx.ellipse(0,0,22,8,0,0,7);ctx.fill();ctx.fillStyle='#6b4423';ctx.fillRect(14,-3,24,5);ctx.fillStyle='#b8a070';ctx.fillRect(30,-4,3,7);}ctx.restore();}};
   const p=walkScene({img:aimg('pr_pasillo','c3_cripta'),y:FY,s:.62,start:60,maxX:905,exitX:905,need:['llamada'],blocked:'',
-    post:()=>drawProps(),
+    post:()=>{drawProps();if(g.front)g.front();},
     extra:(t,dt)=>{const W=S.walk;if(!D&&!(W&&W.busy))g.clk+=dt;const k=g.clk-g.t;
       // guardia
       if(g.st==='toR'){g.x=Math.min(X.esc,g.x+60*dt);if(g.x>=X.esc)gset('look');}
@@ -3895,9 +3895,10 @@ async function a1s1(){ // El pasillo de las celdas: sigilo en dos tiempos (sin f
       else if(g.st==='back'){g.x=Math.max(X.gx,g.x-45*dt);if(g.x<=X.gx)gset('post');}
       else if(g.st==='toL'){g.x=Math.max(X.celda,g.x-85*dt);if(g.x<=X.celda)gset('gone');}
       const walkL=g.st==='back'||g.st==='toL',walkR=g.st==='toR',faceL=!(walkR||g.st==='look');
-      if(g.st!=='gone'){shadowAt(g.x,FY,30);
-      if(!((walkL||walkR)&&guaAnim('caminar',g.x,FY,{s:.66,flip:walkR})))gspr('guardia-frente',g.x,FY,{s:.66,flip:!faceL});
-      const lx=g.x+(faceL?-30:30),ly=FY-95;lanternGlow(lx,ly,t,50);}
+      const drawG=()=>{shadowAt(g.x,FY+(g.st==='toL'?16:0),30);const gy=FY+(g.st==='toL'?16:0);
+        if(!((walkL||walkR)&&guaAnim('caminar',g.x,gy,{s:.66,flip:walkR})))gspr('guardia-frente',g.x,gy,{s:.66,flip:!faceL});
+        lanternGlow(g.x+(faceL?-30:30),gy-95,t,50);};
+      if(g.st==='toL')g.front=drawG;else{g.front=null;if(g.st!=='gone')drawG();}
       if(watching()){ctx.save();const cg=ctx.createRadialGradient(g.x-200,FY,10,g.x-200,FY,230);cg.addColorStop(0,'rgba(255,200,110,.2)');cg.addColorStop(1,'rgba(255,200,110,0)');ctx.fillStyle=cg;ctx.beginPath();ctx.ellipse(g.x-200,FY+4,230,26,0,0,7);ctx.fill();ctx.restore();}
       // Pulce
       if(P.st==='follow')pf(t,dt);
