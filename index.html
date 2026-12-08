@@ -2149,9 +2149,9 @@ function varyAtk(atk,D){let notes=atk.notes.slice(),tag='';
 // Nunca bloquea un hechizo. Si la melodía falla del todo, no gasta. Fácil y prólogo: sin brío. (Las variables siguen llamándose mana.)
 const BRIO_NAME='Frenesí de la Plaga',BRIO_MIN=.3;
 // Cada punto = una rata (dibujos de Oscar 2026-12-08). Las encendidas muestran el ánimo del enjambre según el %:
-// <20 % enroscada · 20-40 % bostezo · 40-99 % alerta (ojos rojos tenues) · 100 % furia roja. (frenesi-rata-dormida.webp queda de reserva) Las apagadas, enroscadas y en sombra.
-const FRZ_IMG={enroscada:'interfaz/frenesi-rata-enroscada.webp',bostezo:'interfaz/frenesi-rata-bostezo.webp',dormida:'interfaz/frenesi-rata-dormida.webp',alerta:'interfaz/frenesi-rata-alerta.webp',furia:'interfaz/frenesi-rata-furia.webp'};
-const frzMood=lv=>lv>=1?'furia':lv>=.4?'alerta':lv>=.2?'bostezo':'enroscada';
+// <20 % enroscada · 20-40 % bostezo · 40-60 % olfatea (de pie, alerta) · 60-80 % agresiva (agazapada) · 80-100 % furia roja con aura. (dormida/alerta.webp de reserva) Las apagadas, enroscadas y en sombra.
+const FRZ_IMG={enroscada:'interfaz/frenesi-rata-enroscada.webp',bostezo:'interfaz/frenesi-rata-bostezo.webp',olfatea:'interfaz/frenesi-rata-olfatea.webp',agresiva:'interfaz/frenesi-rata-agresiva.webp',dormida:'interfaz/frenesi-rata-dormida.webp',alerta:'interfaz/frenesi-rata-alerta.webp',furia:'interfaz/frenesi-rata-furia.webp'};
+const frzMood=lv=>lv>=.8?'furia':lv>=.6?'agresiva':lv>=.4?'olfatea':lv>=.2?'bostezo':'enroscada';
 const MANA_COST={enjambre:3,muralla:1,ojos:2,eco:4,marea:4,roedoras:4,contra:3,compas:4,coro:5,escala:5},MANA_MAX=10,MANA_START=10;
 function manaInit(C){if(DIFF_MODE!=='facil'){C.mana=MANA_START;C.mmax=MANA_MAX;}else{C.mana=null;}}
 async function frenzyHelp(C){if(C.mana==null||stats.frenzyHelp)return;stats.frenzyHelp=true;
