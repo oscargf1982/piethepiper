@@ -29,7 +29,7 @@ canvas{width:100%;height:100%;display:block;border:2px solid #3a2a20;border-radi
 .hud.left{left:2%}.hud.right{right:2%;text-align:right}
 .bar{height:clamp(6px,1.25cqw,18px);background:#2a1d18;border:1px solid #5b4434;border-radius:3px;overflow:hidden}
 .bar>i{display:block;height:100%;background:linear-gradient(#d23a2d,#7a1410);transition:width .4s}
-.bar.mana{height:clamp(4px,.8cqw,12px)}.bar.mana>i{background:linear-gradient(#7fb3e8,#1f4e8a)}.hud .mtxt{font-size:.8em;color:#9cc4ee}
+.mrow{display:flex;align-items:center;gap:.5em}.mrow .bar.mana{flex:1;height:clamp(6px,1.1cqw,16px);border-color:#4a78a8;box-shadow:0 0 6px rgba(90,150,220,.5)}.bar.mana>i{background:linear-gradient(#a9d2ff,#2a64b0)}.hud .mtxt{font-size:.9em;color:#b8dbff;white-space:nowrap}
 .hud.right .bar>i{background:linear-gradient(#9fc489,#4b6b3a);margin-left:auto}
 #msg{position:absolute;left:50%;top:1.5%;transform:translateX(-50%);width:40%;text-align:center;font-size:clamp(10px,1.9cqw,26px);line-height:1.25;text-shadow:0 1px 3px #000,0 0 8px #000;color:var(--bone);pointer-events:none}
 #msg:empty{display:none}
@@ -91,7 +91,7 @@ select{font-family:inherit;font-size:15px;background:#2a221d;color:var(--bone);b
 .card:disabled{background-image:url(interfaz/tarjeta.webp);opacity:.6;filter:saturate(.7)}
 .card:hover:not(:disabled){filter:brightness(1.1)}
 .card b{color:#3a140c}.card .d{color:#4a3424}
-.card .tg{font-size:.78em;font-weight:bold;margin-left:4px;white-space:nowrap}.card .tg.res{color:#7a1a10}.card .tg.efi{color:#2f5a1e}.card .tg.cans{color:#5a4a3a;font-style:italic}
+.card .tg{display:block;font-size:.78em;font-weight:bold;white-space:nowrap}.card .tg:empty{display:none}.card .tg.res{color:#7a1a10}.card .tg.efi{color:#2f5a1e}.card .tg.cans{color:#5a4a3a;font-style:italic}
 .pill{border-radius:0;padding:1px 9px;margin:1px 2px;background-position:center;background-size:100% 100%;background-repeat:no-repeat;text-shadow:0 1px 2px #000;font-weight:bold}
 .pill.pill-SI{background:url(interfaz/sello-si.webp) center/100% 100% no-repeat !important}
 .pill.pill-LA{background:url(interfaz/sello-la.webp) center/100% 100% no-repeat !important}
@@ -805,13 +805,13 @@ function wantNotes(arr){NOTE_ORDER.forEach(k=>$('pad_'+k).classList.toggle('want
 
 // ---------- Interpretación con ritmo (éxodo y combate) ----------
 let ticks=[],demo=[];
-function perform(notes,{countIn=2,withDemo=true,bpm=BPM}={}){
+function perform(notes,{countIn=2,withDemo=true,bpm=BPM,speed=1}={}){
   /*SPEEDRUN*/if(SR.on&&SR.fight>0)return Promise.resolve(SR.perfect(notes));
   const free=$('free').checked;const st=gt+0.6,B=60/bpm,G=Math.min(GOOD,B*.45),PF=Math.min(PERFECT,B*.22);
   demo=withDemo?notes.map((n,i)=>({n,t:st+B+i*B,played:false,d:B*.8})):[];
   if(withDemo)ticks.push({t:st,hi:true});
   const listenAt=withDemo?st+B*(notes.length+1):gt+0.3;
-  const p={notes:[],free,idx:0,beat:B,good:G,perfect:PF};
+  const p={notes:[],free,idx:0,beat:B,good:G,perfect:PF,speed:SPEED*speed};
   if(free){p.notes=notes.map(n=>({n,j:null}));p.listenFrom=listenAt;p.deadline=listenAt+(bpm===BPM?5+notes.length*2.5:2.5+notes.length*2.5*B/BEAT);}
   else{const start=listenAt+countIn*B;p.notes=notes.map((n,i)=>({n,t:start+i*B,j:null}));p.listenFrom=start-G-0.05;
     for(let i=0;i<countIn;i++)ticks.push({t:start-(countIn-i)*B,hi:i===0});
@@ -933,9 +933,9 @@ function drawStaffIn(t){
   const p=P;
   if(p&&p.free){p.notes.forEach((n,i)=>{const x=HITX+30+i*90;if(i===p.idx){ctx.fillStyle=`rgba(224,176,74,${.25+.15*Math.sin(t*6)})`;ctx.fillRect(x-22,STAFF_BOT-80,44,96);}drawHead(x,n.n,n.j,n.j?.5:1);});}
   else{ctx.strokeStyle='#e0b04a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(HITX,STAFF_BOT-84);ctx.lineTo(HITX,STAFF_BOT+18);ctx.stroke();
-    ctx.fillStyle='rgba(224,176,74,.12)';{const G=(p&&p.good)||GOOD;ctx.fillRect(HITX-G*SPEED,STAFF_BOT-84,G*SPEED*2,102);}
-    if(p)p.notes.forEach(n=>{const x=HITX+(n.t-gt)*SPEED;if(x<-30||x>990)return;drawHead(n.j&&n.j!=='fallo'?HITX:x,n.n,n.j,n.j&&n.j!=='fallo'?Math.max(0,1-(gt-n.jt)*2):1);});}
-  if(!(p&&p.free))demo.forEach(e=>{const x=HITX+(e.t-gt)*SPEED;if(x<-30||x>990)return;drawHead(x,e.n,null,1,true);});
+    ctx.fillStyle='rgba(224,176,74,.12)';{const G=(p&&p.good)||GOOD,SP=(p&&p.speed)||SPEED;ctx.fillRect(HITX-G*SP,STAFF_BOT-84,G*SP*2,102);}
+    if(p)p.notes.forEach(n=>{const x=HITX+(n.t-gt)*(p.speed||SPEED);if(x<-30||x>990)return;drawHead(n.j&&n.j!=='fallo'?HITX:x,n.n,n.j,n.j&&n.j!=='fallo'?Math.max(0,1-(gt-n.jt)*2):1);});}
+  if(!(p&&p.free))demo.forEach(e=>{const x=HITX+(e.t-gt)*((p&&p.speed)||SPEED);if(x<-30||x>990)return;drawHead(x,e.n,null,1,true);});
   ctx.font='italic 22px Georgia';
   if(p&&p.free&&gt<p.listenFrom){ctx.fillStyle='#9fe08a';ctx.fillText('Escucha...',HITX+300,STAFF_BOT-90);}
   else if(p&&!p.free&&gt<p.notes[0].t){const beats=Math.ceil((p.notes[0].t-gt)/(p.beat||BEAT));const listening=demo.some(e=>e.t+0.3>gt);
@@ -1595,7 +1595,7 @@ async function resolveSpell(s,p){ensureNotes(['DO']);
 async function echo1(atk){
   /*SPEEDRUN*/if(SR.on)return;
   const C=S.cb,D=diff();atk=varyAtk(atk,D);C.state='echo';C.echo=true;say(`Il Dottore prepara <b>${atk.name}</b>${atk.vtag}.<br>Escucha su melodía y repítela para esquivar.`);
-  const p=await perform(atk.notes,{bpm:D.bpm,countIn:D.countIn});gainMana(C,p);C.echo=false;const hits=p.notes.filter(n=>n.j&&n.j!=='fallo').length;scorePerf(p);
+  const p=await perform(atk.notes,{bpm:D.bpm,countIn:D.countIn,speed:D.spd});gainMana(C,p);C.echo=false;const hits=p.notes.filter(n=>n.j&&n.j!=='fallo').length;scorePerf(p);
   let dmg=Math.round(atk.dmg*(1-hits/p.notes.length)),txt=hits===p.notes.length?'¡Esquiva total! ':hits?`Esquivas a medias (${hits}/${p.notes.length}). `:'';
   if(dmg>0&&C.shield){const ab=Math.min(C.shield,dmg);dmg-=ab;txt+=`La muralla para ${ab}. `;C.shield=0;C.wallFall=gt;}
   if(dmg>0){txt+=`${atk.name}: ${dmg} de daño.`;if(atk.fire){C.burn=true;txt+=' Algunas ratas arden.';}}else if(!txt)txt='Sin daño.';
@@ -2056,7 +2056,7 @@ let DIFF_MODE=(()=>{try{return localStorage.getItem('ptp_diff')||'normal';}catch
 function lvlNow(){const n=SCN[S.scene]||'';if(/^Prólogo/.test(n))return 0;const m=n.match(/^Cap\. (\d)/);if(m)return +m[1];if(/^(Fin del acto I|Acto II)/.test(n))return 4.5;return 0;}
 const DIFF_BPM={0:66,1:76,2:82,3:88,4:92,4.5:96,5:100,6:104,7:108,8:112};
 function diff(){const L=DIFF_MODE==='facil'?0:lvlNow(),hard=DIFF_MODE==='dificil'&&L>0;let bpm=DIFF_BPM[L]||66;if(hard)bpm=Math.round(bpm*1.1);
-  return {L,bpm,countIn:L>=4?1:2,shuffle:L>=3,extra:L>=5,reverse:L>=6,dmg:L>0?1+.05*(L-1)+(hard?.1:0):1};}
+  return {L,bpm,countIn:L>=4?0:L>=1?1:2,spd:L>0?1+.1*L+(hard?.1:0):1,shuffle:L>=3,extra:L>=5,reverse:L>=6,dmg:L>0?1+.05*(L-1)+(hard?.1:0):1};}
 // Resistencias (<1) y debilidades (>1) de cada jefe, por su nombre corto
 const RESIST={'La Monaca':{enjambre:.8,marea:1.3},'Il Re dei Ratti':{marea:1.25},'El Proto':{enjambre:.6},'La Tarantella':{enjambre:.7,contra:1.5,roedoras:1.4}};
 function resistOf(C){return (C.cfg&&C.cfg.resist)||RESIST[C.short]||{};}
@@ -2144,7 +2144,7 @@ async function effectG(id,pw,pre){
 async function echoG(atk){
   /*SPEEDRUN*/if(SR.on)return;
   const C=S.cb,D=diff();atk=varyAtk(atk,D);C.lastAtk=atk.id;C.state='echo';C.echo=true;C.cur=atk;say(`${C.short||C.name} prepara <b>${atk.name}</b>${atk.vtag}.<br>Escucha su melodía y repítela para esquivar.`);
-  const p=await perform(atk.notes,{bpm:D.bpm,countIn:D.countIn});gainMana(C,p);C.echo=false;const hits=p.notes.filter(n=>n.j&&n.j!=='fallo').length;scorePerf(p);
+  const p=await perform(atk.notes,{bpm:D.bpm,countIn:D.countIn,speed:D.spd});gainMana(C,p);C.echo=false;const hits=p.notes.filter(n=>n.j&&n.j!=='fallo').length;scorePerf(p);
   let dmg=Math.round(atk.dmg*(1-hits/p.notes.length)),txt=hits===p.notes.length?'¡Esquiva total! ':hits?`Esquivas a medias (${hits}/${p.notes.length}). `:'';
   if(dmg>0&&C.shield){const ab=Math.min(C.shield,dmg);dmg-=ab;txt+=`La muralla para ${ab}. `;C.shield=0;C.wallFall=gt;}
   if(dmg>0){txt+=`${atk.name}: ${dmg} de daño.`;if(atk.fire){C.burn=true;txt+=' Algunas ratas arden.';}if(atk.confuse){C.conf=true;txt+=' Las ratas, confundidas, se muerden entre ellas.';}}else if(!txt)txt='Sin daño.';
