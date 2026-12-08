@@ -1372,7 +1372,9 @@ async function scene2(){
   S.overlay=(t)=>{const im=IMG.carta;if(!ready(im))return;const k=Math.min(1,(gt-S.ovT)/1);ctx.save();ctx.globalAlpha=.85*k;ctx.fillStyle='#000';ctx.fillRect(0,0,960,540);ctx.globalAlpha=k;
     const w=700,h=w*im.naturalHeight/im.naturalWidth;ctx.drawImage(im,480-w/2,250-h/2+(1-k)*30,w,h);ctx.restore();};S.ovT=gt;
   await dialog([L('Pulce','Guardó la carta. Luego sacó un cuaderno pequeño, de tapas negras gastadas, lleno de nombres en tintas de muchos colores, y escribió una línea más: «Alvise Morosin. 1.000 ducados. Una promesa».'),
-    L('Alvise Morosin','¿Qué es eso?'),L('El Flautista','Un libro de cuentas.'),L('Alvise Morosin','¿De quién?'),L('El Flautista','De lo que me deben.')]);
+    L('Alvise Morosin','¿Qué es eso?'),L('El Flautista','Un libro de cuentas.'),L('Alvise Morosin','¿De quién?'),L('El Flautista','De lo que me deben.'),
+    L('Pulce','Antes de irse, miró un instante la mesa. Había una orden doblada en tres, con la firma todavía fresca bajo la arena, y entre los pliegues asomaba una sola palabra: «Clemente».'),
+    L('Pulce','No dijo nada. Pero lleva siglos leyendo nombres en un libro, y un nombre escrito no se le escapa nunca.')]);
   S.overlay=null;await fade(1,.7);if(has('pr_pacto_sombra'))still('pr_pacto_sombra',{z0:1.0,z1:1.15,x0:.5,x1:.62,y0:.5,y1:.42,dur:30});else still('pacto',{z0:1.9,z1:2.0,x0:.4,x1:.37,y0:.3,y1:.28,dur:30});await fade(0,1);
   await dialog([L('Pulce','Cuando se fue, Morosin no se movió en un buen rato. Después habló hacia el rincón más oscuro, sin volverse.'),
     L('Alvise Morosin','¿Y bien?'),
@@ -3702,7 +3704,7 @@ async function scene6b(){
     L('El Flautista','Me dijisteis «mañana» hace veinte días.'),
     L('Alvise Morosin','La gente ha empezado a morir, maestro. Unas fiebres. Y hay quien dice que las ratas se fueron, pero dejaron la fiebre. Que todo empezó cuando llegó el de la flauta. Que no envejecéis.'),
     L('Alvise Morosin','Comprenderéis que la República no puede ser vista entregando mil ducados al hombre al que el pueblo culpa de sus muertos. No sería prudente. Ni para la República ni, os lo aseguro, para vos.'),
-    L('El Flautista','La fiebre no la traje yo. Vos sabéis de dónde vino. Lo he olido: de una isla del sur, con un campanario y un huerto de monjes. Y vos firmasteis un papel la misma noche que me disteis la mano.'),
+    L('El Flautista','La fiebre no la traje yo. Vos sabéis de dónde vino: de San Clemente, la isla del sur. Cuando sopla el viento de allí, la huelo. Y vos firmasteis un papel la misma noche que me disteis la mano. Estaba en vuestra mesa.'),
     L('Pulce','Morosin se quedó muy quieto. Luego se volvió hacia el secretario, sin prisa, como quien pide que le traigan otra vela.'),
     L('Alvise Morosin','Prendedlo. Sin ruido.'),
     L('Pulce','No fue sin ruido.')]);
