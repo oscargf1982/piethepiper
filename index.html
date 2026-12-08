@@ -460,6 +460,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_pr_viento" data-src="assets/img_pr_viento.jpg?v=1ee0253f"></script>
 <script type="text/plain" id="img_pr_vela" data-src="assets/img_pr_vela.jpg?v=97dca3f0"></script>
 <script type="text/plain" id="img_pr_papel" data-src="assets/img_pr_papel.jpg?v=b0d8ff9d"></script>
+<script type="text/plain" id="img_pr_quieto" data-src="assets/img_pr_quieto.jpg?v=140fc600"></script>
 <script type="text/plain" id="img_pr_orden" data-src="assets/img_pr_orden.jpg?v=9993fcde"></script>
 <script type="text/plain" id="img_acusacion" data-src="assets/img_acusacion.jpg?v=047f0223"></script>
 <script type="text/plain" id="img_flauta" data-src="assets/img_flauta.jpg?v=fcae537d"></script>
@@ -639,6 +640,7 @@ const IMG={};
 document.querySelectorAll('script[id^="img_"]').forEach(s=>LAZY(IMG,s.id.slice(4),SRC(s,'image/jpeg')));
 // Antorchas y fuegos pintados en las imágenes: titilan con flameGlow (fx,fy en fracción de la imagen; r = radio en fracción del ancho)
 const FLAMES={
+  pr_quieto:[[.148,.4,.04]],
   pr_papel:[[.129,.085,.05]],
   pr_vela:[[.688,.135,.04]],
   pacto:[[.025,.36,.035],[.056,.42,.035],[.494,.51,.04]],
