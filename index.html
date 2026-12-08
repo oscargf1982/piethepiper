@@ -92,7 +92,7 @@ select{font-family:inherit;font-size:15px;background:#2a221d;color:var(--bone);b
 .card:disabled{background-image:url(interfaz/tarjeta.webp);opacity:.6;filter:saturate(.7)}
 .card:hover:not(:disabled){filter:brightness(1.1)}
 .card b{color:#3a140c}.card .d{color:#4a3424}
-.card .tg{display:block;font-size:.95em;font-weight:bold;white-space:normal;line-height:1.1;color:#7a1a10}
+.card .tg{display:block;font-size:.95em;font-weight:bold;white-space:pre-line;line-height:1.1;color:#7a1a10}
 #optBox{width:100%}#optBox summary{cursor:pointer;color:var(--bone2);padding:4px 2px;list-style:none;font-weight:bold}#optBox summary::-webkit-details-marker{display:none}#optBox .optIn{display:flex;flex-direction:column;gap:6px;padding:6px 0 2px}
 #spells1 .card b{font-size:1.12em}#spells1 .card .d{font-size:.92em}.card .tg:empty{display:none}.card .tg.res{color:#7a1a10}.card .tg.efi{color:#2f5a1e}.card .tg.cans{color:#5a4a3a;font-style:italic}
 .pill{border-radius:0;padding:1px 9px;margin:1px 2px;background-position:center;background-size:100% 100%;background-repeat:no-repeat;text-shadow:0 1px 2px #000;font-weight:bold}
@@ -2146,7 +2146,7 @@ function tagCards(ids){const C=S.cb,D=diff();if(!C)return;const R=D.L?resistOf(C
   [...$('spells1').children].forEach((b,i)=>{const id=ids[i];let t=b.querySelector('.tg');if(!t){t=document.createElement('span');t.className='tg';b.querySelector('b').after(t);}
     const r=R[id];let h='',c='';if(D.L&&many&&C.rep&&C.rep.id===id){h=C.rep.n>=1?'repetido 35 %':'repetido 60 %';c='cans';}
     else if(r&&r<1){h='▼ resiste';c='res';}else if(r&&r>1){h='▲ eficaz';c='efi';}
-    if(C.mana!=null){h='◆ '+manaCost(id)+' frenesí'+(h?' · '+h:'');b.style.opacity=canPay(C,id)?'':'.45';}else b.style.opacity='';t.textContent=h;t.className='tg '+c;});}
+    if(C.mana!=null){h='◆ '+manaCost(id)+' frenesí'+(h?'\n'+h:'');b.style.opacity=canPay(C,id)?'':'.45';}else b.style.opacity='';t.textContent=h;t.className='tg '+c;});}
 // Ataques del enemigo: más rápidos, con una nota más o al revés según el capítulo
 function varyAtk(atk,D){let notes=atk.notes.slice(),tag='';
   if(D.reverse&&notes.length>2&&Math.random()<.3){notes.reverse();if(notes.join()!==atk.notes.join())tag=' <i>¡al revés!</i>';}
