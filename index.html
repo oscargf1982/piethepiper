@@ -2178,11 +2178,11 @@ function drawPHud(t){const C=S.cb,on=C&&C.php!=null&&!$('hudL').classList.contai
   ctx.save();
   const sh=C.phurt>0?Math.sin(gt*60)*C.phurt*4:0;
   const f=Math.max(0,C.php/C.pmax),k=coinState(f),im=COIN_IMG[k];
-  const okI=i=>ready(i)&&!i._bad,L0=okI(COIN_IMG.empanada)&&k!=='limpia'?COIN_IMG.empanada:COIN_IMG.limpia,h=R*2.2;
+  const okI=i=>ready(i)&&!i._bad,ORD=['limpia','empanada','oxidada','agrietada','partida'];let L0=COIN_IMG.limpia;for(const q of ORD.slice(0,ORD.indexOf(k)+1))if(okI(COIN_IMG[q]))L0=COIN_IMG[q];const h=R*2.2;
   if(ready(im)&&!im._bad){const w=h*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,cx-w/2+sh,cy-h/2,w,h);}
   else if(ready(L0)&&!L0._bad){ // mientras faltan los otros estados: la moneda de Oscar envejecida en código
     const w=h*L0.naturalWidth/L0.naturalHeight,x0=cx-w/2+sh,y0=cy-h/2;ctx.save();
-    ctx.filter={empanada:L0===COIN_IMG.empanada?'none':'grayscale(.45) brightness(.85)',oxidada:'sepia(.5) hue-rotate(45deg) saturate(.8) brightness(.7)',agrietada:'sepia(.4) brightness(.55)',partida:'sepia(.4) brightness(.45)'}[k]||'none';
+    ctx.filter=L0!==COIN_IMG.limpia?'brightness(.7)':({empanada:'grayscale(.45) brightness(.85)',oxidada:'sepia(.5) hue-rotate(45deg) saturate(.8) brightness(.7)',agrietada:'sepia(.4) brightness(.55)',partida:'sepia(.4) brightness(.45)'}[k]||'none');
     if(k==='partida'){ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(cx+sh+4,y0);ctx.lineTo(cx+sh-3,cy-6);ctx.lineTo(cx+sh+5,cy+8);ctx.lineTo(cx+sh-2,y0+h);ctx.lineTo(x0,y0+h);ctx.closePath();ctx.clip();}
     ctx.drawImage(L0,x0,y0,w,h);ctx.filter='none';
     if(k==='agrietada'||k==='partida'){ctx.strokeStyle='rgba(15,8,5,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx+sh+8,y0+4);ctx.lineTo(cx+sh-4,cy-8);ctx.lineTo(cx+sh+6,cy+6);ctx.lineTo(cx+sh-6,y0+h-6);ctx.stroke();}
