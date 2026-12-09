@@ -635,6 +635,8 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_sombra_disuelve" data-src="assets/spr_sombra_disuelve.webp?v=2438c9ec"></script>
 <script type="text/plain" id="img_boss_dottore_a" data-src="assets/img_boss_dottore_a.jpg?v=8bf633e8"></script>
 <script type="text/plain" id="img_boss_dottore_b" data-src="assets/img_boss_dottore_b.jpg?v=15e2cad3"></script>
+<script type="text/plain" id="img_boss_monaca_a" data-src="assets/img_boss_monaca_a.jpg?v=8109c3b4"></script>
+<script type="text/plain" id="img_boss_monaca_b" data-src="assets/img_boss_monaca_b.jpg?v=efc09e36"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
 <script type="text/plain" id="pub_atlas" data-src="assets/pub_atlas.webp?v=10553540"></script>
 <script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
@@ -1929,7 +1931,7 @@ async function c1s5(){ // La casa de cuarentena
 // Se salta con Esc, Enter, Espacio o un toque. Si faltan las imágenes, no hace nada.
 async function bossIntro(o){
   if(!has(o.a)||!has(o.b))return;
-  let skip=false;const sk=e=>{if(e.type==='keydown'&&!['Escape','Enter',' '].includes(e.key))return;skip=true;};
+  let skip=false;const sk=e=>{if(e.type==='keydown'){if(!['Escape','Enter',' '].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();}skip=true;};
   addEventListener('keydown',sk,true);addEventListener('pointerdown',sk,true);
   const hold=s=>{const t=gt+s;return waitUntil(()=>skip||gt>=t);};
   const OY=()=>document.body.classList.contains('staffOut')?0:-62;
@@ -2637,7 +2639,10 @@ function cryptFx(t,dt,oy){const C=S.cb||{},h=Math.max(C.phurt||0,C.ehurt||0),D=C
     ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.rot);ctx.fillStyle='#6f6553';ctx.fillRect(-b.r,-b.r*.7,b.r*2,b.r*1.4);ctx.fillStyle='#a99b7c';ctx.fillRect(-b.r,-b.r*.7,b.r*2,b.r*.5);ctx.restore();return true;});
   ctx.restore();}
 async function c3s3(){ // Combate: la Monaca delle Ossa
-  ensureNotes(['DO','RE2']);S.fade=1;musicPlay('monaca');
+  ensureNotes(['DO','RE2']);S.fade=1;
+  await bossIntro({a:'boss_monaca_a',b:'boss_monaca_b',music:'monaca',name:'LA MONACA DELLE OSSA',title:'Guardiana de la cripta de San Zaccaria',
+    line:'Treinta y un años cantando a los muertos de aquella casa. Desde julio, le traían uno cada noche. Y ninguno tenía nombre.',quote:'Aquí abajo nadie habla. Ni los vivos ni los muertos.'});
+  S.fade=1;S.fadeTo=1;musicPlay('monaca');
   const COY=()=>document.body.classList.contains('staffOut')?0:-62;
   await bossFight({name:'La Monaca delle Ossa',short:'La Monaca',cry:['La Monaca delle Ossa','Me dijeron que no te dejara pasar. Aquí abajo los muertos callan. ¡Callan!'],hp:100,shiftAt:50,floor:()=>398+COY(),ex:705,lunge:18,shadow:44,
     sp1:['enjambre','muralla','ojos','eco'],sp2:['enjambre','muralla','ojos','eco','marea'],
