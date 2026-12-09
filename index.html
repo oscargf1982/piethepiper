@@ -689,6 +689,8 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_boss_dottore_b" data-src="assets/img_boss_dottore_b.jpg?v=15e2cad3"></script>
 <script type="text/plain" id="img_boss_monaca_a" data-src="assets/img_boss_monaca_a.jpg?v=8109c3b4"></script>
 <script type="text/plain" id="img_boss_monaca_b" data-src="assets/img_boss_monaca_b.jpg?v=efc09e36"></script>
+<script type="text/plain" id="img_boss_guardianes_a" data-src="assets/img_boss_guardianes_a.jpg?v=4a50c1aa"></script>
+<script type="text/plain" id="img_boss_guardianes_b" data-src="assets/img_boss_guardianes_b.jpg?v=c984c841"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
 <script type="text/plain" id="pub_atlas" data-src="assets/pub_atlas.webp?v=10553540"></script>
 <script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
@@ -2012,7 +2014,7 @@ async function bossIntro(o){
     still(o.b,{z0:1.14,z1:1.02,x0:.46,x1:.5,y0:.46,y1:.5,dur:8});
     S.overlay=()=>{const t=gt-S.ovT;band(1);ctx.save();ctx.textAlign='center';
       const a1=Math.min(1,Math.max(0,(t-.5)/.6)),a2=Math.min(1,Math.max(0,(t-1.4)/.9)),a3=Math.min(1,Math.max(0,(t-2.4)/1));
-      ctx.globalAlpha=a1;ctx.fillStyle='#efe3c8';ctx.shadowColor='#6e1410';ctx.shadowOffsetX=3;ctx.shadowOffsetY=3;ctx.font='bold 50px "Cinzel Decorative", Georgia';ctx.fillText(o.name,480,420+OY());
+      ctx.globalAlpha=a1;ctx.fillStyle='#efe3c8';ctx.shadowColor='#6e1410';ctx.shadowOffsetX=3;ctx.shadowOffsetY=3;ctx.font='bold 50px "Cinzel Decorative", Georgia';{const mw=MOB_MQ.matches?600:860,w=ctx.measureText(o.name).width;if(w>mw)ctx.font=`bold ${Math.floor(50*mw/w)}px "Cinzel Decorative", Georgia`;}ctx.fillText(o.name,480,420+OY());
       ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;ctx.shadowColor='#000';ctx.shadowBlur=8;ctx.globalAlpha=a1*.9;ctx.fillStyle='#8e1b16';ctx.fillRect(330,438+OY(),300,2);
       ctx.globalAlpha=a2;ctx.font='italic 22px "IM Fell English", Georgia';ctx.fillStyle='#b9ab8e';ctx.fillText(o.title,480,468+OY());
       ctx.globalAlpha=a3;ctx.font='italic 24px "IM Fell English", Georgia';ctx.fillStyle='#efe3c8';ctx.fillText('«'+o.quote+'»',480,510+OY());ctx.restore();};S.ovT=gt;
@@ -2501,11 +2503,24 @@ async function bossFight(cfg){
     if(C.phase===1&&C.ehp<=cfg.shiftAt){C.ehp=cfg.shiftAt;hudG();C.state='cut';say('');popup('Segunda fase','#e0b04a',(cfg.ex||700),150);
       if(cfg.cry)await dialog([L(cfg.cry[0],cfg.cry[1])]);await cfg.onShift(C);C.phase=2;buildCardsG();hudG();k=0;}
     if(C.ehp<=0)break;
-    {const pl=C.phase===1?cfg.atk1:cfg.atk2;C.next=pickAtk(C,pl,k);}
+    {let pl=C.phase===1?cfg.atk1:cfg.atk2;if(cfg.order)pl=pl.filter(a=>a.who===cfg.order[0]);C.next=pickAtk(C,pl,k);}
     const {s,p}=await playerTurnG();await resolveG(s,p);
     if(C.ehp<=0&&C.phase===2)break;
     if(C.phase===1&&C.ehp<=cfg.shiftAt){C.interrupt=false;continue;}
-    const pool=C.phase===1?cfg.atk1:cfg.atk2;const atk=C.next||pool[k%pool.length];k++;
+    const pool=C.phase===1?cfg.atk1:cfg.atk2;
+    // Combate contra varios enemigos (cfg.order): tras el turno del Flautista actúa cada uno por orden (p. ej. Bastian y luego Matteo)
+    if(cfg.order){let down=false;
+      for(const who of cfg.order){const mine=pool.filter(a=>a.who===who);if(!mine.length)continue;
+        const atk=(C.next&&C.next.who===who)?C.next:pickAtk(C,mine,k);C.next=null;
+        if(C.interrupt&&atk.song){C.interrupt=false;C.weak=true;C.broke=gt;say(`${who} empieza <b>${atk.name}</b>… y pierde el compás. Su canto se rompe: punto débil al descubierto.`);
+          if(cfg.onBreak)await cfg.onBreak(C);await wait(2);hudG();continue;}
+        const sh=C.short;C.short=who;await echoG(atk);C.short=sh;
+        if(C.php<=0){down=true;break;}}
+      k++;C.interrupt=false;
+      if(down){stats.tries++;say('');await dialog(cfg.fall||[N('Cae de rodillas. Le muerdo el dedo, fuerte.'),L('El Flautista','Todavía no. Todavía me deben algo.')]);
+        C.php=50;manaInit(C);C.ehp=C.phase===1?cfg.hp:cfg.shiftAt;C.interrupt=false;C.shield=0;C.weak=false;C.burn=false;C.conf=false;hudG();}
+      continue;}
+    const atk=C.next||pool[k%pool.length];k++;
     // Contramelodía: un ataque con song:true se cancela y deja al enemigo con el punto débil al descubierto
     if(C.interrupt&&atk.song){C.interrupt=false;C.weak=true;C.broke=gt;say(`${C.short||C.name} empieza <b>${atk.name}</b>… y pierde el compás. Su canto se rompe: punto débil al descubierto.`);
       if(cfg.onBreak)await cfg.onBreak(C);await wait(2);hudG();continue;}
@@ -4290,11 +4305,14 @@ const PR_OY=()=>document.body.classList.contains('staffOut')?0:-75;function pris
   ctx.fillRect(WALK2.x0+10,WALK2.y+10,6,338-WALK2.y-10);ctx.fillRect(WALK2.x0+34,WALK2.y+10,6,338-WALK2.y-10);for(let y=WALK2.y+30;y<338;y+=26)ctx.fillRect(WALK2.x0+10,y,30,4);
   lanternGlow(905,150,t,60);}
 async function a1s2(){ // La puerta de agua: combate contra los Guardianes
-  musicPlay('guardianes');S.fade=1;
+  S.fade=1;await bossIntro({a:'boss_guardianes_a',b:'boss_guardianes_b',music:'guardianes',name:'LOS GUARDIANES DE LAS PUERTAS',title:'Bastian y Matteo, carceleros de las Prigioni',
+    line:'Las llaves de Bastian sonaban como una iglesia pequeña. Y entre todas ellas había una que no abría ninguna puerta.',quote:'De esta. Y de todas las que el Provveditore manda cerrar.'});
+  musicPlay('guardianes');S.fade=1;S.fadeTo=1;
   await bossFight({name:'Los Guardianes de las Puertas',short:'Los Guardianes',hp:70,shiftAt:35,cry:['Bastian','Todo en esta ciudad es de una deuda, forastero. ¡Vuelve a tu celda!'],
     sp1:['enjambre'],sp2:['enjambre','muralla','ojos'],
-    atk1:[{id:'alabarda',name:'Golpe de alabarda',notes:['LA','SOL','LA'],dmg:8},{id:'redoble',name:'Redoble',notes:['SOL','SOL','SI'],dmg:9,fx:'song'}],
-    atk2:[{id:'cerrojo',name:'Cerrojo',notes:['DO','LA','SOL'],dmg:10},{id:'cierre',name:'Canción de cierre',notes:['DO','SI','LA'],dmg:11,confuse:true,fx:'song'}],
+    order:['Bastian','Matteo'], // dos enemigos: Flautista, Bastian, Matteo
+    atk1:[{who:'Bastian',id:'alabarda',name:'Golpe de alabarda',notes:['LA','SOL','LA'],dmg:6},{who:'Matteo',id:'redoble',name:'Redoble',notes:['SOL','SOL','SI'],dmg:6,fx:'song'}],
+    atk2:[{who:'Bastian',id:'cerrojo',name:'Cerrojo',notes:['DO','LA','SOL'],dmg:7},{who:'Matteo',id:'cierre',name:'Canción de cierre',notes:['DO','SI','LA'],dmg:8,confuse:true,fx:'song'}],
     bg:prisonBg,floor:()=>has('pr_puerta')?412+PR_OY():338,ex:640,lunge:60,shadow:36,drawFoe:drawGuardians,
     weakText:'Las exploradoras ven que Bastian cojea de la pierna izquierda.',
     enjText:C=>C.phase===1?'Las ratas trepan por la alabarda de Bastian':'Las ratas suben por la escalera y muerden a los dos',
@@ -4310,7 +4328,7 @@ async function a1s2(){ // La puerta de agua: combate contra los Guardianes
       N('Entre las llaves, colgado de una argolla más fina, había un trozo oscuro, pulido, con dos agujeros. Bastian se puso la mano encima, como quien tapa una herida.'),
       L('Bastian','Esto es de la República.'),
       L('El Flautista','Esto es de una deuda.'),
-      Ns('Los dos Guardianes atacan por turnos: escucha quién toca antes de repetir la melodía.')],
+      Ns('Son dos: después de cada turno tuyo ataca Bastian y luego Matteo. Escucha quién toca antes de repetir la melodía.')],
     onShift:async C=>{await dialog([N('Salté de su hombro al brazo de Bastian y le corrí por la manga hasta la barba. Las ratas negras del canal, las que se comían la sopa de los carceleros, salieron del agua y se le subieron por la pierna mala.',{sfx:()=>squeaks(10)}),
         N('El aro de las llaves se soltó del cinto y cayó al rellano con un estrépito de campanas. Entre las llaves rodó el trozo oscuro, pulido.',{sfx:()=>{C.frag=gt;}})]);
       await wait(1.2);C.frag=null;
