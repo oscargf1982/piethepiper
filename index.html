@@ -897,7 +897,7 @@ const FACE_RULES=[[/^Pulce/,'pulce'],[/tras una ventana/,'ventana'],[/^Un barque
 function setFace(who){const r=who&&FACE_RULES.find(([re])=>re.test(who)),src=r&&FACES[r[1]];const f=$('dFace');
   if(src){if(f.getAttribute('src')!==src)f.src=src;$('dlg').classList.add('hasface');}else{$('dlg').classList.remove('hasface');f.removeAttribute('src');}}
 // La mancha (Il Segno del Debito): al leer que crece, se ve la imagen que toca según los castigos
-const MK_RE=/(aparec(e|ió) (una|otra) mancha negra|Otra mancha negra|mancha negra (te|le) (sube|cubre|llega))/;
+const MK_RE=/(aparec(e|ió) (una|otra) mancha negra|Otra mancha negra|mancha negra (te|le) (sube|subió|cubre|cubrió|llega|llegó))/;
 function mkCount(){for(const f of ['marks7','marks6','marks5','marks']){try{const v=eval(f)();if(typeof v==='number')return v;}catch(e){}}return 1;}
 function mkKey(){const n=mkCount(),o=n>=5?['mk_cara','mk_brazo','mk_mano']:n>=3?['mk_brazo','mk_mano']:['mk_mano'];return o.find(k=>IMG[k])||null;}
 function drawMark(){const m=S.mk;if(!m||!m.k)return;const im=IMG[m.k];if(!ready(im))return;ctx.save();ctx.globalAlpha=Math.min(1,(gt-m.t0)/.7);drawCover(im);ctx.restore();}
@@ -2941,55 +2941,72 @@ function sparks(t,x,y,n=14,spread=90){ctx.save();ctx.fillStyle='#ffd27a';for(let
 async function c5s0(){ // La puerta de agua
   ensureNotes(C5N);await chapterTitle('CAPÍTULO VI','La fragua de las jaulas');
   still('c5_puerta',{z0:1.0,z1:1.06,dur:40});S.fx=(t,dt)=>{hammers(t,1.6);drawFog(dt,.3,-60);};await fade(0,1.2);
-  await dialog([N('El Arsenal, de noche. Las dos torres de la puerta de agua y, entre ellas, una reja de hierro bajada hasta el canal.'),
-    N('Detrás de la muralla no para el ruido: martillos, cientos de martillos, todos al mismo compás.'),
-    L('Ester','Antes aquí hacían una galera al día. Ahora hacen jaulas. Para las ratas… y barcas para llevarse a los enfermos al Lazzaretto.'),
-    L('Ester','Dicen que el Proto del Arsenal no ha dormido desde la peste del treinta. Que ya no se quita la armadura.'),
-    N('Entre los pinchos de la reja y el agua han tendido una red de cuerda gruesa, para que no pasen ni las ratas.'),
+  await dialog([N('Tardamos todo el verano en ir. Él tenía la espalda en carne viva del San Luca, y fiebre, y Ester subía al desván los martes con su bolsa de frascos y le decía que se estuviera quieto y no se rascara.'),
+    N('En octubre ya se tenía en pie. Fuimos de noche: él, Tano, Greta y yo, metida en su jubón.'),
+    N('No se entra en el Arsenal por la puerta. Entramos escondidos en una barca de roble que venía de Treviso, en un hueco entre dos cuadernas, tapado con una tabla, donde antes se escondía la sal de contrabando. Greta conocía el camino. Lo había hecho muchas veces, los años en que le hacían la muñeca.'),
+    N('A oscuras, en el compartimento, Greta le cogió la mano. Llevaba todo el verano sin hablarle. Él no dijo nada. Le apretó los dedos.'),
+    N('Cuando levantamos la tabla, la barca estaba parada delante de una reja. Detrás de la muralla no paraban los martillos.'),
+    L('Greta','Las forjas de anclas no se apagan nunca. Las siento aquí, en el pecho.'),
+    N('Entre los pinchos de la reja y el agua habían tendido una red de cuerda gruesa, para que no pasaran ni las ratas.'),
     Ns(`Toca <b>Roedoras</b> ${pills(SPELLS.roedoras.notes)} para que corten la red.`)]);
   await waitNotes(SPELLS.roedoras.notes,'Toca RE, MI y SOL',{onWrong:n=>say(`Eso es un ${pill(n)}. Empieza por ${pill('RE')}, el más grave.`)});say('');
   squeaks(8);await wait(.8);thud(.15);
-  await dialog([N('Las ratas trepan por la red y la roen nudo a nudo. Un trozo cae al agua.'),
-    L('Ester','Yo me quedo con la barca. Si suena la campana, me voy, y tú te las arreglas.'),
-    N('Se agacha, pasa bajo los pinchos y entra en el Arsenal. Yo voy detrás.')]);
+  await dialog([N('Las ratas treparon por la red y la royeron nudo a nudo. Un trozo cayó al agua.'),
+    L('Tano','Todos me dijeron que no viniera. Pero Greta no oye y yo no conozco esto. Alguien tiene que oír y conocer el sitio a la vez.'),
+    N('Greta pasó la primera bajo los pinchos. Él fue detrás, con Tano de la mano.')]);
   await fade(1,1);S.fx=null;
 }
 async function c5s1(){ // Las gradas
   ensureNotes(C5N);setMoveUI(true);S.fade=1;const pf=pulceFollow();let frozen=false;
-  const p=walkScene({img:'c5_gradas',y:495,s:.62,start:60,exitX:905,need:['barca','canto'],fog:.3,blocked:'Los martillos no dejan oír nada. Mira bien antes de seguir.',
+  const p=walkScene({img:'c5_gradas',y:495,s:.62,start:60,exitX:905,need:['barca','canto'],fog:.3,blocked:'Greta le tiró de la manga. Todavía no habíamos visto lo que ella quería que viéramos.',
     hint:'Las gradas del Arsenal.',
     extra:(t,dt)=>{hammers(t);if(!frozen)pf(t,dt);else{spr('reposo-alerta',S.walk.x-60,S.walk.y,.62,false);}},
     spots:[
-      {id:'jaulas',x:830,y:300,label:'Jaulas',once:true,fn:()=>dialog([N('Jaulas nuevas, apiladas hasta el techo. Cada una lleva pintado el león de la Sanità.'),N('Son pequeñas para un perro y grandes para una rata. Prefiero no pensar para quién son.')])},
-      {id:'barca',x:630,y:385,label:'Barca',once:true,fn:()=>dialog([N('Una barca amarrada a la grada, tapada con una lona. Debajo se mueve algo.'),
-        N('Levanta una esquina. Una mujer con un niño dormido en brazos lo mira sin miedo, ya sin fuerzas para tenerlo.'),
-        L('La mujer','¿Ya nos vamos al Lazzaretto?'),L('El Flautista','No lo sé.'),L('La mujer','Dicen que de allí no vuelve nadie. Pero aquí tampoco nos dejan quedarnos.'),
-        N('Las cadenas de la barca están cerradas con candado. Ahora no puede hacer nada.')])},
-      {id:'muerto',x:120,y:440,label:'Obrero',once:true,fn:()=>dialog([N('Un obrero sentado contra un casco, con el martillo todavía en la mano. Lleva horas muerto.'),
-        N('Sus ratas se acercan y empiezan a chillar bajito. Repiten lo último que oyó.',{sfx:()=>squeaks(5)}),
-        L('Las ratas (voz grave)','Más rápido. El Procurador las quiere para la Festa.'),L('Las ratas (otra voz)','Maestro, no puedo más. No siento las manos.'),
-        L('Las ratas (voz grave)','Canta. Si cantas, no lo notas.'),N('Y luego, solo el martillo. Un golpe, otro, otro.')])},
+      {id:'jaulas',x:830,y:300,label:'Jaulas',once:true,fn:()=>dialog([N('Jaulas nuevas, apiladas hasta el techo, con el león pintado. Pequeñas para un perro y grandes para una rata.'),
+        N('Al lado, separada de las demás, había otra. Vacía. Del alto de un hombre, de hierro negro, sin óxido todavía, con los barrotes tan juntos que no habría pasado ni yo.'),
+        N('En el centro del suelo tenía una argolla soldada, con una cadena corta y un grillete. Uno solo. Para un tobillo.'),
+        N('Se me erizó todo el pelo del lomo. Supe para quién era aquella.')])},
+      {id:'barca',x:630,y:385,label:'Barca',once:true,fn:()=>dialog([N('Una barca amarrada, tapada con una lona. Greta puso las dos manos abiertas contra la madera, con los dedos separados, como las pone en las paredes de los teatros para saber si la sala está llena.'),
+        L('Greta','Hay gente.'),
+        N('Él levantó una esquina de la lona. Dentro, sentados en la paja, había viejos. Viejos y viejas, con la ropa sucia de muchos días y las manos colgando entre las rodillas. Una mujer rezaba el Ave María saltándose trozos.'),
+        N('Uno, grande, con la barba gris y las manos enormes, golpeaba la borda con una cuchara de lata. Tan. Tan. Tan. Era el barquero del San Luca, el que se quitó la máscara en mitad del baile.'),
+        N('Las cadenas estaban cerradas con candado. De los buenos, de los que hace el Proto. La flauta no abre candados, aunque en las tabernas crean que sí.')])},
+      {id:'muerto',x:120,y:440,label:'Obrero',once:true,fn:()=>dialog([N('Un obrero sentado contra un casco, con el martillo todavía en la mano. Llevaba horas muerto.'),
+        N('Las ratas del Arsenal se acercaron y empezaron a repetir lo último que oyó.',{sfx:()=>squeaks(5)}),
+        L('Una rata, con voz de hombre','Más rápido. El Procurador las quiere para la Festa.'),L('Una rata, con voz de muchacho','Maestro, no puedo más. No siento las manos.'),
+        L('Una rata, con voz de hombre','Canta. Si cantas, no lo notas.'),N('Y luego, solo el martillo. Un golpe, otro, otro.')])},
       {id:'canto',x:800,auto:true,r:30,fn:async()=>{
-        await dialog([N('De pronto todos los martillos golpean a la vez. Desde la fragua llega un canto grave, lento, de los que se usan para remar.'),
-          N('Los obreros cantan sin abrir los ojos. Sus ratas se quedan quietas, con las orejas tiesas, como si las hubieran clavado al suelo.',{sfx:()=>{frozen=true;}}),
-          N('Ni yo le obedezco. Esa música manda más que la suya.'),
-          L('El Flautista','Viene de la fragua.')]);frozen=false;}}
+        await dialog([N('De pronto, el martillo grande de las forjas de anclas dejó de sentirse lejos. Se sentía cerca. Debajo de nosotros.'),
+          N('Las ratas se quedaron quietas, con las orejas tiesas, como si las hubieran clavado al suelo. Greta se puso las manos en el pecho.',{sfx:()=>{frozen=true;}}),
+          N('Ni yo le obedecía a él. Aquel martillo mandaba más que su flauta.'),
+          L('Greta','Ahí. La fragua.')]);frozen=false;}}
     ]});
   await fade(0,1.2);await p;setMoveUI(false);say('');await fade(1,.8);
 }
 async function c5s2(){ // La fragua
   ensureNotes(C5N);still('c5_fragua',{z0:1.0,z1:1.04,dur:40});
   S.fx=t=>{hammers(t,1.4);sprite('proto_frente',700,453,{s:.9,sy:1+Math.sin(t*1.4)*.006});forgeGlow(t,690,298,34,.9);sparks(t,200,320);sparks(t+.5,798,320);};await fade(0,1.2);
-  await dialog([N('La fragua del Arsenal. Dos hornos encendidos como bocas, cadenas colgando del techo y, en el centro, un hombre enorme metido en una armadura de tablones de barco.'),
-    N('Il Proto dell\'Arsenale. Maestro Zorzi. Canta mientras golpea el yunque, y todo el Arsenal golpea con él.'),
-    N('Deja de cantar. Los martillos se callan de golpe.'),
-    L('Il Proto','Te conozco. Yo forjé tus cadenas. Buen hierro, de ancla. No deberías estar aquí.'),
-    L('El Flautista','Eso me dicen todos.'),
-    L('Il Proto','Una ciudad es un barco, músico. Si se abre una vía de agua, se cierra el compartimento. Aunque dentro quede gente.'),
-    L('Il Proto','Yo no elijo quién se queda dentro. Yo hago las puertas.'),
-    N('En el peto, entre dos tablas, brilla algo clavado como un remache: un trozo de madera con una anilla de latón.'),
-    L('El Flautista','Eso es mío.'),L('Il Proto','Lo encontré en tu barca. Ahora sujeta mi armadura.'),
-    N('Levanta el mazo y vuelve a cantar.')]);
+  await dialog([N('La fragua de las anclas. Dos hornos encendidos como bocas, cadenas colgando del techo y, delante del yunque, un hombre enorme.'),
+    N('Llevaba un mandil de cuero quemado de chispas y, encima, tablones de casco atados con cadena, como una armadura. Olía a carbón de forja, a sudor de muchos años y a cebolla cruda.'),
+    N('Se llamaba Zorzi y era el Proto de los herreros del Arsenal, que es como decir el rey de todos los martillos de Venecia.'),
+    N('Vio a Greta y no gritó ni llamó a nadie. Dijo un nombre, bajo, como se dice el de alguien que se había dado por muerto.'),
+    L('Il Proto','Pupa.'),
+    N('Muñeca. Así la llamaban en el Arsenal los años en que le hicieron la suya. Greta le dijo que sí con la cabeza.'),
+    N('Luego le miró a él. La capa, con el borde quemado del San Luca. La flauta en el jubón. A mí, en su cuello.'),
+    L('Il Proto','Así que eres tú. Te imaginaba más alto. Por la jaula.'),
+    L('Il Proto','Hierro de ancla, batido diez veces. Me la encargó el Procurador en persona, por la primavera. Dijo que era para una bestia. No pregunté qué bestia. Yo no pregunto. Yo hago el hierro.'),
+    L('El Flautista','¿Y los viejos de la barca?'),
+    L('Il Proto','Enfermos. De fiebre. La barca se los lleva a San Clemente, a la cuarentena. Para que no contagien. Como en el treinta.'),
+    L('El Flautista','¿Y tú les has visto la fiebre?'),
+    N('Zorzi no contestó. Desde la dársena llegó la voz ronca del barquero.'),
+    L('El barquero','Yo no tengo fiebre, Zorzi. Te he llevado el carbón de Mestre veinte años. ¿Tengo fiebre?'),
+    N('A Zorzi se le puso la cara del color de la ceniza de su forja.'),
+    L('El Flautista','¿Qué tienes en el martillo, maestro?'),
+    N('En el mango, donde la madera entra en la cabeza de hierro, había una cuña. No era de hierro ni de madera. Era un trozo oscuro, pulido. Lo olí antes de verlo: olía a la boca de él.'),
+    L('Il Proto','Me la dio el Procurador en el treinta, cuando desmontaron la flauta del monstruo. Dijeron que daba suerte. No se rompe. No se raya. Es la mejor cuña que he tenido en mi vida.'),
+    N('No se la dio. La gente no funciona así. Uno se da cuenta de algo y, antes de cambiar, se enfada con quien le ha hecho darse cuenta.'),
+    L('Il Proto','Enterré a mi mujer en el treinta, y a dos hijos, y me dijeron que fuiste tú. Y ahora vienes a decirme que he guardado a viejos sanos en jaulas de bestia.'),
+    N('Levantó el martillo.')]);
   await fade(1,.8);S.fx=null;
 }
 const ATK5={mazazo:{id:'mazazo',name:'Mazazo',dmg:10,notes:['SOL','DO','SOL']},
@@ -2997,22 +3014,28 @@ const ATK5={mazazo:{id:'mazazo',name:'Mazazo',dmg:10,notes:['SOL','DO','SOL']},
   chispas:{id:'chispas',name:'Chispas de la fragua',dmg:8,notes:['DO','SI','LA'],fx:'fire',fire:true},
   canto:{id:'canto',name:'Canto del martillo',dmg:16,notes:['DO','SI','DO','SOL'],fx:'song',confuse:true,song:true}};
 async function c5shift(C){
-  await dialog([N('El Proto golpea el suelo con el mazo. Saltan chispas, tablas y clavos.'),
-    N('El peto se agrieta. El remache de latón salta y yo lo atrapo al vuelo antes de que caiga en la fragua.',{sfx:()=>{C.frag=gt;}})]);
+  await dialog([N('Al otro lado del Arsenal le contestó el martillo grande de las forjas de anclas, y luego otro, y otro. El suelo temblaba como el puente de una galera con mar gruesa. A mí me sangraban las patas.'),
+    N('Greta cayó de rodillas con las palmas en el suelo. Ella lo sentía todo diez veces más que nosotros.'),
+    N('Él dejó de tocar contra el martillo y tocó con él. Metió la música en los huecos entre golpe y golpe, como mete su remo un remero en el hueco que deja el otro.'),
+    N('Con un golpe más fuerte, el mango se rajó. La cuña oscura saltó por el aire y yo la atrapé antes de que cayera en la fragua.',{sfx:()=>{C.frag=gt;}})]);
   await wait(1.3);C.frag=null;bell();
   await learnNote('FA',[Ns(`Nota nueva: ${pill('FA')}. Se toca con ${NOTES.FA.finger}. Teclado: ${NOTES.FA.key.toUpperCase()}.`),Ns('Es una nota rara: suena un poco torcida, como si no quisiera estar ahí. Por eso sirve para romper la música de otros.')]);
   await dialog([Ns(`<b>Contramelodía</b> ${pills(SPELLS.contra.notes)}: tus ratas chillan a destiempo y rompen el compás del enemigo.`),
     Ns('Cuando el Proto vaya a cantar, te avisaré. Si tocas la Contramelodía justo antes, su canto no sonará y quedará al descubierto.'),
-    L('Il Proto','¿Qué es eso? ¡Eso no es música!')]);
+    L('Il Proto','¿Qué es eso? ¡Eso no es música! ¡Eso es lo que cantan los calafates!')]);
 }
 async function c5finale(C){
-  await dialog([N('Las cadenas se sueltan, una tras otra. Las tablas de la armadura se abren como un casco viejo.'),
-    N('Dentro solo hay un hombre mayor, empapado en sudor, con las manos llenas de quemaduras.'),
-    L('Il Proto','Treinta años haciendo barcos para que la gente se fuera lejos. Y ahora hago barcos para que no vuelva.')]);
+  await dialog([N('En la dársena, el barquero empezó a golpear la borda con la cuchara. Ya no cansado: al compás. Luego todos. Dos viejos cantaban la letra de los calafates, con voces rotas, como quien la ha cantado diez mil veces con un mazo en la mano.'),
+    N('A Zorzi se le paró el martillo en el aire, a la altura del hombro.'),
+    L('Il Proto','¿Bepi? ¿Bepi Calafa?'),
+    L('Bepi','Te enseñé a golpear la estopa, Zorzi. Tenías once años. No sabías ni coger el mazo.'),
+    L('Il Proto','Me dijeron que habías muerto. En el treinta.'),
+    L('Bepi','Me dijeron que había muerto mi hijo. En el treinta. Le sellaron en su casa con la fiebre. Este verano dije en una taberna que aquella casa la selló un hombre con un guante gris que no tenía ninguna orden de la Sanità. A la semana vinieron a por mí en una góndola cerrada.'),
+    N('Las cadenas de la armadura se soltaron, una tras otra. Las tablas se abrieron como un casco viejo. Dentro solo quedó un hombre mayor, empapado en sudor, con las manos llenas de quemaduras.')]);
 }
 async function c5s3(){ // Combate: Il Proto dell'Arsenale
   ensureNotes(C5N);S.fade=1;
-  await bossFight({name:"Il Proto dell'Arsenale",short:'El Proto',cry:['Il Proto','Yo forjé tus cadenas con estas manos, brujo. ¡Y puedo forjar otras!'],hp:120,shiftAt:60,floor:453,ex:720,lunge:110,shadow:60,chains:true,
+  await bossFight({name:"Il Proto dell'Arsenale",short:'El Proto',cry:['Il Proto','O te equivocas tú, o me he equivocado yo veintitrés años.'],hp:120,shiftAt:60,floor:453,ex:720,lunge:110,shadow:60,chains:true,
     sp1:['enjambre','muralla','ojos','eco','roedoras'],sp2:['enjambre','muralla','ojos','eco','roedoras','contra'],
     atk1:[ATK5.mazazo,ATK5.chispas,ATK5.cadenas],atk2:[ATK5.canto,ATK5.mazazo,ATK5.cadenas,ATK5.canto,ATK5.chispas],
     weakText:'Las exploradoras encuentran la luz de la fragua entre las tablas: por ahí entra el mordisco.',
@@ -3026,58 +3049,64 @@ async function c5s3(){ // Combate: Il Proto dell'Arsenale
     over:(t,dt,ex,FL)=>{const a=S.cb.anim;if(a&&a.type==='enemy'&&a.id==='mazazo'){const at=gt-a.t0;if(at>.5&&at<1.2)sparks(at*2,ex-120,FL-10,22,120);}
       if(S.cb.next&&S.cb.next.song&&S.cb.state==='choose'){ctx.save();ctx.globalAlpha=.6+.4*Math.sin(t*6);ctx.fillStyle='#e0b04a';ctx.font='italic 22px Georgia';ctx.textAlign='center';ctx.fillText('♪ ♪ ♪',ex,FL-320);ctx.restore();}},
     intro:[Ns('El Proto es lento pero pega muy fuerte. Las cadenas que lleva encima se pueden roer.'),Ns('Escucha sus melodías y repítelas para esquivar.')],
-    onShift:c5shift,finale:c5finale,winText:'El mazo cae al suelo. Por primera vez en meses, el Arsenal se queda en silencio.'});
+    onShift:c5shift,finale:c5finale,winText:'Zorzi bajó el martillo hasta que tocó el suelo. Al otro lado del Arsenal, las forjas se fueron callando una detrás de otra.'});
 }
 async function c5s4(){ // El libro y el recuerdo
   ensureNotes([...C5N,'FA']);S.mode='black';S.fade=0;S.fadeTo=0;
-  bookPage(['Maestro Zorzi, Proto','Forjó mis cadenas.','Cobra en hierro.']);await wait(1.2);
-  await dialog([N('El Libro de las Deudas se abre solo, sobre el yunque todavía caliente.')]);
+  bookPage(['Maestro Zorzi, Proto','Forjó mi jaula.','Cobra en hierro.']);await wait(1.2);
+  await dialog([N('El Libro de las Deudas se abrió solo, sobre el yunque todavía caliente.')]);
   const c=await choice('','¿Cómo cobras esta deuda?',['Castigarlo','Exigir la verdad']);c5().book=c===0?'castigo':'verdad';S.overlay=null;
-  if(c===0)await dialog([N('Toca. Las ratas empujan una de sus jaulas nuevas y la cierran con él dentro.',{sfx:()=>squeaks(14)}),
-      L('Il Proto','¡Yo solo hacía lo que me mandaban! ¡Yo solo hacía las puertas!'),
-      N('Lo deja allí, entre sus martillos. La mancha negra le cubre ya la muñeca.'),L('El Flautista',(MARKW[marks5()-1]||'Otra')+'.')]);
-  else await dialog([L('El Flautista','¿Quién te encargó mis cadenas?'),
-      L('Il Proto','Morosin. La víspera del estreno en el San Cassiano. Ya sabía cómo iba a acabar.'),
-      L('Il Proto','Y ahora me ha encargado otras dos cosas: el puente de barcas de la Festa della Salute. Y una jaula de hierro, grande como un hombre. Para el veintiuno de noviembre.'),
-      L('Il Proto','Y hay otra cosa. Cada noche sale de aquí una barca sin nombre hacia San Clemente. Va llena. Siempre vuelve vacía.'),
-      N('El Proto se levanta, coge un cubo de agua y lo vuelca en la fragua. El vapor lo llena todo.'),N('En todo el Arsenal, los martillos se callan.')]);
+  if(c===0)await dialog([N('Tocó. Las ratas le empujaron dentro de la jaula grande, la de hierro de ancla, la de su medida, y la cerraron.',{sfx:()=>squeaks(14)}),
+      L('Il Proto','¡Yo no pregunto! ¡Yo solo hago el hierro!'),
+      N('Le dejó allí, entre sus martillos. La mancha negra le cubrió la muñeca.'),L('El Flautista',(MARKW[marks5()-1]||'Otra')+'.')]);
+  else await dialog([N('Zorzi le tendió el martillo roto por el mango, como se le pasa una herramienta a un compañero de banco.'),
+      L('Il Proto','La puse yo. Es tuya.'),
+      L('El Flautista','¿Qué más te ha encargado el Procurador?'),
+      L('Il Proto','El puente de barcas de la Festa della Salute. Para el veintiuno de noviembre.'),
+      L('Il Proto','Y cada noche sale de aquí una barca sin nombre hacia San Clemente. Va llena. Siempre vuelve vacía. A los que hablaban de ella los puse yo a la cadena, como manda la terminación.'),
+      N('Escupió en el suelo.'),
+      L('Il Proto','Que me pongan a mí.')]);
   await fade(1,1);
-  await memoryScene(has('c5_recuerdo')?'c5_recuerdo':'exodo','Hamelin. Año 1284.',[N('Es de noche. Está en la calle mayor de Hamelin y toca una melodía alegre, la más alegre que sabe.'),
-    N('Se abren las puertas de las casas donde no hay fiebre. Salen los niños, descalzos, en camisa de dormir. Se ríen.'),
-    N('Le siguen por la puerta del este, hacia el campo. Nadie llora. Ninguno mira atrás.'),
-    N('Él sí mira. Tres ventanas encendidas. Pero el recuerdo se corta ahí.')],{tint:!has('c5_recuerdo')});
-  S.mode='black';S.fade=0;S.fadeTo=0;await dialog([L('El Flautista','No me los llevé para hacerles daño.'),L('El Flautista','Me los llevé para que vivieran.'),
-    N('Hacía mucho que no sentía esto. Alegría.')]);await fade(1,.6);
+  await memoryScene(has('c5_recuerdo')?'c5_recuerdo':'exodo','Hamelin. Año 1284.',[N('El bosque era de hayas. Hacía fresco debajo, después del sol del camino. Los niños se reían, porque era como entrar en una iglesia muy grande y muy verde.'),
+    N('Esa noche, junto al fuego, los contó uno a uno. Ciento veintisiete. Treinta y uno olían a dulce. Los puso al otro lado del fuego, juntos, con su capa por encima.'),
+    N('Tocó toda la noche para un niño que tosía como los gatos. Se durmió. Al amanecer estaba muerto. La flauta llama, y manda, y calma. Pero no cura.'),
+    N('Durante cuarenta días los fue dejando en aldeas nuevas, con gente a la que se le abría la cara al ver a un niño. Siete de los enfermos se curaron solos. A los demás los enterró debajo de los árboles.'),
+    N('Luego volvió. Desde lo alto del monte, Hamelin estaba a oscuras. Toda. Solo había tres ventanas encendidas.')],{tint:!has('c5_recuerdo')});
+  S.mode='black';S.fade=0;S.fadeTo=0;await dialog([L('El Flautista','Me los llevé para que vivieran.'),L('El Flautista','Y no vivieron todos.'),
+    N('Greta le miraba las manos. No le contó lo de las tres ventanas. No hacía falta. Ella ponía la suya.')]);await fade(1,.6);
 }
 async function c5s5(){ // La dársena
   ensureNotes([...C5N,'FA']);still('c5_darsena',{z0:1.06,z1:1.0,dur:40});let sing=true;S.fx=(t,dt)=>{if(sing)hammers(t,1.1);};await fade(0,1.2);
   const truth=stats.c5&&stats.c5.book==='verdad';
-  if(truth)await dialog([N('Amanece sobre la dársena. Los martillos callan, pero en las gradas los obreros siguen cantando bajito, sin poder parar.'),L('Il Proto','Llevan meses con ese canto metido en la cabeza. Yo ya no sé sacarlo.')]);
-  else await dialog([N('Amanece sobre la dársena. Sin el Proto, los obreros siguen martilleando solos, cantando con los ojos cerrados.')]);
+  await dialog([N('La barca sin nombre llegó a medianoche, como cada noche, sin farol, por el canal de la laguna.'),
+    N(truth?'Los remeros vieron los martillos de los forjadores y se tiraron al agua.':'Los remeros vieron a las ratas subir por las amarras y se tiraron al agua.'),
+    N('El hombre de la cabina se quedó quieto en cubierta, con una lista en la mano. Él se la quitó y la leyó en voz alta, para todos. Para mí.'),
+    N('Eran diecinueve nombres, los de los viejos de la barca. Debajo de cada uno, la misma palabra: Fiebre. Al pie, sin firma, con el sello de la torre y el león: A San Clemente. Como los otros.')]);
+  if(truth)await dialog([N('Amaneció sobre la dársena. Las forjas callaban, pero los obreros seguían cantando bajito, sin poder parar.'),L('Il Proto','Llevan meses con ese canto metido en la cabeza. Yo ya no sé sacarlo.')]);
+  else await dialog([N('Amaneció sobre la dársena. Sin el Proto, los obreros seguían cantando solos, con los ojos cerrados.')]);
   await dialog([Ns(`Toca <b>Contramelodía</b> ${pills(SPELLS.contra.notes)} para romper su canto.`)]);
   await waitNotes(SPELLS.contra.notes,"Toca FA, LA y DO'",{onWrong:n=>say(`Eso es un ${pill(n)}. Empieza por ${pill('FA')}: ${NOTES.FA.finger}.`)});say('');
   squeaks(10);sing=false;await wait(1);
-  await dialog([N('Sus ratas chillan a destiempo. El canto se tuerce, se rompe, se para.'),
-    N('Los obreros abren los ojos. Se miran las manos llenas de ampollas como si fueran de otro.'),
-    N('En la orilla siguen las barcas de los presos, amarradas con cadenas.')]);
-  const c=await choice('','¿Qué haces con las barcas?',['Soltar las cadenas','Dejarlas: no es asunto tuyo']);
+  await dialog([N('Las ratas chillaron a destiempo. El canto se torció, se rompió, se paró.'),
+    N('Los obreros abrieron los ojos. Se miraban las manos llenas de ampollas como si fueran de otro.'),
+    N('Los viejos de la lista seguían en la barca, con las cadenas cerradas con candado.')]);
+  const c=await choice('','¿Qué haces con los viejos?',['Soltar las cadenas','Dejarlos: no es asunto tuyo']);
   if(c===0){c5().cages=true;await dialog([Ns(`Toca <b>Roedoras</b> ${pills(SPELLS.roedoras.notes)}.`)]);
     await waitNotes(SPELLS.roedoras.notes,'Toca RE, MI y SOL',{onWrong:n=>say(`Eso es un ${pill(n)}. Empieza por ${pill('RE')}.`)});say('');squeaks(12);thud(.2);
-    await dialog([N('Las ratas roen las cadenas hasta que ceden. Los obreros ayudan a bajar a los presos a tierra.'),
-      N('La mujer del niño pasa a su lado. No le da las gracias. Solo le toca el brazo, donde no hay manchas.')]);}
-  else{c5().cages=false;await dialog([N('Se da la vuelta. Detrás, alguien golpea la madera de una barca desde dentro.'),N('Yo me quedo mirando las barcas un buen rato antes de seguirle.')]);}
+    await dialog([N('Las ratas royeron las cadenas hasta que cedieron. Los obreros ayudaron a bajar a los viejos a tierra.'),
+      N('El barquero de la barba gris bajó el último. No le dio las gracias. Solo le tocó el brazo, donde no había manchas.')]);}
+  else{c5().cages=false;await dialog([N('Se dio la vuelta. Detrás, la cuchara seguía golpeando la borda. Tan. Tan. Tan.'),N('Yo me quedé mirando la barca un buen rato antes de seguirle.')]);}
   await fade(1,1);S.fx=null;
 }
 async function c5s6(){ // Amanecer en casa de Bettina
-  ensureNotes([...C5N,'FA']);if(has('c1_casa'))still('c1_casa',{z0:1.08,z1:1.0,dur:30});else{S.mode='still';S.img=null;S.fx=t=>candleRoom(t);}
-  await fade(0,1.2);musicPlay('cuna');
-  await dialog([N('Nos escondemos en la casa de Bettina. Ahora es de Tano: la cama vacía, la colcha de retales, la caja de recuerdos.'),
-    N('Ester se ha dormido en la silla, con el cuaderno abierto. Greta duerme en el suelo, con la mano apoyada en la muleta de Tano.'),
-    L('Tano','Nonna Bettina decía que en esta ciudad es mejor no hacer cuentas. Ni de los años ni de los muertos.'),
-    L('Tano','Yo las hago. Trescientos sesenta y nueve años esperando.'),
-    N('Tano tararea la nana. Por un momento su cara le recuerda a la de un niño en la puerta de Hamelin.'),
-    N('Greta abre los ojos y señala el carbón de sus letras, todavía en sus dedos: LORENZ. LAZZARETTO.'),
-    N('En su flauta ya solo falta la virola de latón, el anillo que la sujeta. Sin ella pierde aire por las juntas.')]);
+  ensureNotes([...C5N,'FA']);if(has('c5_puerta'))still('c5_puerta',{z0:1.08,z1:1.0,dur:30});else{S.mode='still';S.img=null;S.fx=t=>candleRoom(t);}
+  await fade(0,1.2);musicPlay('cuna');const freed=stats.c5&&stats.c5.cages;
+  await dialog([N('Salimos por la puerta de agua en la barca sin nombre, antes de que tocaran la Marangona. Remaban los arsenalotti. Dijeron que se llegaba a San Clemente antes de que se levantara la niebla.'),
+    N(freed?'Los diecinueve viejos se quedaron en el Arsenal, escondidos en la nave de las cuerdas. A los que se llevó esa barca otras noches ya no los podíamos esconder.':'Los viejos se quedaron atrás, en la dársena, con las cadenas puestas.'),
+    N('Él iba en la cabina de popa, detrás de unas cortinas que olían a lavanda y a miedo, con el Libro en las rodillas.'),
+    N('Tano dormía en el banco de enfrente, abrazado a la muleta. Greta estaba despierta. No le leía los labios, porque él no hablaba. Le miraba las manos.'),
+    N('Yo me subí a la ventanilla y puse la nariz contra la cortina. El viento venía del sur.'),
+    N('A la flauta ya solo le faltaba una pieza, la de la punta. Sin ella perdía aire por las juntas.')]);
   await fade(1,1.5);musicPlay('game');
 }
 const C5_SCN=[[c5s0,'Cap. 5 · La puerta de agua'],[c5s1,'Cap. 5 · Las gradas'],[c5s2,'Cap. 5 · La fragua'],[c5s3,"Cap. 5 · Combate: Il Proto dell'Arsenale (nota FA)"],[c5s4,'Cap. 5 · La deuda del Proto'],[c5s5,'Cap. 5 · La dársena'],[c5s6,'Cap. 5 · Amanecer']];
