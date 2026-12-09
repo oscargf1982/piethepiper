@@ -2754,7 +2754,7 @@ Object.values(TR).forEach(a=>a.volume=0);
 try{muted=localStorage.getItem('ptp_mute')==='1';}catch(e){}
 // Música de zona (pedido de Oscar 2026-11-28): las escenas fijas y cinemáticas suenan con la misma melodía que el escenario.
 // musicPlay('game') toca la pista de la zona actual; cada zona se elige por el nombre de la escena (ZONE_RULES).
-function zoneName(){const n=S.scene!=null?SCN[S.scene]||'':'';return n.replace(/\s*\((nota|notas)[^)]*\)/i,'').replace(/^Cap\. (\d)/,'Capítulo $1');}
+function zoneName(){const n=S.scene!=null?SCN[S.scene]||'':'';return n.replace(/\s*\([^)]*\)/g,'').replace(/(Combate|Sigilo|Huida|Persecución)\s*:\s*/gi,'').replace(/·\s*(\S)/,(m,c)=>'· '+c.toUpperCase()).replace(/^Cap\. (\d)/,'Capítulo $1').trim();}
 setInterval(()=>{const z=$('zoneBar');if(!z)return;const t=document.getElementById('title'),onMenu=t&&t.offsetParent!==null&&getComputedStyle(t).display!=='none';const v=onMenu?'':zoneName();if(z.textContent!==v)z.textContent=v;},500);
 let ZONE=null;const ZONE_RULES=[[/^a1s[0-3]$/,'carcel'],[/^c1s[0-8]$/,'cannaregio'],[/^c4s[0-5]$/,'casas'],[/^c5s[01245]$/,'arsenal']];
 function zoneOf(f){const n=f&&f.name||'';for(const [re,t] of ZONE_RULES)if(re.test(n)&&TR[t]&&!TR[t]._bad)return t;return null;}
