@@ -1382,8 +1382,7 @@ async function scene1(){
     L('Pulce','En cuanto pisó las losas, todas las ratas del muelle se volvieron hacia él. Y todavía no había sacado la flauta.')]);
   await fade(1,.4);
   setMoveUI(true);S.fade=1;
-  const p=walkScene({img:'fondamenta',y:515,s:.7,start:70,exitX:905,need:['bando'],blocked:'Antes de buscar trabajo, mira el bando del tablón.',
-    hint:'Has venido a trabajar: averigua quién paga por librar a Venecia de las ratas. Haz clic (o toca) donde quieras ir y toca el rombo dorado para mirar. También puedes usar ◀ ▶ (o J L) y F.',
+  const p=walkScene({img:'fondamenta',y:515,s:.7,start:70,exitX:905,need:['bando'],blocked:'Antes de buscar trabajo había que saber quién lo daba. Lo decía el bando del tablón.',
     extra:(t)=>{{const fr=[0,0,1,2,2,1,0,3][Math.floor(t/.9)%8];shadowAt(250,512,40);sprite('preg_'+fr,250,512,{s:.56});}
       {const W=S.walk,rd=W&&W.done&&W.done.has('bando'),q=Math.floor(t/1.1)%8;const fr=rd?[2,3,3,0,2,3,0,1][q]:[0,0,3,0,1,0,0,3][q];shadowAt(570,515,38);sprite('lav_'+fr,570,515,{s:.54,flip:!!(W&&W.x>570)});}
       [[120,470],[300,500],[540,520],[760,505]].forEach(([x,y],i)=>{const k=(t*.25+i*.3)%1;const dir=i%2===0?-1:1;spr(runF(t,i),x+dir*(((k*240)%240)-120),y,.7,dir<0);});},
@@ -1516,8 +1515,7 @@ async function scene5(){
   setMoveUI(true);bell();let bellT=gt;
   const knock=()=>{thud(.25);setTimeout(()=>thud(.25),260);setTimeout(()=>thud(.25),520);};
   const V={st:'idle',t:0},B={fr:0},G={st:'sit'};const vset=st=>{V.st=st;V.t=gt;};
-  const p=walkScene({img:'castello',y:520,s:.7,start:60,exitX:905,need:['v1','v2','v3'],fog:.8,blocked:'Escucha lo que dice la gente antes de seguir.',
-    hint:'Dos semanas después. Barrio de Castello. Camina y escucha.',
+  const p=walkScene({img:'castello',y:520,s:.7,start:60,exitX:905,need:['v1','v2','v3'],fog:.8,blocked:'Él no quiso seguir sin escuchar antes lo que decía la gente.',
     extra:(t)=>{if(gt-bellT>9){bellT=gt;bell();}const fl=.6+.4*Math.sin(t*9)*Math.sin(t*4.1);const rg=ctx.createRadialGradient(505,385,2,505,385,60);rg.addColorStop(0,`rgba(255,140,50,${.35*fl})`);rg.addColorStop(1,'rgba(255,140,50,0)');ctx.fillStyle=rg;ctx.fillRect(445,325,120,120);
       // mujer de la ventana (sobre el carro): se asoma, cuchichea, se asusta con el barquero y cierra
       if(!(V.st==='close'&&gt-V.t>1.3)){const fr=V.st==='talk'?1:V.st==='fear'?2:V.st==='close'?3:(Math.sin(t*.7)>.6?1:0);const a=V.st==='close'?Math.max(0,1-(gt-V.t)/1.3):1;
@@ -1577,8 +1575,7 @@ async function scene8(){
   await dialog([N("Amanecer gris. Sant'Ariano, la isla donde Venecia amontona los huesos de sus muertos."),N('Las ratas lo han sacado del agua. No sabe cuánto tiempo ha estado abajo.')]);
   await fade(1,1);setMoveUI(true);
   const pulce={x:330};
-  const p=walkScene({img:'ariano',y:500,s:.68,start:120,exitX:905,need:['charco','moneda'],fog:1,blocked:'Todavía queda algo que mirar en la isla.',
-    hint:'No recuerdas nada. Mira a tu alrededor.',
+  const p=walkScene({img:'ariano',y:500,s:.68,start:120,exitX:905,need:['charco','moneda'],fog:1,blocked:'Todavía quedaba algo que mirar en la isla.',
     extra:(t,dt)=>{const W=S.walk;const tx=W.x+(W.face>0?-70:70);pulce.x+=(tx-pulce.x)*Math.min(1,dt*2);const mv=Math.abs(tx-pulce.x)>4;
       spr(mv?runF(t,1):'reposo-alerta',pulce.x,W.y+4,.75,mv?tx<pulce.x:W.x<pulce.x);
       ctx.fillStyle='rgba(190,200,210,.10)';ctx.beginPath();ctx.ellipse(770,462,60,10,0,0,7);ctx.fill();},
@@ -1780,7 +1777,6 @@ async function c1s0(){ // La barca
 async function c1s1(){ // Fondamenta de Cannaregio
   musicPlay('cannaregio');setMoveUI(true);S.fade=1;const R=has('c1_fondamenta'),FY=R?428:515,MX=R?700:820;let med={x:MX,gone:null,face:1},runRats=null;const pf=pulceFollow();
   const p=walkScene({img:R?'c1_fondamenta':'fondamenta',y:FY,s:R?.62:.7,start:R?200:70,maxX:R?745:905,exitX:R?745:905,need:['medico'],blocked:'El médico del farol vigilaba el final del muelle. Así no podíamos pasar.',
-    hint:'Cannaregio. Camina, mira y busca la forma de pasar.',
     extra:(t,dt)=>{pf(t,dt);
       if(runRats!=null){const q=gt-runRats;for(let i=0;i<10;i++){const x=200+q*260+i*24-(i%3)*10;if(x<1000)spr(runF(t,i),x,FY-10+(i%3)*8,.7,false);}}
       if(med.gone!=null){med.x=MX+(gt-med.gone)*90;med.face=1;}
@@ -1892,7 +1888,6 @@ async function c1s5(){ // La casa de cuarentena
   setMoveUI(true);S.fade=1;let freedAt=null,showD=false;const R=has('c1_cuarentena');const fy=x=>R?428:deckY(x)+BG_OFF,CX=R?440:155,DX=R?60:60,TX=R?830:560;
   const pf=pulceFollow();
   const p=walkScene({img:R?'c1_cuarentena':'puente',y:fy(40),s:R?.62:.6,start:40,minX:30,maxX:R?740:470,exitX:R?740:470,need:['jaulas','puerta'],blocked:'Él no quiso subir al puente sin mirar antes la casa.',
-    hint:'La casa de cuarentena, junto al Rio della Misericordia.',
     extra:(t,dt)=>{const W=S.walk;W.y=fy(W.x);pf(t,dt);
       // jaulas y leña
       if(!R){ctx.fillStyle='#3a2a1a';ctx.fillRect(120,385,70,14);ctx.fillStyle='#5a3a1a';for(let i=0;i<6;i++)ctx.fillRect(118+i*12,378-(i%2)*4,10,8);
@@ -2033,8 +2028,7 @@ async function c2s1(){ // Fondamenta degli Ormesini: pasar sin que te vea el gua
   setMoveUI(true);S.fade=1;const R=has('c2_puerta'),FY=428,GX=650;const pf=pulceFollow();
   const g={gone:null,caught:0},cyc=7;let rats=null;
   const look=()=>{if(g.gone!=null)return 'away';const q=gt%cyc;return q<3.8?'away':q<4.6?'turn':'watch';};
-  const p=walkScene({img:R?'c2_puerta':'c1_fondamenta',y:FY,s:.62,start:150,maxX:745,exitX:745,need:['reja'],blocked:'El guardia está delante de la puerta. Así no puedes pasar.',
-    hint:'La puerta del Ghetto. Avanza cuando el guardia mire a otro lado. Si su farol te apunta, quédate quieto.',
+  const p=walkScene({img:R?'c2_puerta':'c1_fondamenta',y:FY,s:.62,start:150,maxX:745,exitX:745,need:['reja'],blocked:'El guardia estaba delante de la puerta. Así no podíamos pasar.',
     extra:(t,dt)=>{if(!R)nightTint(.35)();pf(t,dt);const W=S.walk,L=look();
       let gx=GX;if(g.gone!=null)gx=GX+(gt-g.gone)*80;
       if(gx<1000){const faceL=L==='watch';shadowAt(gx,FY,30);if(!(g.gone!=null&&guaAnim('caminar',gx,FY,{s:.66,flip:true})))gspr('guardia-frente',gx,FY,{s:.66,flip:!faceL});
@@ -2545,7 +2539,6 @@ function drawCoffin(t){const x=520,y=452+Math.sin(t*1.3)*1.5;ctx.save();ctx.tran
 async function c3s1(){ // La cripta
   ensureNotes(['DO','RE2']);setMoveUI(true);S.fade=1;const pf=pulceFollow();let open=null;
   const p=walkScene({img:'c3_cripta',y:472,s:.62,start:60,exitX:905,need:['carpintero','reja'],fog:.6,blocked:'Él no quiso seguir sin escuchar antes a los muertos.',
-    hint:'La cripta de San Zaccaria. El agua te llega a los tobillos.',
     extra:(t,dt)=>{pf(t,dt);
       drawCoffin(t);
       if(open!=null&&has('c3_cripta')){const k=Math.min(1,(gt-open)/1.8),im=IMG.c3_cripta,f=im.width/960;
@@ -2655,7 +2648,6 @@ async function c3s4(){ // La deuda de la Monaca y el recuerdo
 async function c3s5(){ // La crecida: el puente de ratas
   ensureNotes(['DO','RE2','MI']);setMoveUI(true);S.fade=1;const pf=pulceFollow();let raft=null;const t0=gt;
   const p=walkScene({img:'c3_canal',y:293,s:.5,start:60,maxX:300,exitX:905,need:['agua'],fog:.6,blocked:'El agua subía, y el otro lado quedaba demasiado lejos.',
-    hint:'El agua sube. Hay que salir de la cripta.',
     extra:(t,dt)=>{pf(t,dt);
       if(raft!=null){const k=Math.min(1,(gt-raft)/2);const n=Math.floor(27*k);for(let i=0;i<n;i++){const x=318+i*13,y=299+Math.sin(t*3+i)*2+(i%2)*3;spr(i%3?'defensa-trepa':'reposo-sentada',x,y,.5,i%2===0);}}
       const lv=Math.min(40,(gt-t0)*1.2);ctx.fillStyle='rgba(30,70,62,.28)';ctx.fillRect(0,540-lv-20,960,lv+20);},
@@ -2711,7 +2703,6 @@ async function c4s0(){ // La Piazzetta
 async function c4s1(){ // Los zaguanes de las casas selladas
   ensureNotes(['DO','RE2','MI']);setMoveUI(true);S.fade=1;const pf=pulceFollow();let hide=false;
   const p=walkScene({img:'c4_cloaca',y:472,s:.62,start:60,exitX:905,need:['jaula','rugido'],fog:.6,blocked:'Algo chillaba más adelante. Él no quiso seguir sin mirar bien.',
-    hint:'Las plantas bajas de las casas selladas por la peste.',
     extra:(t,dt)=>{if(!hide)pf(t,dt);drawCages(t,null);},
     spots:[
       {id:'jaula',x:CAGES[1].x,y:CAGES[1].y-45,label:'Jaula colgada',once:true,fn:()=>dialog([N('Una jaula de hierro colgada de una cuerda, demasiado alta. Dentro, ratas que llevaban días sin comer.'),N('Las suyas no llegaban hasta ella. Hacía falta algo que royera la cuerda, y eso todavía no sabía pedírnoslo.')])},
@@ -2809,7 +2800,6 @@ async function c4s5(){ // Liberar las jaulas
     await waitNotes(SPELLS.roedoras.notes,'Toca RE, MI y SOL',{onWrong:n=>say(`Eso es un ${pill(n)}. Empieza por ${pill('RE')}.`)});say('');
     squeaks(6);st[i].gnaw=true;await wait(.9);st[i].cut=gt;await wait(.7);thud(.3);st[i].free=gt;squeaks(10);await wait(.8);};
   const p=walkScene({img:'c4_cloaca',y:472,s:.62,start:60,exitX:905,need:['j0','j1','j2','j3'],fog:.6,blocked:'Él no quiso irse dejando ratas en las jaulas.',
-    hint:'De vuelta por los zaguanes. Libera las jaulas.',
     extra:(t,dt)=>{pf(t,dt);drawCages(t,st);},
     spots:CAGES.map((c,i)=>({id:'j'+i,x:c.x,y:c.y-45,label:'Jaula',once:true,fn:cut(i)}))});
   await fade(0,1.2);await p;setMoveUI(false);say('');await fade(1,.8);
@@ -2959,7 +2949,6 @@ async function c5s0(){ // La puerta de agua
 async function c5s1(){ // Las gradas
   ensureNotes(C5N);setMoveUI(true);S.fade=1;const pf=pulceFollow();let frozen=false;
   const p=walkScene({img:'c5_gradas',y:495,s:.62,start:60,exitX:905,need:['barca','canto'],fog:.3,blocked:'Greta le tiró de la manga. Todavía no habíamos visto lo que ella quería que viéramos.',
-    hint:'Las gradas del Arsenal.',
     extra:(t,dt)=>{hammers(t);if(!frozen)pf(t,dt);else{spr('reposo-alerta',S.walk.x-60,S.walk.y,.62,false);}},
     spots:[
       {id:'jaulas',x:830,y:300,label:'Jaulas',once:true,fn:()=>dialog([N('Jaulas nuevas, apiladas hasta el techo, con el león pintado. Pequeñas para un perro y grandes para una rata.'),
@@ -3228,7 +3217,6 @@ async function c6s1(){ // Entre los bailarines
   musicPlay('comedia');
   ensureNotes(['DO','RE2','MI','RE']);c6st();setMoveUI(true);S.fade=1;const pf=pulceFollow(),tf=tanoFollow();let calm=null;
   const p=walkScene({img:aimg('teatro','c6_piazza'),y:490,s:.62,start:60,exitX:905,need:['tano','mascara'],blocked:'Él no quiso acercarse al escenario sin mirar antes alrededor.',
-    hint:'El patio de butacas del teatro de San Luca, lleno de bailarines.',
     extra:(t,dt)=>{if(calm&&gt-calm<6){const k=Math.min(1,(gt-calm)/.4)*Math.min(1,(6-(gt-calm))/1.2);ctx.fillStyle=`rgba(10,20,15,${.35*k})`;ctx.fillRect(0,0,960,430);}tf(t,dt);pf(t,dt);},
     spots:[
       {id:'mascara',x:330,y:505,label:'Máscara en el suelo',once:true,fn:()=>dialog([N('En el telón pintado, la Piazzetta, una góndola negra y una figura de capa roja tocando la flauta. Detrás, ratas pintadas con los dientes muy grandes y los ojos rojos, como los cristales de las máscaras.'),
@@ -3433,7 +3421,6 @@ async function c7s0(){ // La barca sin nombre
 async function c7s1(){ // San Clemente
   c7notes();c7st();setMoveUI(true);S.fade=1;const pf=pulceFollow(),tf=typeof tanoFollow==='function'?tanoFollow():null;let swing=null;
   const p=walkScene({img:c7img('c7_clemente','c3_canal'),y:has('c7_clemente')?505:472,s:.62,start:60,exitX:905,need:['campana','fosa'],fog:.4,blocked:'Las ratas de la isla le miraban desde sus agujeros. Todavía no nos habían contado lo que sabían.',
-    hint:'San Clemente. Jardines abandonados y campanas sin campanero. Al fondo, hay luz en la sacristía.',
     extra:(t,dt)=>{farBells(t,7);if(swing!=null&&gt-swing<4){ctx.save();ctx.strokeStyle='rgba(224,176,74,.5)';ctx.lineWidth=2;for(let w=0;w<3;w++){const k=((gt-swing)*.6+w*.33)%1;ctx.globalAlpha=1-k;ctx.beginPath();ctx.arc(634,168,20+k*120,0,7);ctx.stroke();}ctx.restore();}
       lantern(448,352,t,44);if(tf)tf(t,dt);pf(t,dt);},
     spots:[
@@ -3460,7 +3447,7 @@ async function c7s1(){ // San Clemente
         L('Ester','¿Adónde va la rata?')])},
       {id:'irse',x:880,auto:true,r:25,fn:()=>stats.c7.pruebas?null:dialog([N('Me planté delante de él, en el camino del muelle, con el pelo de punta. Yo sabía lo que había en la sacristía. Bueno: sabía a qué olía.'),
         L('Ester','Sin algo escrito, nadie va a creernos. Ni el Senado ni Venecia se van a conformar con lo que digan las ratas.')])},
-      {id:'sacristia',x:448,y:345,label:'Sacristía (importante)',once:true,fn:async()=>{
+      {id:'sacristia',x:448,y:345,label:'Sacristía',once:true,fn:async()=>{
         await dialog([N('Corrí por el claustro con la nariz pegada a las losas, y él detrás, porque sabía cómo corro cuando corro hacia algo. La sacristía olía a incienso de hacía veinte años y a humedad.'),
           N('El olor venía de una cómoda de nogal. Del cajón de abajo, que era más corto que los otros. Tenía un doble fondo, como el compartimento de la barca del Arsenal.'),
           N('Dentro había un cofre pequeño cerrado con cinco anillas de latón, de la más grande a la más pequeña. Cada una vibraba con una nota distinta.'),
@@ -3485,7 +3472,6 @@ async function c7s1(){ // San Clemente
 async function c7s2(){ // El Lazzaretto
   c7notes();c7st();setMoveUI(true);S.fade=1;const pf=pulceFollow(),tf=typeof tanoFollow==='function'?tanoFollow():null;let lead=null;
   const p=walkScene({img:c7img('c7_lazzaretto','c1_cuarentena'),y:has('c7_lazzaretto')?505:472,s:.62,start:60,exitX:905,need:['camas','medicos'],fog:.5,blocked:'Greta no se movía. Tenía las palmas en el suelo y estaba escuchando con ellas.',
-    hint:has('c7_lazzaretto')?'El Lazzaretto. Camas vacías y trajes de médico colgados en la pared, como gente callada.':'El Lazzaretto. Pasillos largos y lámparas verdes.',
     extra:(t,dt)=>{if(!has('c7_lazzaretto'))for(let i=0;i<9;i++)greenLamp(50+i*115,100,t,30);farBells(t,4.5);
       if(lead!=null){for(let i=0;i<4;i++){const x=S.walk.x+40+((gt-lead)*80+i*50)%260;spr('exploradora-olfatea',x,S.walk.y,.55,false);}}
       if(tf)tf(t,dt);pf(t,dt);c7fog(t,.35,0,960,440);},
@@ -3731,7 +3717,7 @@ async function c8s1(){ // Las obras de la Salute
   c8notes();c8st();setMoveUI(true);S.fade=1;const pf=pulceFollow(),tf=tanoFollow(),ef=esterFollow8();let climb=null,ladder=false;
   const d1=c8b('c1'),OA=has('c8_obras'),FY=OA?510:472,LX=OA?680:845,LT=OA?385:140;
   const p=walkScene({img:c8img('c8_obras','c1_fondamenta'),y:FY,s:.62,start:60,exitX:905,need:['andamio'],blocked:'Las escaleras de abajo las habían quitado. Por el andamio no subía nadie sin ayuda.',
-    hint:'Las obras de la Salute. Sube al andamio.',fog:.5,
+    fog:.5,
     extra:(t,dt)=>{
       if(d1){shadowAt(400,FY,26);cspr('dottore-lado',400,FY,{s:.55,flip:true});}
       // escala de cuerda y ratas trepando
@@ -4362,7 +4348,6 @@ async function a1opera(){ // Carnaval de 1637: las obras del San Cassiano rompen
   if(has('sc_pasillo')){ // Pasillo de los palcos: caminas disfrazado entre el público
     COSTUME='bauta';setMoveUI(true);S.fx=null;
     const p=walkScene({img:'sc_pasillo',par:{back:'sc_par1',fy:430,mid:'sc_mid',midG:.808,front:'sc_front',backFl:[[0.060,0.278],[0.084,0.253],[0.105,0.298],[0.281,0.359],[0.297,0.338],[0.315,0.359],[0.545,0.335],[0.563,0.317],[0.577,0.335],[0.594,0.345],[0.778,0.427],[0.793,0.412],[0.807,0.430],[0.914,0.377]],frontFl:[[0.033,0.202],[0.100,0.157],[0.147,0.236],[0.123,0.278]]},y:472,s:.62,start:70,exitX:905,need:[],fog:.2,
-      hint:'Nadie te mira. Busca el escenario.',
       spots:[{id:'palco',x:880,y:300,wx:800,label:'Unos espectadores',once:true,fn:async()=>{await dialog([L('Una máscara','¿Habéis visto a la bailarina de la pandereta? Dicen que nadie la ha visto nunca sin máscara.'),L('Otra máscara','Ni comer ni beber. Mi primo jura que ni respira.'),N('Yo olí a dos personas que no me gustaron. Una arriba, en un palco del segundo piso: cera, papel, malvasía. La otra no supe dónde. Hábito encerado, vinagre, y algo más viejo que la ciudad.')]);}},
              {id:'telon',x:385,y:250,label:'Decorados',once:true,fn:async()=>{await dialog([N('Olas pintadas, un monstruo de lona, una roca de cartón. Él no miraba el monstruo. Miraba las cuerdas que bajaban del techo y se perdían en la oscuridad, por encima del arco del escenario.'),L('El Flautista','Ahí arriba hay alguien moviéndolo todo. Y nadie mira.')]);}}]});
     await fade(0,1.2);await p;setMoveUI(false);say('');COSTUME=null;await fade(1,.8);}
@@ -4527,8 +4512,7 @@ async function a2s0(){ // Sant'Ariano, dieciséis años después
     N('Así. Lo primero. No «¿dónde estoy?». Mi nombre. Esta vez no le habían dado miel. Esta vez se acordaba de todo.')]);
   await fade(1,1);setMoveUI(true);
   const pulce={x:330};
-  const p=walkScene({img:'ariano',y:500,s:.68,start:120,exitX:905,need:['charco','moneda'],fog:1,blocked:'Todavía queda algo que mirar en la isla.',
-    hint:'Mira a tu alrededor. ¿Cuánto tiempo has estado abajo?',
+  const p=walkScene({img:'ariano',y:500,s:.68,start:120,exitX:905,need:['charco','moneda'],fog:1,blocked:'Todavía quedaba algo que mirar en la isla.',
     extra:(t,dt)=>{const W=S.walk;const tx=W.x+(W.face>0?-70:70);pulce.x+=(tx-pulce.x)*Math.min(1,dt*2);const mv=Math.abs(tx-pulce.x)>4;
       spr(mv?runF(t,1):'reposo-alerta',pulce.x,W.y+4,.75,mv?tx<pulce.x:W.x<pulce.x);
       ctx.fillStyle='rgba(190,200,210,.10)';ctx.beginPath();ctx.ellipse(770,462,60,10,0,0,7);ctx.fill();},
@@ -4553,7 +4537,6 @@ async function a2s1(){ // Venecia en carnaval: todos van disfrazados de ti
   musicPlay('carnaval');
   setMoveUI(true);S.fade=1;const pf=pulceFollow();let tanoAt=null;const A2ART=has('c6_piazza');
   const p=walkScene({img:c6img('c6_piazza','c4_piazza'),y:472,s:.62,start:60,exitX:905,need:['copla','cartel','tano'],blocked:'Él no quiso seguir sin mirar bien aquella ciudad.',
-    hint:'Venecia, carnaval de 1653. Nadie se fija en ti: media ciudad va vestida como tú.',
     extra:(t,dt)=>{if(!A2ART)maskers(t,440,{n:9,s:.8,dark:.7});pf(t,dt);if(tanoAt){shadowAt(150,472,22);sprite('tano_frente',150,472,{s:.7});}},
     spots:[
       {id:'copla',x:A2ART?270:300,y:A2ART?380:330,label:'Niños',once:true,fn:()=>dialog([N('Unos niños con capitas rojas de trapo y ratas de fieltro cosidas al hombro jugaban en el campo. Uno hacía de Flautista y los otros le seguían en fila y se caían muertos cuando él silbaba. Luego se levantaban y cambiaban los papeles.'),
