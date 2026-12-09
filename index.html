@@ -226,6 +226,58 @@ body.ingame #bMute{display:none}
   .card,#spells1 .card{padding:6px 6px 6px 19%}.card b,#spells1 .card b,#spells1.many .card b{font-size:18px !important}
   #controls{width:clamp(130px,19vw,190px)}
 }
+/* MÓVIL: HUD y controles (vertical: flauta tumbada; opciones en un botón) */
+#bOpt,#bOptX{display:none}
+@media (orientation:landscape) and (max-height:560px),(orientation:portrait) and (max-width:820px){
+  .kh{display:none}
+  #bOpt{display:block;font-size:18px;min-height:40px}
+  #wrap #panel{display:none !important}
+  body.optOpen #wrap #panel{display:flex !important;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:10px;position:fixed;z-index:40;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;margin:0;background:#16100c;border:1px solid #6b4f3c;border-radius:8px;
+    padding:18px 16px !important;font-size:18px;color:var(--bone2);box-shadow:0 0 0 100vmax rgba(0,0,0,.65),0 6px 30px #000;grid-column:auto;grid-row:auto}
+  body.optOpen #panel label{justify-content:space-between}body.optOpen #panel label:has(input[type=checkbox]){justify-content:flex-start;gap:12px}body.optOpen #panel input[type=range]{width:55%}
+  body.optOpen #optBox summary{display:none}body.optOpen #optBox .optIn{gap:10px}
+  body.optOpen #bPauseG,body.optOpen #bRecal{width:100% !important;font-size:19px !important;padding:8px 10px !important}
+  #bOptX{display:block;margin:4px 0 0}
+  /* en combate (hay tarjetas) sobran las flechas y «Mirar / Seguir» */
+  #controls:has(#spells:not(.hidden)) :is(#bLeft,#bRight,#bAct),#controls:has(#spells1:not(.hidden)) :is(#bLeft,#bRight,#bAct){display:none !important}
+  .hud.right{width:38%}.debt .dn{font-size:.95em}
+}
+@media (orientation:landscape) and (max-height:560px){
+  #controls{overflow-y:auto}
+  #bOpt{grid-column:1/-1;grid-row:5}
+  #bAct{grid-row:2;padding:6px 4px}
+  #wrap #spells1,#wrap #spells{flex-direction:column;flex-wrap:nowrap;gap:4px}
+  #wrap #spells1 .card,#wrap #spells .card{flex:none;padding:4px 6px 5px 20%;line-height:1.15}
+  #wrap #spells1 .card b,#wrap #spells .card b{display:block;font-size:16px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+  #wrap #spells1 .card .tg{font-size:12px}#wrap .card .pill{font-size:12px;padding:0 4px;margin:1px 1px 0 0}
+  #wrap #spells1 .card .d,#wrap #spells .card .d{display:none}
+}
+@media (orientation:portrait) and (max-width:820px){
+  #stage{order:0}#dlg.below{order:1}#flute{order:2}#controls{order:3}
+  #controls{display:grid !important;grid-template-columns:60px 1fr 60px auto;grid-auto-rows:min-content;gap:6px;align-content:start}
+  #row{display:contents !important}
+  #wrap #spells,#wrap #spells1{grid-column:1/-1;grid-row:1}
+  #bLeft{grid-column:1;grid-row:2}#bAct{grid-column:2;grid-row:2}#bRight{grid-column:3;grid-row:2}#bOpt{grid-column:4;grid-row:2;padding:0 12px}
+  #controls:has(#spells1:not(.hidden)) #bOpt,#controls:has(#spells:not(.hidden)) #bOpt{grid-column:1/-1}
+  .mv,#bLeft,#bRight{min-height:52px}#bAct{font-size:20px}
+  /* flauta tumbada encima de los botones, con las notas en fila sobre sus agujeros */
+  body.fluteH #flute{display:block;position:relative;width:100%;flex:none;padding-top:38px;margin:2px 0 4px}
+  body.fluteH #fluteBody{position:relative;width:100%;aspect-ratio:1518/160}
+  body.fluteH #fluteSvg{position:absolute;left:0;top:0;width:10.54%;height:948.75%;transform-origin:0 0;transform:rotate(-90deg) translateX(-100%);overflow:visible;filter:drop-shadow(0 3px 6px rgba(0,0,0,.8))}
+  body.fluteH #fluteHoles{position:absolute;left:0;right:0;top:0;height:34px}
+  body.fluteH #fluteHoles #pad{display:block;position:absolute;inset:0}
+  body.fluteH #fluteHoles .note{position:absolute;top:0;height:100%;width:auto;aspect-ratio:1;min-height:0;padding:0;border-radius:50%;transform:translateX(-50%) !important;
+    font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center}
+  body.fluteH #fluteHoles .note.on{transform:translateX(-50%) scale(.9) !important}
+  body.fluteH #fluteHoles .note small{display:none}
+  /* tarjetas de hechizo en rejilla de 3 */
+  #wrap #spells1{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  #wrap #spells1 .card,#wrap #spells .card{padding:6px 5px 7px 19%;line-height:1.15;min-width:0}
+  #wrap #spells1 .card b,#wrap #spells .card b{display:block;font-size:17px !important;margin:0 0 2px}
+  #wrap .card .tg{font-size:13px;white-space:normal}#wrap .card .pill{font-size:14px;padding:0 5px;margin:1px 1px 0 0}
+  #wrap #spells1 .card .d{display:none}#wrap #spells .card .d{font-size:15px}
+}
 </style>
 <script id="aligerar">
 // Imágenes en archivos aparte (tools/aligerar.py). SRC: base64 si el bloque lo trae, si no el archivo.
@@ -939,6 +991,18 @@ let FBv=0,NOBOOST=false;function fbUpd(){const w=cv.getBoundingClientRect().widt
 setTimeout(fbUpd,0);addEventListener('resize',()=>setTimeout(fbUpd,60));addEventListener('orientationchange',()=>setTimeout(fbUpd,250));setInterval(fbUpd,2000);
 (()=>{const d=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'font');if(!d)return;
   Object.defineProperty(ctx,'font',{configurable:true,get(){return d.get.call(ctx);},set(v){if(FBv&&!NOBOOST)v=String(v).replace(/(\d+(?:\.\d+)?)px/,(m,n)=>{n=+n;return(n>=10&&n<60?n+FBv:n)+'px';});d.set.call(ctx,v);}});})();
+// Textos del canvas que crecen en el móvil: que no se salgan por los lados.
+(()=>{const ft=ctx.fillText,st=ctx.strokeText;const fix=(f)=>function(t,x,y,...r){if(FBv&&!NOBOOST&&x>=0&&x<=960){const w=ctx.measureText(t).width,al=ctx.textAlign;
+    let l=al==='center'?x-w/2:(al==='right'||al==='end')?x-w:x;const nl=Math.max(6,Math.min(l,954-w));x+=nl-l;}return f.call(ctx,t,x,y,...r);};
+  ctx.fillText=fix(ft);ctx.strokeText=fix(st);})();
+const MOB_PORT=matchMedia('(orientation:portrait) and (max-width:820px)');
+// MÓVIL: botón único «Opciones» que abre el panel (nota oída, guardar, volumen, sensibilidad...)
+(()=>{const P=$('panel'),C=$('controls');const b=document.createElement('button');b.className='mv';b.id='bOpt';b.innerHTML='⚙ Opciones';C.appendChild(b);
+  const x=document.createElement('button');x.className='btn alt';x.id='bOptX';x.textContent='Cerrar';P.appendChild(x);
+  const set=v=>{document.body.classList.toggle('optOpen',v);if(v){const o=$('optBox');if(o)o.open=true;}};
+  b.onclick=()=>set(!document.body.classList.contains('optOpen'));x.onclick=()=>set(false);
+  $('bPauseG').addEventListener('click',()=>set(false));
+  const ba=$('bAct');if(ba&&/\(F\)/.test(ba.textContent))ba.innerHTML=ba.textContent.replace(/\s*\(F\)/,'<span class="kh"> (F)</span>');})();
 // En horizontal el pentagrama va DEBAJO del juego (franja de 170 px extra en el lienzo)
 let STAFF_OFF=0,CVH=540;
 function staffLayout(){const off=matchMedia('(orientation:landscape)').matches?126:0;if(off===STAFF_OFF)return;STAFF_OFF=off;CVH=540+off;
@@ -1006,8 +1070,8 @@ function drawStaffIn(t){
   ctx.font='italic 22px Georgia';
   if(p&&p.free&&gt<p.listenFrom){ctx.fillStyle='#9fe08a';ctx.fillText('Escucha...',HITX+300,STAFF_BOT-80);}
   else if(p&&!p.free&&gt<p.notes[0].t){const beats=Math.ceil((p.notes[0].t-gt)/(p.beat||BEAT));const listening=demo.some(e=>e.t+0.3>gt);
-    ctx.fillStyle=listening?'#9fe08a':'#e0b04a';ctx.fillText(listening?(S.cb&&S.cb.echo?'Escucha al enemigo...':'Escucha cómo suena...'):(beats<=2?'¡Ahora tú! '+beats:'Prepárate... '+beats),HITX+280,STAFF_BOT-80);}
-  else if(!p&&staffHint){ctx.fillStyle='rgba(216,204,176,.7)';ctx.fillText(staffHint,HITX+150,STAFF_BOT-80);}
+    ctx.fillStyle=listening?'#9fe08a':'#e0b04a';ctx.fillText(listening?(S.cb&&S.cb.echo?'Escucha al enemigo...':'Escucha cómo suena...'):(beats<=2?'¡Ahora tú! '+beats:'Prepárate... '+beats),HITX+280,STAFF_BOT-80+(STAFF_OFF?Math.round(FBv*.8):0));}
+  else if(!p&&staffHint){ctx.fillStyle='rgba(216,204,176,.7)';ctx.fillText(staffHint,HITX+150,STAFF_BOT-80+(STAFF_OFF?Math.round(FBv*.8):0));}
   if(useMic&&mic.cur){const y=noteY(mic.cur),c=NOTES[mic.cur].color;ctx.save();ctx.globalAlpha=.85;ctx.strokeStyle=c;ctx.lineWidth=3;ctx.shadowColor=c;ctx.shadowBlur=12;ctx.beginPath();ctx.ellipse(HITX,y,13,9.5,-.35,0,7);ctx.stroke();ctx.restore();}
 }
 
@@ -3166,10 +3230,11 @@ const FLP={};document.querySelectorAll('script[id^="flp_"]').forEach(e=>FLP[e.id
 {const st=document.createElement('style');st.textContent=FL_ORDER.map(k=>`#fluteHoles #pad_${k}{background:url(${FLP['med_'+k]}) center/100% 100% no-repeat !important}`).join('')+
   '#fluteHoles .note{border:0 !important;box-shadow:0 3px 8px rgba(0,0,0,.7) !important;text-shadow:0 0 4px #000,0 0 4px #000,0 1px 2px #000;font-weight:bold}#fluteHoles .note.want{box-shadow:0 0 0 3px var(--gold),0 0 18px var(--gold) !important}#fluteHoles .note.on{filter:brightness(1.6)}#fluteHoles .note.want{transform:translateY(-50%)}';document.head.appendChild(st);}
 window.fluteCracked=false;
-function flutePlace(){const land=matchMedia('(orientation:landscape)').matches,pad=$('pad');
-  if(land&&pad.parentNode!==$('fluteHoles'))$('fluteHoles').appendChild(pad);
-  else if(!land&&pad.parentNode!==$('row'))$('row').insertBefore(pad,$('bRight'));
-  FL_ORDER.forEach(k=>{const b=$('pad_'+k);if(b)b.style.top=land?FL_SLOT[k]/FL_H*100+'%':'';});staffLayout();}
+function flutePlace(){const land=matchMedia('(orientation:landscape)').matches,hz=!land&&MOB_PORT.matches,pad=$('pad');
+  if((land||hz)&&pad.parentNode!==$('fluteHoles'))$('fluteHoles').appendChild(pad);
+  else if(!land&&!hz&&pad.parentNode!==$('row'))$('row').insertBefore(pad,$('bRight'));
+  FL_ORDER.forEach(k=>{const b=$('pad_'+k);if(b){b.style.top=land?FL_SLOT[k]/FL_H*100+'%':'';b.style.left=hz?FL_SLOT[k]/FL_H*100+'%':'';}});
+  document.body.classList.toggle('fluteH',hz);staffLayout();}
 function fluteOpen(k){const b=$('pad_'+k);return !!(b&&!b.classList.contains('hidden'));}
 function fluteBroken(){return window.fluteCracked||!(S.scene>=1&&S.scene<=6);}
 let fluteSig='',fluteNote=null,fluteNoteT=0;
