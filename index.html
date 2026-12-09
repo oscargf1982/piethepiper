@@ -633,6 +633,10 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_sombra_quieta" data-src="assets/spr_sombra_quieta.webp?v=b3e77999"></script>
 <script type="text/plain" id="spr_sombra_ataca" data-src="assets/spr_sombra_ataca.webp?v=6efbacfa"></script>
 <script type="text/plain" id="spr_sombra_disuelve" data-src="assets/spr_sombra_disuelve.webp?v=2438c9ec"></script>
+<script type="text/plain" id="img_boss_dottore_a" data-src="assets/img_boss_dottore_a.jpg?v=8bf633e8"></script>
+<script type="text/plain" id="img_boss_dottore_b" data-src="assets/img_boss_dottore_b.jpg?v=15e2cad3"></script>
+<script type="text/plain" id="img_boss_monaca_a" data-src="assets/img_boss_monaca_a.jpg?v=8109c3b4"></script>
+<script type="text/plain" id="img_boss_monaca_b" data-src="assets/img_boss_monaca_b.jpg?v=efc09e36"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
 <script type="text/plain" id="pub_atlas" data-src="assets/pub_atlas.webp?v=10553540"></script>
 <script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
@@ -1923,8 +1927,39 @@ async function c1s5(){ // La casa de cuarentena
     L('Il Dottore del Ponte','Claro que me conocéis. Yo os di la triaca, maestro. Con mis propias manos. En la Piazzetta, delante de media Venecia, mientras os sujetaban cuatro guardias.')]);
   await fade(1,.8);
 }
+// Cinemática de presentación de jefe (hilo «Cinemáticas de jefes», 2026-12-09): plano A con frase de Pulce, plano B con rótulo.
+// Se salta con Esc, Enter, Espacio o un toque. Si faltan las imágenes, no hace nada.
+async function bossIntro(o){
+  if(!has(o.a)||!has(o.b))return;
+  let skip=false;const sk=e=>{if(e.type==='keydown'){if(!['Escape','Enter',' '].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();}skip=true;};
+  addEventListener('keydown',sk,true);addEventListener('pointerdown',sk,true);
+  const hold=s=>{const t=gt+s;return waitUntil(()=>skip||gt>=t);};
+  const OY=()=>document.body.classList.contains('staffOut')?0:-62;
+  const band=(a)=>{const g=ctx.createLinearGradient(0,330+OY(),0,540+OY());g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${.85*a})`);ctx.fillStyle=g;ctx.fillRect(0,330+OY(),960,210);ctx.fillStyle='#000';ctx.fillRect(0,540+OY(),960,62);if(CVH>540){ctx.fillStyle='#000';ctx.fillRect(0,540,960,CVH-540);}};
+  const wrap=(txt,max)=>{const out=[];let ln='';txt.split(' ').forEach(w=>{const t=ln?ln+' '+w:w;if(ctx.measureText(t).width>max&&ln){out.push(ln);ln=w;}else ln=t;});if(ln)out.push(ln);return out;};
+  try{
+    $('hudL').classList.add('hidden');$('hudR').classList.add('hidden');
+    S.fade=1;S.fadeTo=1;if(o.music)musicPlay(o.music);
+    still(o.a,{z0:1.0,z1:1.09,x0:.42,x1:.56,y0:.5,y1:.46,dur:8});
+    S.overlay=()=>{const a=Math.min(1,Math.max(0,(gt-S.ovT-.8)/1.2));band(1);if(!a)return;ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';ctx.font='italic 25px "IM Fell English", Georgia';
+      ctx.fillStyle='#efe3c8';ctx.shadowColor='#000';ctx.shadowBlur=10;const L=wrap('«'+o.line+'»',MOB_MQ.matches?560:780);L.forEach((l,i)=>ctx.fillText(l,480,500+OY()-(L.length-1-i)*32));ctx.restore();};S.ovT=gt;
+    await fade(0,skip?.2:1.4);await hold(6);
+    await fade(1,skip?.15:.5);
+    still(o.b,{z0:1.14,z1:1.02,x0:.46,x1:.5,y0:.46,y1:.5,dur:8});
+    S.overlay=()=>{const t=gt-S.ovT;band(1);ctx.save();ctx.textAlign='center';
+      const a1=Math.min(1,Math.max(0,(t-.5)/.6)),a2=Math.min(1,Math.max(0,(t-1.4)/.9)),a3=Math.min(1,Math.max(0,(t-2.4)/1));
+      ctx.globalAlpha=a1;ctx.fillStyle='#efe3c8';ctx.shadowColor='#6e1410';ctx.shadowOffsetX=3;ctx.shadowOffsetY=3;ctx.font='bold 50px "Cinzel Decorative", Georgia';ctx.fillText(o.name,480,420+OY());
+      ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;ctx.shadowColor='#000';ctx.shadowBlur=8;ctx.globalAlpha=a1*.9;ctx.fillStyle='#8e1b16';ctx.fillRect(330,438+OY(),300,2);
+      ctx.globalAlpha=a2;ctx.font='italic 22px "IM Fell English", Georgia';ctx.fillStyle='#b9ab8e';ctx.fillText(o.title,480,468+OY());
+      ctx.globalAlpha=a3;ctx.font='italic 24px "IM Fell English", Georgia';ctx.fillStyle='#efe3c8';ctx.fillText('«'+o.quote+'»',480,510+OY());ctx.restore();};S.ovT=gt;
+    await fade(0,skip?.15:.35);if(!skip){thud(.5);bell();}
+    await hold(6.5);await fade(1,skip?.2:.9);
+  }finally{removeEventListener('keydown',sk,true);removeEventListener('pointerdown',sk,true);S.overlay=null;}
+}
 async function c1s6(){ // Combate
-  S.fade=1;musicPlay('dottore');const cb=combatC1();await fade(0,.8);await cb;
+  S.fade=1;await bossIntro({a:'boss_dottore_a',b:'boss_dottore_b',music:'dottore',name:'IL DOTTORE DEL PONTE',title:'Médico de la Sanità · Cannaregio',
+    line:'Las ratas siempre vuelven al sitio donde las cogieron. Él lo sabía. Por eso esperaba en el puente.',quote:'Una vez que el cuerpo la conoce, basta el olor.'});
+  S.fade=1;S.fadeTo=1;musicPlay('dottore');const cb=combatC1();await fade(0,.8);await cb;
   $('hudL').classList.add('hidden');$('hudR').classList.add('hidden');
 }
 async function c1s7(){ // La carta, el recuerdo y el libro
@@ -2607,7 +2642,10 @@ function cryptFx(t,dt,oy){const C=S.cb||{},h=Math.max(C.phurt||0,C.ehurt||0),D=C
     ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.rot);ctx.fillStyle='#6f6553';ctx.fillRect(-b.r,-b.r*.7,b.r*2,b.r*1.4);ctx.fillStyle='#a99b7c';ctx.fillRect(-b.r,-b.r*.7,b.r*2,b.r*.5);ctx.restore();return true;});
   ctx.restore();}
 async function c3s3(){ // Combate: la Monaca delle Ossa
-  ensureNotes(['DO','RE2']);S.fade=1;musicPlay('monaca');
+  ensureNotes(['DO','RE2']);S.fade=1;
+  await bossIntro({a:'boss_monaca_a',b:'boss_monaca_b',music:'monaca',name:'LA MONACA DELLE OSSA',title:'Guardiana de la cripta de San Zaccaria',
+    line:'Treinta y un años cantando a los muertos de aquella casa. Desde julio, le traían uno cada noche. Y ninguno tenía nombre.',quote:'Aquí abajo nadie habla. Ni los vivos ni los muertos.'});
+  S.fade=1;S.fadeTo=1;musicPlay('monaca');
   const COY=()=>document.body.classList.contains('staffOut')?0:-62;
   await bossFight({name:'La Monaca delle Ossa',short:'La Monaca',cry:['La Monaca delle Ossa','Me dijeron que no te dejara pasar. Aquí abajo los muertos callan. ¡Callan!'],hp:100,shiftAt:50,floor:()=>398+COY(),ex:705,lunge:18,shadow:44,
     sp1:['enjambre','muralla','ojos','eco'],sp2:['enjambre','muralla','ojos','eco','marea'],
