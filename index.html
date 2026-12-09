@@ -242,6 +242,8 @@ body.ingame #bMute{display:none}
   /* en combate (hay tarjetas) sobran las flechas y «Mirar / Seguir» */
   #controls:has(#spells:not(.hidden)) :is(#bLeft,#bRight,#bAct),#controls:has(#spells1:not(.hidden)) :is(#bLeft,#bRight,#bAct){display:none !important}
   .hud.right{width:38%}.debt .dn{font-size:.95em}
+  /* móvil vertical: Libro de las Deudas más pequeño y arriba en el centro, junto a la vida, para que no tape a los enemigos de la derecha (Matteo en la pasarela) */
+  .hud.right{width:34%;right:auto;left:31%;text-align:center}.hud.right .debt{font-size:.74em;padding:.2em .55em .5em}
 }
 @media (orientation:landscape) and (max-height:560px){
   #controls{overflow-y:auto}
