@@ -1056,7 +1056,7 @@ function shadowAt(x,y,w){ctx.save();ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPat
 function redEyes(x,y,s=1){ctx.save();ctx.shadowColor='#ff2a1a';ctx.shadowBlur=8;ctx.fillStyle='#ff3b24';ctx.beginPath();ctx.arc(x-3*s,y,1.6*s,0,7);ctx.arc(x+3*s,y,1.6*s,0,7);ctx.fill();ctx.restore();}
 const popups=[];function popup(text,color,x=HITX,y=395){popups.push({text,color,x,y,t0:gt});}
 function drawPopups(){for(let i=popups.length-1;i>=0;i--)if(gt-popups[i].t0>1.2)popups.splice(i,1);
-  popups.forEach(p=>{const k=(gt-p.t0)/1.2;ctx.globalAlpha=1-k;ctx.fillStyle=p.color;ctx.font='bold 22px Georgia';ctx.textAlign='center';ctx.fillText(p.text,p.x,p.y-k*30);ctx.textAlign='left';ctx.globalAlpha=1;});}
+  popups.forEach(p=>{const k=(gt-p.t0)/1.2;ctx.globalAlpha=1-k;ctx.fillStyle=p.color;ctx.font='bold 22px Georgia';ctx.textAlign='center';ctx.fillText(p.text,p.x,p.y-k*30+(p.y<300?CDY:0));ctx.textAlign='left';ctx.globalAlpha=1;});}
 
 // Pentagrama (solo en el éxodo y el combate)
 const STAFF_BOT=508,STEP=8;const noteY=n=>STAFF_BOT-NOTES[n].step*STEP;
@@ -1369,6 +1369,17 @@ async function combatDottore(){
 
 // ---------- Bucle ----------
 let last=performance.now();
+// Combates en horizontal (pentagrama fuera): el escenario baja CDY px para aprovechar la franja de agua/suelo vacía de abajo
+// y dejar la parte alta del dibujo libre de la vitalidad y del Libro de las Deudas (pedido de Oscar 2026-12-09).
+// La franja de arriba se rellena con el borde superior del propio dibujo, difuminado y oscurecido, y ahí van los marcadores.
+let CDY=0;const CDY_MAX=84;const CDY_TARGET=()=>FBv?396:432; // en el móvil el diálogo es más alto: los pies no deben quedar debajo
+function combatDY(){if(!STAFF_OFF)return 0;let fl=null;
+  if(S.mode==='stillstaff'&&S.fx&&S.fx.boss&&S.cb&&S.cb.cfg){const c=S.cb.cfg;if(c.noDY)return 0;if(c.dy!=null)return c.dy;fl=typeof c.floor==='function'?c.floor():c.floor;fl=fl||335;}
+  else if(S.mode==='combat')fl=CB_FLOOR;else if(S.mode==='combat1')fl=deckY(270)+2;
+  if(fl==null)return 0;return Math.max(0,Math.min(CDY_MAX,Math.round(CDY_TARGET()-fl)));}
+function topBand(d){ctx.save();ctx.filter='blur(5px) brightness(.6)';ctx.drawImage(cv,0,(d+3)*2,cv.width,6,-10,-8,980,d+12);ctx.filter='none';
+  const g=ctx.createLinearGradient(0,0,0,d+16);g.addColorStop(0,'rgba(10,7,6,.9)');g.addColorStop(d/(d+16),'rgba(10,7,6,.45)');g.addColorStop(1,'rgba(10,7,6,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,960,d+16);ctx.restore();}
 function loop(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;rt+=dt;
   if(!paused){gt+=dt;
@@ -1378,13 +1389,14 @@ function loop(now){
   }
   if(CAL.on)calibFrame(dt);else if(useMic&&!paused)micFrame(dt);
   ctx.fillStyle='#000';ctx.fillRect(0,0,960,CVH);
+  CDY=combatDY();if(CDY){ctx.save();ctx.beginPath();ctx.rect(0,0,960,540);ctx.clip();ctx.translate(0,CDY);}
   if(S.mode==='still'){drawCover(IMG[S.img],kbParams());if(S.fx)S.fx(rt,dt);}
   else if(S.mode==='walk')drawWalk(rt,dt);
   else if(S.mode==='tut')drawTut(rt,dt);
   else if(S.mode==='exodo'){drawExodo(rt,dt);drawStaff(rt);}
-  else if(S.mode==='combat'){drawCombat(rt,dt);drawPHud(rt);drawStaff(rt);}
-  else if(S.mode==='combat1'){drawCombat1(rt,dt);drawPHud(rt);if(S.cb.kneel==null)drawStaff(rt);}
-  else if(S.mode==='stillstaff'){drawCover(IMG[S.img],kbParams());if(S.fx)S.fx(rt,dt);drawPHud(rt);drawStaff(rt);}
+  else if(S.mode==='combat'){drawCombat(rt,dt);if(CDY){ctx.restore();topBand(CDY);}drawPHud(rt);drawStaff(rt);}
+  else if(S.mode==='combat1'){drawCombat1(rt,dt);if(CDY){ctx.restore();topBand(CDY);}drawPHud(rt);if(S.cb.kneel==null)drawStaff(rt);}
+  else if(S.mode==='stillstaff'){drawCover(IMG[S.img],kbParams());if(S.fx)S.fx(rt,dt);if(CDY){ctx.restore();topBand(CDY);}drawPHud(rt);drawStaff(rt);}
   if(!['combat','combat1','stillstaff'].includes(S.mode))document.body.classList.remove('phud');
   if(FBv){const m=1+FBv/22;ctx.save();ctx.translate(480,66);ctx.scale(m,m);ctx.translate(-480,-66);NOBOOST=true;try{drawPrompt();}finally{NOBOOST=false;ctx.restore();}}else drawPrompt();
   drawMark();
@@ -2521,7 +2533,7 @@ async function echoG(atk){
 // cfg: {name, short, hp, shiftAt, sp1, sp2, atk1, atk2, bg(t,dt), floor, ex, drawFoe(x,y,o), onShift(C), finale(C), enjMult, enjText, fall, intro}
 async function bossFight(cfg){
   const C=S.cb={generic:true,cfg,name:cfg.name,short:cfg.short,php:50,pmax:50,ehp:cfg.hp,emax:cfg.hp,ehpShow:true,phurt:0,ehurt:0,anim:null,enter:gt,phase:1,shield:0,weak:false,burn:false,conf:false,last:null,state:'anim'};
-  S.mode='stillstaff';S.img=null;S.kb=null;S.fx=(t,dt)=>drawBoss(t,dt);
+  S.mode='stillstaff';S.img=null;S.kb=null;S.fx=(t,dt)=>drawBoss(t,dt);S.fx.boss=true;
   $('hudL').classList.remove('hidden');$('hudR').classList.remove('hidden');$('spells1').classList.remove('hidden');$('spells').classList.add('hidden');
   manaInit(C);buildCardsG();hudG();await fade(0,.8);await wait(.8);C.enter=null;await frenzyHelp(C);
   if(cfg.preIntro)await cfg.preIntro(C);
