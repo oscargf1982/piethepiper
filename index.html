@@ -3647,7 +3647,7 @@ async function c6s3(){ // Combate: La Tarantella
     line:'Volvía a bailar. Alguien, arriba, había vuelto a coger los hilos.',quote:'¡Que bailen! ¡Que bailen todos!'});
   S.fade=1;S.fadeTo=1;musicPlay('tarantella');
   const opt=a=>a.filter(id=>SPELLS[id]&&id!=='contra');
-  await bossFight({c6:true,name:'La Tarantella',short:'La Tarantella',cry:['La Tarantella','¡Que bailen! ¡Que bailen todos!'],hp:100,shiftAt:50,floor:has('teatro_esc')?458:335,ex:700,lunge:40,shadow:50,
+  await bossFight({c6:true,name:'La Tarantella',short:'La Tarantella',cry:['La Tarantella','¡Que bailen! ¡Que bailen todos!'],hp:100,shiftAt:50,floor:has('teatro_esc')?480:335,ex:700,lunge:40,shadow:50,
     sp1:opt(['compas','enjambre','muralla','ojos','contra']),sp2:opt(['coro','compas','enjambre','muralla','ojos','contra']),
     atk1:[ATK6.pandereta,ATK6.giro,ATK6.cintas],atk2:[ATK6.macabra,ATK6.giro,ATK6.pandereta,ATK6.cintas],
     get weakText(){const C=S.cb;return C&&C.broken!=null?'Las exploradoras ven que a Greta le tiemblan las piernas.':'Las exploradoras trepan por los hilos hasta la tramoya.';},
