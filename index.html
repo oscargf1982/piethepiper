@@ -484,7 +484,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_carta" data-src="assets/img_carta.jpg?v=2c5a8930"></script>
 <script type="text/plain" id="img_granero" data-src="assets/img_granero.jpg?v=850293b2"></script>
 <script type="text/plain" id="img_ex_bodega" data-src="assets/img_ex_bodega.jpg?v=5489f868"></script>
-<script type="text/plain" id="img_ex_sal" data-src="assets/img_ex_sal.jpg?v=9409449b"></script>
+<script type="text/plain" id="img_ex_sal" data-src="assets/img_ex_sal.jpg?v=4fb447d0"></script>
 <script type="text/plain" id="img_exodo" data-src="assets/img_exodo.jpg?v=43e114a7"></script>
 <script type="text/plain" id="img_castello" data-src="assets/img_castello.jpg?v=17fbca1f"></script>
 <script type="text/plain" id="par_p1" data-mime="image/jpeg" data-src="assets/par_p1.jpg?v=f1dd16e8"></script>
@@ -1706,21 +1706,22 @@ async function scene4(){
   await fade(1,.9);
   // 2 · Los almacenes de sal de la punta de la Dogana
   const hasS=has('ex_sal');let talked=false;
-  const q=exoWalk({img:hasS?'ex_sal':'c3_cripta',y:505,start:70,maxX:830,exitX:830,tint:'sal',blocked:'Todavía no. En el almacén quedaban ratas, y sin ellas en fila no subía a la barca.',
+  const q=exoWalk({img:hasS?'ex_sal':'c3_cripta',y:500,start:70,maxX:830,exitX:830,tint:'sal',blocked:'Todavía no. En el almacén quedaban ratas, y sin ellas en fila no subía a la barca.',
     extra2:(t)=>{const bx=905,by=500+Math.sin(t*1.4)*2; // barca de Burano y el pescador (provisional: sprite del barquero)
+      if(hasS){ctx.save();ctx.beginPath();ctx.rect(700,0,260,452);ctx.clip();sprite('bar_0',850,446+Math.sin(t*1.4)*1.5,{s:.3,flip:true});ctx.restore();lanternGlow(902,380,t,34);return;} // fondo definitivo: el pescador de pie en la barca del dibujo
       sprite('bar_0',bx+8,by-4,{s:.42,flip:true});ctx.save();ctx.fillStyle='#1c120b';ctx.strokeStyle='#3a2616';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(832,by-14);ctx.lineTo(975,by-18);ctx.lineTo(960,by+14);ctx.lineTo(846,by+12);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();lanternGlow(842,by-60,t,40);},
     nests:[
-      {id:'s1',x:250,y:400,wx:250,label:'Montañas de sal',n:1100,eyes:[[220,440],[260,380],[300,430],[150,450]],
+      {id:'s1',x:230,y:330,wx:230,label:'Montañas de sal',n:1100,eyes:[[150,410],[230,360],[300,430],[90,380]],
         look:[N('Montañas de sal, blancas como la nieve, más altas que un hombre. Y la nieve tenía ojos.')],
         out:[N('Salieron de dentro de la sal, blancas de pies a cabeza, como fantasmas. Ni yo las habría reconocido.')]},
-      {id:'s2',x:500,y:445,wx:500,label:'Sacos de sal',n:800,eyes:[[480,440],[520,455]],
+      {id:'s2',x:575,y:385,wx:575,label:'Sacos de sal',n:800,eyes:[[540,415],[600,400],[625,445]],
         look:[N('Sacos cosidos con cuerda, listos para los barcos de mañana. Uno de ellos se movía solo.')],
         out:[N('Se abrieron paso a mordiscos por la arpillera, y la sal se derramó por el suelo como harina.')]},
-      {id:'s3',x:650,y:110,wx:650,label:'Las vigas',n:1000,eyes:[[620,105],[680,110],[740,100]],
+      {id:'s3',x:640,y:100,wx:640,label:'Las vigas',n:1000,eyes:[[600,96],[660,92],[715,104]],
         look:[N('Arriba, en las vigas, donde no llega la escoba ni el gato, había una hilera de ojos mirándole. Esperando.')],
         out:[N('Bajaron por los pilares de cabeza, una detrás de otra, como una cuerda gris que alguien soltara desde el techo.')]}],
     spots:[
-      {id:'pescador',x:900,y:330,wx:760,r:50,label:'El pescador',nomark:true,fn:async()=>{const Q=[
+      {id:'pescador',x:850,y:380,wx:760,r:50,label:'El pescador',nomark:true,fn:async()=>{const Q=[
           [N('En el agua esperaba la barca de Burano, la misma de fondo plano en la que había llegado. Remaba el pescador viejo, el de la cara de nuez.'),
            L('Un pescador viejo','Tres horas, me dijo el de la Sanità. Tres horas remando con todo eso detrás. Que Dios me perdone.'),
            L('El Flautista','No mires atrás. Mira la proa.'),
