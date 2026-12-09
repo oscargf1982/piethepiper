@@ -4994,7 +4994,7 @@ async function a2obra(){ // La función: Il Pifferaio
   await dialog([N('Morosin aplaudió. Solo él. Despacio, con el guante contra la palma desnuda, como quien da palmadas a un caballo.',{sfx:()=>{if(has('a2_aplaude'))still('a2_aplaude',{z0:1.0,z1:1.06,dur:30});}}),
     L('Alvise Morosin','Muy bien, músico. Qué bien lo haces. Siempre lo has hecho bien.'),
     L('Alvise Morosin','Venecia, mirad bien a vuestro Pifferaio. No es un actor. Es él. Ha vuelto para encantaros con su música, igual que la otra vez.'),
-    N('Levantó la mano del guante. Y en las tres puertas del San Luca se oyó un ruido que no era música: madera contra madera. Las trancas. Estaban cerrando las puertas por fuera.'),
+    N('Levantó la mano del guante. Y en las tres puertas del San Luca se oyó un ruido que no era música: madera contra madera. Las trancas. Estaban cerrando las puertas por fuera.',{sfx:()=>{if(has('a2_trancas'))still('a2_trancas',{z0:1.0,z1:1.06,dur:30});}}),
     N('Por debajo, muy poco, me llegó un olor nuevo. Aceite de cabrestante. Venía de debajo del escenario, de donde estaban las máquinas.')]);
   await fade(1,.8);S.fx=null;
 }
