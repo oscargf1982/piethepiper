@@ -3184,36 +3184,35 @@ async function c6s0(){ // El carnaval
   ensureNotes(['DO','RE2','MI','RE']);c6st();await chapterTitle('CAPÍTULO V','La danza sin música');
   if(has('sl_calle')){ // SL-01: la fachada del teatro de San Luca con la cola de máscaras
     still('sl_calle',{z0:1.0,z1:1.08,y0:.55,y1:.45,dur:20});S.fx=null;musicPlay('carnaval');await fade(0,1.2);
-    await dialog([N('El teatro de San Luca, de los Vendramin. Esta noche no cabe ni un alfiler: todo el mundo quiere ver la comedia del brujo.'),
-      N('En la fachada, un cartel enorme: IL PIFFERAIO. Lo han pintado con la capucha roja, la flauta y ratas a los pies.')]);await fade(1,.8);}
+    await dialog([N('El San Luca olía a cera, a naranja y a gente. En ese orden. No olía a nada dulce. Lo comprobé dos veces, como lo compruebo siempre desde el treinta.'),
+      N('Y casi todos llevaban su cara. Gondoleros, damas, niños colados por las ventanas de las letrinas. Él llevaba la del niño, atada con un trozo de cuerda. Era el monstruo de la ciudad, rodeado por mil copias de sí mismo, y nadie le miraba.')]);await fade(1,.8);}
   still(aimg('teatro','c6_piazza'),{z0:1.0,z1:1.08,y0:.5,y1:.6,dur:40});S.fx=null;musicPlay('comedia');await fade(0,1.2);
-  await dialog([...(has('sl_calle')?[]:[N('El teatro de San Luca, de los Vendramin. Esta noche no cabe ni un alfiler: todo el mundo quiere ver la comedia del brujo.')]),
-    N('Antes de que se levante el telón, el público ya baila entre las butacas. Nadie ríe. Bailan con los ojos cerrados, como si alguien tirara de ellos.'),
-    L('Ester','En Estrasburgo, en 1518, pasó algo parecido: cientos de personas bailaron durante semanas y algunas murieron agotadas.'),
-    L('Ester','Lo llamaron la manía del baile. Nadie sabe todavía por qué ocurrió.'),
-    L('Tano','Yo sí oigo la música. Una pandereta. Me tira de las piernas.'),
-    N('Tano golpea el suelo con la muleta, una vez y otra, para no ponerse a bailar. Tac. Tac. Tac.'),
-    L('El Flautista','Yo no oigo nada.'),
-    L('Ester','Morosin paga la función. Quiere que Venecia se ría del brujo, para que nadie se acuerde de lo que de verdad pasó en el treinta.')]);
+  await dialog([...(has('sl_calle')?[]:[N('El teatro de San Luca, de los Vendramin. Aquella noche no cabía ni un alfiler.')]),
+    N('Ester nos acompañó hasta la puerta de la calle de los Fuseri y no entró. Una judía en el San Luca, la noche de un estreno pagado por un Procurador, era una judía que no volvía a casa.'),
+    L('Ester','En Estrasburgo, en 1518, cientos de personas bailaron semanas sin poder parar, y algunas murieron agotadas. Lo llamaron la manía del baile. Dicen que con esa dama pasa lo mismo.'),
+    L('Ester','Morosin paga la función. Quiere que Venecia se ría del brujo, para que nadie se acuerde de lo que pasó en el treinta.'),
+    N('A Tano se lo había prohibido. Y por una vez Tano había obedecido, o había hecho como que obedecía, que con Tano nunca se sabía. Le encontramos dentro, en el patio, contra una columna.'),
+    L('Tano','Me he colado. Como en el treinta y siete. Esta vez no me quedo en el gallinero.')]);
   await fade(1,1);S.fx=null;
 }
 async function c6s1(){ // Entre los bailarines
   musicPlay('comedia');
   ensureNotes(['DO','RE2','MI','RE']);c6st();setMoveUI(true);S.fade=1;const pf=pulceFollow(),tf=tanoFollow();let calm=null;
-  const p=walkScene({img:aimg('teatro','c6_piazza'),y:490,s:.62,start:60,exitX:905,need:['tano','mascara'],blocked:'Antes de subir al escenario, mira a tu alrededor.',
+  const p=walkScene({img:aimg('teatro','c6_piazza'),y:490,s:.62,start:60,exitX:905,need:['tano','mascara'],blocked:'Él no quiso acercarse al escenario sin mirar antes alrededor.',
     hint:'El patio de butacas del teatro de San Luca, lleno de bailarines.',
     extra:(t,dt)=>{if(calm&&gt-calm<6){const k=Math.min(1,(gt-calm)/.4)*Math.min(1,(6-(gt-calm))/1.2);ctx.fillStyle=`rgba(10,20,15,${.35*k})`;ctx.fillRect(0,0,960,430);}tf(t,dt);pf(t,dt);},
     spots:[
-      {id:'mascara',x:330,y:505,label:'Máscara en el suelo',once:true,fn:()=>dialog([N('Una máscara de porcelana blanca, pisoteada, con una sonrisa congelada. Por dentro, alguien ha rascado unas letras con una aguja.'),
-        N('«PER NON RESTAR MAI SOLA». Para no quedarme nunca sola.'),L('El Flautista','No es la letra de una dama. Es la letra de una niña.')])},
+      {id:'mascara',x:330,y:505,label:'Máscara en el suelo',once:true,fn:()=>dialog([N('En el telón pintado, la Piazzetta, una góndola negra y una figura de capa roja tocando la flauta. Detrás, ratas pintadas con los dientes muy grandes y los ojos rojos, como los cristales de las máscaras.'),
+        N('Ninguna rata tiene los ojos así. Las nuestras los tienen negros, o del color del agua de los canales. Es una cosa pequeña, ya lo sé. Pero me dio rabia.')])},
       {id:'tano',x:600,at:()=>{const W=S.walk;return {x:W.x+(W.face>0?-120:120),y:W.y-170};},r:160,label:'Tano',once:true,fn:async()=>{
-        await dialog([N('Una mujer pasa bailando a nuestro lado. Tiene los pies llenos de sangre y llora sin abrir los ojos.'),
-          L('Tano','Si sigo el ritmo de la muleta, la pandereta se oye menos. Tócalo conmigo.'),
+        await dialog([N('En el patio ya se bailaba antes de que bajara la dama. Una mujer gorda, con la cara roja, bailaba y lloraba a la vez, y decía «basta, basta, que me ahogo», y no paraba.'),
+          N('Tano golpeaba el suelo con la muleta, tac, tac, tac, para no echarse a bailar.'),
+          L('Tano','Si sigo el ritmo de la muleta, la pandereta tira menos. Tócalo conmigo.'),
           Ns(`<b>Compás</b> ${pills(SPELLS.compas.notes)}: cuatro SOL seguidos, justo cuando la muleta de Tano golpea el suelo. Aquí no importa la melodía: importa el ritmo.`)]);
         let ok=false;while(!ok){say('Al compás de Tano: '+pills(SPELLS.compas.notes));wantNotes(['SOL']);const pr=await perform(SPELLS.compas.notes);wantNotes([]);ok=pr.notes.filter(n=>n.j&&n.j!=='fallo').length>=3;scorePerf(pr);
           if(!ok){say('Te adelantas a la muleta. Escucha el tac-tac y vuelve a probar.');await wait(1.2);}}
-        say('');squeaks(8);calm=gt;await dialog([N('Las ratas golpean las losas a la vez. Los bailarines de alrededor se detienen un momento y abren los ojos.'),
-          N('La mujer cae de rodillas, agotada. Pero ha parado.'),L('Tano','¿Lo ves? Siempre he sabido llevar el ritmo. No sé quién me enseñó.')]);}}
+        say('');squeaks(8);calm=gt;await dialog([N('Las ratas golpearon las tablas a la vez. Los que bailaban alrededor se detuvieron un momento y abrieron los ojos.'),
+          N('La mujer cayó de rodillas, agotada. Pero había parado.'),L('Tano','¿Lo ves? Siempre he sabido llevar el ritmo. Desde un camino, hace mucho.')]);}}
     ]});
   await fade(0,1.2);await p;setMoveUI(false);say('');await fade(1,.8);
 }
@@ -3221,18 +3220,13 @@ async function c6s2(){ // La Tarantella
   musicPlay('comedia');
   ensureNotes(['DO','RE2','MI','RE']);c6st();still(aimg('teatro_esc','c6_escenario'),{z0:1.0,z1:1.06,dur:40});
   S.fx=t=>{dancers(t,540,{n:7,s:1.1,dark:.85});sprX('tarantella_frente',600,350,{s:.95,sx:Math.cos(t*2.2)});};await fade(0,1.2);
-  await dialog([N('Del telar, muy arriba, bajan unos hilos casi invisibles. Colgada de ellos baja al escenario una dama de tamaño real que gira sin parar con una pandereta llena de cintas.'),
-    N('Vestido carmesí y dorado, un sombrero enorme de plumas y una máscara blanca que sonríe siempre. Los pies no tocan del todo el suelo.'),
-    L('La Tarantella','¿Por qué paráis? Bailad. Nadie se va mientras baila.'),
-    N('Entonces lo ve. Se para en seco, solo un instante, con la pandereta en alto.'),
-    L('La Tarantella','Tú. El del San Cassiano. Te vi hundirte en la laguna con mis propios ojos.'),
-    L('La Tarantella','Esta vez nadie te sacará a rastras. Esta vez bailarás hasta el final.'),
-    N('La voz no sale de la máscara. Baja de arriba, de la tramoya, entre las cuerdas y los contrapesos.'),
-    N('Toca una melodía para que las ratas suban al escenario. La dama ni siquiera vuelve la cabeza.'),
-    L('Ester','Es una marioneta. Y quien la mueve no te oye. No es que no quiera: no puede oírte.'),
-    L('La Tarantella','Todos se marcharon detrás de una música que yo no oía. Esta vez nadie se marcha.'),
-    N('Golpea la pandereta. Tano se agarra a su brazo para no echar a bailar.'),
-    L('Tano','Entre las cintas de la pandereta… hay un trozo de madera con anillas de latón.')]);
+  await dialog([N('Y por el aire, desde la oscuridad de encima del escenario, bajó ella. Alta, más alta que una mujer, con un vestido que parecía hecho de humo, y la cara blanca, lisa, sin boca. En la mano izquierda, una pandereta de aro negro.'),
+    N('No olía a nadie. Ya os lo dije en el San Cassiano. Olía a madera, a cola, a seda vieja. A cosa. No a persona.'),
+    N('Golpeó la pandereta una vez, y la gente se puso a bailar. Luego le dio el golpe a él en el pecho, sin tocarle, como da un puño. Él tocó algo rápido, por encima, para taparla. No sirvió.'),
+    N('La pandereta no sonaba en el aire. Sonaba en los cuerpos. Entraba por las tablas. No estaba hecha para oírse. Estaba hecha para sentirse. La había hecho alguien que no oía.'),
+    N('Y debajo de la pandereta oí otra cosa: hilos que se tensaban y se destensaban, hacia arriba, hacia el peine, donde olía a alguien. A niña sudada, con las manos llenas de resina. Y debajo, a tilo. A una plaza con una fuente.'),
+    L('Tano','Entre los cascabeles de la pandereta… hay un trozo de tu flauta.'),
+    N('Tano se agarró a su brazo para no echar a bailar, y golpeó las tablas con la muleta. Tac. Tac. Tac.')]);
   await fade(1,.8);S.fx=null;
 }
 function crackC6(){thud(.35);setTimeout(()=>thud(.2),160);}
@@ -3241,13 +3235,13 @@ const ATK6={pandereta:{id:'pandereta',name:'Tarantela',dmg:9,notes:['LA','LA','S
   cintas:{id:'cintas',name:'Cintas',dmg:8,notes:['DO','SI','LA','SI'],song:true},
   macabra:{id:'macabra',name:'Danza macabra',dmg:12,notes:['MI','SOL','MI','RE'],fx:'song',song:true}};
 async function c6shift(C){
-  await dialog([N('Tano sube cojeando al escenario y golpea las tablas con la muleta. Tac. Tac. Tac.'),
-    N('Arriba, en la tramoya, alguien siente los golpes por la madera. La marioneta se queda quieta en mitad de un giro.'),
-    L('Una voz desde la tramoya','…¿Tobias?'),
-    N('Trepo por un hilo hasta la pandereta y arranco el trozo de flauta de entre las cintas. Los hilos se rompen uno a uno.',{sfx:()=>{C.frag=gt;C.broken=gt;crackC6();}}),
-    N('La Tarantella se desploma sobre las tablas: un montón de seda, porcelana y madera. La máscara rueda hasta sus pies.'),
-    N('Por una escalerilla de cuerda baja una niña de doce años, descalza, con la cruceta de los hilos todavía en la mano. Tiene los ojos muy abiertos.'),
-    L('Greta','No os vayáis. Esta vez no.')]);
+  await dialog([N('Él tocó más abajo. Mucho más abajo. Un sonido grave que no subía, que se quedaba en el suelo y entraba por las tablas y subía por dentro de la madera hasta el peine. No decía «para». Decía «estoy aquí». Como se dice en la oscuridad a alguien que no te ve.'),
+    N('Yo subí por una cuerda de los decorados, con las uñas en el cáñamo. En el peine, sentada en el borde de un hueco, había una niña de doce años con los dedos llenos de hilos enrollados, sangrando un poco en las uñas. Temblaba con el temblor que subía por la madera. Lo estaba sintiendo.'),
+    N('Era la niña de la ventana. Exactamente la misma. Abrió los ojos y me vio, y no se asustó. Movió los labios sin voz. Aquella palabra la conocía yo desde antes de saber que las palabras tenían forma. «Tobi».'),
+    N('Le toqué la mano con la nariz. Y ella abrió las manos, y la cruz de madera se le resbaló del regazo.',{sfx:()=>{C.frag=gt;C.broken=gt;crackC6();}}),
+    N('La dama cayó entera, tiesa, de cabeza, y se rompió contra las tablas. Debajo de la falda de humo había un palo pintado con una bisagra de latón. La máscara rodó hasta el foso. Detrás no había cara. Había madera hueca.'),
+    N('Él cogió la pandereta. Por dentro del aro, con letra pequeña y torcida: «Per non restar mai sola». Para no quedarme nunca sola. Y entre dos cascabeles, el trozo de su flauta. Lo sacó con las uñas y lo encajó. Hizo un ruido pequeño, como un hueso que vuelve a su sitio.'),
+    N('Levantó la cabeza hacia el peine. Ella le vio. Y le cambió la cara: primero algo parecido a la alegría, muy breve. Luego miedo. Y luego una rabia muy vieja, tan vieja como él.')]);
   await wait(1.3);C.frag=null;bell();
   await learnNote('DO1',[Ns(`Nota nueva: ${pill('DO1')} grave, la más grave de la flauta. Se toca con ${NOTES.DO1.finger}. Teclado: ${NOTES.DO1.key.toUpperCase()}.`),
     Ns('Si se escapa un pitido, es que algún agujero no está bien tapado. Sopla muy suave y despacio.')]);
@@ -3255,20 +3249,20 @@ async function c6shift(C){
     Ns(`Ya tienes la flauta casi entera. <b>Gran Coro</b> ${pills(SPELLS.coro.notes)}: de la nota más grave a la más aguda, todas las ratas a la vez.`)]);
 }
 async function c6finale(C){
-  await dialog([N('Greta tropieza junto a los restos de la marioneta y cae de rodillas. Suelta la cruceta.'),
-    N('No es un monstruo. Es una niña de doce años que lleva siglos sin crecer, temblando en medio de un escenario.'),
-    L('Tano','Tiene miedo. Tócale la canción. Yo marco el ritmo para que la sienta.')]);
+  await dialog([N('La niña bajó del peine y cayó de rodillas junto a los restos de la marioneta, con los dedos llenos de hilos rotos.'),
+    N('No era un monstruo. Era una niña de doce años que llevaba siglos sin crecer, temblando en medio de un escenario.'),
+    L('Tano','Tócale la canción. Yo marco el ritmo en las tablas para que la sienta.')]);
   const MEL=['SOL','LA','SI','LA','SOL'];let ok=false;C.playing=true;musicPlay('cuna');
   while(!ok){say('La canción de cuna, al compás de la muleta: '+pills(MEL));wantNotes(MEL);const p=await perform(MEL,{withDemo:false});wantNotes([]);ok=p.notes.filter(n=>n.j&&n.j!=='fallo').length>=3;scorePerf(p);
     if(!ok){say('Greta no la siente todavía. Más despacio, siguiendo los golpes de Tano.');await wait(1.2);}}
   say('');C.playing=false;C.calm=gt;
-  await dialog([N('Greta pone las manos en las tablas. Siente cada nota en las palmas.'),N('La pandereta se le cae de las manos. En todo el teatro, los bailarines se paran a la vez.')]);
+  await dialog([N('Ella puso las manos en las tablas y sintió cada nota en las palmas. En todo el teatro, la gente dejó de bailar a la vez, jadeando, mirándose con las máscaras torcidas.')]);
   squeaks(12);await wait(1.6);musicPlay('tarantella');
 }
 async function c6s3(){ // Combate: La Tarantella
   ensureNotes(['DO','RE2','MI','RE']);c6st();S.fade=1;musicPlay('tarantella');
   const opt=a=>a.filter(id=>SPELLS[id]&&id!=='contra');
-  await bossFight({c6:true,name:'La Tarantella',short:'La Tarantella',cry:['Una voz desde la tramoya','¡Baila! ¡Aquí se baila hasta que la música se acaba… y yo no la oigo acabar nunca!'],hp:100,shiftAt:50,floor:has('teatro_esc')?458:335,ex:700,lunge:40,shadow:50,
+  await bossFight({c6:true,name:'La Tarantella',short:'La Tarantella',cry:['La Tarantella','¡Que bailen! ¡Que bailen todos!'],hp:100,shiftAt:50,floor:has('teatro_esc')?458:335,ex:700,lunge:40,shadow:50,
     sp1:opt(['compas','enjambre','muralla','ojos','contra']),sp2:opt(['coro','compas','enjambre','muralla','ojos','contra']),
     atk1:[ATK6.pandereta,ATK6.giro,ATK6.cintas],atk2:[ATK6.macabra,ATK6.giro,ATK6.pandereta,ATK6.cintas],
     get weakText(){const C=S.cb;return C&&C.broken!=null?'Las exploradoras ven que a Greta le tiemblan las piernas.':'Las exploradoras trepan por los hilos hasta la tramoya.';},
@@ -3285,66 +3279,63 @@ async function c6s3(){ // Combate: La Tarantella
       Ns(`Lo que sí siente es el ritmo. Usa <b>Compás</b> ${pills(SPELLS.compas.notes)} justo al golpe de la muleta de Tano: cuanto más a tiempo, más daño.`),
       
       Ns('Escucha sus melodías y repítelas para esquivar.')],
-    fall:[N('Le fallan las piernas: lleva un rato bailando sin darse cuenta. Tano lo sujeta.'),L('Tano','¡No te vayas! ¡Otra vez no!')],
+    fall:[N('Le fallaron las piernas: llevaba un rato bailando sin darse cuenta. Tano le sujetó.'),L('Tano','¡No te vayas! ¡Otra vez no!')],
     onBreak:C=>{popup('¡Ritmo roto!','#e0b04a',700,160);},onShift:c6shift,finale:c6finale,winText:'Los bailarines se detienen. Greta se queda sentada en el escenario.'});
 }
 async function c6s4(){ // El Libro y el recuerdo
   ensureNotes(['DO','RE2','MI','RE','DO1']);c6st();S.mode='black';S.fade=0;S.fadeTo=0;
   bookPage(['La Tarantella','Hizo bailar a Venecia','para no quedarse sola.']);await wait(1.2);
-  await dialog([N('El Libro de las Deudas se abre solo. Debajo de «La Tarantella» hay otro nombre, tachado, escrito con su letra: Greta.')]);
+  await dialog([N('Le saqué del agua mordiéndole la oreja hasta que subió, y le guie a oscuras por los gatoli hasta un desván de Cannaregio, encima de donde vivía Tano. El Libro se abrió en sus rodillas. Debajo de «La Tarantella» había otro nombre, tachado: Greta.')]);
   const c=await choice('','¿Cómo cobras esta deuda?',['Castigarla','Exigir la verdad']);stats.c6.book=c===0?'castigo':'verdad';S.overlay=null;
-  if(c===0){await dialog([N('Toca una sola nota y las ratas rodean a Greta. Ella no las oye llegar: solo nota sus patas en las tablas.',{sfx:()=>squeaks(14)}),
-      N('Huye descalza entre los bailarines, que ya no bailan. Desde lejos se da la vuelta, como si esperara que él la siguiera.'),
-      N('La mancha negra le llega al cuello.'),L('El Flautista',(MARKW[marks6()-1]||'Otra')+'.')]);}
-  else{await dialog([N('Se arrodilla delante de Greta para que le vea la cara. Ella le lee los labios.'),L('El Flautista','¿Quién te dio esta plaza?'),
-      L('Greta','Morosin. Me dio la máscara y el teatro. Dijo: «Que bailen. Que nadie se acuerde del treinta».'),
-      L('Greta','Yo solo quería que nadie se fuera. Todos se fueron detrás de tu música, y yo no la oía.'),
-      N('Greta coge la mano de Tano y no la suelta.')]);}
+  if(c===0){await dialog([N('Lo deseó nada más, y para el Libro eso venía a ser lo mismo. Esa noche las ratas rodearon a la niña en la fondamenta. Ella no las oyó llegar: solo notó sus patas en las losas.',{sfx:()=>squeaks(14)}),
+      N('Huyó descalza por los tejados. Desde lejos se dio la vuelta, como si esperara que él la siguiera. Otra vez.'),
+      N('La mancha negra le llegó al cuello.'),L('El Flautista',(MARKW[marks6()-1]||'Otra')+'.')]);}
+  else{await dialog([N('Escribió debajo: «La verdad». Y la verdad ya la había dicho ella en la fondamenta, entre las antorchas, con una voz ronca y plana que no usaba en mucho tiempo, con las palabras demasiado separadas, como hablan los que no se oyen.'),
+      L('Greta','Que bailen. Que nadie se acuerde del treinta.'),
+      N('No era una explicación. Era una acusación. La muñeca, la pandereta, los años escondida en dos teatros con los dedos llenos de hilos: era para que la ciudad no se acordara. Porque acordarse dolía. Y él había venido a hacerles acordarse.'),
+      L('El Flautista','Tú no sabes.'),N('Pero ella ya no le miraba la boca.')]);}
   await fade(1,1);
   await memoryScene(c6img('c6_recuerdo','c1_recuerdo'),'Hamelin. Año 1284.',[
-    N('Es de noche. Detrás de él, por el camino del este, se alejan ciento treinta niños sanos siguiendo su música.'),
-    N('En la puerta de la ciudad se quedan tres. Un niño con muleta. Un niño que no ve. Una niña que no oye. No pueden seguir el paso.'),
-    L('El niño de la muleta','¿Y nosotros?'),
-    L('El Flautista','Volveré a por vosotros. Os lo prometo.'),
-    N('Le da una figurita de madera. «Para que nunca olvides el camino de vuelta».'),
-    N('El niño rebusca en su bolsillo y le pone en la mano una moneda. La única que tiene. En una cara ha rayado con una navaja un niño con muleta: él mismo.'),
-    L('El niño de la muleta','Los mayores no te han pagado. Te pago yo. Así tienes que volver.'),
-    N('Y le enseña una canción de cuna, para que no tenga miedo mientras espera.')],{tint:!has('c6_recuerdo')});
+    N('Esto le volvió entero mientras se hundía en el canal. Dicen que los que se ahogan ven su vida. Él vio una mañana.'),
+    N('Domingo de San Juan y San Pablo. Los adultos, en la iglesia, dando gracias porque se han ido las ratas. Él vuelve a la plaza, bajo los tilos, con un siete en la capa de una piedra. Y toca. No una orden. Lo que toca un hombre debajo de una ventana, para que alguien se asome.'),
+    N('Y salen los niños. Los sanos, riéndose. Y los otros: los de los sótanos, los de las camas con olor dulce, con las caras grises, apoyándose en las paredes. Ciento treinta, dirá luego una vidriera. Echan a andar detrás de él. Y él no se vuelve.'),
+    N('En la ladera sí se vuelve. Abajo, en el polvo, hay tres. El de la muleta se ha caído. El ciego busca la música con las manos. La niña sorda tira del brazo del primero y mira hacia arriba, hacia él. Y de la iglesia sale gente con palos y hoces.'),
+    N('Él baja corriendo hasta ellos. No están enfermos. Son los tres que no han podido seguir.'),
+    L('El niño de la muleta','Llévanos.'),
+    L('El Flautista','Volveré a por vosotros.'),
+    N('Otra vez lo dice. Con la misma boca. El niño no le cree. Pero saca algo de un bolsillo cosido por dentro de la camisa, se lo pone en la palma y le cierra los dedos encima. Es pequeño y redondo, y está caliente.')],{tint:!has('c6_recuerdo')});
   // la canción, ahora como recuerdo
   S.mode='black';S.fade=0;S.fadeTo=0;const MEL=['SOL','LA','SI','LA','SOL'];musicPlay('cuna');
   say('La canción de cuna: '+pills(MEL));await waitNotes(MEL,'La canción de cuna',{onWrong:n=>say(`Eso es un ${pill(n)}. Empieza por ${pill('SOL')}.`)});say('');
-  await dialog([L('El niño de la muleta','Me llamo Tobias. No te olvides.'),N('El niño levanta la cara hacia la luz del farol.'),N('Él conoce esa cara.')]);
+  await dialog([L('El niño de la muleta','Me llamo Tobias. No te olvides.'),N('Lo escribió tres veces en el margen, para no olvidarlo. Y a la tercera se le cayó la pluma, porque abajo, en la escalera, había oído un paso y una muleta. Un paso y una muleta.')]);
   await fade(1,.6);musicPlay('game');
 }
 async function c6s5(){ // Tobias
   ensureNotes(['DO','RE2','MI','RE','DO1']);c6st();stats.c6.greta=true;
   still(c6img('c6_piazza','c4_piazza'),{z0:1.1,z1:1.0,dur:30});S.fx=()=>{ctx.fillStyle='rgba(255,180,140,.14)';ctx.fillRect(0,0,960,540);};
   await fade(0,1.2);musicPlay('cuna');
-  await dialog([N('Amanece. Escondidos en un portal de la plaza, oímos al pregonero leer desde la Pietra del Bando:'),
-    L('Un pregonero','«El Flautista Carmesí ha vuelto y ha quemado el teatro de San Luca con los venecianos dentro. El Procurador Morosin ofrece doscientos ducados por su cabeza».'),
-    N('Por la plaza corren hojas impresas con un grabado: un hombre de rojo entre las llamas. Se venden a dos sueldos.'),
-    N('Los que salieron vivos gracias a sus ratas lo cuentan al revés: «Las ratas nos atacaron en las puertas».'),
-    L('Ester','Es lo mismo que en el treinta. La misma mentira. Y esta vez la hemos visto nacer.'),
-    N('Tano está a su lado, apoyado en la muleta. Tiene doce años. Los mismos doce años que tenía en la puerta de Hamelin.'),
-    L('El Flautista','Tobias.'),L('Tano','¿Quién es Tobias?'),
-    N('Saca la figurita de madera del bolsillo. Está gastada de tanto tocarla.'),
-    L('Tano','Esto me lo dio alguien. No me acuerdo de quién. Solo me acuerdo de que tenía que esperar.'),
-    L('El Flautista','Te lo di yo. Hace trescientos sesenta y nueve años. Y te prometí volver.'),
-    N('Tano lo mira mucho rato. Luego se le llenan los ojos de lágrimas, como a un niño cualquiera.'),
-    L('Tano','Tardaste mucho.'),
-    N('Saca la moneda del bolsillo, la del niño con muleta, y se la pone en la mano.'),
-    L('El Flautista','Y tú me pagaste. Fuiste el único de Hamelin que me pagó.'),
-    L('Tano','Lo hice yo. Con la navaja de mi padre. Me salió la muleta torcida.'),
-    N('Tano se la devuelve, cerrándole los dedos encima. «Todavía no. Cuando acabes».'),
-    N('Trepo por la muleta hasta su hombro, como he hecho siempre.'),
-    L('Tano','Ella vino conmigo desde Hamelin. Nunca se ha ido. Cuando se corrió la voz de que habían encerrado al brujo de las ratas, le di la moneda y le dije: «Ve a buscarle. Y dale esto, para que se acuerde de que prometió volver».'),
-    L('El Flautista','Fuiste tú quien la mandó a la celda.'),L('Tano','Alguien tenía que ir a por ti, para variar.'),
-    ...(stats.c6.book==='verdad'?[N('Greta se sienta junto a Tano y apoya la mano en la muleta, para sentir cuándo habla.')]:[N('Al otro lado de la plaza, Greta nos mira escondida detrás de una columna. No se va.')]),
-    L('Ester','Si los niños de Hamelin siguen vivos… faltaba uno. El que no veía.'),
-    N('Greta coge un trozo de carbón del suelo y escribe en las losas, con letras grandes y torcidas:'),
-    N('«LORENZ. LAZZARETTO».'),
-    N('Debajo dibuja un martillo y un barco. El Arsenal. Con señas, nos explica que allí están construyendo algo para Morosin. Algo grande, para la Festa della Salute.'),
-    L('Ester','La Sanità te busca en cada calle. Solo queda la laguna. Y el Arsenal tiene una puerta que da al agua.')]);
+  await dialog([N('Se abrió la trampilla del suelo y asomó Tano. Subió, se sentó enfrente con la muleta en las rodillas y esperó. Él le tendió el Libro abierto. Tano no sabía leer bien. Pero el nombre del margen, escrito tres veces, ese sí lo sabía leer.'),
+    L('El Flautista','¿Quién es Tobias?'),
+    N('Tano le abrió los dedos de la mano, uno a uno, como se abre la mano de un niño dormido. Y miró la moneda. Cobre gastado. Un agujero para el cordel. Y en una cara, casi liso de tanto tocarlo, un niño con una muleta.'),
+    L('Tano','Te lo di yo. Hace trescientos sesenta y nueve años.'),
+    L('Tano','No es dinero. Nunca lo fue. Me la hizo mi padre en la fragua, cuando nací así. Para que San Pedro me reconociera en la puerta del cielo y no me hiciera subir las escaleras.'),
+    L('Tano','Era lo único que tenía. Y tú te ibas, y los concejales no te habían pagado. Pensé que si alguien de Hamelin te pagaba algo, tenías que volver. Tenía doce años. Pensaba así.'),
+    L('El Flautista','Tienes doce años.'),L('Tano','Sí.'),
+    L('El Flautista','La nana. ¿También me la diste tú?'),
+    L('Tano','Esa me la diste tú a mí. Es lo que tocabas aquella mañana en la plaza. Yo me la quedé, como se queda uno una moneda. La última vuelta, la que baja hasta la nota grave, la puse yo. En un camino, esperándote. Por eso te parabas siempre antes.'),
+    N('Tano me cogió con las dos manos y me acercó a su cara. Y os juro, por todas las que se ahogaron en la laguna, que en ese momento me acordé. De un hombro de niño en una ciudad con tilos. De una música que llamaba a todas las ratas de Hamelin hacia el río. Y de que no fui, porque estaba en aquel hombro.'),
+    L('Tano','Me alegro de que se quedara contigo. Cuando nos echaron de Hamelin a los tres, ella estuvo conmigo todo el tiempo. Y en el treinta se fue contigo. Me enfadé mucho con ella. Ya no. Ya sé por qué se fue.'),
+    L('El Flautista','¿Por qué no crecéis?'),
+    L('Tano','La muleta me la hizo mi padre la misma semana que la moneda. No la he tenido que alargar nunca. Lorenz decía que fue el día que te fuiste. Que no crecíamos porque estábamos esperando, y que el que espera no puede seguir.'),
+    L('Tano','Hace cien años que no sé nada de él.'),
+    N('Al amanecer bajé con Tano a Rialto. En la Pietra del Bando, el comandador leyó con la misma voz que la noche antes gritaba «¡ha quemado San Luca!» en la fondamenta. Era el mismo hombre.'),
+    L('Un pregonero','«Por el incendio del teatro de San Luca, obra del llamado el Pifferaio, ya condenado en el año de mil seiscientos treinta como causante del contagio, se ofrecen doscientos ducados a quien lo entregue vivo, y ciento a quien lo entregue muerto».'),
+    L('Tano','Hace trescientos sesenta y nueve años le debían mil florines y no le pagaron. Ahora pagan doscientos ducados por él. Las deudas siempre vuelven. Pero no siempre a quien las debe.'),
+    ...(stats.c6.book==='verdad'?[N('Cuando volvimos al desván, ella estaba allí, sentada en el ventanuco, con los dedos vendados con tiras de su vestido. Se arrodilló delante de Tano y le habló con los dedos. Y Tano le contestó con los dedos.'),N('Se habían inventado aquella forma de hablar en una ventana de Hamelin. Tres niños que no podían correr, ni ver, ni oír, y que aprendieron a hablarse con las manos para que la sorda no se quedara fuera. Per non restar mai sola. Se llamaba Greta.')]
+      :[N('Cuando volvimos, ella estaba en el tejado de enfrente, con los dedos vendados. No bajó. Pero tampoco se fue. Tano le habló con los dedos, desde la ventana, y ella le contestó.'),N('Se habían inventado aquella forma de hablar en una ventana de Hamelin, para que la sorda no se quedara fuera. Se llamaba Greta.')]),
+    N('Greta sacó un trozo de carbón y dibujó en las tablas: muros, una dársena con forma de anzuelo, dos torres cuadradas, naves largas como costillas. Y en el centro, un cuadrado pequeño que repasó hasta que se le rompió el carbón.'),
+    L('Greta','El Arsenal. Ahí me hicieron la muñeca. Ahí está lo tuyo.'),
+    L('Greta','Y ahí tienen una jaula. Nueva. Grande. De tu medida. Y una barca que sale de noche. Sin nombre.')]);
   await fade(1,1.5);musicPlay('game');
 }
 const C6_SCN=[[c6s0,'Cap. 6 · El carnaval'],[c6s1,'Cap. 6 · Entre los bailarines'],[c6s2,'Cap. 6 · La Tarantella'],[c6s3,'Cap. 6 · Combate: La Tarantella (nota DO grave)'],[c6s4,'Cap. 6 · La deuda de Greta'],[c6s5,'Cap. 6 · Tobias']];
@@ -4442,9 +4433,12 @@ async function a2s0(){ // Sant'Ariano, dieciséis años después
   await chapterTitle('ACTO II','El regreso · 1653');
   S.mode='black';S.title={t0:gt,sub:'Venecia. Carnaval de 1653. Dieciséis años después.'};S.fade=0;S.fadeTo=0;bell();await wait(4.5);await fade(1,1);S.title=null;
   still('despertar',{z0:1.15,z1:1.0,x0:.35,x1:.5,dur:12});musicPlay('ariano');await fade(0,2.5);
-  await dialog([N("Amanecer gris. Sant'Ariano, la isla donde Venecia amontona los huesos de sus muertos."),
-    N('Las ratas lo han sacado del agua. Las cadenas se han oxidado hasta romperse.'),
-    N('Esta vez sí recuerda: la celda, el Dottore, la Monaca, el rey de las ratas. Siete años bajo tierra. El San Cassiano. Las cadenas.')]);
+  await dialog([N("Hay una isla en la laguna a la que no va nadie. Tiene una tapia, y dentro de la tapia un campo de huesos: los venecianos llevan allí los de sus muertos viejos cuando se les llenan los cementerios. Se llama Sant'Ariano."),
+    N("Allí llegaron, en el verano del treinta, las ratas que no se ahogaron. Y allí fui yo el segundo invierno, porque una rata sola no rompe una cadena del Arsenal. Necesitaba más dientes que los míos."),
+    N('Los dientes no pueden con ese hierro. La sal sí, despacio. Así que le quitábamos la capa roja cada noche, para que el agua llegara antes a la siguiente. Dieciséis años. La cadena se abrió la noche de la gran tormenta del cincuenta y tres.'),
+    N('Mil ratas agarradas a una capa roja pueden más que el barro. La corriente hizo el resto. Abrió los ojos al mediodía, y lo primero que vieron fue a mí.'),
+    L('El Flautista','Pulce.'),
+    N('Así. Lo primero. No «¿dónde estoy?». Mi nombre. Esta vez no le habían dado miel. Esta vez se acordaba de todo.')]);
   await fade(1,1);setMoveUI(true);
   const pulce={x:330};
   const p=walkScene({img:'ariano',y:500,s:.68,start:120,exitX:905,need:['charco','moneda'],fog:1,blocked:'Todavía queda algo que mirar en la isla.',
@@ -4453,91 +4447,103 @@ async function a2s0(){ // Sant'Ariano, dieciséis años después
       spr(mv?runF(t,1):'reposo-alerta',pulce.x,W.y+4,.75,mv?tx<pulce.x:W.x<pulce.x);
       ctx.fillStyle='rgba(190,200,210,.10)';ctx.beginPath();ctx.ellipse(770,462,60,10,0,0,7);ctx.fill();},
     spots:[
-      {id:'pulce',x:330,at:()=>({x:pulce.x,y:S.walk.y-58}),r:110,label:'Pulce',once:true,fn:()=>dialog([N('Le muerdo el dedo, como siempre. Tengo la misma oreja mordida. No he envejecido ni un día.'),
-        L('El Flautista','Tú tampoco puedes irte, ¿verdad? Mientras me deban algo.')])},
-      {id:'cadenas',x:420,y:365,label:'Cadenas',once:true,fn:()=>dialog([N('Cadenas de ancla, comidas por el óxido. En una argolla todavía se lee la marca del Arsenal.')])},
-      {id:'moneda',x:175,y:335,label:'Moneda',once:true,fn:async()=>{musicPlay('cuna');await dialog([N('Entre los huesos brilla algo: la moneda del niño con muleta. Se le ha caído del bolsillo al salir del agua.'),N('Al tocarla, otra vez la voz de niño, muy cerca:'),L('Una voz','Dijiste que volverías.'),N('Una moneda por todo un trabajo. Alguien le pagó con lo único que tenía. La guarda.')]);musicPlay('ariano');}},
-      {id:'charco',x:770,y:450,label:'Charco',once:true,fn:async()=>{S.walk.redEyes=true;await dialog([N('En el agua quieta, su reflejo. Sus ojos brillan rojos. Su cara es la misma de la noche del San Cassiano.'),
-        N('Por la laguna pasa una góndola llena de gente con máscaras. Una de las máscaras tiene su cara.')]);}}
+      {id:'pulce',x:330,at:()=>({x:pulce.x,y:S.walk.y-58}),r:110,label:'Pulce',once:true,fn:()=>dialog([N('Le mordí el dedo, como siempre. Tenía la misma oreja mellada. No había envejecido ni un día. Él tampoco.'),
+        L('El Flautista','¿Cuánto?'),N('No le contesté, porque no hablo. Sabía cuántas veces había bajado. Pero eso no se lo podía decir.')])},
+      {id:'cadenas',x:420,y:365,label:'Cadenas',once:true,fn:()=>dialog([N('Cadenas de ancla, comidas por el óxido. En un eslabón, abierto como una boca, todavía se veían las marcas de nuestros dientes.')])},
+      {id:'moneda',x:175,y:335,label:'Moneda',once:true,fn:async()=>{musicPlay('cuna');await dialog([N('Entre los huesos brillaba el cordón que llevaba al cuello: el cráneo de rata, pequeño, blanco, y al lado la moneda. La gastada, la del agujero. Al salir del agua se le había soltado.'),N('La cogió entre dos dedos. Y oyó una voz. Yo también la oí. Venía de muy lejos, como se oye a alguien al otro lado de un río. Una voz de niño. Pequeña. Seria.'),L('Una voz','Dijiste que volverías.'),L('El Flautista','Mañana. Dije mañana.'),N('Y se echó a llorar, doblado sobre el barro, entre los huesos de los muertos de Venecia. Las nietas de las que él había sacado de la ciudad se le acercaron y se quedaron a su alrededor, sin tocarle. Yo no le mordí. No hacía falta.')]);musicPlay('ariano');}},
+      {id:'charco',x:770,y:450,label:'Charco',once:true,fn:async()=>{S.walk.redEyes=true;await dialog([N('En el agua quieta, su reflejo. Ni una arruga. Ni una cana. La misma cara de la noche del San Cassiano.'),
+        N('Por el canal pasó una góndola de carnaval, con una zanfoña. El de la proa llevaba una capa roja de tinte barato, una rata de trapo cosida al hombro y una máscara de cartón con su cara. En los ojos, dos cristales rojos.'),
+        L('Uno de la góndola','¡Rata y flauta, flauta y rata! ¡Si el brujo toca, la peste mata!'),L('Una mujer de la góndola','¡Dieciséis años, y todavía da miedo! ¡Brindo por el Flautista Carmesí, que se lo coman los peces!'),
+        L('El Flautista','Dieciséis años.'),N('Se tocó la cara. La misma. Y le vi entender lo que eso quería decir. No para él. Para los otros. Tano.')]);}}
     ]});
   await fade(0,1);await p;setMoveUI(false);say('');
   bookPage(['Alvise Morosin','1.000 ducados','Una promesa.']);await wait(1.2);
-  await dialog([N('El Libro de las Deudas está hinchado de agua, pero ninguna página se ha borrado.'),L('El Flautista','Todavía me debes algo.')]);
+  await dialog([N('El Libro estaba hinchado, blando como la piel de un pescado muerto. Lo abrió como se abre una herida. No había nada borrado. Alvise Morosin. 1.000 ducados. Una promesa. Las rayas, fila tras fila.'),L('El Flautista','Las deudas no se mojan.')]);
   S.overlay=null;await fade(1,1.2);
-  S.mode='black';S.fade=0;S.fadeTo=0;await dialog([N('Al otro lado del agua, Venecia suena a tambores y a panderetas. Es carnaval.')]);
+  S.mode='black';S.fade=0;S.fadeTo=0;await dialog([N('Al sur, muy pequeña, muy lejos, Venecia encendía sus luces de carnaval.'),L('El Flautista','Vamos. Que llego tarde.'),N('No dijo mañana. Me fijé.')]);
   await fade(1,1.2);
 }
 async function a2s1(){ // Venecia en carnaval: todos van disfrazados de ti
   musicPlay('carnaval');
   setMoveUI(true);S.fade=1;const pf=pulceFollow();let tanoAt=null;const A2ART=has('c6_piazza');
-  const p=walkScene({img:c6img('c6_piazza','c4_piazza'),y:472,s:.62,start:60,exitX:905,need:['copla','cartel','tano'],blocked:'Antes de seguir, mira bien esta ciudad.',
+  const p=walkScene({img:c6img('c6_piazza','c4_piazza'),y:472,s:.62,start:60,exitX:905,need:['copla','cartel','tano'],blocked:'Él no quiso seguir sin mirar bien aquella ciudad.',
     hint:'Venecia, carnaval de 1653. Nadie se fija en ti: media ciudad va vestida como tú.',
     extra:(t,dt)=>{if(!A2ART)maskers(t,440,{n:9,s:.8,dark:.7});pf(t,dt);if(tanoAt){shadowAt(150,472,22);sprite('tano_frente',150,472,{s:.7});}},
     spots:[
-      {id:'copla',x:A2ART?270:300,y:A2ART?380:330,label:'Niños',once:true,fn:()=>dialog([N('Unos niños con capas rojas de trapo y ratas de lana cosidas a los hombros corren a su alrededor cantando:'),
+      {id:'copla',x:A2ART?270:300,y:A2ART?380:330,label:'Niños',once:true,fn:()=>dialog([N('Unos niños con capitas rojas de trapo y ratas de fieltro cosidas al hombro jugaban en el campo. Uno hacía de Flautista y los otros le seguían en fila y se caían muertos cuando él silbaba. Luego se levantaban y cambiaban los papeles.'),
         L('Los niños','«Rata y flauta, flauta y rata: si el brujo toca, la peste mata».'),
-        L('Un niño','¡Señor, su disfraz es el mejor de todos! ¡Parece de verdad!'),N('Le sonríe. El niño sale corriendo.')])},
-      {id:'mascaras',x:A2ART?535:520,y:A2ART?340:340,label:'Puesto de máscaras',once:true,fn:()=>dialog([L('El vendedor','¡Máscaras del Flautista Carmesí! ¡Con capucha y ojos de cristal rojo! ¡Como el de la ópera del treinta y siete!'),
-        N('Coge una. Es su cara. Se la han tallado en cartón piedra, con la boca torcida y los dientes de rata.'),
+        L('El Flautista','Es un juego. Se ríen.'),N('Le temblaba algo en la cara.'),
+        L('Una mujer con dominó amarillo','¡Ay, qué bien hecha la tuya! ¡Parece de verdad! Pero te falta la máscara, guapo. Sin la máscara no eres nadie.')])},
+      {id:'mascaras',x:A2ART?535:520,y:A2ART?340:340,label:'Puesto de máscaras',once:true,fn:()=>dialog([L('El vendedor','¡El Pifferaio, el Pifferaio! ¡Que no os lleve a vosotros! ¡A dos sueldos, con ojos de cristal rojo!'),
+        N('Cogió una. Cartón blanco, nariz afilada, boca torcida en una sonrisa que él no había puesto nunca. Pero era su cara. Alguien le había mirado bien, de rodillas, en un escenario, entre naranjas, y se había acordado.'),
         L('El Flautista','Así que esto es lo que queda de mí.')])},
-      {id:'cartel',x:A2ART?855:760,y:A2ART?270:300,label:'Cartel',once:true,fn:()=>dialog([L('Un cartel','«Teatro di San Luca. Esta noche: IL PIFFERAIO, o la peste de Venecia. Comedia en honor del ilustrísimo Procurador de San Marco, Alvise Morosin, salvador de la ciudad».'),
-        L('El Flautista','Procurador. Salvador.'),N('Le enseño los dientes al cartel.')])},
+      {id:'cartel',x:A2ART?855:760,y:A2ART?270:300,label:'Cartel',once:true,fn:()=>dialog([N('Un cartel grande, en negro y rojo. Un grabado: un hombre de capa y flauta rodeado de ratas, y un caballero con toga y cadena de oro pisándole la cabeza. Él lo leyó en voz alta, bajo, para mí, como hacía siempre.'),
+        L('Un cartel','«Il Pifferaio, o sia la peste di Venezia. Comedia nueva en música, en honor del Ilustrísimo Señor Alvise Morosin, Procurador de San Marco, salvador de la ciudad. Teatro de San Luca. Con la famosa dama de la máscara blanca, que bailará la tarantela».'),
+        L('El Flautista','Procurador de San Marco.'),N('Es lo más alto que se puede ser en Venecia después del dux. Y para siempre. La mancha le llegaba ya al cuello, como una sombra. Le mordí la oreja.'),L('El Flautista','Ya lo sé. Ya lo sé. Primero, Tano.')])},
       {id:'tano',x:A2ART?110:150,y:A2ART?380:300,label:'Un puente',once:true,fn:async()=>{tanoAt=gt;musicPlay('cuna');
-        await dialog([N('En los escalones de un puente, un niño cojo toca una canción de cuna con una flauta de caña.'),N('Doce años. Pecas. Una muleta. El mismo niño. El mismo puente.'),
-          L('Tano','…Has tardado mucho.'),L('El Flautista','No has crecido.'),L('Tano','Ni un dedo. Ni un día. La gente del barrio dice que soy el hijo de Bettina, luego que su nieto. Nadie hace cuentas.'),
-          L('El Flautista','¿Y Bettina?'),L('Tano','Murió hace diez inviernos. Me dejó su casa y su canción.'),
-          N('Detrás de nosotros, una mujer de pelo rizado con canas, pañuelo claro y una bolsa de frascos se para en seco.'),
-          L('Ester','Dieciséis años. Sabía que volverías. Las deudas siempre vuelven.'),
-          L('Ester','Lo he guardado todo: el cuaderno de mi maestro, lo que nos contaron. Nadie quiso escucharme. Ahora Morosin es Procurador de San Marco, y tú eres un disfraz de carnaval.'),
-          L('Tano','Esta noche estrenan una comedia sobre ti. Dicen que hay una dama con una máscara blanca que hace bailar a todo el teatro.')]);musicPlay('carnaval');}}
+        await dialog([N('En el peldaño de arriba del Ponte Storto había un niño con la pierna derecha más corta que la otra, una muleta de fresno y el pelo del color de la paja mojada. Tocaba la nana para nadie.'),N('Yo noté cómo a él se le paraba el corazón. Se paró de verdad, y tardó un rato muy largo en volver. Tano terminó la vuelta, y la última, la suya. No dejaba nunca las canciones a medias.'),
+          N('Tenía doce años. Tenía la misma cara. La misma.'),
+          L('Tano','Has tardado mucho.'),L('El Flautista','Dieciséis años.'),
+          L('Tano','Ya lo sé. Los he contado. Ella los contaba mejor. Iba cada noche que había agua para ir. Bajaba. Subía. Me mordía el dedo. Dieciséis años de pan en el peldaño. Te debe muchas cortezas.'),
+          L('El Flautista','¿Y Bettina?'),L('Tano','Hace diez inviernos. No fue la peste. Fue que era vieja. Me hizo prometerle que tocaría la nana en el puente todas las mañanas, aunque no hubiera nadie. Por si vuelve, decía.'),
+          L('Tano','En el barrio dicen que soy el hijo de Bettina. Antes decían que su nieto. La gente se inventa algo que le cuadre y luego se lo cree. No preguntes. Todavía no. Tú tampoco has cambiado nada, y yo no te pregunto.'),
+          N('Se oyeron pasos de mujer, firmes, y un ruido de frascos dentro de una bolsa. Un pañuelo claro, pelo negro con muchas canas, más de las que le tocaban. Los ojos eran los mismos. Se paró a diez pasos, como se mira una cuenta que por fin cuadra.'),
+          L('Ester','Dieciséis años. Ni una cana. Yo tengo la mitad de la cabeza blanca, y tú ni una.'),L('El Flautista','Lo siento.'),
+          L('Ester','Lo he guardado todo. El cuaderno de mi tío, la lista de nombres. Lo llevé al Avogador, a los Diez, al patriarca. Nadie escuchó a una judía con un cuaderno en cifra contra un Procurador que salvó la ciudad.'),
+          L('Ester','Las deudas siempre vuelven. Eso me enseñó mi padre en el banco. Aunque se muera el que la debe. Aunque se muera el que la cobra.'),
+          L('Ester','Esta noche estrenan esa comedia en el San Luca. La paga Morosin. Y hay una dama que baila con una máscara blanca, sin boca. Dicen que es la misma del San Cassiano, y que no ha envejecido un día.'),
+          N('Yo me acordé de un olor que no era de nadie, de hilos negros contra el negro. Y de una niña de pelo oscuro en una ventana. Me apreté contra el cuello de Tano.'),
+          L('El Flautista','Toda Venecia conoce esta cara.'),N('Y le quitó a un niño que pasaba corriendo, con un gesto tan rápido que el niño no se enteró, una máscara de cartón blanco con dos cristales rojos.')]);musicPlay('carnaval');}}
     ]});
   await fade(0,1.2);await p;setMoveUI(false);say('');await fade(1,.8);
 }
 async function a2obra(){ // La función: Il Pifferaio
   musicPlay('comedia');
   c6st();still(aimg('teatro_esc','c6_escenario'),{z0:1.0,z1:1.06,dur:40});S.fx=t=>{if(!has('teatro_esc'))maskers(t,580,{n:10,s:1,dark:.9});};await fade(0,1.2);
-  await dialog([N('Entre bastidores, un cómico con la cara pintada lo agarra del brazo.'),
-    L('Un cómico','¡Por fin! ¿Dónde te habías metido? ¡Sales ya! Y qué disfraz, por Dios. Pareces de verdad.'),
-    N('Lo empuja al escenario. Cien velas. Cientos de caras con antifaz. Un silencio que se puede tocar.'),
-    N('En medio del escenario, un actor con toga carmesí y barba postiza levanta una espada de madera.'),
+  await dialog([N('Entró Morosin cuando ya habían apagado la mitad de las velas. No hubo trompetas: hubo un silencio que corrió por la herradura como corre el fuego por una cortina. Morosin era viejo. Yo no lo esperaba.'),
+    N('Pelo blanco, la cara chupada y amarilla, el guante gris en la derecha. Y la izquierda, la desnuda, a veces se la llevaba al pecho, como quien tiene un dolor ahí y no quiere que se note. El teatro entero se puso de pie y le aplaudió.'),
+    N('La comedia era mala, y larga, y la mitad era mentira y la otra mitad era peor: verdad puesta del revés. El Flautista de la comedia decía en falsete que se iba a comer a los niños. Yo sentí que él temblaba por dentro.'),
+    N('El patio no le dejó quedarse al fondo. Un barquero grande le agarró de la capa: «¡Tú eres de la comedia! ¡Sube!». Y le empujaron entre todos, como empuja el agua una cosa que flota, hasta las tablas.'),
     L('El actor que hace de Morosin','¡Atrás, brujo de Hamelin! ¡Venecia no hace tratos con demonios!'),
-    N('El público se ríe. Alguien le tira un mendrugo. El apuntador le susurra desde el foso:'),
-    L('El apuntador','¡La melodía del guion, burro! SI, LA, SOL. Y luego te caes muerto.')]);
+    L('El apuntador','¡La melodía del guion, burro! SI, LA, SOL. Y luego te caes muerto.'),
+    L('Alvise Morosin','Toca, músico. Has venido a eso. Toca tu papel. Venecia está esperando.')]);
   const c=await choice('','Todo el teatro te mira.',['Tocar lo que pide el guion','Tocar la verdad']);stats.c6.obra=c===0?'guion':'verdad';
   if(c===0){say('El guion: '+pills(['SI','LA','SOL']));await waitNotes(['SI','LA','SOL'],'El guion',{onWrong:n=>say(`Eso es un ${pill(n)}. El guion dice ${pills(['SI','LA','SOL'])}.`)});say('');
-    await dialog([N('Se deja caer. El actor le pone el pie encima. El público aplaude a rabiar.'),N('Desde el suelo ve cómo se ríen. De él. Del treinta. De sus propios muertos.')]);}
+    await dialog([N('Se dejó caer. El actor le puso el pie encima, como en el grabado del cartel. El público aplaudió a rabiar.'),N('Desde el suelo veía cómo se reían. De él. Del treinta. De sus propios muertos.')]);}
   else{const MEL=['SI','LA','SOL','LA','SI'];say('La melodía del éxodo: '+pills(MEL));await waitNotes(MEL,'La verdad',{onWrong:n=>say(`Eso es un ${pill(n)}. ${pills(MEL)}`)});say('');squeaks(16);
-    await dialog([N('Por las rendijas del escenario salen ratas. Decenas. Cientos. Se sientan en fila delante del público, quietas como perros.'),
-      N('El actor de la espada de madera se queda blanco. Nadie se ríe.'),L('El Flautista','Yo no traje la peste. Me llevé vuestras ratas, y no me pagasteis.')]);}
-  await dialog([N('En el palco principal, un anciano con toga carmesí y cadena de oro se inclina hacia delante.'),N('Alvise Morosin. Dieciséis años más viejo. La misma sonrisa.'),
-    N('No grita. No llama a nadie. Aplaude, despacio.'),
-    L('Alvise Morosin','Bravo, maestro. Nadie lo había hecho nunca tan bien.'),
-    N('Hace un gesto con la mano. Al fondo de la sala, los guardias cierran las puertas del teatro. Y las atrancan.'),
-    L('Alvise Morosin','Y ahora, el baile.')]);
+    await dialog([N('Se quitó la máscara del niño y se quedó con su cara. Y tocó el treinta. No sé de qué otra forma decirlo. Las puertas con cruces rojas. El carro de la campana. El guante gris colocando el último ladrillo.'),
+      N('Las ratas del San Luca salieron de debajo de las tablas y de los huecos de los palcos, y se quedaron quietas en los bordes de todo, mirándole. Y repitieron. Lo que repitieron solo lo oímos nosotros.'),
+      N('La gente no lo oyó. Pero se acordó. Los viejos sobre todo. Se acordaron de quién había cerrado sus puertas. Y algunos levantaron la cabeza hacia el palco verde.')]);}
+  await dialog([N('Morosin aplaudió. Solo él. Despacio, con el guante contra la palma desnuda, como quien da palmadas a un caballo.'),
+    L('Alvise Morosin','Muy bien, músico. Qué bien lo haces. Siempre lo has hecho bien.'),
+    L('Alvise Morosin','Venecia, mirad bien a vuestro Pifferaio. No es un actor. Es él. Ha vuelto para encantaros con su música, igual que la otra vez.'),
+    N('Levantó la mano del guante. Y en las tres puertas del San Luca se oyó un ruido que no era música: madera contra madera. Las trancas. Estaban cerrando las puertas por fuera.'),
+    N('Por debajo, muy poco, me llegó un olor nuevo. Aceite de cabrestante. Venía de debajo del escenario, de donde estaban las máquinas.')]);
   await fade(1,.8);S.fx=null;
 }
 async function a2fuego(){ // Morosin quema el teatro; las ratas abren las puertas
   ensureNotes(['DO','RE2','MI','RE','DO1']);c6st();musicPlay('llamas');
   still(aimg('teatro_esc','c6_escenario'),{z0:1.0,z1:1.08,dur:30});S.fx=t=>{if(!has('teatro_esc'))dancers(t,560,{n:8,s:1,dark:.9,stop:1});fireFx(t);};
   await fade(0,1);
-  await dialog([N('La pandereta calla. Los bailarines abren los ojos, como si despertaran.'),N('Entonces huele a humo.'),
-    L('Tano','¡Fuego! ¡Viene de fuera! ¡Están quemando las paredes!'),N('El palco de Morosin está vacío. Se ha ido por una puerta pequeña, sin mirar atrás.'),
-    N('Cientos de personas corren hacia las puertas. Están atrancadas desde fuera.'),
-    L('Ester','¡Las trancas son de madera! ¡Tus ratas!'),
+  await dialog([N('Y entonces, debajo del escenario, entre las máquinas, donde olía a aceite de cabrestante, alguien acercó una antorcha. Yo lo olí antes de que nadie lo viera. Humo.'),
+    N('Un teatro está hecho para arder: tela pintada, cartón, madera barnizada, cuerdas untadas de sebo. Por la trampilla de los muertos de la comedia salió una lengua de fuego del alto de un hombre.'),
+    N('En el palco verde ya no había nadie. La copa, volcada. Se había ido antes del humo. Sabía cuándo tenía que irse.'),
+    N('Mil personas corrieron hacia tres puertas atrancadas por fuera. Las trancas no estaban en argollas: las habían atado con sogas de barca, mojadas para que encogieran. Y una soga de barca, por mojada que esté, es cáñamo.'),
+    L('Tano','¡Las sogas! ¡Tus ratas!'),
     Ns(`<b>${SPELLS.roedoras.name}</b> ${pills(SPELLS.roedoras.notes)}: las ratas roen cuerdas, cadenas y madera. Hay tres puertas.`)]);
-  const T=['La primera puerta cede. La gente sale a empujones a la calle.','La segunda. El telón arde ya hasta el techo.','La tercera. El aire frío del canal entra de golpe.'];
+  const T=['La primera soga se partió de golpe con el peso de la gente, la viga cayó como un árbol y la puerta se abrió hacia fuera.','La segunda. Las ratas pintadas del telón ardían, y la góndola negra, y la figura de capa roja.','La tercera. Los hombres de Morosin que guardaban las puertas echaron a correr. Nadie aguanta de pie en un montón de ratas que no se van.'];
   for(let i=0;i<3;i++){say(`Puerta ${i+1} de 3: `+pills(SPELLS.roedoras.notes));
     await waitNotes(SPELLS.roedoras.notes,`Puerta ${i+1}`,{onWrong:n=>say(`Eso es un ${pill(n)}. ${SPELLS.roedoras.name}: ${pills(SPELLS.roedoras.notes)}`),onEach:()=>squeaks(2)});
     say('');squeaks(12);crack();await dialog([N(T[i])]);}
-  await dialog([N('Greta, sin máscara, se planta en medio del pasillo y golpea el suelo con los pies, despacio, para que nadie corra. Los bailarines la siguen hacia fuera, al ritmo.')]);
+  await dialog([N('Pero la gente de los palcos altos no llegaba. Ahí entró ella. La niña conocía aquel teatro mejor que nadie. Subió por un pasillo de criados, con un trapo mojado en la boca y yo en el hombro, y sacó a la gente de los palcos tirándoles de la manga, hacia las cocinas, hacia una puerta de agua.'),
+    N('Subió tres veces. La tercera bajó con un niño pequeño en brazos que no era suyo, y que tosía muy bajo, muy deprisa. No murió nadie en el San Luca aquella noche. Os lo digo con todas las letras, porque luego en Venecia se dijo que cuarenta. Lo sé porque lo conté.')]);
   await fade(1,1);
   still(aimg('teatro_arde','c4_piazza'),{z0:1.0,z1:1.1,dur:30});S.fx=t=>fireFx(t,has('teatro_arde')?.25:.6);await fade(0,1.2);
-  await dialog([N('Fuera, en el campo, cientos de personas tosen y lloran. Detrás, el teatro de San Luca arde como una antorcha.'),
-    N('Sale el último, entre el humo, con el abrigo rojo y las ratas a sus pies.'),
-    N('Todos lo miran. Y eso es lo único que van a recordar.'),
-    L('Una mujer','¡Es él! ¡El brujo! ¡Ha quemado San Luca!'),
-    L('Ester','¡Corre! ¡Por el canal!'),
-    N('Salta al agua entre cientos de máscaras flotando.')]);
+  await dialog([N('Él salió el último, por la puerta de agua, con el pelo chamuscado y la capa ardiendo por un borde, que apagó metiéndola en el canal. Y nada más salir se encontró con las antorchas.'),
+    L('Un pregonero','¡Es él! ¡El Pifferaio! ¡Ha quemado San Luca!'),
+    N('Y la gente de la fondamenta lo repitió. La que él acababa de sacar de allí. Así de fácil. Lo mismo que en el treinta. Las ratas repiten también, ya lo sabéis. Pero nosotras repetimos lo que es verdad.'),
+    N('Él se giró hacia la niña. Ella le miró a los ojos, no a la boca, y movió los labios sin voz. Aquella palabra sí la sé leer. «Vete».'),
+    N('Saltó al canal, de cabeza, con la flauta en el jubón. Yo me quedé un momento, uno solo, en el hombro de ella, oliendo a tilo debajo del humo. Y luego salté detrás de él. Quedarse con alguien no es quedarse donde se está bien. Es quedarse donde está él.')]);
   splash();await fade(1,1.2);S.fx=null;
 }
 
