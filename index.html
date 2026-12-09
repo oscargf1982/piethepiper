@@ -242,6 +242,8 @@ body.ingame #bMute{display:none}
   /* en combate (hay tarjetas) sobran las flechas y «Mirar / Seguir» */
   #controls:has(#spells:not(.hidden)) :is(#bLeft,#bRight,#bAct),#controls:has(#spells1:not(.hidden)) :is(#bLeft,#bRight,#bAct){display:none !important}
   .hud.right{width:38%}.debt .dn{font-size:.95em}
+  /* móvil vertical: Libro de las Deudas más pequeño y arriba en el centro, junto a la vida, para que no tape a los enemigos de la derecha (Matteo en la pasarela) */
+  .hud.right{width:34%;right:auto;left:31%;text-align:center}.hud.right .debt{font-size:.74em;padding:.2em .55em .5em}
 }
 @media (orientation:landscape) and (max-height:560px){
   #controls{overflow-y:auto}
@@ -618,6 +620,8 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_c8_festa" data-src="assets/img_c8_festa.jpg?v=1deba763"></script>
 <script type="text/plain" id="spr_morosin_frente" data-src="assets/spr_morosin_frente.webp?v=69143902"></script>
 <script type="text/plain" id="spr_morosin_lado" data-src="assets/spr_morosin_lado.webp?v=de88dae6"></script>
+<script type="text/plain" id="bas_atlas" data-src="assets/bas_atlas.webp?v=5051acb3"></script>
+<script type="text/plain" id="mat_atlas" data-src="assets/mat_atlas.webp?v=e5c7854e"></script>
 <script type="text/plain" id="gua_atlas" data-src="assets/gua_atlas.webp?v=ec015633"></script>
 <script type="text/plain" id="img_c7_clemente" data-src="assets/img_c7_clemente.jpg?v=5d60184b"></script>
 <script type="text/plain" id="img_c7_lazzaretto" data-src="assets/img_c7_lazzaretto.jpg?v=adaa600c"></script>
@@ -693,6 +697,8 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_boss_monaca_b" data-src="assets/img_boss_monaca_b.jpg?v=efc09e36"></script>
 <script type="text/plain" id="img_boss_guardianes_a" data-src="assets/img_boss_guardianes_a.jpg?v=4a50c1aa"></script>
 <script type="text/plain" id="img_boss_guardianes_b" data-src="assets/img_boss_guardianes_b.jpg?v=c984c841"></script>
+<script type="text/plain" id="img_boss_re_a" data-src="assets/img_boss_re_a.jpg?v=c8a4d7ed"></script>
+<script type="text/plain" id="img_boss_re_b" data-src="assets/img_boss_re_b.jpg?v=cab6afda"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
 <script type="text/plain" id="pub_atlas" data-src="assets/pub_atlas.webp?v=10553540"></script>
 <script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
@@ -760,6 +766,16 @@ const FLAMES={
   c6_piazza:[[0.852,0.184,0.02],[0.028,0.258,0.026],[0.974,0.279,0.024],[0.063,0.295,0.028],[0.924,0.309,0.034],[0.147,0.327,0.037],[0.87,0.326,0.02],[0.177,0.351,0.02],[0.237,0.379,0.026],[0.313,0.413,0.03],[0.761,0.434,0.024],[0.394,0.447,0.02],[0.691,0.466,0.03],[0.638,0.473,0.02],[0.492,0.49,0.023],[0.982,0.527,0.02],[0.034,0.603,0.02],[0.115,0.615,0.02],[0.183,0.625,0.02],[0.243,0.632,0.02],[0.29,0.64,0.02],[0.018,0.643,0.02],[0.04,0.659,0.02],[0.489,0.754,0.02]]
 };
 for(const k in FLAMES){const im=LZPEEK(IMG,k);if(im)im._fl=FLAMES[k];}
+// Ojos rojos que brillan (fx,fy,r en fracción del ancho de la imagen): palpitan cada uno a su ritmo
+const EYES={
+  boss_re_a:[[0.478,0.204,0.009],[0.574,0.257,0.0065],[0.416,0.377,0.0065],[0.398,0.372,0.0065],[0.340,0.446,0.0065],[0.368,0.540,0.0065],[0.275,0.556,0.0065],[0.224,0.675,0.0065],[0.227,0.751,0.0065],[0.325,0.773,0.0065],[0.249,0.802,0.0065],[0.489,0.603,0.0065],[0.719,0.696,0.0065],[0.600,0.343,0.0065],[0.341,0.659,0.0065]],
+  boss_re_b:[[0.471,0.181,0.0256],[0.106,0.414,0.0160],[0.238,0.342,0.0160],[0.142,0.561,0.0160],[0.187,0.689,0.0176],[0.789,0.321,0.0160],[0.725,0.499,0.0160],[0.900,0.455,0.0160],[0.861,0.651,0.0176]],
+};
+for(const k in EYES){const im=LZPEEK(IMG,k);if(im)im._eye=EYES[k];}
+function eyeGlow(x,y,r,i){const t=rt,f=.55+.3*Math.sin(t*2.3+i*1.7)+.15*Math.sin(t*5.1+i*2.9);
+  ctx.save();ctx.globalCompositeOperation='lighter';const R=r*(2.6+.8*f);const g=ctx.createRadialGradient(x,y,0,x,y,R);
+  g.addColorStop(0,`rgba(255,70,40,${.75*f})`);g.addColorStop(.18,`rgba(230,20,10,${.5*f})`);g.addColorStop(.5,`rgba(150,0,0,${.18*f})`);g.addColorStop(1,'rgba(120,0,0,0)');
+  ctx.fillStyle=g;ctx.fillRect(x-R,y-R,R*2,R*2);ctx.fillStyle=`rgba(255,190,150,${.55*f})`;ctx.beginPath();ctx.arc(x,y,Math.max(.8,r*.28),0,7);ctx.fill();ctx.restore();}
 $('menuBg').src=SRC(document.getElementById('img_menu'),'image/jpeg');
 const ready=im=>im&&im.complete&&im.naturalWidth;
 const CHAR_META={"flautista-lado":{"x":0,"y":0,"w":107,"h":340,"ax":54,"ay":340},"flautista-tocando":{"x":109,"y":0,"w":185,"h":275,"ax":115,"ay":275},"dottore-lado":{"x":296,"y":0,"w":94,"h":356,"ax":47,"ay":356},"dottore-ataque":{"x":392,"y":0,"w":248,"h":260,"ax":136,"ay":260}};
@@ -796,6 +812,14 @@ function dotAnim(kind,x,y,{t0=null,flip=false,flash=0,alpha=1,s=.6,sy=1,filter='
 // Animaciones del guardia de la Sanità (tiras de Oscar, mirando a la izquierda)
 const GUA_META={"reposo":[{"x":0,"y":0,"w":150,"h":299,"ax":85,"ay":299},{"x":152,"y":0,"w":145,"h":300,"ax":83,"ay":300},{"x":299,"y":0,"w":143,"h":299,"ax":92,"ay":299},{"x":444,"y":0,"w":147,"h":299,"ax":84,"ay":299}],"caminar":[{"x":593,"y":0,"w":148,"h":333,"ax":67,"ay":333},{"x":743,"y":0,"w":151,"h":333,"ax":63,"ay":333},{"x":896,"y":0,"w":149,"h":333,"ax":72,"ay":333},{"x":1047,"y":0,"w":159,"h":333,"ax":55,"ay":333},{"x":1208,"y":0,"w":140,"h":332,"ax":91,"ay":332},{"x":1350,"y":0,"w":139,"h":331,"ax":103,"ay":331},{"x":1491,"y":0,"w":162,"h":331,"ax":51,"ay":331},{"x":1655,"y":0,"w":137,"h":331,"ax":87,"ay":331}],"alabarda":[{"x":1794,"y":0,"w":160,"h":303,"ax":71,"ay":303},{"x":0,"y":335,"w":182,"h":335,"ax":87,"ay":335},{"x":184,"y":335,"w":160,"h":360,"ax":65,"ay":360},{"x":346,"y":335,"w":268,"h":221,"ax":122,"ay":221},{"x":616,"y":335,"w":236,"h":208,"ax":105,"ay":208},{"x":854,"y":335,"w":178,"h":318,"ax":86,"ay":318}],"derrota":[{"x":1034,"y":335,"w":195,"h":324,"ax":86,"ay":324},{"x":1231,"y":335,"w":273,"h":246,"ax":191,"ay":246},{"x":1506,"y":335,"w":256,"h":187,"ax":191,"ay":187},{"x":1764,"y":335,"w":242,"h":179,"ax":148,"ay":179}]};
 const GUA_IMG=new Image();GUA_IMG.src=SRC($('gua_atlas'),'image/webp');
+// Bastian y Matteo (sprites propios, 09-12-2026): atlas bas_atlas / mat_atlas, miran a la izquierda, ancla en los pies
+const BAS_META={"reposo":[{"x":0,"y":0,"w":160,"h":312,"ax":85,"ay":311},{"x":162,"y":0,"w":158,"h":311,"ax":83,"ay":310},{"x":322,"y":0,"w":177,"h":311,"ax":96,"ay":310},{"x":501,"y":0,"w":163,"h":313,"ax":87,"ay":312}],"alabarda":[{"x":666,"y":0,"w":163,"h":356,"ax":84,"ay":354},{"x":831,"y":0,"w":172,"h":371,"ax":94,"ay":369},{"x":1005,"y":0,"w":193,"h":354,"ax":85,"ay":353},{"x":1200,"y":0,"w":301,"h":254,"ax":182,"ay":252},{"x":1503,"y":0,"w":342,"h":246,"ax":232,"ay":244},{"x":1847,"y":0,"w":151,"h":356,"ax":87,"ay":354}],"llaves":[{"x":0,"y":373,"w":163,"h":366,"ax":85,"ay":364},{"x":165,"y":373,"w":195,"h":363,"ax":104,"ay":361},{"x":362,"y":373,"w":216,"h":381,"ax":112,"ay":380},{"x":580,"y":373,"w":214,"h":358,"ax":115,"ay":357},{"x":796,"y":373,"w":200,"h":354,"ax":123,"ay":352}],"golpe":[{"x":998,"y":373,"w":207,"h":344,"ax":117,"ay":343},{"x":1207,"y":373,"w":206,"h":345,"ax":102,"ay":343},{"x":1415,"y":373,"w":224,"h":332,"ax":111,"ay":330}],"derrota":[{"x":1641,"y":373,"w":222,"h":339,"ax":125,"ay":331},{"x":0,"y":756,"w":222,"h":281,"ax":130,"ay":273},{"x":224,"y":756,"w":230,"h":239,"ax":117,"ay":232},{"x":456,"y":756,"w":230,"h":215,"ax":126,"ay":205}]},MAT_META={"reposo":[{"x":0,"y":0,"w":109,"h":303,"ax":59,"ay":302},{"x":111,"y":0,"w":107,"h":296,"ax":59,"ay":295},{"x":220,"y":0,"w":110,"h":296,"ax":61,"ay":296},{"x":332,"y":0,"w":107,"h":296,"ax":59,"ay":295}],"tocar":[{"x":441,"y":0,"w":136,"h":301,"ax":79,"ay":300},{"x":579,"y":0,"w":143,"h":297,"ax":82,"ay":296},{"x":724,"y":0,"w":142,"h":294,"ax":77,"ay":293},{"x":868,"y":0,"w":140,"h":296,"ax":83,"ay":294}],"derrota":[{"x":1010,"y":0,"w":116,"h":300,"ax":64,"ay":299},{"x":1128,"y":0,"w":128,"h":285,"ax":68,"ay":282},{"x":1258,"y":0,"w":173,"h":176,"ax":90,"ay":172},{"x":1433,"y":0,"w":181,"h":162,"ax":97,"ay":159}]};
+const BAS_IMG=new Image();BAS_IMG.src=SRC($('bas_atlas'),'image/webp');const MAT_IMG=new Image();MAT_IMG.src=SRC($('mat_atlas'),'image/webp');
+const BAS_MS={reposo:340,alabarda:150,llaves:170,golpe:140,derrota:320,tocar:220},BAS_LOOP={reposo:1,tocar:1};
+function atlasAnim(IMGX,META,kind,x,y,{t0=null,flip=false,flash=0,alpha=1,s=.7,filter='',frame=null}={}){const fr=META[kind];if(!fr||!ready(IMGX))return false;
+  let i=frame!=null?frame:Math.floor(((t0==null?rt:gt-t0))*1000/BAS_MS[kind]);if(frame==null){if(BAS_LOOP[kind]||t0==null)i=((i%fr.length)+fr.length)%fr.length;else i=Math.max(0,Math.min(fr.length-1,i));}const m=fr[Math.min(i,fr.length-1)];
+  ctx.save();ctx.translate(x,y);ctx.scale((flip?-1:1)*s,s);ctx.globalAlpha=alpha;if(flash>0)ctx.filter=`brightness(${1+flash*1.6}) sepia(${flash*.6})`;else if(filter)ctx.filter=filter;
+  ctx.drawImage(IMGX,m.x,m.y,m.w,m.h,-m.ax,-m.ay,m.w,m.h);ctx.restore();return true;}
 const GUA_MS={reposo:320,caminar:120,alabarda:140,golpe:130,derrota:300},GUA_LOOP={reposo:1,caminar:1};
 function guaAnim(kind,x,y,{t0=null,flip=false,flash=0,alpha=1,s=.62,filter='',ph=0}={}){const fr=GUA_META[kind];if(!fr||!ready(GUA_IMG))return false;
   let i=Math.floor(((t0==null?rt+ph:gt-t0))*1000/GUA_MS[kind]);if(GUA_LOOP[kind]||t0==null)i=((i%fr.length)+fr.length)%fr.length;else i=Math.max(0,Math.min(fr.length-1,i));const m=fr[i];
@@ -1014,7 +1038,7 @@ function staffLayout(){const off=matchMedia('(orientation:landscape)').matches?1
 function drawCover(im,{z=1,cx=.5,cy=.5,oy=0,alpha=1,filter=''}={}){
   if(!ready(im))return;const iw=im.naturalWidth,ih=im.naturalHeight;const s=Math.max(960/iw,540/ih)*z;const w=iw*s,h=ih*s;
   const x=(960-w)*cx,y=(540-h)*cy+oy;ctx.save();ctx.globalAlpha=alpha;if(filter)ctx.filter=filter;ctx.drawImage(im,x,y,w,h);
-  const fl=im._fl;if(fl&&typeof flameGlow==='function')fl.forEach(([fx,fy,r=.045,nc],i)=>flameGlow(x+fx*w,y+fy*h,r*w,i+fx*13,nc));ctx.restore();}
+  const fl=im._fl;if(fl&&typeof flameGlow==='function')fl.forEach(([fx,fy,r=.045,nc],i)=>flameGlow(x+fx*w,y+fy*h,r*w,i+fx*13,nc));const ey=im._eye;if(ey)ey.forEach(([fx,fy,r],i)=>eyeGlow(x+fx*w,y+fy*h,r*w,i));ctx.restore();}
 // Trozo de flauta: giro de 15 fotogramas (media vuelta; la otra media es el mismo dibujo girado 180°) e icono
 const FRAG={spin:new Image(),icon:new Image()};FRAG.spin.src=SRC(document.getElementById('frag_spin'),'image/webp');FRAG.icon.src=SRC(document.getElementById('frag_icon'),'image/webp');
 function drawFrag(x,y,landed,size=90,alpha=1){const im=FRAG.spin;if(!ready(im))return false;const c=im.naturalHeight,n=Math.round(im.naturalWidth/c);
@@ -2342,7 +2366,12 @@ function drawGuardians(x,y,o){const C=o.C,id=o.id;
   // Bastian, el soldado, en la puerta
   const bAtk=o.atk&&(id==='alabarda'||id==='cerrojo');const kneelF=o.kneel?'brightness(.55)':'';
   const an=C.anim,aT=an?gt-an.t0:0;
-  if(o.kneel&&guaAnim('derrota',x,y,{t0:C.kneel,s:.7,alpha:o.alpha}));
+  if(ready(BAS_IMG)){const BS=.68;
+    if(o.kneel)atlasAnim(BAS_IMG,BAS_META,'derrota',x,y,{t0:C.kneel,s:BS,alpha:o.alpha});
+    else if(an&&an.type==='enemy'&&(id==='alabarda'||id==='cerrojo')&&aT<1.05)atlasAnim(BAS_IMG,BAS_META,id==='cerrojo'?'llaves':'alabarda',x,y,{t0:an.t0,s:BS,alpha:o.alpha});
+    else if(o.flash>.08)atlasAnim(BAS_IMG,BAS_META,'golpe',x,y,{frame:Math.min(2,Math.floor((1-o.flash)*3)),s:BS,alpha:o.alpha});
+    else atlasAnim(BAS_IMG,BAS_META,'reposo',x,y,{s:BS,alpha:o.alpha});}
+  else if(o.kneel&&guaAnim('derrota',x,y,{t0:C.kneel,s:.7,alpha:o.alpha}));
   else if(o.kneel){ctx.save();ctx.translate(x,y);ctx.scale(1,.8);ctx.translate(-x,-y);gspr(bAtk?'guardia-ataque':'guardia-frente',x,y,{s:.7,flip:false,alpha:o.alpha,flash:o.flash});ctx.restore();}
   else if(an&&an.type==='enemy'&&(id==='alabarda'||id==='cerrojo')&&aT<.95&&guaAnim('alabarda',x,y,{t0:an.t0,s:.7,alpha:o.alpha,flash:o.flash}));
   else gspr(bAtk?'guardia-ataque':'guardia-frente',x,y,{s:.7,flip:false,alpha:o.alpha,flash:id==='alabarda'||id==='cerrojo'||!id?o.flash:0});
@@ -2350,7 +2379,10 @@ function drawGuardians(x,y,o){const C=o.C,id=o.id;
   // Matteo, el músico, en la pasarela de arriba
   const PRB=has('pr_puerta')&&S.cb&&S.cb.cfg&&S.cb.cfg.bg===prisonBg;const mx=PRB?800:850,my=PRB?176+PR_OY():WALK2.y,mAtk=o.atk&&(id==='redoble'||id==='cierre');
   ctx.save();if(kneelF)ctx.filter=kneelF;shadowAt(mx,my,22);
-  if(SPR.matteo)sprite('matteo',mx,my,{s:.5,flip:true,alpha:o.alpha});else if(o.kneel&&guaAnim('derrota',mx,my,{t0:C.kneel+.4,s:.5,alpha:o.alpha}));else{ctx.globalAlpha=o.alpha;gspr('guardia-frente',mx,my,{s:.5,flip:false,alpha:o.alpha,flash:mAtk?o.flash:0});}
+  if(ready(MAT_IMG)){const MS=document.body.classList.contains('staffOut')?.37:.31; // pequeño: está lejos, en la pasarela, y así no lo tapa el Libro de las Deudas
+    if(o.kneel)atlasAnim(MAT_IMG,MAT_META,'derrota',mx,my,{t0:C.kneel+.4,s:MS,alpha:o.alpha});
+    else atlasAnim(MAT_IMG,MAT_META,(mAtk||(C.matteoPlay&&gt-C.matteoPlay<3))?'tocar':'reposo',mx,my,{s:MS,alpha:o.alpha,flash:mAtk?o.flash:0});}
+  else if(SPR.matteo)sprite('matteo',mx,my,{s:.5,flip:true,alpha:o.alpha});else if(o.kneel&&guaAnim('derrota',mx,my,{t0:C.kneel+.4,s:.5,alpha:o.alpha}));else{ctx.globalAlpha=o.alpha;gspr('guardia-frente',mx,my,{s:.5,flip:false,alpha:o.alpha,flash:mAtk?o.flash:0});}
   ctx.restore();
   if(mAtk||(C.matteoPlay&&gt-C.matteoPlay<3)){for(let i=0;i<3;i++){const k=((o.t*.8+i/3)%1);ctx.globalAlpha=(1-k)*o.alpha;ctx.fillStyle=id==='cierre'?'#9fd8c8':'#e0b04a';ctx.font='20px Georgia';ctx.fillText('♪',mx-30-k*60+Math.sin(k*6+i)*6,my-110-k*40);}ctx.globalAlpha=1;}
   if(C.silence&&gt-C.silence<3.5){ctx.save();ctx.fillStyle='#efe3c8';ctx.font='italic 16px Georgia';ctx.textAlign='center';ctx.globalAlpha=Math.min(1,(3.5-(gt-C.silence)));ctx.fillText('(Matteo deja de tocar)',mx,my-150);ctx.restore();}
@@ -2607,9 +2639,17 @@ async function effectG(id,pw,pre){
 }
 async function echoG(atk){
   /*SPEEDRUN*/if(SR.on)return;
-  const C=S.cb,D=diff();atk=varyAtk(atk,D);C.lastAtk=atk.id;C.state='echo';C.echo=true;C.cur=atk;say(`${C.short||C.name} prepara <b>${atk.name}</b>${atk.vtag}.<br>Escucha su melodía y repítela para esquivar.`);
+  const C=S.cb,D=diff();atk=varyAtk(atk,D);C.lastAtk=atk.id;C.state='echo';C.echo=true;C.cur=atk;const boosted=C.buff&&!atk.status&&atk.who&&atk.who===C.buffWho;
+  say(`${C.short||C.name} prepara <b>${atk.name}</b>${atk.vtag}${boosted?' <b style="color:#e0b04a">(potenciado por el pífano)</b>':''}.<br>${atk.status?'Escucha su melodía y repítela para resistir el efecto.':'Escucha su melodía y repítela para esquivar.'}`);
   const p=await perform(atk.notes,{bpm:D.bpm,countIn:D.countIn,speed:D.spd});gainMana(C,p);C.echo=false;const hits=p.notes.filter(n=>n.j&&n.j!=='fallo').length;scorePerf(p);
-  let dmg=Math.round(atk.dmg*(1-hits/p.notes.length)),txt=hits===p.notes.length?'¡Esquiva total! ':hits?`Esquivas a medias (${hits}/${p.notes.length}). `:'';
+  // Efectos de estado (Matteo y su pífano): no hacen daño; si repites toda la melodía, no te afectan
+  if(atk.status){const miss=1-hits/p.notes.length;let t2='';
+    if(!miss)t2='¡Resistes! Tu melodía tapa la suya.';
+    else if(atk.status==='buff'){C.buff=miss>=.6?1.6:1.3;C.buffWho=atk.buffs||'Bastian';t2=`${atk.name}: el próximo ataque de ${C.buffWho} será ${miss>=.6?'mucho ':''}más fuerte.`;}
+    else if(atk.status==='drain'){C.conf=true;const loss=C.mana!=null?Math.max(1,Math.round((atk.drain||3)*miss)):0;if(loss)C.mana=Math.max(0,C.mana-loss);
+      t2=`${atk.name}: las ratas se confunden${loss?` y pierden ${loss} de frenesí`:''}.`;}
+    say(t2);await animWait({type:'enemy',dur:1.5,dmg:0,id:atk.id,fx:atk.fx});C.cur=null;hudG();return;}
+  let dmg=Math.round(atk.dmg*(1-hits/p.notes.length)*(boosted?C.buff:1)),txt=(boosted?(C.buff=0,'¡Golpe potenciado! '):'')+(hits===p.notes.length?'¡Esquiva total! ':hits?`Esquivas a medias (${hits}/${p.notes.length}). `:'');
   if(dmg>0&&C.shield){const ab=Math.min(C.shield,dmg);dmg-=ab;txt+=`La muralla para ${ab}. `;C.shield=0;C.wallFall=gt;}
   if(dmg>0){txt+=`${atk.name}: ${dmg} de daño.`;if(atk.fire){C.burn=true;txt+=' Algunas ratas arden.';}if(atk.confuse){C.conf=true;txt+=' Las ratas, confundidas, se muerden entre ellas.';}}else if(!txt)txt='Sin daño.';
   say(txt);await animWait({type:'enemy',dur:1.5,dmg,id:atk.id,fx:atk.fx});C.cur=null;hudG();
@@ -2991,7 +3031,10 @@ async function c4finale(C){
   await dialog([N('Las cabezas se fueron callando como se apagan las velas de una iglesia, desde el fondo. Llegó a la vuelta de arriba y se paró, como siempre, con los dedos en el aire. El rey esperó. Y en aquella espera el nudo se aflojó, como se les sueltan los puños a los niños cuando la nana se para antes de tiempo.')]);C.untie=gt;squeaks(16);await wait(2.6);musicPlay('game');
 }
 async function c4s3(){ // Combate: Il Re dei Ratti
-  ensureNotes(['DO','RE2','MI']);S.fade=1;musicPlay('re');
+  ensureNotes(['DO','RE2','MI']);S.fade=1;
+  await bossIntro({a:'boss_re_a',b:'boss_re_b',music:'re',name:'IL RE DEI RATTI',title:'Rey encadenado de las casas selladas',
+    line:'Lo tenían encadenado para que acudiéramos todas. Martes y viernes, fuego. Y él gritaba con la voz de los médicos, porque era la única que había oído.',quote:'Que acudan todas. Que no quede ni una.'});
+  S.fade=1;S.fadeTo=1;musicPlay('re');
   await bossFight({name:'Il Re dei Ratti · nudo',short:'Il Re dei Ratti',cry:['Il Re dei Ratti, con voz de médico','Martes y viernes, fuego. Que acudan todas. Que no quede ni una.'],hp:110,shiftAt:55,floor:335,ex:700,lunge:60,shadow:70,chains:true,
     sp1:['enjambre','muralla','ojos','eco','marea'],sp2:['enjambre','muralla','ojos','eco','marea','roedoras'],
     atk1:[ATK4.chillido,ATK4.avalancha,ATK4.coletazo],atk2:[ATK4.cadenazo,ATK4.avalancha,ATK4.chillido,ATK4.coletazo],
@@ -4435,8 +4478,13 @@ async function a1s2(){ // La puerta de agua: combate contra los Guardianes
   await bossFight({name:'Los Guardianes de las Puertas',short:'Los Guardianes',hp:70,shiftAt:35,cry:['Bastian','Todo en esta ciudad es de una deuda, forastero. ¡Vuelve a tu celda!'],
     sp1:['enjambre'],sp2:['enjambre','muralla','ojos'],
     order:['Bastian','Matteo'], // dos enemigos: Flautista, Bastian, Matteo
-    atk1:[{who:'Bastian',id:'alabarda',name:'Golpe de alabarda',notes:['LA','SOL','LA'],dmg:6},{who:'Matteo',id:'redoble',name:'Redoble',notes:['SOL','SOL','SI'],dmg:6,fx:'song'}],
-    atk2:[{who:'Bastian',id:'cerrojo',name:'Cerrojo',notes:['DO','LA','SOL'],dmg:7},{who:'Matteo',id:'cierre',name:'Canción de cierre',notes:['DO','SI','LA'],dmg:8,confuse:true,fx:'song'}],
+    // Bastian ataca; Matteo no hace daño: con el pífano potencia a Bastian o confunde a las ratas y les baja el frenesí (decisión de Oscar, 09-12-2026)
+    atk1:[{who:'Bastian',id:'alabarda',name:'Golpe de alabarda',notes:['LA','SOL','LA'],dmg:8},
+      {who:'Matteo',id:'redoble',name:'Redoble de guardia',notes:['SOL','SOL','SI'],dmg:0,status:'buff',fx:'song'},
+      {who:'Matteo',id:'cierre',name:'Cancioncilla de taberna',notes:['LA','SI','LA'],dmg:0,status:'drain',drain:3,fx:'song'}],
+    atk2:[{who:'Bastian',id:'cerrojo',name:'Cerrojo',notes:['DO','LA','SOL'],dmg:10},
+      {who:'Matteo',id:'redoble',name:'Redoble de guardia',notes:['SOL','SI','DO'],dmg:0,status:'buff',fx:'song'},
+      {who:'Matteo',id:'cierre',name:'Canción de cierre',notes:['DO','SI','LA'],dmg:0,status:'drain',drain:4,fx:'song'}],
     bg:prisonBg,floor:()=>has('pr_puerta')?412+PR_OY():338,ex:640,lunge:60,shadow:36,drawFoe:drawGuardians,
     weakText:'Las exploradoras ven que Bastian cojea de la pierna izquierda.',
     enjText:C=>C.phase===1?'Las ratas trepan por la alabarda de Bastian':'Las ratas suben por la escalera y muerden a los dos',
@@ -4452,7 +4500,7 @@ async function a1s2(){ // La puerta de agua: combate contra los Guardianes
       N('Entre las llaves, colgado de una argolla más fina, había un trozo oscuro, pulido, con dos agujeros. Bastian se puso la mano encima, como quien tapa una herida.'),
       L('Bastian','Esto es de la República.'),
       L('El Flautista','Esto es de una deuda.'),
-      Ns('Son dos: después de cada turno tuyo ataca Bastian y luego Matteo. Escucha quién toca antes de repetir la melodía.')],
+      Ns('Son dos: después de cada turno tuyo ataca Bastian y luego toca Matteo. Matteo no golpea: con su pífano potencia el próximo golpe de Bastian o confunde a tus ratas y les quita frenesí. Repite su melodía entera para resistirlo.')],
     onShift:async C=>{await dialog([N('Salté de su hombro al brazo de Bastian y le corrí por la manga hasta la barba. Las ratas negras del canal, las que se comían la sopa de los carceleros, salieron del agua y se le subieron por la pierna mala.',{sfx:()=>squeaks(10)}),
         N('El aro de las llaves se soltó del cinto y cayó al rellano con un estrépito de campanas. Entre las llaves rodó el trozo oscuro, pulido.',{sfx:()=>{C.frag=gt;}})]);
       await wait(1.2);C.frag=null;
