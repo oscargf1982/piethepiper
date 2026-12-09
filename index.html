@@ -34,6 +34,8 @@ canvas{width:100%;height:100%;display:block;border:2px solid #3a2a20;border-radi
 .mrow.agit .eyes{border-color:#ff3a22;animation:agit .45s infinite alternate}.mrow.agit .mtxt{color:#ff6a4a}@keyframes agit{from{box-shadow:0 0 4px #ff2a10}to{box-shadow:0 0 14px #ff2a10;transform:translateX(1px)}}.hud .mtxt{font-size:.85em;color:#e8a090;white-space:nowrap}
 .hud.right .bar>i{background:linear-gradient(#9fc489,#4b6b3a);margin-left:auto}
 #msg{position:absolute;left:50%;top:1.5%;transform:translateX(-50%);width:40%;text-align:center;font-size:clamp(10px,1.9cqw,26px);line-height:1.25;text-shadow:0 1px 3px #000,0 0 8px #000;color:var(--bone);pointer-events:none}
+/* combate a dos (Guardianes): el Libro de las Deudas va arriba en el centro y el aviso debajo, para que Matteo se vea grande en la pasarela */
+body.duo .hud.right{right:auto;left:50%;transform:translateX(-50%);width:30%;text-align:center}body.duo #msg{top:11%}
 #msg:empty{display:none}
 #dlg{position:absolute;left:4%;right:4%;bottom:4%;background:rgba(13,10,9,.88);border:1px solid #6b4f3c;border-radius:6px;padding:1.2cqw 1.8cqw 1.6cqw;font-size:clamp(13px,2.15cqw,30px);line-height:1.3;cursor:pointer;box-shadow:0 0 18px rgba(0,0,0,.8)}
 #dlg .who{font-family:'Cinzel Decorative',Georgia,serif;font-size:.72em;color:var(--gold);letter-spacing:.5px;margin-bottom:.3em}
@@ -244,6 +246,7 @@ body.ingame #bMute{display:none}
   .hud.right{width:38%}.debt .dn{font-size:.95em}
   /* móvil vertical: Libro de las Deudas más pequeño y arriba en el centro, junto a la vida, para que no tape a los enemigos de la derecha (Matteo en la pasarela) */
   .hud.right{width:34%;right:auto;left:31%;text-align:center}.hud.right .debt{font-size:.74em;padding:.2em .55em .5em}
+  body.duo .hud.right{left:31%;transform:none}body.duo #msg{top:1.5%}
 }
 @media (orientation:landscape) and (max-height:560px){
   #controls{overflow-y:auto}
@@ -596,6 +599,8 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="face_dottore" data-src="assets/face_dottore.webp?v=24971804"></script>
 <script type="text/plain" id="face_ester" data-src="assets/face_ester.webp?v=d9101dbf"></script>
 <script type="text/plain" id="face_flautista" data-src="assets/face_flautista.webp?v=96f8a33b"></script>
+<script type="text/plain" id="face_bastian" data-src="assets/face_bastian.webp?v=7c71008d"></script>
+<script type="text/plain" id="face_matteo" data-src="assets/face_matteo.webp?v=06483c96"></script>
 <script type="text/plain" id="face_guardia" data-src="assets/face_guardia.webp?v=6fad1825"></script>
 <script type="text/plain" id="face_medico" data-src="assets/face_medico.webp?v=6534a6e1"></script>
 <script type="text/plain" id="face_monaca" data-src="assets/face_monaca.webp?v=8f1d65e1"></script>
@@ -699,6 +704,8 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_boss_guardianes_b" data-src="assets/img_boss_guardianes_b.jpg?v=c984c841"></script>
 <script type="text/plain" id="img_boss_re_a" data-src="assets/img_boss_re_a.jpg?v=c8a4d7ed"></script>
 <script type="text/plain" id="img_boss_re_b" data-src="assets/img_boss_re_b.jpg?v=cab6afda"></script>
+<script type="text/plain" id="img_boss_tarantella_a" data-src="assets/img_boss_tarantella_a.jpg?v=1e8dc7d4"></script>
+<script type="text/plain" id="img_boss_tarantella_b" data-src="assets/img_boss_tarantella_b.jpg?v=18b7094e"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
 <script type="text/plain" id="pub_atlas" data-src="assets/pub_atlas.webp?v=10553540"></script>
 <script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
@@ -977,7 +984,7 @@ let D=null;
 // Caras de los personajes en los diálogos (recortes de las hojas de personaje)
 const FACES={};document.querySelectorAll('script[id^="face_"]').forEach(s=>{FACES[s.id.slice(5)]=SRC(s,'image/webp');});
 const FACE_RULES=[[/^Pulce/,'pulce'],[/tras una ventana/,'ventana'],[/^Un barquero$/,'barquero'],[/^Una niña$/,'nina'],[/lavandera/i,'lavandera'],[/Flautista/,'flautista'],[/^Ester/,'ester'],[/^Tano/,'tano'],[/Monaca/,'monaca'],[/Dottore/,'dottore'],[/Morosin/,'morosin'],[/Bettina/,'bettina'],
-  [/^(Bastian|El guardia|Un guardia|Los Guardianes)/,'guardia'],[/^(El médico|Un médico|Otro médico|Los médicos)/,'medico']];
+  [/^Bastian/,'bastian'],[/^Matteo/,'matteo'],[/^(El guardia|Un guardia|Los Guardianes)/,'guardia'],[/^(El médico|Un médico|Otro médico|Los médicos)/,'medico']];
 function setFace(who){const r=who&&FACE_RULES.find(([re])=>re.test(who)),src=r&&FACES[r[1]];const f=$('dFace');
   if(src){if(f.getAttribute('src')!==src)f.src=src;$('dlg').classList.add('hasface');}else{$('dlg').classList.remove('hasface');f.removeAttribute('src');}}
 // La mancha (Il Segno del Debito): al leer que crece, se ve la imagen que toca según los castigos
@@ -1399,7 +1406,7 @@ function loop(now){
   else if(S.mode==='combat'){drawCombat(rt,dt);drawPHud(rt);drawStaff(rt);}
   else if(S.mode==='combat1'){drawCombat1(rt,dt);drawPHud(rt);if(S.cb.kneel==null)drawStaff(rt);}
   else if(S.mode==='stillstaff'){drawCover(IMG[S.img],kbParams());if(S.fx)S.fx(rt,dt);drawPHud(rt);drawStaff(rt);}
-  if(!['combat','combat1','stillstaff'].includes(S.mode))document.body.classList.remove('phud');
+  if(!['combat','combat1','stillstaff'].includes(S.mode)){document.body.classList.remove('phud');document.body.classList.remove('duo');}
   if(FBv){const m=1+FBv/22;ctx.save();ctx.translate(480,66);ctx.scale(m,m);ctx.translate(-480,-66);NOBOOST=true;try{drawPrompt();}finally{NOBOOST=false;ctx.restore();}}else drawPrompt();
   drawMark();
   if(S.overlay){if(FBv){const m=1+FBv/22;ctx.save();ctx.beginPath();ctx.rect(0,0,960,540);ctx.clip();ctx.translate(480,270);ctx.scale(m,m);ctx.translate(-480,-270);NOBOOST=true;
@@ -2377,9 +2384,9 @@ function drawGuardians(x,y,o){const C=o.C,id=o.id;
   else gspr(bAtk?'guardia-ataque':'guardia-frente',x,y,{s:.7,flip:false,alpha:o.alpha,flash:id==='alabarda'||id==='cerrojo'||!id?o.flash:0});
   if(!C.frag&&C.phase===1&&drawFragIcon(x-12,y-70,24,.5));else if(!C.frag&&C.phase===1){ctx.fillStyle='#b8a070';ctx.beginPath();ctx.arc(x-12,y-78,6,0,7);ctx.strokeStyle='#b8a070';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#6b4423';ctx.fillRect(x-14,y-72,5,14);}
   // Matteo, el músico, en la pasarela de arriba
-  const PRB=has('pr_puerta')&&S.cb&&S.cb.cfg&&S.cb.cfg.bg===prisonBg;const mx=PRB?800:850,my=PRB?176+PR_OY():WALK2.y,mAtk=o.atk&&(id==='redoble'||id==='cierre');
+  const PRB=has('pr_puerta')&&S.cb&&S.cb.cfg&&S.cb.cfg.bg===prisonBg;if(PRB&&!document.body.classList.contains('duo'))document.body.classList.add('duo');const mx=PRB?800:850,my=PRB?176+PR_OY():WALK2.y,mAtk=o.atk&&(id==='redoble'||id==='cierre');
   ctx.save();if(kneelF)ctx.filter=kneelF;shadowAt(mx,my,22);
-  if(ready(MAT_IMG)){const MS=document.body.classList.contains('staffOut')?.37:.31; // pequeño: está lejos, en la pasarela, y así no lo tapa el Libro de las Deudas
+  if(ready(MAT_IMG)){const MS=PRB?(document.body.classList.contains('staffOut')?.6:.34):(document.body.classList.contains('staffOut')?.37:.31); // en la pasarela de la prisión el Libro se aparta al centro (body.duo)
     if(o.kneel)atlasAnim(MAT_IMG,MAT_META,'derrota',mx,my,{t0:C.kneel+.4,s:MS,alpha:o.alpha});
     else atlasAnim(MAT_IMG,MAT_META,(mAtk||(C.matteoPlay&&gt-C.matteoPlay<3))?'tocar':'reposo',mx,my,{s:MS,alpha:o.alpha,flash:mAtk?o.flash:0});}
   else if(SPR.matteo)sprite('matteo',mx,my,{s:.5,flip:true,alpha:o.alpha});else if(o.kneel&&guaAnim('derrota',mx,my,{t0:C.kneel+.4,s:.5,alpha:o.alpha}));else{ctx.globalAlpha=o.alpha;gspr('guardia-frente',mx,my,{s:.5,flip:false,alpha:o.alpha,flash:mAtk?o.flash:0});}
@@ -3565,7 +3572,10 @@ async function c6finale(C){
   squeaks(12);await wait(1.6);musicPlay('tarantella');
 }
 async function c6s3(){ // Combate: La Tarantella
-  ensureNotes(['DO','RE2','MI','RE']);c6st();S.fade=1;musicPlay('tarantella');
+  ensureNotes(['DO','RE2','MI','RE']);c6st();S.fade=1;
+  await bossIntro({a:'boss_tarantella_a',b:'boss_tarantella_b',music:'tarantella',name:'LA TARANTELLA',title:'La dama del San Cassiano, ahora en el San Luca',
+    line:'Volvía a bailar. Alguien, arriba, había vuelto a coger los hilos.',quote:'¡Que bailen! ¡Que bailen todos!'});
+  S.fade=1;S.fadeTo=1;musicPlay('tarantella');
   const opt=a=>a.filter(id=>SPELLS[id]&&id!=='contra');
   await bossFight({c6:true,name:'La Tarantella',short:'La Tarantella',cry:['La Tarantella','¡Que bailen! ¡Que bailen todos!'],hp:100,shiftAt:50,floor:has('teatro_esc')?458:335,ex:700,lunge:40,shadow:50,
     sp1:opt(['compas','enjambre','muralla','ojos','contra']),sp2:opt(['coro','compas','enjambre','muralla','ojos','contra']),
@@ -4475,6 +4485,7 @@ async function a1s2(){ // La puerta de agua: combate contra los Guardianes
   S.fade=1;await bossIntro({a:'boss_guardianes_a',b:'boss_guardianes_b',music:'guardianes',name:'LOS GUARDIANES DE LAS PUERTAS',title:'Bastian y Matteo, carceleros de las Prigioni',
     line:'Las llaves de Bastian sonaban como una iglesia pequeña. Y entre todas ellas había una que no abría ninguna puerta.',quote:'De esta. Y de todas las que el Provveditore manda cerrar.'});
   musicPlay('guardianes');S.fade=1;S.fadeTo=1;
+  document.body.classList.add('duo');try{
   await bossFight({name:'Los Guardianes de las Puertas',short:'Los Guardianes',hp:70,shiftAt:35,cry:['Bastian','Todo en esta ciudad es de una deuda, forastero. ¡Vuelve a tu celda!'],
     sp1:['enjambre'],sp2:['enjambre','muralla','ojos'],
     order:['Bastian','Matteo'], // dos enemigos: Flautista, Bastian, Matteo
@@ -4514,6 +4525,7 @@ async function a1s2(){ // La puerta de agua: combate contra los Guardianes
       L('El Flautista','No lo sé. Decídmelo vos.')]);},
     winText:'Los Guardianes se rindieron.',
     fall:[N('Cayó contra la reja. Le mordí el dedo, fuerte.'),L('El Flautista','Todavía no. Todavía me deben algo.')]});
+  }finally{document.body.classList.remove('duo');}
 }
 async function a1s3(){ // La deuda de los Guardianes y la huida
   ensureNotes(['DO']);
@@ -4719,6 +4731,9 @@ function taraCrowd(t,k){if(!ready(PUB_IMG))return;const PUB_DK=baked(PUB_IMG,PUB
     ctx.save();ctx.translate(x,y);ctx.scale(fl?-s:s,s);ctx.drawImage(PUB_DK,m.x,m.y,m.w,m.h,-mA.w/2,-m.h,m.w,m.h);ctx.restore();});}
 async function a1tara(){ // Primer combate contra la Tarantella (1637): interrumpido
   ensureNotes(['DO','RE2','MI','RE']);c6st();S.fade=1;COSTUME='bauta';
+  await bossIntro({a:'boss_tarantella_a',b:'boss_tarantella_b',music:'teatro',name:'LA TARANTELLA',title:'La dama del San Cassiano',
+    line:'No respiraba. No olía a nadie. Olía a madera y a cola. Y aun así bailaba mejor que todos los vivos del teatro.',quote:'¡Que bailen! ¡Que bailen todos!'});
+  S.fade=1;S.fadeTo=1;
   const opt=a=>a.filter(id=>SPELLS[id]);
   const SCE=has('sc_escenario');await bossFight({name:'La Tarantella',short:'La Tarantella',cry:['La Tarantella','¡Que nadie se pare! ¡Que nadie se pare!'],hp:80,shiftAt:40,floor:SCE?452:335,ex:700,lunge:40,shadow:50,
     sp1:opt(['enjambre','muralla','ojos','roedoras']),sp2:opt(['enjambre','muralla','ojos','eco','marea','roedoras']),
