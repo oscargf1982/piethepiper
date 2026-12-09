@@ -505,6 +505,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_carta" data-src="assets/img_carta.jpg?v=2c5a8930"></script>
 <script type="text/plain" id="img_granero" data-src="assets/img_granero.jpg?v=850293b2"></script>
 <script type="text/plain" id="img_pr_bando" data-src="assets/img_pr_bando.jpg?v=5675a636"></script>
+<script type="text/plain" id="img_pr_hondo" data-src="assets/img_pr_hondo.jpg?v=ae183c0f"></script>
 <script type="text/plain" id="img_ex_bodega" data-src="assets/img_ex_bodega.jpg?v=d05e8f31"></script>
 <script type="text/plain" id="img_ex_sal" data-src="assets/img_ex_sal.jpg?v=4fb447d0"></script>
 <script type="text/plain" id="img_exodo" data-src="assets/img_exodo.jpg?v=43e114a7"></script>
@@ -1686,7 +1687,7 @@ async function scene4(){
   await fade(0,1.2);
   await dialog([N('Habían aprendido sus tres notas. Y una noche salió un bando: desde la puesta del sol hasta el alba, ninguna barca podía navegar por el Canal Grande. No decía nada de ratas. No hacía falta.'),
     N('Eso que os voy a contar ahora no lo vi. Yo estaba con Tano. Me lo contó, años más tarde, una de ellas.')]);
-  await fade(1,.7);S.fx=null;still(has('pr_hondo')?'pr_hondo':has('ex_bodega')?'ex_bodega':'exodo',{z0:1.12,z1:1.02,x0:.45,x1:.5,y0:.4,y1:.5,dur:16});await fade(0,1);
+  await fade(1,.7);S.fx=null;if(has('pr_hondo'))still('pr_hondo',{z0:1.2,z1:1.12,x0:.3,x1:.45,y0:.2,y1:.75,dur:18});else still(has('ex_bodega')?'ex_bodega':'exodo',{z0:1.12,z1:1.02,x0:.45,x1:.5,y0:.4,y1:.5,dur:16});await fade(0,1);
   await dialog([N('Aquella noche no empezó en el canal. Empezó abajo, en los sitios más hondos de Venecia, donde la música de fuera no llega: las bodegas de los palacios, los almacenes de sal de la Dogana.')]);
   await fade(1,.8);S.fx=null;
   let cr=null; // el criado que baja a por vino
