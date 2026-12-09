@@ -694,7 +694,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_sc_par_suelo" data-src="assets/spr_sc_par_suelo.webp?v=1786e3a8"></script>
 <script type="text/plain" id="img_c6_piazza" data-src="assets/img_c6_piazza.jpg?v=9879c282"></script>
 <script type="text/plain" id="img_sl_calle" data-src="assets/img_sl_calle.jpg?v=9d881cae"></script>
-<script type="text/plain" id="img_teatro" data-src="assets/img_teatro.jpg?v=07d9beef"></script>
+<script type="text/plain" id="img_teatro" data-src="assets/img_teatro.jpg?v=1c2eff33"></script>
 <script type="text/plain" id="img_teatro_esc" data-src="assets/img_teatro_esc.jpg?v=611877be"></script>
 <script type="text/plain" id="img_teatro_arde" data-src="assets/img_teatro_arde.jpg?v=586ce924"></script>
 <script type="text/plain" id="img_c6_recuerdo" data-src="assets/img_c6_recuerdo.jpg?v=375bd8af"></script>
@@ -3580,7 +3580,7 @@ async function c6s1(){ // Entre los bailarines
   const p=walkScene({img:aimg('teatro','c6_piazza'),y:490,s:.62,start:60,exitX:905,need:['tano','mascara'],blocked:'Él no quiso acercarse al escenario sin mirar antes alrededor.',
     extra:(t,dt)=>{if(calm&&gt-calm<6){const k=Math.min(1,(gt-calm)/.4)*Math.min(1,(6-(gt-calm))/1.2);ctx.fillStyle=`rgba(10,20,15,${.35*k})`;ctx.fillRect(0,0,960,430);}tf(t,dt);pf(t,dt);},
     spots:[
-      {id:'mascara',x:330,y:505,label:'Máscara en el suelo',once:true,fn:()=>dialog([N('En el telón pintado, la Piazzetta, una góndola negra y una figura de capa roja tocando la flauta. Detrás, ratas pintadas con los dientes muy grandes y los ojos rojos, como los cristales de las máscaras.'),
+      {id:'mascara',x:290,y:505,label:'Máscara en el suelo',once:true,fn:()=>dialog([N('En el telón pintado, la Piazzetta, una góndola negra y una figura de capa roja tocando la flauta. Detrás, ratas pintadas con los dientes muy grandes y los ojos rojos, como los cristales de las máscaras.'),
         N('Ninguna rata tiene los ojos así. Las nuestras los tienen negros, o del color del agua de los canales. Es una cosa pequeña, ya lo sé. Pero me dio rabia.')])},
       {id:'tano',x:600,at:()=>{const W=S.walk;return {x:W.x+(W.face>0?-120:120),y:W.y-170};},r:160,label:'Tano',once:true,fn:async()=>{
         await dialog([N('En el patio ya se bailaba antes de que bajara la dama. Una mujer gorda, con la cara roja, bailaba y lloraba a la vez, y decía «basta, basta, que me ahogo», y no paraba.'),
@@ -4977,10 +4977,10 @@ async function a2s1(){ // Venecia en carnaval: todos van disfrazados de ti
 async function a2obra(){ // La función: Il Pifferaio
   musicPlay('comedia');
   c6st();still(aimg('teatro_esc','c6_escenario'),{z0:1.0,z1:1.06,dur:40});S.fx=t=>{if(!has('teatro_esc'))maskers(t,580,{n:10,s:1,dark:.9});};await fade(0,1.2);
-  await dialog([N('Entró Morosin cuando ya habían apagado la mitad de las velas. No hubo trompetas: hubo un silencio que corrió por la herradura como corre el fuego por una cortina. Morosin era viejo. Yo no lo esperaba.'),
+  await dialog([N('Entró Morosin cuando ya habían apagado la mitad de las velas. No hubo trompetas: hubo un silencio que corrió por la herradura como corre el fuego por una cortina. Morosin era viejo. Yo no lo esperaba.',{sfx:()=>{if(has('a2_morosin'))still('a2_morosin',{z0:1.0,z1:1.06,dur:30});}}),
     N('Pelo blanco, la cara chupada y amarilla, el guante gris en la derecha. Y la izquierda, la desnuda, a veces se la llevaba al pecho, como quien tiene un dolor ahí y no quiere que se note. El teatro entero se puso de pie y le aplaudió.'),
     N('La comedia era mala, y larga, y la mitad era mentira y la otra mitad era peor: verdad puesta del revés. El Flautista de la comedia decía en falsete que se iba a comer a los niños. Yo sentí que él temblaba por dentro.'),
-    N('El patio no le dejó quedarse al fondo. Un barquero grande le agarró de la capa: «¡Tú eres de la comedia! ¡Sube!». Y le empujaron entre todos, como empuja el agua una cosa que flota, hasta las tablas.'),
+    N('El patio no le dejó quedarse al fondo. Un barquero grande le agarró de la capa: «¡Tú eres de la comedia! ¡Sube!». Y le empujaron entre todos, como empuja el agua una cosa que flota, hasta las tablas.',{sfx:()=>{if(has('a2_empujan'))still('a2_empujan',{z0:1.0,z1:1.06,dur:30});}}),
     L('El actor que hace de Morosin','¡Atrás, brujo de Hamelin! ¡Venecia no hace tratos con demonios!'),
     L('El apuntador','¡La melodía del guion, burro! SI, LA, SOL. Y luego te caes muerto.'),
     L('Alvise Morosin','Toca, músico. Has venido a eso. Toca tu papel. Venecia está esperando.')]);
@@ -4991,7 +4991,7 @@ async function a2obra(){ // La función: Il Pifferaio
     await dialog([N('Se quitó la máscara del niño y se quedó con su cara. Y tocó el treinta. No sé de qué otra forma decirlo. Las puertas con cruces rojas. El carro de la campana. El guante gris colocando el último ladrillo.'),
       N('Las ratas del San Luca salieron de debajo de las tablas y de los huecos de los palcos, y se quedaron quietas en los bordes de todo, mirándole. Y repitieron. Lo que repitieron solo lo oímos nosotros.'),
       N('La gente no lo oyó. Pero se acordó. Los viejos sobre todo. Se acordaron de quién había cerrado sus puertas. Y algunos levantaron la cabeza hacia el palco verde.')]);}
-  await dialog([N('Morosin aplaudió. Solo él. Despacio, con el guante contra la palma desnuda, como quien da palmadas a un caballo.'),
+  await dialog([N('Morosin aplaudió. Solo él. Despacio, con el guante contra la palma desnuda, como quien da palmadas a un caballo.',{sfx:()=>{if(has('a2_aplaude'))still('a2_aplaude',{z0:1.0,z1:1.06,dur:30});}}),
     L('Alvise Morosin','Muy bien, músico. Qué bien lo haces. Siempre lo has hecho bien.'),
     L('Alvise Morosin','Venecia, mirad bien a vuestro Pifferaio. No es un actor. Es él. Ha vuelto para encantaros con su música, igual que la otra vez.'),
     N('Levantó la mano del guante. Y en las tres puertas del San Luca se oyó un ruido que no era música: madera contra madera. Las trancas. Estaban cerrando las puertas por fuera.'),
