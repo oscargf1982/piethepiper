@@ -409,7 +409,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
         <option value="1">Escena 1 · Llegada a Venecia</option>
         <option value="2">Escena 2 · El pacto</option>
         <option value="3">Escena 3 · Los graneros (aprender las notas)</option>
-        <option value="4">Escena 4 · El éxodo (ritmo)</option>
+        <option value="4">Escena 4 · El éxodo (bodega y almacenes de sal)</option>
         <option value="5">Escena 5 · Las primeras cruces</option>
         <option value="6">Escena 6 · La acusación (combate)</option>
         <option value="7">Escena 7 · La laguna</option>
@@ -478,6 +478,8 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_pacto" data-src="assets/img_pacto.jpg?v=a4bddddb"></script>
 <script type="text/plain" id="img_carta" data-src="assets/img_carta.jpg?v=2c5a8930"></script>
 <script type="text/plain" id="img_granero" data-src="assets/img_granero.jpg?v=850293b2"></script>
+<script type="text/plain" id="img_ex_bodega" data-src="assets/img_ex_bodega.jpg?v=5489f868"></script>
+<script type="text/plain" id="img_ex_sal" data-src="assets/img_ex_sal.jpg?v=9409449b"></script>
 <script type="text/plain" id="img_exodo" data-src="assets/img_exodo.jpg?v=43e114a7"></script>
 <script type="text/plain" id="img_castello" data-src="assets/img_castello.jpg?v=17fbca1f"></script>
 <script type="text/plain" id="par_p1" data-mime="image/jpeg" data-src="assets/par_p1.jpg?v=f1dd16e8"></script>
@@ -1039,7 +1041,7 @@ function gspr(n,x,y,{flip=false,flash=0,alpha=1,s=.62}={}){
   if(flash>0)ctx.filter=`brightness(${1+flash*1.6}) sepia(${flash*.6})`;ctx.drawImage(G_IMG,m.x,m.y,m.w,m.h,-m.ax,-m.ay,m.w,m.h);ctx.restore();}
 let RAT_DARKEN=false;function ratDark(){if(!RAT_IMG._dk){const c=document.createElement('canvas');c.width=RAT_IMG.naturalWidth;c.height=RAT_IMG.naturalHeight;const x=c.getContext('2d');x.filter='brightness(.5) sepia(.7) saturate(1.3)';x.drawImage(RAT_IMG,0,0);RAT_IMG._dk=c;}return RAT_IMG._dk;}
 function spr(n,x,y,s=1,flip=false,rot=0,alpha=1){const m=RAT_META[n];if(!m||!ready(RAT_IMG))return;ctx.save();ctx.translate(x,y);if(rot)ctx.rotate(rot);ctx.scale((flip?-1:1)*s*.68,s*.68);ctx.globalAlpha=alpha;
-  ctx.drawImage(RAT_DARKEN?ratDark():RAT_IMG,m.x,m.y,m.w,m.h,-m.ax,-m.ay,m.w,m.h);ctx.restore();}
+  ctx.drawImage(RAT_DARKEN?ratDark():RAT_TINT?ratTint(RAT_TINT):RAT_IMG,m.x,m.y,m.w,m.h,-m.ax,-m.ay,m.w,m.h);ctx.restore();}
 function shadowAt(x,y,w){ctx.save();ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(x,y,w,6,0,0,7);ctx.fill();ctx.restore();}
 function redEyes(x,y,s=1){ctx.save();ctx.shadowColor='#ff2a1a';ctx.shadowBlur=8;ctx.fillStyle='#ff3b24';ctx.beginPath();ctx.arc(x-3*s,y,1.6*s,0,7);ctx.arc(x+3*s,y,1.6*s,0,7);ctx.fill();ctx.restore();}
 const popups=[];function popup(text,color,x=HITX,y=395){popups.push({text,color,x,y,t0:gt});}
@@ -1087,7 +1089,7 @@ function walkScene(cfg){
 }
 // Puntos de interés: x,y = dónde está la marca en el dibujo; wx = hasta dónde camina el Flautista (por defecto x);
 // at() = posición que se mueve (p. ej. un personaje que te sigue). Se puede caminar con clic/toque o con ◀ ▶.
-function spotOK(s){const W=S.walk;return !s.auto&&!(s.once&&W.done.has(s.id));}
+function spotOK(s){const W=S.walk;return !s.auto&&!(s.once&&W.done.has(s.id))&&!(s.gone&&s.gone());}
 function spotPos(s){const W=S.walk;if(s.at)return s.at();return {x:s.x,y:s.y??W.y-150};}
 function spotWX(s){const W=S.walk;const x=s.at?s.at().x:(s.wx??s.x);return Math.max(W.minX,Math.min(W.maxX,x));}
 function spotNear(s){const W=S.walk;return Math.abs(W.x-spotWX(s))<(s.r||60);}
@@ -1143,7 +1145,7 @@ function drawWalk(t,dt){
   const bob=W.moving?Math.abs(Math.sin(t*9))*3:0,sway=0;
   shadowAt(W.x,W.y,34*W.s/.6);
   ctx.save();ctx.translate(W.x,W.y);ctx.rotate(sway);ctx.translate(-W.x,-W.y);
-  if(!flaAnim(W.moving?'caminar':'reposo',W.x,W.y,{flip:W.face<0,s:W.s}))cspr('flautista-lado',W.x,W.y-bob,{flip:W.face<0,s:W.s,sy:1+Math.sin(t*2)*.008});ctx.restore();
+  if(W.play&&gt<W.play&&!W.moving)cspr('flautista-tocando',W.x,W.y,{flip:W.face<0,s:W.s});else if(!flaAnim(W.moving?'caminar':'reposo',W.x,W.y,{flip:W.face<0,s:W.s}))cspr('flautista-lado',W.x,W.y-bob,{flip:W.face<0,s:W.s,sy:1+Math.sin(t*2)*.008});ctx.restore();
   if(W.redEyes)redEyes(W.x+(W.face<0?-5:5)*W.s/.6,W.y-W.s*318,1.2);
   if(W.par&&ready(IMG[W.par.back]))drawPar(W,1);
   if(W.post)W.post(t,dt);
@@ -1562,23 +1564,145 @@ async function scene3(){
     L('El Flautista','Viene de allí. De esa isla con campanario.')]);
   await wait(.8);await fade(1,1);
 }
+// ---------- Éxodo: dos escenas de exploración (bodega del palacio y almacenes de sal) + la imagen del éxodo narrada ----------
+// Las ratas escondidas salen con SI tocado cerca de su escondite; LA las para; SOL las vuelve a poner detrás de él.
+let RAT_TINT=null;const RAT_TC={};function ratTint(k){if(!RAT_TC[k]){const c=document.createElement('canvas');c.width=RAT_IMG.naturalWidth;c.height=RAT_IMG.naturalHeight;const x=c.getContext('2d');
+  x.filter=k==='sal'?'grayscale(1) brightness(2.1) contrast(.8)':'brightness(.5) sepia(.7) saturate(1.3)';x.drawImage(RAT_IMG,0,0);RAT_TC[k]=c;}return RAT_TC[k];}
+function ratBand(tint){const B={rats:[],sit:false,n:0,tint};
+  B.add=(n,x,y)=>{B.n+=n;const k=Math.min(n,Math.max(0,44-B.rats.length));for(let i=0;i<k;i++)B.rats.push({x:x+(Math.random()-.5)*50,y:y+(Math.random()-.5)*16,i:B.rats.length,ph:Math.random()*6,d:i*.07,t0:gt});};
+  B.stop=()=>{B.sit=true;B.rats.forEach(r=>{r.sx=r.x;r.sy=r.y;});};
+  B.go=()=>{B.sit=false;};
+  B.draw=(t,dt)=>{const W=S.walk;if(!W)return;const L=[];
+    B.rats.forEach((r,k)=>{if(gt-r.t0<r.d)return;let tx,ty;
+      if(B.sit){tx=r.sx;ty=r.sy;}else{const row=k%3,col=Math.floor(k/3);tx=Math.max(12,Math.min(948,W.x-W.face*(58+col*16+row*7)));ty=W.y-4+row*7;}
+      const dx=tx-r.x,dy=ty-r.y,d=Math.hypot(dx,dy),sp=B.sit?0:(W.moving?150:230)+(k%5)*8;
+      if(d>2&&sp){const q=Math.min(1,sp*dt/d);r.x+=dx*q;r.y+=dy*q;r.mv=true;r.fl=dx<0;}else{r.mv=false;r.fl=W.x<r.x;} // nunca de espaldas: miran adonde van
+      L.push(r);});
+    RAT_TINT=B.tint||null;L.sort((a,b)=>a.y-b.y).forEach(r=>{const n=r.mv?runF(t,r.i):B.sit?'reposo-sentada':(Math.sin(t*.8+r.ph)>0?'reposo-alerta':'exploradora-olfatea');spr(n,r.x,r.y,.6,r.fl);});RAT_TINT=null;};
+  return B;}
+// Espera una nota durante sec segundos (true si llega). Sustituye un momento al manejador de notas de la escena.
+function waitNoteT(name,sec){/*SPEEDRUN*/if(SR.on)return Promise.resolve(true);
+  return new Promise(res=>{const prev=noteHandler;let done=false;const end=v=>{if(done)return;done=true;noteHandler=prev;SR.wait=null;res(v);};
+    noteHandler=n=>{if(n===name)end(true);};SR.wait=()=>end(true);setTimeout(()=>end(false),sec*1000);});}
+// Escena de exploración del éxodo. cfg: img, y, tint, nests[{id,x,y,wx,label,n,look,out}], spots, extra, need, onNote, exitX, maxX
+function exoWalk(cfg){const B=ratBand(cfg.tint);let told=false;
+  const nests=cfg.nests;
+  const release=async(n)=>{const W=S.walk;W.busy=true;stopMove();W.face=n.x<W.x?-1:1;W.play=gt+1.6;squeaks(10);setTimeout(()=>squeaks(8),500);
+    await wait(.5);B.add(n.n,n.x,cfg.y-6);if(B.sit)B.go();await wait(1.2);W.done.add(n.id);
+    if(n.out)await dialog(n.out);W.busy=false;};
+  const nh=(name)=>{const W=S.walk;if(!W||W.busy||D)return;W.play=gt+1;
+    if(cfg.onNote&&cfg.onNote(name,B))return;
+    if(name==='SI'){const n=nests.find(n=>!W.done.has(n.id)&&Math.abs(W.x-(n.wx??n.x))<130);if(n)release(n);}
+    else if(name==='LA'&&B.rats.length&&!B.sit){B.stop();squeaks(2);}
+    else if(name==='SOL'&&B.sit){B.go();squeaks(3);}};
+  noteHandler=nh;S.listen=true;
+  const spots=nests.map(n=>({id:'mira_'+n.id,x:n.x,y:n.y,wx:n.wx,label:n.label,gone:()=>S.walk&&S.walk.done.has(n.id),fn:async()=>{
+      const W=S.walk;W.done.delete('mira_'+n.id);await dialog(n.look);
+      if(!told){told=true;await dialog([N('Desde el canal no las habría oído nadie. Había que llamarlas de cerca, con la nota de venid, al lado mismo de donde se escondían.')]);}}}));
+  const p=walkScene({img:cfg.img,y:cfg.y,s:cfg.s??.62,start:cfg.start??70,maxX:cfg.maxX,exitX:cfg.exitX??905,fog:cfg.fog,
+    need:[...nests.map(n=>n.id),'siguen',...(cfg.need||[])],blocked:cfg.blocked||'Todavía quedaban ratas allí dentro. Se las oía.',
+    extra:(t,dt)=>{const W=S.walk;
+      nests.forEach((n,i)=>{if(W.done.has(n.id))return;(n.eyes||[[n.x,n.y]]).forEach(([ex,ey],j)=>{if(Math.sin(t*1.3+i*2+j*1.7)>-.5)redEyes(ex,ey,1);});});
+      if(B.rats.length&&!B.sit)W.done.add('siguen');else W.done.delete('siguen');
+      if(cfg.extra)cfg.extra(t,dt,B);B.draw(t,dt);if(cfg.extra2)cfg.extra2(t,dt,B);},
+    spots:[...spots,...(cfg.spots||[])]});
+  p.band=B;return p;}
 async function scene4(){
-  S.mode='exodo';S.ex={count:0,shown:0,sw:[...Array(50)].map((_,i)=>({u:Math.random(),v:.045+Math.random()*.025,off:(Math.random()-.5)*2,ph:Math.random()*6}))};
-  await fade(0,1.5);
-  await dialog([L('Pulce','Habían aprendido sus tres notas. Y una noche salió un bando: desde la puesta del sol hasta el alba, ninguna barca podía navegar por el Canal Grande. No decía nada de ratas. No hacía falta.'),
-    L('Pulce','Empezó en San Marcos. Una nota alta, fina como un hilo, desde el otro extremo de la ciudad. Y Venecia entera empezó a crujir.'),
-    L('Pulce','De los sótanos, de los desagües, de debajo de las puertas cerradas salieron todas las ratas de Venecia. Todas a la vez, hacia la música. Él las esperaba en una barca, para llevárselas por el Canal Grande hasta la laguna.'),
-    L('Pulce','Yo sentí el anzuelo más que nunca. Tano me apretaba contra el pecho. No me fui.')]);
-  const MEL=['SI','LA','SOL','LA','SI'];
-  for(let r=0;r<3;r++){
-    say(`Melodía del éxodo (${r+1}/3): `+pills(MEL));wantNotes(MEL);
-    const p=await perform(MEL,{withDemo:false});wantNotes([]);const pw=scorePerf(p);
-    S.ex.count+=Math.round(2000+pw*4200+Math.random()*300);squeaks(4+Math.round(pw*6));
-    say(pw>=1.2?'¡La laguna entera hierve de ratas!':pw>=.6?'Las ratas te siguen en una larga estela.':'Algunas ratas dudan en la orilla...');
-    await wait(1.4);
-  }
-  stats.rats=S.ex.count;say('');
-  await dialog([L('Pulce',`Tardó casi tres horas. El notario de la Sanità, en el muelle, apuntó en su libro ${S.ex.count.toLocaleString('es-ES')} ratas. Se las llevó mar adentro, hacia la laguna.`),L('Pulce','Al amanecer no quedaba ni una sola rata en Venecia.')]);
+  setMoveUI(true);
+  // 1 · La bodega de un palacio del Canal Grande
+  S.fx=null;S.mode='black';S.fade=0;S.fadeTo=0;
+  await dialog([N('Habían aprendido sus tres notas. Y una noche salió un bando: desde la puesta del sol hasta el alba, ninguna barca podía navegar por el Canal Grande. No decía nada de ratas. No hacía falta.'),
+    N('Eso que os voy a contar ahora no lo vi. Yo estaba con Tano. Me lo contó, años más tarde, una de ellas.'),
+    N('Aquella noche no empezó en el canal. Empezó abajo, en los sitios más hondos de Venecia, donde la música de fuera no llega: las bodegas de los palacios, los almacenes de sal de la Dogana.')]);
+  await fade(1,.8);
+  let cr=null; // el criado que baja a por vino
+  const crPos=()=>{const k=Math.min(1,(gt-cr.t)/7);return {x:800-k*170,y:150+k*290};};
+  const criado=async()=>{const W=S.walk;W.busy=true;stopMove();
+    for(;;){cr={st:'arriba',t:gt};
+      await dialog([N('Arriba, en lo alto de la escalera, chirrió una puerta. Una vela. Pasos de zapatillas, despacio, medio dormidos. Un criado bajaba a por vino.'),
+        N('Si veía moverse una sola cola, gritaría. Y medio palacio bajaría detrás de él con palos y con perros. Había que pararlas. Todas. Ya.')]);
+      cr.st='baja';cr.t=gt;const ok=await waitNoteT('LA',6.5);
+      if(ok){p.band.stop();W.play=gt+1.2;await wait(Math.max(0,7-(gt-cr.t)));cr.st='abajo';
+        await dialog([N('Las ratas se quedaron quietas como piedras, cada una donde estaba. Ni un bigote. Ni una cola.'),
+          N('El criado llegó al último peldaño y levantó la vela. Y no vio ratas. Le vio a él: de pie en medio de la bodega, con la capucha roja y la flauta en los labios.'),
+          L('Un criado','Madonna santa…'),
+          N('Se desmayó allí mismo, en la escalera, con la jarra vacía en la mano. Nadie se enteró hasta la mañana.',{sfx:()=>{cr.st='caido';thud(.3);}}),
+          N('Y ellas seguían quietas, esperando la tercera nota.')]);
+        W.done.add('criado');W.busy=false;return;}
+      cr.st='huye';squeaks(12);
+      await dialog([L('Un criado','¡Ratas! ¡Madonna, la bodega está llena de ratas!'),
+        N('Subió la escalera de dos en dos, gritando. Las ratas se apretaron contra él, asustadas.')]);
+      await fade(1,.6);cr=null;await wait(.6);await fade(0,.8);
+      await dialog([N('Hubo que esperar a que el palacio volviera a dormirse. Tardó. Y entonces, otra vez, la puerta de arriba.')]);}};
+  const hasB=has('ex_bodega');
+  const p=exoWalk({img:hasB?'ex_bodega':'c3_cripta',y:500,start:70,exitX:905,need:['criado'],blocked:'Sin ellas no salía. Y sin ellas en fila, tampoco.',
+    nests:[
+      {id:'n1',x:270,y:340,wx:270,label:'Toneles',n:600,eyes:[[250,330],[300,410],[330,350]],
+        look:[N('Toneles de malvasía, de los buenos, de los que se guardan para las bodas. Entre los aros de hierro brillaban ojos.')],
+        out:[N('Salieron de entre los toneles oliendo a vino dulce, tambaleándose un poco, como cofrades a la vuelta de una fiesta.')]},
+      {id:'n2',x:478,y:300,wx:478,label:'La grieta del muro',n:900,eyes:[[476,250],[482,330],[474,400]],
+        look:[N('Una grieta subía por el muro de ladrillo, de arriba abajo, como un relámpago. Por dentro, el muro estaba hueco. Por dentro, el muro respiraba.')],
+        out:[N('El muro entero se vació. Bajaron por la grieta como agua por un canalón, y la bodega se llenó de lomos.')]},
+      {id:'n3',x:700,y:430,wx:660,label:'Bajo la escalera',n:700,eyes:[[700,440],[725,450]],
+        look:[N('Debajo de la escalera había un hueco negro, de los que nadie barre nunca. Allí viven siempre las más viejas.')],
+        out:[N('Las viejas salieron las últimas, despacio, desconfiadas. Pero salieron.')]}],
+    extra:(t,dt,B)=>{const W=S.walk;if(!cr&&!W.busy&&!D&&!W.done.has('criado')&&['n1','n2','n3'].every(k=>W.done.has(k))&&W.x>540)criado();
+      if(cr&&cr.st!=='arriba'){const q=cr.st==='baja'?crPos():cr.st==='abajo'?{x:630,y:440}:cr.st==='caido'?{x:650,y:455}:{x:800,y:150};
+        lanternGlow(q.x,q.y,t,cr.st==='caido'?30:55);}}});
+  S.walk.busy=true;await fade(0,1);
+  await dialog([N('Bajó a la bodega de un palacio del Canal Grande por el pasadizo de los criados. Olía a vino, a humedad y a nosotras.')]);S.walk.busy=false;
+  await p;noteHandler=null;
+  await dialog([N('Salieron detrás de él por la puerta de agua, en fila, al canal. Y nadaron.')]);
+  await fade(1,.9);
+  // 2 · Los almacenes de sal de la punta de la Dogana
+  const hasS=has('ex_sal');let talked=false;
+  const q=exoWalk({img:hasS?'ex_sal':'c3_cripta',y:505,start:70,maxX:830,exitX:2000,tint:'sal',
+    extra2:(t)=>{const bx=905,by=500+Math.sin(t*1.4)*2; // barca de Burano y el pescador (provisional: sprite del barquero)
+      sprite('bar_0',bx+8,by-4,{s:.42,flip:true});ctx.save();ctx.fillStyle='#1c120b';ctx.strokeStyle='#3a2616';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(832,by-14);ctx.lineTo(975,by-18);ctx.lineTo(960,by+14);ctx.lineTo(846,by+12);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();lanternGlow(842,by-60,t,40);},
+    nests:[
+      {id:'s1',x:250,y:400,wx:250,label:'Montañas de sal',n:1100,eyes:[[220,440],[260,380],[300,430],[150,450]],
+        look:[N('Montañas de sal, blancas como la nieve, más altas que un hombre. Y la nieve tenía ojos.')],
+        out:[N('Salieron de dentro de la sal, blancas de pies a cabeza, como fantasmas. Ni yo las habría reconocido.')]},
+      {id:'s2',x:500,y:445,wx:500,label:'Sacos de sal',n:800,eyes:[[480,440],[520,455]],
+        look:[N('Sacos cosidos con cuerda, listos para los barcos de mañana. Uno de ellos se movía solo.')],
+        out:[N('Se abrieron paso a mordiscos por la arpillera, y la sal se derramó por el suelo como harina.')]},
+      {id:'s3',x:650,y:110,wx:650,label:'Las vigas',n:1000,eyes:[[620,105],[680,110],[740,100]],
+        look:[N('Arriba, en las vigas, donde no llega la escoba ni el gato, había una hilera de ojos mirándole. Esperando.')],
+        out:[N('Bajaron por los pilares de cabeza, una detrás de otra, como una cuerda gris que alguien soltara desde el techo.')]}],
+    spots:[
+      {id:'pescador',x:845,y:330,label:'El pescador',nomark:true,fn:async()=>{const Q=[
+          [N('En el agua esperaba la barca de Burano, la misma de fondo plano en la que había llegado. Remaba el pescador viejo, el de la cara de nuez.'),
+           L('Un pescador viejo','Tres horas, me dijo el de la Sanità. Tres horas remando con todo eso detrás. Que Dios me perdone.'),
+           L('El Flautista','No mires atrás. Mira la proa.'),
+           L('Un pescador viejo','¿Y vos?'),
+           L('El Flautista','Yo miraré atrás. Alguien tiene que hacerlo.')],
+          [L('Un pescador viejo','La barca está lista. Cuando queráis.')]];
+        talked=true;await dialog(Q[Math.min(1,(q.pq=(q.pq||0)+1)-1)]);}},
+      {id:'barca',x:930,y:478,wx:830,label:'La barca',fn:async()=>{const W=S.walk;W.done.delete('barca');
+        if(!['s1','s2','s3'].every(k=>W.done.has(k))){await dialog([N('Todavía no. En el almacén quedaban ratas. Se las oía arañar.')]);return;}
+        if(q.band.sit){await dialog([N('Ellas seguían quietas, sentadas en la sal, esperando a que les dijera que le siguieran.')]);return;}
+        if(!talked){talked=true;await dialog([L('Un pescador viejo','Subid. Y que Dios nos perdone a los dos.')]);}
+        await dialog([N('Se subió a la proa, de pie, con las piernas abiertas para no perder el equilibrio. Enfrente, al otro lado del agua, San Marcos dormía.'),
+          N('Detrás de él tenía las ratas de la bodega, las de la sal, las de las vigas. Pero no tocó para ellas. Tocó para todas.')]);
+        noteHandler=null;W.play=gt+99;
+        await waitNotes(['SI','LA','SOL','LA','SI'],'Venid · Quietas · Seguidme',{onWrong:n=>say(`Eso es un ${pill(n)}.`),onEach:()=>{W.play=gt+99;squeaks(3);}});
+        say('');squeaks(16);setTimeout(()=>squeaks(16),400);W.play=gt+2;await wait(1.6);S.walk.res();}}]});
+  S.walk.busy=true;await fade(0,1);
+  await dialog([N('Luego cruzó a la punta de la Dogana, donde la República guarda la sal. Allí las ratas no salían grises.')]);S.walk.busy=false;
+  await q;noteHandler=null;S.listen=false;setMoveUI(false);
+  // 3 · El éxodo: solo la imagen y la voz de Pulce
+  stats.rats=Math.round(30000+q.band.n+p.band.n+Math.random()*900);
+  await fade(1,1.2);S.walk=null;still('exodo',{z0:1.0,z1:1.14,x0:.5,x1:.42,y0:.5,y1:.46,dur:60});await fade(0,1.6);
+  await dialog([N('Empezó en San Marcos. Lo primero que llegó fue la nota alta, la de venid, fina como un hilo, desde el otro extremo de la ciudad. Y Venecia entera empezó a crujir.'),
+    N('De los sótanos, de los desagües, de debajo de las puertas cerradas salieron todas las ratas de Venecia a la vez, hacia la música.'),
+    N('Yo sentí el anzuelo más que nunca. Tiraba toda la ciudad. Tano me apretaba contra el pecho tan fuerte que me costaba respirar. No me fui.'),
+    N('Él iba de pie en la proa y tocaba hacia atrás, hacia la ciudad, de cara a lo que le seguía. Y lo que le seguía era Venecia.'),
+    N(`En el muelle, el notario de la Sanità dejó caer la pluma. Después la recogió y apuntó en su libro ${stats.rats.toLocaleString('es-ES')} ratas.`),
+    N('Las llevó a Sant\'Ariano, una isla pequeña más allá de Torcello, donde la República amontona los huesos que ya no caben en los cementerios. Allí nadie las envenenaría. Allí podrían vivir.'),
+    N('No llegaron todas. Sant\'Ariano está lejos, y las ratas nadamos bien, pero no tanto. Las viejas, las preñadas, las crías agarradas al lomo de sus madres se fueron hundiendo una a una.'),
+    N('Él lo sabía. Lo supo durante todo el camino, mirando hacia atrás, viendo las cabezas grises hundirse y no volver a salir. Y siguió tocando.'),
+    N('Nunca se lo perdonó. Cuando después le llamaron monstruo, una parte de él pensó en aquellas cabezas grises y dijo que sí.'),
+    N('Al amanecer no quedaba ni una sola rata en Venecia. Bueno. Quedaba una.')]);
   await fade(1,1.5);
 }
 async function scene5(){
@@ -2979,7 +3103,7 @@ let ZONE=null;const ZONE_RULES=[[/^a1s[0-3]$/,'carcel'],[/^c1s[0-8]$/,'cannaregi
 function zoneOf(f){const n=f&&f.name||'';for(const [re,t] of ZONE_RULES)if(re.test(n)&&TR[t]&&!TR[t]._bad)return t;return null;}
 function musicPlay(n){if(n==='game'&&ZONE)n=ZONE;curM=n;}
 function wantVol(n){if(muted||n!==curM)return 0;
-  if(n==='game'||n==='cannaregio'||n==='casas'||n==='teatro'){const busy=['tut','exodo','combat','combat1','stillstaff'].includes(S.mode)||!!P||CAL.on;if(busy)return useMic?0:.12;return .4;}
+  if(n==='game'||n==='cannaregio'||n==='casas'||n==='teatro'){const busy=['tut','exodo','combat','combat1','stillstaff'].includes(S.mode)||(S.listen&&S.mode==='walk')||!!P||CAL.on;if(busy)return useMic?0:.12;return .4;}
   if(n==='cuna')return useMic&&(P||CAL.on)?0:(P?.15:.55);
   if(n==='monaca'||n==='guardianes'||n==='dottore'||n==='re'||n==='tarantella')return (P||CAL.on)?(useMic?0:.15):.45;return .7;}
 setInterval(()=>{for(const n in TR){const a=TR[n],w=wantVol(n);if(w>0&&a.paused&&(unlocked||!a._tried)){a._tried=1;a.play().catch(()=>{});}
