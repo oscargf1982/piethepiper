@@ -8,7 +8,7 @@
    - música (audio/): pasa directa a la red; el navegador la pide por trozos y
      guardarla aquí daría problemas al reproducir.
    Para forzar que todos los móviles limpien la caché, sube el número de VERSION. */
-const VERSION = 'ptp-v1';
+const VERSION = 'ptp-v2';
 const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -26,11 +26,13 @@ self.addEventListener('activate', e => {
 async function networkFirst(req) {
   const c = await caches.open(VERSION);
   try {
-    const res = await fetch(req, { cache: 'no-cache' });
-    if (res.ok) c.put('./index.html', res.clone());
-    return res;
+    // Petición nueva y sencilla (no la de navegación tal cual): evita fallos en algunos Android.
+    const res = await fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }));
+    if (res.ok && res.type === 'basic' && !res.redirected) { c.put('./index.html', res.clone()); return res; }
+    return fetch(req);
   } catch (err) {
-    return (await c.match('./index.html')) || (await c.match('./')) || Response.error();
+    const hit = (await c.match('./index.html')) || (await c.match('./'));
+    return hit || fetch(req);
   }
 }
 

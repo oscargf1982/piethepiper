@@ -3,7 +3,7 @@
   "short_name": "Pay the Piper",
   "description": "Aventura oscura en la Venecia de 1630: toca la flauta de verdad para guiar a las ratas.",
   "id": "./",
-  "start_url": "./?app=1",
+  "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
   "display_override": ["fullscreen", "standalone"],
