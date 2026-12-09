@@ -3596,8 +3596,9 @@ async function c6s1(){ // Entre los bailarines
 }
 async function c6s2(){ // La Tarantella
   musicPlay('comedia');
-  ensureNotes(['DO','RE2','MI','RE']);c6st();still(aimg('teatro_esc','c6_escenario'),{z0:1.0,z1:1.06,dur:40});
-  S.fx=t=>{dancers(t,540,{n:7,s:1.1,dark:.85});sprX('tarantella_frente',600,350,{s:.95,sx:Math.cos(t*2.2)});};await fade(0,1.2);
+  ensureNotes(['DO','RE2','MI','RE']);c6st();
+  if(has('a2_tarantella')){still('a2_tarantella',{z0:1.0,z1:1.08,y0:.4,y1:.5,dur:40});S.fx=null;}
+  else{still(aimg('teatro_esc','c6_escenario'),{z0:1.0,z1:1.06,dur:40});S.fx=t=>{dancers(t,540,{n:7,s:1.1,dark:.85});sprX('tarantella_frente',600,350,{s:.95,sx:Math.cos(t*2.2)});};}await fade(0,1.2);
   await dialog([N('Y por el aire, desde la oscuridad de encima del escenario, bajó ella. Alta, más alta que una mujer, con un vestido que parecía hecho de humo, y la cara blanca, lisa, sin boca. En la mano izquierda, una pandereta de aro negro.'),
     N('No olía a nadie. Ya os lo dije en el San Cassiano. Olía a madera, a cola, a seda vieja. A cosa. No a persona.'),
     N('Golpeó la pandereta una vez, y la gente se puso a bailar. Luego le dio el golpe a él en el pecho, sin tocarle, como da un puño. Él tocó algo rápido, por encima, para taparla. No sirvió.'),
