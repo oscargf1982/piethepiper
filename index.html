@@ -1699,7 +1699,7 @@ async function scene4(){
   await fade(1,.9);
   // 2 · Los almacenes de sal de la punta de la Dogana
   const hasS=has('ex_sal');let talked=false;
-  const q=exoWalk({img:hasS?'ex_sal':'c3_cripta',y:505,start:70,maxX:830,exitX:2000,tint:'sal',
+  const q=exoWalk({img:hasS?'ex_sal':'c3_cripta',y:505,start:70,maxX:830,exitX:830,tint:'sal',blocked:'Todavía no. En el almacén quedaban ratas, y sin ellas en fila no subía a la barca.',
     extra2:(t)=>{const bx=905,by=500+Math.sin(t*1.4)*2; // barca de Burano y el pescador (provisional: sprite del barquero)
       sprite('bar_0',bx+8,by-4,{s:.42,flip:true});ctx.save();ctx.fillStyle='#1c120b';ctx.strokeStyle='#3a2616';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(832,by-14);ctx.lineTo(975,by-18);ctx.lineTo(960,by+14);ctx.lineTo(846,by+12);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();lanternGlow(842,by-60,t,40);},
     nests:[
@@ -1713,26 +1713,24 @@ async function scene4(){
         look:[N('Arriba, en las vigas, donde no llega la escoba ni el gato, había una hilera de ojos mirándole. Esperando.')],
         out:[N('Bajaron por los pilares de cabeza, una detrás de otra, como una cuerda gris que alguien soltara desde el techo.')]}],
     spots:[
-      {id:'pescador',x:845,y:330,label:'El pescador',nomark:true,fn:async()=>{const Q=[
+      {id:'pescador',x:900,y:330,wx:760,r:50,label:'El pescador',nomark:true,fn:async()=>{const Q=[
           [N('En el agua esperaba la barca de Burano, la misma de fondo plano en la que había llegado. Remaba el pescador viejo, el de la cara de nuez.'),
            L('Un pescador viejo','Tres horas, me dijo el de la Sanità. Tres horas remando con todo eso detrás. Que Dios me perdone.'),
            L('El Flautista','No mires atrás. Mira la proa.'),
            L('Un pescador viejo','¿Y vos?'),
            L('El Flautista','Yo miraré atrás. Alguien tiene que hacerlo.')],
           [L('Un pescador viejo','La barca está lista. Cuando queráis.')]];
-        talked=true;await dialog(Q[Math.min(1,(q.pq=(q.pq||0)+1)-1)]);}},
-      {id:'barca',x:930,y:478,wx:830,label:'La barca',fn:async()=>{const W=S.walk;W.done.delete('barca');
-        if(!['s1','s2','s3'].every(k=>W.done.has(k))){await dialog([N('Todavía no. En el almacén quedaban ratas. Se las oía arañar.')]);return;}
-        if(q.band.sit){await dialog([N('Ellas seguían quietas, sentadas en la sal, esperando a que les dijera que le siguieran.')]);return;}
-        if(!talked){talked=true;await dialog([L('Un pescador viejo','Subid. Y que Dios nos perdone a los dos.')]);}
-        await dialog([N('Se subió a la proa, de pie, con las piernas abiertas para no perder el equilibrio. Enfrente, al otro lado del agua, San Marcos dormía.'),
-          N('Detrás de él tenía las ratas de la bodega, las de la sal, las de las vigas. Pero no tocó para ellas. Tocó para todas.')]);
-        noteHandler=null;W.play=gt+99;
-        await waitNotes(['SI','LA','SOL','LA','SI'],'Venid · Quietas · Seguidme',{onWrong:n=>say(`Eso es un ${pill(n)}.`),onEach:()=>{W.play=gt+99;squeaks(3);}});
-        say('');squeaks(16);setTimeout(()=>squeaks(16),400);W.play=gt+2;await wait(1.6);S.walk.res();}}]});
+        talked=true;await dialog(Q[Math.min(1,(q.pq=(q.pq||0)+1)-1)]);}}]});
   S.walk.busy=true;await fade(0,1);
   await dialog([N('Luego cruzó a la punta de la Dogana, donde la República guarda la sal. Allí las ratas no salían grises.')]);S.walk.busy=false;
-  await q;noteHandler=null;S.listen=false;setMoveUI(false);
+  await q;noteHandler=null;{const W=S.walk;W.busy=true;
+    if(!talked){talked=true;await dialog([L('Un pescador viejo','Subid. Y que Dios nos perdone a los dos.')]);}
+    await dialog([N('Se subió a la proa, de pie, con las piernas abiertas para no perder el equilibrio. Enfrente, al otro lado del agua, San Marcos dormía.'),
+      N('Detrás de él tenía las ratas de la bodega, las de la sal, las de las vigas. Pero no tocó para ellas. Tocó para todas.')]);
+    W.play=gt+99;
+    await waitNotes(['SI','LA','SOL','LA','SI'],'Venid · Quietas · Seguidme',{onWrong:n=>say(`Eso es un ${pill(n)}.`),onEach:()=>{W.play=gt+99;squeaks(3);}});
+    say('');squeaks(16);setTimeout(()=>squeaks(16),400);W.play=gt+2;await wait(1.6);}
+  S.listen=false;setMoveUI(false);
   // 3 · El éxodo: solo la imagen y la voz de Pulce
   stats.rats=Math.round(30000+q.band.n+p.band.n+Math.random()*900);
   await fade(1,1.2);S.walk=null;still('exodo',{z0:1.0,z1:1.14,x0:.5,x1:.42,y0:.5,y1:.46,dur:60});await fade(0,1.6);
