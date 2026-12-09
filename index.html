@@ -3416,110 +3416,124 @@ async function c7s0(){ // La barca sin nombre
   c7notes();c7st();await chapterTitle('CAPÍTULO VII','El Lazzaretto');
   still(c7img('c7_laguna','barca'),{z0:1.0,z1:1.08,dur:40});S.fx=(t,dt)=>{drawFog(dt,.35,-40);farBells(t,6);};await fade(0,1.2);
   const proto=stats.c5&&stats.c5.book==='verdad';
-  await dialog([N('La laguna, de noche. No se oye ni un remo. Solo, muy lejos, unas campanas pequeñas que nadie toca.'),
-    ...(proto?[N('Delante de nosotros, a oscuras, se desliza la barca sin nombre de la que habló el Proto. Va llena. Va a San Clemente.')]
-      :[N('Greta lleva en el puño el carbón con el que escribió en las losas. Lorenz. Lazzaretto. Pero antes, dice Ester, hay que pasar por San Clemente.')]),
-    L('Ester','En San Clemente pusieron en cuarentena al embajador de Mantua y a su gente. De ahí salió la peste.'),
-    L('Ester','Mi maestro escribió que la cuarentena no duró lo que tenía que durar. Que alguien la abrió antes. Nunca supo quién.'),
-    N('Greta tiene la mano apoyada en la madera de la barca. Cada vez que suenan las campanas, la retira, como si quemara.'),
-    L('Tano','Dice que tiemblan. Que alguien las toca desde muy lejos. Desde allí.'),
-    N('Tano señala la otra isla, la de las lámparas verdes: el Lazzaretto.'),
-    L('El Flautista','El último trozo de la flauta está allí. Lo noto en los dedos.'),
-    N('Y algo más. Algo que él no quiere recordar.')]);
+  await dialog([N('San Clemente olía a lo mismo que en el treinta. Fue lo primero que me pasó, antes de ver nada. El viento venía del sur, de la isla hacia nosotros, y traía el olor. Dulce. Viejo. Metido en las piedras.'),
+    N('El primero. De aquí salió todo. Me apreté contra su cuello, y él, que no olía como yo pero me sentía temblar, me puso la mano encima.'),
+    N(proto?'Los arsenalotti remaban despacio. Contaron que la barca llegaba cada noche, que un hombre con un farol salía de la niebla y se llevaba a los de la lista, y que ellos nunca habían pasado del muelle. Que no querían.'
+      :'Remaban dos arsenalotti que no quisieron decir sus nombres. Nunca habían pasado del muelle. No querían.'),
+    N('Ester nos esperaba allí. Había venido en el sandolo de un pescador de Malamocco, con su bolsa de frascos, como si fuera a ver a un enfermo. No dijo hola.'),
+    L('Ester','¿Cuántos?'),
+    L('El Flautista','Diecinueve, anoche.'),
+    L('Ester','No. Aquí. ¿Cuántos aquí?'),
+    N('Nadie lo sabía. Muy lejos sonaban unas campanas pequeñas que nadie tocaba. Greta tenía la mano apoyada en la madera del muelle. Cada vez que sonaban, la retiraba, como si quemara.'),
+    L('Tano','Dice que tiemblan. Que alguien las toca desde allí.'),
+    N('Tano señaló la otra isla, la de las lámparas verdes: el Lazzaretto.'),
+    L('El Flautista','El último trozo de la flauta está allí. Lo noto en los dedos.')]);
   await fade(1,1);S.fx=null;
 }
 async function c7s1(){ // San Clemente
   c7notes();c7st();setMoveUI(true);S.fade=1;const pf=pulceFollow(),tf=typeof tanoFollow==='function'?tanoFollow():null;let swing=null;
-  const p=walkScene({img:c7img('c7_clemente','c3_canal'),y:has('c7_clemente')?505:472,s:.62,start:60,exitX:905,need:['campana','fosa'],fog:.4,blocked:'Todavía no sabes qué pasó aquí. Mira a tu alrededor.',
+  const p=walkScene({img:c7img('c7_clemente','c3_canal'),y:has('c7_clemente')?505:472,s:.62,start:60,exitX:905,need:['campana','fosa'],fog:.4,blocked:'Las ratas de la isla le miraban desde sus agujeros. Todavía no nos habían contado lo que sabían.',
     hint:'San Clemente. Jardines abandonados y campanas sin campanero. Al fondo, hay luz en la sacristía.',
     extra:(t,dt)=>{farBells(t,7);if(swing!=null&&gt-swing<4){ctx.save();ctx.strokeStyle='rgba(224,176,74,.5)';ctx.lineWidth=2;for(let w=0;w<3;w++){const k=((gt-swing)*.6+w*.33)%1;ctx.globalAlpha=1-k;ctx.beginPath();ctx.arc(634,168,20+k*120,0,7);ctx.stroke();}ctx.restore();}
       lantern(448,352,t,44);if(tf)tf(t,dt);pf(t,dt);},
     spots:[
       {id:'campana',x:634,y:168,label:'Campanario',once:true,fn:async()=>{swing=gt;bell();
-        await dialog([N('La campana del campanario se mueve sola. No tiene cuerda. Nadie hay arriba.'),
-          N('Greta pone la palma en el muro de piedra y cierra los ojos.'),
+        await dialog([N('La campana del campanario se movió sola. No tenía cuerda. No había nadie arriba.'),
+          N('Las ratas de San Clemente no se acercaron. Había muchas, en las grietas del muro, debajo de las losas, en el campanario. Pero se quedaban en sus agujeros, quietas, mirando.'),
+          N('No era miedo. Eran como las de los túneles de Hamelin. Las que saben. Las que saben no se van.'),
+          N('Greta puso la palma en el muro y cerró los ojos.'),
           L('Tano','Dice que contesta. Que cada vez que suena una campana en el Lazzaretto, esta responde.'),
-          L('Ester','Como si alguien quisiera saber quién entra y quién sale.'),
           L('El Flautista','Alguien que escucha.')]);}},
-      {id:'fosa',x:580,y:410,label:'Fosa',once:true,fn:()=>dialog([N('Una fosa a medio tapar, con cruces de madera clavadas de cualquier manera. Aquí enterraron a la gente del embajador.'),
-        N('Sus ratas bajan y empiezan a chillar bajito. Repiten lo último que se oyó aquí.',{sfx:()=>squeaks(6)}),
-        L('Las ratas (un guardia)','El médico dice que hay fiebre. Que nadie salga en cuarenta días.'),
-        L('Las ratas (otra voz)','Orden del Provveditore. Dejad salir a la comitiva mañana. Y que nadie diga que hubo fiebre.'),
-        L('Las ratas (el guardia)','¿Y el carpintero? Ha estado con ellos.'),
-        L('Las ratas (otra voz)','El carpintero vuelve a casa. Como todos. Nadie ha visto nada.'),
-        N('Luego, solo el ruido de una pala.')])},
-      {id:'luz',x:450,auto:true,r:30,fn:()=>stats.c7.pruebas?null:dialog([N('Ester se para en seco y señala la puerta entornada de la sacristía, con una vela encendida dentro.'),
-        L('Ester','Mira. Alguien ha dejado una luz. Si alguien firmó la salida de la cuarentena, el registro estará ahí dentro.'),
-        L('Ester','Podría ser lo más importante de toda la isla.')])},
-      {id:'irse',x:880,auto:true,r:25,fn:()=>stats.c7.pruebas?null:dialog([L('Ester','¿Nos vamos sin mirar en la sacristía?'),
-        L('Ester','Sin algo escrito, nadie va a creernos. Ni al Senado ni a Venecia les bastará con lo que digan las ratas.'),
-        N('Podemos volver atrás y entrar en la sacristía, o seguir hacia el Lazzaretto.')])},
+      {id:'fosa',x:580,y:410,label:'Fosa',once:true,fn:()=>dialog([N('Detrás del convento estaba la casa de la cuarentena: un edificio largo, de una planta, con muchas puertas pequeñas. Allí estuvo la comitiva del embajador de Mantua en el verano del treinta. Dieciocho días de cuarenta.'),
+        N('Cuando él entró en el patio, las ratas de la isla empezaron a repetir lo que habían oído. Entero no os lo puedo contar. Algo sí.',{sfx:()=>squeaks(6)}),
+        L('Una rata, con voz de mozo','No se lo digas al embajador. Es el calor. Son chinches.'),
+        L('Una rata, con voz de señor','No puedo esperar veintidós días más. El Duque espera la respuesta antes de la vendimia. Que se pague lo que haya que pagar.'),
+        N('Oí a un carpintero que cantaba bajito mientras clavaba un postigo, y que paraba para rascarse el cuello. Zuane. Se llamaba Zuane.'),
+        L('Una rata, con voz de médico','Sana como una manzana.'),
+        N('Luego vinieron voces de después. Muchas. Cada una en su celda, a su manera: que yo no tenía fiebre, que yo solo dije lo que vi. Y toser, al final de casi todas.'),
+        N('Ester no oía nada. Ella no estaba en Hamelin. Solo veía a un hombre, una niña y un niño quietos en un patio vacío, con la cara deshecha.'),
+        L('Ester','¿Qué? ¿Qué pasa? ¿Qué oís?'),
+        N('Nadie le contestó. Ester empujó la primera puerta de la fila y entró. Salió enseguida, se dobló y vomitó en el patio. No contó lo que había dentro. Ni entonces ni nunca.'),
+        L('Ester','Esto no me lo cree nadie. Unos huesos en una celda no tienen nombre ni firma. Necesito algo que se pueda poner encima de una mesa.')])},
+      {id:'luz',x:450,auto:true,r:30,fn:()=>stats.c7.pruebas?null:dialog([N('Debajo de lo dulce olí otra cosa. Un olor que conocía mejor que el mío. Cera. Papel. Malvasía. Y lacre rojo.'),
+        N('Lo había olido en la puerta de una casa sellada, en el treinta, y en el último ladrillo de un agujero. Venía de la iglesia. De la sacristía.'),
+        L('Ester','¿Adónde va la rata?')])},
+      {id:'irse',x:880,auto:true,r:25,fn:()=>stats.c7.pruebas?null:dialog([N('Me planté delante de él, en el camino del muelle, con el pelo de punta. Yo sabía lo que había en la sacristía. Bueno: sabía a qué olía.'),
+        L('Ester','Sin algo escrito, nadie va a creernos. Ni el Senado ni Venecia se van a conformar con lo que digan las ratas.')])},
       {id:'sacristia',x:448,y:345,label:'Sacristía (importante)',once:true,fn:async()=>{
-        await dialog([N('La sacristía tiene la puerta entornada y una vela encendida dentro. Huele a cera y a papel mojado.'),
-          L('Ester','El registro de la cuarentena. Si alguien firmó la salida, tiene que estar aquí.'),
-          N('Hay un arcón cerrado con cinco anillas de latón, de la más grande a la más pequeña. Cada una vibra con una nota distinta.'),
+        await dialog([N('Corrí por el claustro con la nariz pegada a las losas, y él detrás, porque sabía cómo corro cuando corro hacia algo. La sacristía olía a incienso de hacía veinte años y a humedad.'),
+          N('El olor venía de una cómoda de nogal. Del cajón de abajo, que era más corto que los otros. Tenía un doble fondo, como el compartimento de la barca del Arsenal.'),
+          N('Dentro había un cofre pequeño cerrado con cinco anillas de latón, de la más grande a la más pequeña. Cada una vibraba con una nota distinta.'),
           L('El Flautista','Es una escala. De la nota más grave hacia arriba.'),
           Ns(`<b>Escala de Hamelin</b> ${pills(SPELLS.escala.notes)}: DO grave, RE, MI, FA y SOL, una detrás de otra, como subiendo una escalera.`)]);
         await waitNotes(SPELLS.escala.notes,'Escala: DO, RE, MI, FA, SOL',{onWrong:n=>say(`Eso es un ${pill(n)}. Empieza desde abajo: ${pill('DO1')}.`)});say('');
         stats.c7.escala=true;stats.c7.pruebas=true;squeaks(6);thud(.1);
-        await dialog([N('Las anillas suenan una tras otra y el arcón se abre.'),
-          N('Dentro, un libro de registro con las tapas mojadas. Ester pasa las hojas hasta la última entrada de la cuarentena.'),
-          L('Ester','«Se autoriza la salida de la comitiva del embajador antes del plazo. Por orden de la Magistratura de la Sanità». Y la firma.'),
-          L('Ester','Alvise Morosin.'),
-          N('Ester arranca la hoja, la dobla y la guarda dentro de su cuaderno, contra el pecho.'),
-          L('Ester','Esto ya no es lo que dice una rata. Esto es tinta.')]);}}
+        await dialog([N('Las anillas sonaron una tras otra y el cofre se abrió.'),
+          N('Dentro había un paquete de papeles atados con una cinta negra y, encima, una nota con letra de viejo. Él la leyó en voz alta.'),
+          L('El Flautista','«Yo, fray Anselmo, guardián de esta isla en el año del contagio, guardo aquí la orden que el secretario del Ilustrísimo Morosin me mandó quemar y no quemé, porque Dios ve lo que se quema».'),
+          N('El primer papel era el registro de la cuarentena. Una cruz por cada día. Dieciocho cruces. Y en lugar de la diecinueve, una línea: Salidos por orden del Magistrato.'),
+          N('El segundo era la orden. Debajo, la firma. No la de un secretario: la suya, entera, grande, con una rúbrica que se enredaba sobre sí misma como una cuerda. Y el sello de la torre y el león.'),
+          N('Ester la puso contra la luz gris de la ventana. Pasó la yema del dedo por encima de la firma, despacio, como quien toca la cara de un muerto para estar segura.'),
+          L('Ester','Esto es tinta.'),
+          L('Ester','Veintitrés años. Mi padre muerto. Abramo muerto. Un cuaderno en cifra que no entiendo entero. Una rata que no sabe hablar.'),
+          N('Me miró a mí. Por primera vez desde que la conocía, a mí y no a él.'),
+          L('Ester','Esto no es una rata. Esto no es una judía. Esto no es un monstruo de las canciones. Esto es tinta. Con su sello.'),
+          N('Y se echó a llorar, Ester, que no lloraba nunca. Yo me subí a su hombro. Olía a niebla, a vómito y a papel viejo. No me apartó.')]);}}
     ]});
   await fade(0,1.2);await p;setMoveUI(false);say('');await fade(1,.8);
 }
 async function c7s2(){ // El Lazzaretto
   c7notes();c7st();setMoveUI(true);S.fade=1;const pf=pulceFollow(),tf=typeof tanoFollow==='function'?tanoFollow():null;let lead=null;
-  const p=walkScene({img:c7img('c7_lazzaretto','c1_cuarentena'),y:has('c7_lazzaretto')?505:472,s:.62,start:60,exitX:905,need:['camas','medicos'],fog:.5,blocked:'Todavía no. Escucha lo que guarda este pasillo.',
+  const p=walkScene({img:c7img('c7_lazzaretto','c1_cuarentena'),y:has('c7_lazzaretto')?505:472,s:.62,start:60,exitX:905,need:['camas','medicos'],fog:.5,blocked:'Greta no se movía. Tenía las palmas en el suelo y estaba escuchando con ellas.',
     hint:has('c7_lazzaretto')?'El Lazzaretto. Camas vacías y trajes de médico colgados en la pared, como gente callada.':'El Lazzaretto. Pasillos largos y lámparas verdes.',
     extra:(t,dt)=>{if(!has('c7_lazzaretto'))for(let i=0;i<9;i++)greenLamp(50+i*115,100,t,30);farBells(t,4.5);
       if(lead!=null){for(let i=0;i<4;i++){const x=S.walk.x+40+((gt-lead)*80+i*50)%260;spr('exploradora-olfatea',x,S.walk.y,.55,false);}}
       if(tf)tf(t,dt);pf(t,dt);c7fog(t,.35,0,960,440);},
     spots:[
-      {id:'camas',x:201,y:396,label:'Camas',once:true,fn:()=>dialog([N('Camas de paja, una detrás de otra, hasta donde alcanza la vista. Casi todas vacías. En las que no, nadie se mueve.'),
-        N('Sus ratas se acercan a una cama donde todavía hay un delantal de enfermera, doblado. Chillan bajito.',{sfx:()=>squeaks(5)}),
-        L('Las ratas (una mujer)','No tosáis. Por lo que más queráis, no tosáis.'),
-        L('Las ratas (un niño)','¿Por qué?'),
-        L('Las ratas (la mujer)','Porque el Priore lo oye todo. Y a los que tosen se los llevan a la isla de enfrente.'),
-        N('Greta se agarra al brazo de Tano. Ha sentido algo en el suelo: pasos, muy lejos, muy lentos.')])},
-      {id:'silbato',x:762,y:264,label:'Silbato',once:true,fn:()=>dialog([N('Colgado de un clavo, encima de una cama vacía, hay un silbato de madera. Muy gastado. Alguien lo ha tocado durante siglos.'),
-        N('Él conoce esa madera. Conoce esos cortes. Los hizo él, con un cuchillo, a la luz de un farol.'),
-        L('El Flautista','«Si te pierdes, silba, y te encontraré».'),
-        L('Tano','¿A quién se lo dijiste?'),
-        L('El Flautista','A un niño que no veía.')])},
+      {id:'camas',x:201,y:396,label:'Camas',once:true,fn:()=>dialog([N('El Lazzaretto olía a cal. A cal viva, a toneladas de cal echada a paladas en las fosas durante cien años. A vinagre y a humo de enebro. Y debajo, a lo de siempre.'),
+        N('Camas de paja, una detrás de otra. Casi todas vacías. En una todavía había un delantal de enfermera, doblado. Las ratas de la isla se acercaron y repitieron.',{sfx:()=>squeaks(5)}),
+        L('Una rata, con voz de mujer','No tosáis. Por lo que más queráis, no tosáis.'),
+        L('Una rata, con voz de niño','¿Por qué?'),
+        L('Una rata, con voz de mujer','Porque el Priore lo oye todo.'),
+        N('Greta se agarró al brazo de Tano. Había sentido algo en el suelo: pasos, muchos, lentos, arrastrados.')])},
+      {id:'silbato',x:762,y:264,label:'Silbato',once:true,fn:()=>dialog([N('Entonces sonó un silbato. Agudo, tanto que me dolió en los oídos, y eso que las ratas oímos cosas más agudas que vosotros. Un largo. Luego uno corto. Luego dos cortos.'),
+        N('Alrededor, en la niebla, se movió gente. Los olía yo: hombres con botas enceradas hasta la ingle y varas largas que tocaban el suelo a cada paso. Toc. Toc. Los bastoneri, los que llevan a los enfermos de un lado a otro sin tocarlos nunca con las manos.'),
+        N('Greta se agachó y puso las dos palmas en el suelo. Le hizo a Tano unos signos rápidos con los dedos.'),
+        L('Tano','Dice que se mueven cuando suena. Que no se mueven solos. Que se mueven con el silbato.'),
+        N('El que silbaba no necesitaba ver. Nos estaba viendo con los oídos, como Greta veía con las manos.')])},
       {id:'medicos',x:700,auto:true,r:30,fn:async()=>{
-        await dialog([N('Suenan campanas, muy cerca. La niebla verde entra por el fondo del pasillo y lo llena todo hasta la cintura.'),
-          N('Dentro de la niebla se mueven picos blancos. Médicos. Muchos. Caminan despacio, con la cabeza ladeada, escuchando.'),
+        await dialog([N('Sonaron campanas, muy cerca. La niebla verde entró por el fondo del pasillo y lo llenó todo hasta la cintura.'),
+          N('Dentro de la niebla se movían los bastoneri, despacio, con las varas por delante y la cabeza ladeada. Escuchando.'),
           L('Tano','Greta dice que vienen hacia aquí. Que no hagamos ruido.'),
           Ns(`Tus exploradoras pueden guiaros sin que os oigan. Toca <b>Ojos en la niebla</b> ${pills(SPELLS.ojos.notes)}. Sin fallar: aquí cada nota cuenta.`)]);
         let tries=0;await waitNotes(SPELLS.ojos.notes,"Ojos en la niebla: LA, SI, DO'",{onWrong:n=>{tries++;bell();say(`Eso es un ${pill(n)}. Una campana suena más cerca: te han oído. Empieza por ${pill('LA')}.`);}});say('');
         lead=gt;squeaks(4);
-        await dialog([N('Las exploradoras se meten en la niebla, olfateando. Las seguimos pegados a la pared, entre los médicos, tan cerca que se oye cómo respiran dentro de las máscaras.'),
-          ...(tries?[N('Uno de ellos gira el pico hacia él. Se queda quieto. Luego sigue andando.')]:[]),
-          N('Al final del pasillo hay una puerta abierta. Detrás, una capilla llena de campanas.')]);}}
+        await dialog([N('Las exploradoras se metieron en la niebla, olfateando. Las seguimos pegados a la pared, entre los bastoneri, tan cerca que se les oía respirar.'),
+          ...(tries?[N('Uno giró la cabeza hacia él. Se quedó quieto. Luego siguió andando.')]:[]),
+          N('Al final del pasillo había una puerta abierta. Detrás, una capilla llena de campanas.')]);}}
     ]});
   await fade(0,1.2);await p;setMoveUI(false);say('');await fade(1,.8);
 }
 async function c7s3(){ // Il Priore
   c7notes();c7st();still(c7img('c7_capilla','c3_cripta_c'),{z0:1.0,z1:1.06,dur:40});
   const PX=has('c7_capilla')?480:650,PY=has('c7_capilla')?452:345;S.fx=(t,dt)=>{c7fog(t,.5,PX-350,960,PY+35);sprite('priore_frente',PX,PY,{s:.78,sy:1+Math.sin(t*1.2)*.006});lensGlow(PX+1,PY-326*.78,.6+.4*Math.sin(t*2));farBells(t,5);};await fade(0,1.2);
-  await dialog([N('En el centro de la capilla, delante del altar, hay un hombre altísimo con la máscara de pico más grande que he visto nunca. Las lentes brillan verdes.'),
-    N('Sostiene un báculo lleno de campanas. Colgado entre ellas, un anillo de latón gastado, con los mismos grabados que su flauta: la virola que une sus piezas.'),
-    N('Por eso sus melodías se quedaban cortas. Sin ella, la flauta pierde aire por las juntas.'),
-    L('Il Priore','Te oí bajar de la barca en San Clemente. Oigo respirar a tus ratas. Oigo cómo te late el corazón, que no debería latir.'),
-    L('Il Priore','Y oigo a los otros dos. Tobias, que arrastra la muleta. Greta, que pisa como si el suelo fuera a escaparse.'),
-    L('El Flautista','Lorenz.'),
-    L('Il Priore','Nadie me llama así desde hace trescientos sesenta y nueve años.'),
-    L('Il Priore','Fui yo quien le dijo a Morosin que te culpara. Un forastero con ratas. Era fácil. La gente necesita a alguien a quien odiar.'),
-    L('Il Priore','Y fui yo quien te señaló en el San Cassiano, la noche de la ópera. Te oí el corazón entre mil.'),
-    L('Il Priore','Esa noche, en Hamelin, oí tus pasos alejarse. Ciento treinta pares de pies, y los tuyos. Y luego, nada.'),
-    L('Il Priore','Si hubieras vuelto, te habría oído. Yo lo oigo todo.'),
-    L('El Flautista','No me acuerdo.'),
-    L('Il Priore','Claro que no. Es más cómodo.'),
-    N('Golpea el suelo con el báculo. Todas las campanas de la capilla suenan a la vez y la niebla se levanta como una ola.',{sfx:()=>{bell();squeaks(6);}})]);
+  await dialog([L('Il Priore','Le late el corazón tan despacio que parece un tambor de luto. Lo oiría entre mil.'),
+    N('Delante del altar había un hombre altísimo, más que él, flaco como una vara, con el hábito negro y encerado de los médicos de las islas y la máscara de pico puesta. Las lentes brillaban verdes.'),
+    N('Llevaba un báculo lleno de campanas y, en las mangas, cascabeles cosidos. Del cuello, con una cadena de plata, le colgaba un silbato de hueso con una anilla de latón en la boca.'),
+    N('Olí la anilla antes de verla. Olía a la boca de él. Y debajo de la cal, el hombre olía a tilo, como Greta.'),
+    L('Il Priore','Hola, Tobi. Hola, Greta. Hola, rata.'),
+    L('Il Priore','Hola, músico. Has tardado.'),
+    N('Se llamaba Lorenz. El niño de la ventana era aquel viejo altísimo, y solo la voz se le había quedado en los doce años.'),
+    L('Il Priore','Vosotros esperasteis. El que espera no crece. Yo no esperé.'),
+    L('Il Priore','El Procurador me traía gente a la reja, para que le dijera si mentían. Nadie miente con el corazón. Una noche del treinta, en su despacho, entró un forastero que decía que podía llevarse a las ratas. Le oí el corazón. Lo había oído antes. En un camino.'),
+    L('Il Priore','Fui yo. Le dije que no mentías. Que te llevarías a las ratas. Y que no tenías a nadie en el mundo. Eso último no me lo había preguntado.'),
+    L('Il Priore','Y le dije que no te pagara. Que te culpara. Que nadie iba a defender a un forastero de capa roja que mandaba sobre las ratas.'),
+    L('Il Priore','A Greta también la vendí yo. Y cuando te escapaste de la celda, le dije por dónde ibas. A la monja de San Zaccaria la avisé yo.'),
+    N('No hizo nada. No se movió, no le gritó, no levantó la flauta. Se le paró el corazón un golpe entero, como cuando se salta un escalón a oscuras, y luego siguió, lento, igual.'),
+    L('Il Priore','¿No dices nada? ¿No me vas a preguntar por qué?'),
+    L('El Flautista','Ya sé por qué.'),
+    L('Il Priore','¡No sabes nada! ¡Nos dejaste en un camino! ¡Dijiste que volverías!'),
+    N('Golpeó el suelo con el báculo. Todas las campanas de la capilla sonaron a la vez y la niebla se levantó como una ola.',{sfx:()=>{bell();squeaks(6);}})]);
   await fade(1,.8);S.fx=null;
 }
 const ATK7={campanas:{id:'campanas',name:'Campanas de difuntos',dmg:9,notes:['DO','SI','LA','SOL'],fx:'shriek',song:true},
@@ -3527,33 +3541,34 @@ const ATK7={campanas:{id:'campanas',name:'Campanas de difuntos',dmg:9,notes:['DO
   baculo:{id:'baculo',name:'Báculo',dmg:10,notes:['SOL','RE','SOL','DO1']},
   tanido:{id:'tanido',name:'Tañido de Hamelin',dmg:12,notes:['RE2','DO','SI','LA','SOL'],fx:'shriek',song:true}};
 async function c7shift(C){
-  await dialog([N('La niebla es tan espesa que ya no se ve ni las manos.'),
-    N('Entonces se oye un golpe seco. Otro. Otro. Tano está golpeando el suelo con la muleta.'),
-    N('Greta, a su lado, tiene las palmas pegadas a las losas. Señala un punto en la niebla, sin dudar.'),
+  await dialog([N('La niebla era tan espesa que no se veían ni las manos.'),
+    N('Entonces se oyó un golpe seco. Otro. Otro. Tano golpeaba el suelo con la muleta.'),
+    N('Greta, a su lado, tenía las palmas pegadas a las losas. Señaló un punto en la niebla, sin dudar.'),
     L('Tano','¡Ahí! ¡Greta siente sus pasos!'),
     L('Il Priore','Tobias… Greta… ¿Estáis con él? ¿Después de lo que nos hizo?'),
-    N('En ese instante de duda, trepo por el báculo, entre las campanas, y muerdo la cuerda que sujeta la virola.',{sfx:()=>{C.frag=gt;}})]);
+    N('Se llevó el silbato a la boca. Nunca sabré qué iba a silbar, porque yo ya había saltado. A su pecho, a la cadena de plata, al silbato. Y mordí la anilla.',{sfx:()=>{C.frag=gt;}})]);
   await wait(1.3);C.frag=null;bell();
-  await dialog([N('La virola cae en su mano. La desliza sobre la junta de la flauta y encaja con un clic que suena más fuerte que todas las campanas.'),
-    N('Ya no se escapa el aire. Por fin puede tocar melodías largas, sin cortes.'),
-    N('La flauta está entera. Por primera vez en trescientos sesenta y nueve años.')]);
+  await dialog([N('La anilla se soltó del hueso con un chasquido y yo caí con ella al suelo, de espaldas, con el latón entre los dientes. Me sangraba la boca. El latón corta.'),
+    N('Lorenz sopló, y el silbato no sonó. Sin la anilla, el hueso solo era un hueso con un agujero.'),
+    N('Él cogió la virola, la puso en el extremo de la flauta y apretó. Entró sola, como una llave en la cerradura de su casa.'),
+    N('La flauta estaba entera. Algo que había estado abierto mucho tiempo se cerró. Y algo que había estado cerrado mucho más tiempo se abrió.')]);
   if(!stats.c7.escala){stats.c7.escala=true;
     await dialog([Ns(`Ahora el aire recorre la flauta de arriba abajo. <b>Escala de Hamelin</b> ${pills(SPELLS.escala.notes)}: de la nota más grave a la quinta, sin saltarte ninguna.`),
-      N('Su eco atraviesa la niebla: no pierde fuerza aunque no le veas.')]);
+      Ns('Su eco atraviesa la niebla: no pierde fuerza aunque no le veas.')]);
     say('Toca la Escala de Hamelin.');await waitNotes(SPELLS.escala.notes,'Escala: DO, RE, MI, FA, SOL',{onWrong:n=>say(`Eso es un ${pill(n)}. Empieza desde abajo: ${pill('DO1')}.`)});say('');}
   else await dialog([Ns(`Recuerdas las anillas del arcón de San Clemente. <b>Escala de Hamelin</b> ${pills(SPELLS.escala.notes)}: su eco atraviesa la niebla.`)]);
 }
 async function c7finale(C){
   C.calm=gt;
-  await dialog([N('Su última melodía atraviesa la niebla y la abre de golpe, como una cortina.'),
-    N('Las campanas del báculo se callan una a una. Il Priore cae de rodillas en medio de la capilla.'),
-    L('Il Priore','Esa escala… Nos la enseñaste en los túneles. Para que no nos perdiéramos a oscuras.'),
-    L('Il Priore','¿Por qué tu flauta suena igual que entonces?')]);
+  await dialog([N('Su última melodía abrió la niebla de golpe, como una cortina.'),
+    N('Las campanas del báculo se callaron una a una. Lorenz cayó de rodillas y bajó la cabeza. Era la primera vez que la bajaba desde que le vimos.'),
+    L('El Flautista','Ahora me acuerdo. De la puerta.'),
+    L('Il Priore','Te acuerdas de la puerta. Entonces te acuerdas de lo que grité.')]);
 }
 async function c7s4(){ // Combate: Il Priore del Lazzaretto
   c7notes();c7st();S.fade=1;const opt=a=>a.filter(id=>SPELLS[id]);
   musicPlay(TR.priore&&!TR.priore._bad?'priore':'game');
-  await bossFight({c7:true,name:'Il Priore del Lazzaretto',short:'El Priore',cry:['Il Priore','Venecia necesitaba un culpable, y tú llevabas el abrigo rojo. ¡Alguien tenía que cargar con los muertos!'],hp:110,shiftAt:55,floor:has('c7_capilla')?470:335,ex:720,lunge:50,shadow:46,
+  await bossFight({c7:true,name:'Il Priore del Lazzaretto',short:'El Priore',cry:['Il Priore','¡Pusimos velas en las ventanas cuarenta noches! ¡Y cuando volviste…!'],hp:110,shiftAt:55,floor:has('c7_capilla')?470:335,ex:720,lunge:50,shadow:46,
     sp1:opt(['enjambre','ojos','muralla','marea','contra']),sp2:opt(['escala','coro','ojos','muralla','marea','contra']),
     atk1:[ATK7.campanas,ATK7.niebla,ATK7.baculo],atk2:[ATK7.tanido,ATK7.niebla,ATK7.baculo,ATK7.campanas],
     weakText:'Las exploradoras abren un hueco en la niebla: por un momento le ves entero.',
@@ -3575,66 +3590,70 @@ async function c7s4(){ // Combate: Il Priore del Lazzaretto
       Ns('Cuidado: cada nota que falles le dice dónde estás, y su siguiente golpe será más fuerte.'),
       ...(SPELLS.contra?[Ns(`Sus campanas son cantos: rómpelos con <b>${SPELLS.contra.name}</b> ${pills(SPELLS.contra.notes)}.`)]:[]),
       Ns('Escucha sus melodías y repítelas para esquivar.')],
-    fall:[N('La niebla le llena la boca. Cae de rodillas. Le muerdo el dedo, fuerte.'),L('Tano','¡Levántate! ¡Esta vez no te vas!')],
-    onBreak:C=>{popup('¡Campanas rotas!','#e0b04a',720,160);},onShift:c7shift,finale:c7finale,winText:'Las campanas se callan. En la capilla solo se oye respirar a Lorenz.'});
+    fall:[N('La niebla le llenó la boca. Cayó de rodillas. Le mordí el dedo, fuerte.'),L('Tano','¡Levántate! ¡Esta vez no te vas!')],
+    onBreak:C=>{popup('¡Campanas rotas!','#e0b04a',720,160);},onShift:c7shift,finale:c7finale,winText:'Las campanas se callaron. En la capilla solo se oía respirar a Lorenz.'});
   musicPlay('game');
 }
 async function c7s5(){ // El recuerdo y la deuda de Lorenz
   c7notes();c7st();
-  await memoryScene(c7img('c7_recuerdo','c1_recuerdo'),'Hamelin. Año 1284. Tres días después.',[
-    N('Es de noche. Vuelve solo por el camino del este. Los ciento treinta niños están a salvo, lejos. Ahora viene a por los otros tres.'),
-    N('La puerta de la ciudad está cerrada. Hay arqueros en la muralla, con antorchas.'),
-    N('Por la rendija de abajo los ve: un niño con muleta, un niño que no ve, una niña que no oye. Unas manos de adulto los sujetan por los hombros.'),
-    L('El alcalde','Esta ciudad ya no te debe nada, flautista. Ni oro, ni niños.'),
-    N('Toca. Las ratas acuden a cientos. Pero la música mueve ratas, no puertas de roble.'),
-    L('El niño que no ve','¡Está aquí! ¡Le oigo! ¡Ha vuelto!'),
-    N('Alguien le tapa la boca al niño. La flecha de un arquero se clava a un palmo de sus pies.'),
-    N('Se da la vuelta. Y mientras se aleja, jura en voz alta: «No descansaré hasta que paguéis».'),
-    N('Las ratas del campo repiten su juramento. Una y otra vez. Y ya no dejan de repetirlo.')],{tint:!has('c7_recuerdo')});
+  await memoryScene(c7img('c7_recuerdo','c1_recuerdo'),'Hamelin. Año 1284. Cuarenta días después.',[
+    N('Bajó del monte de las hayas de noche, sin tocar, por el camino de polvo blanco. La puerta del este estaba cerrada con tablones clavados en cruz. Encima, pintada con cal, una cruz blanca. La de las casas con peste.'),
+    N('La feria no se había hecho. Lo dulce había salido de los túneles, y la ciudad, que no quiso cerrar sus puertas para que no se supiera, las cerró al final. Tarde. Con todos dentro.'),
+    N('Llamó tres veces. Nada. Entonces tocó lo más bajo que sabía, una cosa pequeña que pasaba por encima de la muralla como el humo y que decía estoy aquí.'),
+    L('Una voz en la muralla','¿Quién va?'),
+    L('Un niño, dentro','¡Le oigo! ¡Es él! ¡Está ahí! ¡Le oigo el corazón!'),
+    L('La voz de la muralla','¡Ahí! ¡Delante de la puerta! ¡El ciego le ha oído!'),
+    N('Soltaron. La primera flecha le entró por el hombro. La segunda, en el muslo. La tercera no la sintió.'),
+    L('Un niño, dentro','¡No! ¡Parad! ¡No era para eso!'),
+    N('Se oyó un golpe y la voz se calló. Desde una de las tres ventanas, otra voz de niño gritó un nombre.'),
+    L('Tobias','¡Lorenz!'),
+    N('Se arrastró hasta la cuneta, entre el centeno segado. Sabía que se iba a morir. Lo sabía por el frío, que empieza por los pies. Y entonces lo dijo.'),
+    L('El Flautista','No me voy a morir aquí. No me voy a morir hasta que vuelva a por ellos. No descansaré. No envejeceré. Y que ellos me esperen. Que no crezcan, que no se mueran. Que me esperen como yo les haré esperar.'),
+    N('En el borde de la cuneta había una rata. La única de Hamelin que no fue al río. La del hombro del niño de la muleta, que había salido por un agujero de la muralla a buscarle.'),
+    N('Yo. Repetí lo que dijo. Sin palabras, que las ratas no tenemos. Y al repetirlo lo hice mío.'),
+    N('Esa noche, en Hamelin, tres niños dejaron de crecer.')],{tint:!has('c7_recuerdo')});
   S.mode='black';S.fade=0;S.fadeTo=0;
   await dialog([L('El Flautista','Volví. Volví a por ellos.'),
-    L('El Flautista','Y la maldición no me la echó nadie. Nació de mí. De mi rencor. Y los até a ellos conmigo.'),
-    N('Hacía mucho que no sentía esto. Culpa.')]);
+    L('El Flautista','Y lo juré con la flauta en la mano. Lo que pasa por la flauta no se queda en quien la toca. Los até a ellos conmigo.'),
+    N('Lorenz gritó «le oigo» porque estaba contento, y los arqueros no sabían distinguir la alegría de un aviso. Toda su vida, que es muy larga, había creído que le mató él.')]);
   bookPage(['Lorenz, Il Priore','Me vendió a Morosin.','Lo dejé en la puerta.']);await wait(1.2);
-  await dialog([N('El Libro de las Deudas se abre solo. La página de Lorenz tiene dos líneas, y las dos son de su letra.')]);
+  await dialog([N('El Libro de las Deudas se abrió solo, por la página de Lorenz.')]);
   const c=await choice('','¿Cómo cobras esta deuda?',['Castigarlo','Exigir la verdad (pedirle perdón)']);
   stats.c7.book=c===0?'castigo':'verdad';stats.c7.lorenz=c===0?'huido':'perdonado';stats.c7.carta=c===1;S.overlay=null;
   S.unm7=null;still(c7img('c7_capilla','c3_cripta_c'),{z0:1.06,z1:1.0,dur:30});const PX=has('c7_capilla')?480:650,PY=has('c7_capilla')?452:372;S.fx=(t,dt)=>{c7fog(t,.25,PX-350,960,PY+8);if(S.unm7!=null&&ready(SPR.lorenz_rodillas))sprite('lorenz_rodillas',PX,PY,{s:.75,flip:true,alpha:Math.min(1,(gt-S.unm7)/1.2)});else sprite('priore_frente',PX,PY,{s:.8,sy:.72,filter:'brightness(.55) sepia(.2)'});};await fade(0,1);
-  if(c===0){await dialog([N('Toca una sola nota. Las ratas rodean a Lorenz, chillando, mordiendo el borde de su capa.',{sfx:()=>squeaks(14)}),
+  if(c===0){await dialog([N('Tocó una sola nota. Las ratas rodearon a Lorenz, chillando, mordiendo el borde del hábito.',{sfx:()=>squeaks(14)}),
       L('Il Priore','¡Lo sabía! ¡Sabía que eras esto!'),
-      N('Lorenz se levanta, agita el báculo y desaparece en la niebla tocando sus campanas. Al poco se oye una barca que se aleja a toda prisa.'),
-      L('Ester','Va hacia la ciudad. Hacia la Salute.'),
-      N('La mancha negra le sube por el cuello y le llega a la cara.'),L('El Flautista',(MARKW[marks7()-1]||'Otra')+'.')]);}
-  else{await dialog([N('Se arrodilla delante de él, en las losas frías.'),
-      L('El Flautista','Lorenz. Volví. Pero la puerta estaba cerrada y me fui. Tenía que haberme quedado allí hasta que la abrieran.'),
-      L('El Flautista','Y juré con tanto odio que os até a mí. Si seguís vivos, es por mi culpa. Perdóname.'),
-      N('Lorenz se queda muy quieto. Luego se quita la máscara de pico, despacio.')]);S.unm7=gt;await dialog([
-      N('Debajo hay un hombre viejísimo, con los ojos blancos. La misma mancha negra que lleva él le cubre media cara, del cuello a la frente.'),
-      N('Ha envejecido siglos, de puro rencor, y aun así no puede morir. Pero cuando habla, su voz es la de un niño.'),
-      L('Lorenz','Te oí. Esa noche te oí. Les dije a todos que te oía. Me dijeron que era el viento.'),
-      L('Lorenz','Trescientos años creyendo que me habían mentido ellos. Y era a mí a quien no creía.'),
-      N('Saca de su capa una carta doblada, con un sello roto, y se la pone en la mano.'),
-      L('Lorenz','La respuesta de Morosin a mi consejo. «Culpad al flautista. Del Senado me ocupo yo». Lo diré delante de quien haga falta.'),
-      N('Tano se acerca cojeando y le pone el silbato de madera en la mano. Lorenz lo reconoce al tacto y se echa a llorar.')]);}
+      N('Lorenz se levantó y se perdió en la niebla, sin bastón, sin manos delante. Al poco se oyó una barca que se alejaba a toda prisa.'),
+      L('Tano','Va hacia la ciudad. Hacia la Salute.'),
+      N('Otra mancha negra le subió por el cuello y le llegó a la cara.'),L('El Flautista',(MARKW[marks7()-1]||'Otra')+'.')]);}
+  else{await dialog([N('Se arrodilló delante de él, en las losas frías. Lorenz le oyó el corazón acercarse; se le vio en la cara.'),
+      L('El Flautista','Perdóname.'),
+      N('No le dijo por qué. Lorenz se quitó la máscara de pico, despacio.')]);S.unm7=gt;await dialog([
+      N('Debajo había un viejo de pelo blanco, largo, ralo, con los ojos del color del agua sucia. La misma mancha que lleva él le bajaba por media cara, en hilos finos, como ramas de árbol en invierno.'),
+      N('Alargó la mano y le tocó la cara con los dedos, despacio: la frente, los ojos, la boca. Luego dejó la mano en su pecho, encima del corazón, y se quedó así. Escuchando.'),
+      L('Lorenz','Tengo una cosa tuya. La guardo desde el treinta. No sé por qué no la quemé.'),
+      N('Era una carta doblada. Él la leyó en voz alta. Era el consejo de Lorenz al Procurador, la noche del pacto: que el forastero no mentía, que se llevaría las ratas, que no se le pagara. Terminaba con tres palabras, solas en una línea: Culpad al flautista.'),
+      N('Debajo, en otra tinta, con una rúbrica enredada y el sello de la torre y el león, una sola palabra: Hecho.'),
+      L('Lorenz','Me la devolvió, para que supiera que me había hecho caso. La he guardado veintitrés años sin poder leerla. Lo diré delante de quien haga falta.'),
+      N('Tano se sentó a su lado, en el suelo. Greta le cogió la mano.')]);}
   await fade(1,1);S.fx=null;
 }
 async function c7s6(){ // Amanecer en la laguna
   c7notes();c7st();still(c7img('c7_salute','c1_barca'),{z0:1.08,z1:1.0,dur:40});S.fx=(t,dt)=>drawFog(dt,has('c7_salute')?.18:.3,-60);await fade(0,1.2);musicPlay('cuna');
   const v=stats.c7.book==='verdad',pr=!!stats.c7.pruebas;
-  await dialog([N('Amanece sobre la laguna. Volvemos en barca hacia la ciudad, despacio, entre jirones de niebla.'),
-    ...(v?[N('Lorenz va sentado en la proa, sin máscara, con la cara al sol. Greta le ha cogido la mano. Tano toca el silbato, muy bajito.')]
-      :[N('Nadie habla. En la proa, Greta mira la estela de la barca de Lorenz, que hace rato que ha desaparecido.')]),
-    N('Al fondo, sobre el Gran Canal, se levanta una basílica a medio hacer: muros blancos, andamios enormes y una grúa. Todavía no tiene cúpula.'),
+  await dialog([N('Amaneció sobre la laguna. Volvíamos en barca hacia la ciudad, despacio, entre jirones de niebla.'),
+    ...(v?[N('Lorenz iba sentado en la proa, sin máscara, con la cara al sol. Greta le había cogido la mano. Tano tocaba la nana en su flauta de caña, muy bajito.')]
+      :[N('Nadie hablaba. En la proa, Greta miraba la estela de la barca de Lorenz, que hacía rato que había desaparecido.')]),
+    N('Al fondo, sobre el Gran Canal, se levantaba una basílica a medio hacer: muros blancos, andamios enormes y una grúa. Todavía no tenía cúpula.'),
     L('El barquero','La basílica que prometió el Senado en el treinta, para que se fuera la peste. Santa Maria della Salute. Lleva veintidós años en obras.'),
-    L('El barquero','Esta noche es la Festa della Salute. El Procurador Morosin la preside, delante del Senado. Hay un puente de barcas hecho por el Arsenal. Va a ir toda Venecia.'),
-    ...(pr&&v?[L('Ester','Tenemos el registro con su firma. Y tenemos a Lorenz. Esta vez la verdad tiene testigos.')]
-      :pr?[L('Ester','Tenemos el registro con su firma. Es poco, pero es tinta.')]
-      :v?[L('Ester','Tenemos la carta y a Lorenz. Ojalá hubiéramos encontrado el registro de San Clemente.')]
-      :[L('Ester','No tenemos nada. Solo lo que dicen las ratas. Y a las ratas nadie las cree.')]),
-    N('Tano lo mira. Tiene la muleta cruzada sobre las rodillas, como si fuera una espada.'),
+    L('El barquero','El veintiuno es la Festa della Salute. La preside el Procurador Morosin, delante del Senado. Hay un puente de barcas hecho por el Arsenal. Y al final queman al Pifferaio en el campo. De paja.'),
+    ...(pr&&v?[N('Ester ya iba hacia la ciudad, con los papeles de fray Anselmo cosidos al forro del vestido. Nosotros llevábamos la carta. Y a Lorenz.')]
+      :pr?[N('Ester ya iba hacia la ciudad, con los papeles de fray Anselmo cosidos al forro del vestido. Era poco. Pero era tinta.')]
+      :v?[N('Llevábamos la carta, y a Lorenz. Los papeles de San Clemente se habían quedado en aquel cajón.')]
+      :[N('No llevábamos nada. Solo lo que dicen las ratas. Y a las ratas nadie las cree.')]),
+    N('Tano le miró. Tenía la muleta cruzada sobre las rodillas, como si fuera una espada.'),
     L('Tano','Esta vez no te vas sin nosotros.'),
-    L('El Flautista','Esta vez no.'),
-    N('Morosin estará en la Salute. Toda Venecia estará mirando.')]);
+    L('El Flautista','Esta vez no.')]);
   await fade(1,1.5);musicPlay('game');S.fx=null;
 }
 const C7_SCN=[[c7s0,'Cap. 7 · La barca sin nombre'],[c7s1,'Cap. 7 · San Clemente'],[c7s2,'Cap. 7 · El Lazzaretto'],[c7s3,'Cap. 7 · Il Priore'],[c7s4,'Cap. 7 · Combate: Il Priore del Lazzaretto'],[c7s5,'Cap. 7 · La deuda de Lorenz'],[c7s6,'Cap. 7 · Amanecer en la laguna']];
