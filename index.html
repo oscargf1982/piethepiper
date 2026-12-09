@@ -618,6 +618,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_proto_ataque" data-src="assets/spr_proto_ataque.webp?v=3924f200"></script>
 <script type="text/plain" id="spr_ester_frente" data-src="assets/spr_ester_frente.webp?v=1cf203b9"></script>
 <script type="text/plain" id="spr_ester_lado" data-src="assets/spr_ester_lado.webp?v=6be89ec3"></script>
+<script type="text/plain" id="spr_ester_1653" data-src="assets/spr_ester_1653.webp?v=25d46553"></script>
 <script type="text/plain" id="face_bettina" data-src="assets/face_bettina.webp?v=0b51de07"></script>
 <script type="text/plain" id="face_dottore" data-src="assets/face_dottore.webp?v=24971804"></script>
 <script type="text/plain" id="face_ester" data-src="assets/face_ester.webp?v=d9101dbf"></script>
@@ -4053,7 +4054,7 @@ function drawShadow8(x,y,t,{s=1,alpha=1,flip=true,atk=false,dis=false}={}){
   for(let i=0;i<6;i++){const k=(t*.4+i/6)%1;ctx.fillStyle=`rgba(10,8,8,${(1-k)*.5*alpha})`;ctx.beginPath();ctx.arc(x+Math.sin(i*2+t)*40*s,y-k*260*s,(14+k*20)*s,0,7);ctx.fill();}
   redEyes(x+(flip?-6:6)*s,y-318*s,1.3*s);}
 function esterFollow8(){const p={x:null};return (t,dt)=>{const W=S.walk;if(p.x==null)p.x=W.x-170;const tx=W.x+(W.face>0?-170:170);p.x+=(tx-p.x)*Math.min(1,dt*1.4);
-  shadowAt(p.x,W.y,24);sprite('ester_lado',p.x,W.y,{s:.62,flip:tx<p.x});};}
+  shadowAt(p.x,W.y,24);sprite(SPR.ester_1653?'ester_1653':'ester_lado',p.x,W.y,{s:.62,flip:tx<p.x});};}
 
 async function c8s0(){ // El Gran Canal
   c8notes();c8st();await chapterTitle('CAPÍTULO VIII','La canción de cuna');
@@ -4135,7 +4136,7 @@ function c8top(o={}){still(c8img('c8_andamio','acusacion'),{z0:1.0,z1:1.04,dur:4
     shadowAt(270,FL,34);if(!flaAnim(o.play?'tocar':'reposo',270,FL,{s:.62}))cspr('flautista-lado',270,FL,{s:.62});
     shadowAt(135,FL,22);sprite('tano_lado',135,FL,{s:.75});
     if(o.greta){shadowAt(195,FL,20);drawGreta(192,FL,{s:.95,t});}
-    if(o.ester!==false){shadowAt(55,FL,22);sprite('ester_lado',55,FL,{s:.66});}};}
+    if(o.ester!==false){shadowAt(55,FL,22);sprite(SPR.ester_1653?'ester_1653':'ester_lado',55,FL,{s:.66});}};}
 async function c8s2(){ // Morosin
   c8notes();c8st();const lz=lorenz8();c8top({lorenz:lz==='castigo',ester:false});await fade(0,1.2);
   await dialog([N('En lo alto, en la galería de madera que rodeaba el tambor de la cúpula, junto a la ventana que daba al muñeco, había un viejo en una silla, con una manta en las rodillas y una copa en la mano del guante gris.'),
@@ -4940,9 +4941,10 @@ async function a2s0(){ // Sant'Ariano, dieciséis años después
 }
 async function a2s1(){ // Venecia en carnaval: todos van disfrazados de ti
   musicPlay('carnaval');
-  setMoveUI(true);S.fade=1;const pf=pulceFollow();let tanoAt=null;const A2ART=has('c6_piazza');
+  setMoveUI(true);S.fade=1;const pf=pulceFollow();let tanoAt=null,esterAt=null;const A2ART=has('c6_piazza');
   const p=walkScene({img:c6img('c6_piazza','c4_piazza'),y:472,s:.62,start:60,exitX:905,need:['copla','cartel','tano'],blocked:'Él no quiso seguir sin mirar bien aquella ciudad.',
-    extra:(t,dt)=>{if(!A2ART)maskers(t,440,{n:9,s:.8,dark:.7});pf(t,dt);if(tanoAt){shadowAt(150,472,22);sprite('tano_frente',150,472,{s:.7});}},
+    extra:(t,dt)=>{if(!A2ART)maskers(t,440,{n:9,s:.8,dark:.7});pf(t,dt);if(tanoAt){shadowAt(150,472,22);sprite('tano_frente',150,472,{s:.7});}
+      if(esterAt){const k=Math.min(1,(gt-esterAt)/1.6),ex=430-100*k;shadowAt(ex,472,24);sprite(SPR.ester_1653?'ester_1653':'ester_lado',ex,472,{s:.66,flip:true,alpha:Math.min(1,k*1.5)});}},
     spots:[
       {id:'copla',x:A2ART?270:300,y:A2ART?380:330,label:'Niños',once:true,fn:()=>dialog([N('Unos niños con capitas rojas de trapo y ratas de fieltro cosidas al hombro jugaban en el campo. Uno hacía de Flautista y los otros le seguían en fila y se caían muertos cuando él silbaba. Luego se levantaban y cambiaban los papeles.'),
         L('Los niños','«Rata y flauta, flauta y rata: si el brujo toca, la peste mata».'),
@@ -4961,7 +4963,7 @@ async function a2s1(){ // Venecia en carnaval: todos van disfrazados de ti
           L('Tano','Ya lo sé. Los he contado. Ella los contaba mejor. Iba cada noche que había agua para ir. Bajaba. Subía. Me mordía el dedo. Dieciséis años de pan en el peldaño. Te debe muchas cortezas.'),
           L('El Flautista','¿Y Bettina?'),L('Tano','Hace diez inviernos. No fue la peste. Fue que era vieja. Me hizo prometerle que tocaría la nana en el puente todas las mañanas, aunque no hubiera nadie. Por si vuelve, decía.'),
           L('Tano','En el barrio dicen que soy el hijo de Bettina. Antes decían que su nieto. La gente se inventa algo que le cuadre y luego se lo cree. No preguntes. Todavía no. Tú tampoco has cambiado nada, y yo no te pregunto.'),
-          N('Se oyeron pasos de mujer, firmes, y un ruido de frascos dentro de una bolsa. Un pañuelo claro, pelo negro con muchas canas, más de las que le tocaban. Los ojos eran los mismos. Se paró a diez pasos, como se mira una cuenta que por fin cuadra.'),
+          N('Se oyeron pasos de mujer, firmes, y un ruido de frascos dentro de una bolsa.',{sfx:()=>{esterAt=gt;}}),N('Un pañuelo claro, pelo negro con muchas canas, más de las que le tocaban. Los ojos eran los mismos. Se paró a diez pasos, como se mira una cuenta que por fin cuadra.'),
           L('Ester','Dieciséis años. Ni una cana. Yo tengo la mitad de la cabeza blanca, y tú ni una.'),L('El Flautista','Lo siento.'),
           L('Ester','Lo he guardado todo. El cuaderno de mi tío, la lista de nombres. Lo llevé al Avogador, a los Diez, al patriarca. Nadie escuchó a una judía con un cuaderno en cifra contra un Procurador que salvó la ciudad.'),
           L('Ester','Las deudas siempre vuelven. Eso me enseñó mi padre en el banco. Aunque se muera el que la debe. Aunque se muera el que la cobra.'),
