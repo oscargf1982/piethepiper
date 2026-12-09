@@ -698,7 +698,11 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_a2_morosin" data-src="assets/img_a2_morosin.jpg?v=0f89ac94"></script>
 <script type="text/plain" id="img_a2_empujan" data-src="assets/img_a2_empujan.jpg?v=a4c4e68c"></script>
 <script type="text/plain" id="img_a2_aplaude" data-src="assets/img_a2_aplaude.jpg?v=90d26ced"></script>
-<script type="text/plain" id="img_a2_tarantella" data-src="assets/img_a2_tarantella.jpg?v=84d5b090"></script>
+<script type="text/plain" id="img_tar_baile1" data-src="assets/img_tar_baile1.jpg?v=92cd69e3"></script>
+<script type="text/plain" id="img_tar_baile2" data-src="assets/img_tar_baile2.jpg?v=eabfe768"></script>
+<script type="text/plain" id="img_tar_baile3" data-src="assets/img_tar_baile3.jpg?v=84d5b090"></script>
+<script type="text/plain" id="img_tar_baile4" data-src="assets/img_tar_baile4.jpg?v=657070d0"></script>
+<script type="text/plain" id="img_tar_baile5" data-src="assets/img_tar_baile5.jpg?v=a98b0e05"></script>
 <script type="text/plain" id="img_teatro_esc" data-src="assets/img_teatro_esc.jpg?v=611877be"></script>
 <script type="text/plain" id="img_teatro_arde" data-src="assets/img_teatro_arde.jpg?v=586ce924"></script>
 <script type="text/plain" id="img_c6_recuerdo" data-src="assets/img_c6_recuerdo.jpg?v=375bd8af"></script>
@@ -2200,7 +2204,7 @@ async function c1s5(){ // La casa de cuarentena
 // Cinemática de presentación de jefe (hilo «Cinemáticas de jefes», 2026-12-09): plano A con frase de Pulce, plano B con rótulo.
 // Se salta con Esc, Enter, Espacio o un toque. Si faltan las imágenes, no hace nada.
 async function bossIntro(o){
-  if(!has(o.a)||!has(o.b))return;
+  if(!(has(o.a)||(o.frames||[]).some(k=>has(k)))||!has(o.b))return;
   let skip=false;const sk=e=>{if(e.type==='keydown'){if(!['Escape','Enter',' '].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();}skip=true;};
   addEventListener('keydown',sk,true);addEventListener('pointerdown',sk,true);
   const hold=s=>{const t=gt+s;return waitUntil(()=>skip||gt>=t);};
@@ -2210,10 +2214,17 @@ async function bossIntro(o){
   try{
     $('hudL').classList.add('hidden');$('hudR').classList.add('hidden');
     S.fade=1;S.fadeTo=1;if(o.music)musicPlay(o.music);
-    still(o.a,{z0:1.0,z1:1.09,x0:.42,x1:.56,y0:.5,y1:.46,dur:8});
+    const FR=(o.frames||[]).filter(k=>has(k));
+    if(FR.length>1){ // plano A animado: cortes rápidos al ritmo de la pandereta
+      const D=o.frameDur||[1.1,.75,.55,.5,.45];S.overlay=null;
+      for(let i=0;i<FR.length-1&&!skip;i++){still(FR[i],{z0:1.0+i*.02,z1:1.05+i*.02,dur:2});
+        const ft=gt;S.overlay=()=>{const a=Math.max(0,.55-(gt-ft)*2.2);if(a){ctx.fillStyle=`rgba(255,235,200,${a})`;ctx.fillRect(0,0,960,540);}};
+        if(i===0)await fade(0,.6);thud(.35+i*.05);await hold(D[i]||.5);}
+      still(FR[FR.length-1],{z0:1.04,z1:1.12,x0:.5,x1:.5,y0:.45,y1:.4,dur:8});thud(.6);
+    }else still(o.a,{z0:1.0,z1:1.09,x0:.42,x1:.56,y0:.5,y1:.46,dur:8});
     S.overlay=()=>{const a=Math.min(1,Math.max(0,(gt-S.ovT-.8)/1.2));band(1);if(!a)return;ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';ctx.font='italic 25px "IM Fell English", Georgia';
       ctx.fillStyle='#efe3c8';ctx.shadowColor='#000';ctx.shadowBlur=10;const L=wrap('«'+o.line+'»',MOB_MQ.matches?560:780);L.forEach((l,i)=>ctx.fillText(l,480,500+OY()-(L.length-1-i)*32));ctx.restore();};S.ovT=gt;
-    await fade(0,skip?.2:1.4);await hold(6);
+    if(S.fade>.01)await fade(0,skip?.2:1.4);await hold(FR.length>1?5:6);
     await fade(1,skip?.15:.5);
     still(o.b,{z0:1.14,z1:1.02,x0:.46,x1:.5,y0:.46,y1:.5,dur:8});
     const card=(name,title,quote)=>{S.overlay=()=>{const t=gt-S.ovT;band(1);ctx.save();ctx.textAlign='center';
@@ -3601,7 +3612,7 @@ async function c6s1(){ // Entre los bailarines
 async function c6s2(){ // La Tarantella
   musicPlay('comedia');
   ensureNotes(['DO','RE2','MI','RE']);c6st();
-  if(has('a2_tarantella')){still('a2_tarantella',{z0:1.0,z1:1.08,y0:.4,y1:.5,dur:40});S.fx=null;}
+  if(has('tar_baile2')){still('tar_baile2',{z0:1.0,z1:1.08,y0:.4,y1:.5,dur:40});S.fx=null;}
   else{still(aimg('teatro_esc','c6_escenario'),{z0:1.0,z1:1.06,dur:40});S.fx=t=>{dancers(t,540,{n:7,s:1.1,dark:.85});sprX('tarantella_frente',600,350,{s:.95,sx:Math.cos(t*2.2)});};}await fade(0,1.2);
   await dialog([N('Y por el aire, desde la oscuridad de encima del escenario, bajó ella. Alta, más alta que una mujer, con un vestido que parecía hecho de humo, y la cara blanca de porcelana, con una sonrisa pintada que no se movía. En la mano izquierda, una pandereta de aro negro.'),
     N('No olía a nadie. Ya os lo dije en el San Cassiano. Olía a madera, a cola, a seda vieja. A cosa. No a persona.'),
@@ -3644,7 +3655,7 @@ async function c6finale(C){
 }
 async function c6s3(){ // Combate: La Tarantella
   ensureNotes(['DO','RE2','MI','RE']);c6st();S.fade=1;
-  await bossIntro({a:'boss_tarantella_a',b:'boss_tarantella_b',music:'tarantella',name:'LA TARANTELLA',title:'La dama del San Cassiano, ahora en el San Luca',
+  await bossIntro({a:'boss_tarantella_a',b:'boss_tarantella_b',frames:['tar_baile1','tar_baile2','tar_baile3','tar_baile4','tar_baile5'],music:'tarantella',name:'LA TARANTELLA',title:'La dama del San Cassiano, ahora en el San Luca',
     line:'Volvía a bailar. Alguien, arriba, había vuelto a coger los hilos.',quote:'¡Que bailen! ¡Que bailen todos!'});
   S.fade=1;S.fadeTo=1;musicPlay('tarantella');
   const opt=a=>a.filter(id=>SPELLS[id]&&id!=='contra');
