@@ -618,6 +618,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_proto_ataque" data-src="assets/spr_proto_ataque.webp?v=3924f200"></script>
 <script type="text/plain" id="spr_ester_frente" data-src="assets/spr_ester_frente.webp?v=1cf203b9"></script>
 <script type="text/plain" id="spr_ester_lado" data-src="assets/spr_ester_lado.webp?v=6be89ec3"></script>
+<script type="text/plain" id="spr_ninos_flautista" data-src="assets/spr_ninos_flautista.webp?v=9d53961e"></script>
 <script type="text/plain" id="spr_ester_1653" data-src="assets/spr_ester_1653.webp?v=25d46553"></script>
 <script type="text/plain" id="face_bettina" data-src="assets/face_bettina.webp?v=0b51de07"></script>
 <script type="text/plain" id="face_dottore" data-src="assets/face_dottore.webp?v=24971804"></script>
@@ -4943,7 +4944,7 @@ async function a2s1(){ // Venecia en carnaval: todos van disfrazados de ti
   musicPlay('carnaval');
   setMoveUI(true);S.fade=1;const pf=pulceFollow();let tanoAt=null,esterAt=null;const A2ART=has('c6_piazza');
   const p=walkScene({img:c6img('c6_piazza','c4_piazza'),y:472,s:.62,start:60,exitX:905,need:['copla','cartel','tano'],blocked:'Él no quiso seguir sin mirar bien aquella ciudad.',
-    extra:(t,dt)=>{if(!A2ART)maskers(t,440,{n:9,s:.8,dark:.7});pf(t,dt);if(tanoAt){shadowAt(150,472,22);sprite('tano_frente',150,472,{s:.7});}
+    extra:(t,dt)=>{if(!A2ART)maskers(t,440,{n:9,s:.8,dark:.7});{const kx=330+14*Math.sin(t*.45);shadowAt(kx,462,120);sprite('ninos_flautista',kx,462+2*Math.abs(Math.sin(t*3.2)),{s:.55});}pf(t,dt);if(tanoAt){shadowAt(150,472,22);sprite('tano_frente',150,472,{s:.7});}
       if(esterAt){const k=Math.min(1,(gt-esterAt)/1.6),ex=430-100*k;shadowAt(ex,472,24);sprite(SPR.ester_1653?'ester_1653':'ester_lado',ex,472,{s:.66,flip:true,alpha:Math.min(1,k*1.5)});}},
     spots:[
       {id:'copla',x:A2ART?270:300,y:A2ART?380:330,label:'Niños',once:true,fn:()=>dialog([N('Unos niños con capitas rojas de trapo y ratas de fieltro cosidas al hombro jugaban en el campo. Uno hacía de Flautista y los otros le seguían en fila y se caían muertos cuando él silbaba. Luego se levantaban y cambiaban los papeles.'),
