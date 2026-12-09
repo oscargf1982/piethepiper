@@ -706,6 +706,13 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_boss_re_b" data-src="assets/img_boss_re_b.jpg?v=cab6afda"></script>
 <script type="text/plain" id="img_boss_tarantella_a" data-src="assets/img_boss_tarantella_a.jpg?v=1e8dc7d4"></script>
 <script type="text/plain" id="img_boss_tarantella_b" data-src="assets/img_boss_tarantella_b.jpg?v=18b7094e"></script>
+<script type="text/plain" id="img_boss_proto_a" data-src="assets/img_boss_proto_a.jpg?v=c160b8d2"></script>
+<script type="text/plain" id="img_boss_proto_b" data-src="assets/img_boss_proto_b.jpg?v=9af64d00"></script>
+<script type="text/plain" id="img_boss_priore_a" data-src="assets/img_boss_priore_a.jpg?v=3802cb49"></script>
+<script type="text/plain" id="img_boss_priore_b" data-src="assets/img_boss_priore_b.jpg?v=5af735d0"></script>
+<script type="text/plain" id="img_boss_morosin_a" data-src="assets/img_boss_morosin_a.jpg?v=ca47a85d"></script>
+<script type="text/plain" id="img_boss_morosin_b" data-src="assets/img_boss_morosin_b.jpg?v=ceb297a8"></script>
+<script type="text/plain" id="img_boss_morosin_c" data-src="assets/img_boss_morosin_c.jpg?v=aabebe71"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
 <script type="text/plain" id="pub_atlas" data-src="assets/pub_atlas.webp?v=10553540"></script>
 <script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
@@ -2177,14 +2184,19 @@ async function bossIntro(o){
     await fade(0,skip?.2:1.4);await hold(6);
     await fade(1,skip?.15:.5);
     still(o.b,{z0:1.14,z1:1.02,x0:.46,x1:.5,y0:.46,y1:.5,dur:8});
-    S.overlay=()=>{const t=gt-S.ovT;band(1);ctx.save();ctx.textAlign='center';
+    const card=(name,title,quote)=>{S.overlay=()=>{const t=gt-S.ovT;band(1);ctx.save();ctx.textAlign='center';
       const a1=Math.min(1,Math.max(0,(t-.5)/.6)),a2=Math.min(1,Math.max(0,(t-1.4)/.9)),a3=Math.min(1,Math.max(0,(t-2.4)/1));
-      ctx.globalAlpha=a1;ctx.fillStyle='#efe3c8';ctx.shadowColor='#6e1410';ctx.shadowOffsetX=3;ctx.shadowOffsetY=3;ctx.font='bold 50px "Cinzel Decorative", Georgia';{const mw=MOB_MQ.matches?600:860,w=ctx.measureText(o.name).width;if(w>mw)ctx.font=`bold ${Math.floor(50*mw/w)}px "Cinzel Decorative", Georgia`;}ctx.fillText(o.name,480,420+OY());
+      ctx.globalAlpha=a1;ctx.fillStyle='#efe3c8';ctx.shadowColor='#6e1410';ctx.shadowOffsetX=3;ctx.shadowOffsetY=3;ctx.font='bold 50px "Cinzel Decorative", Georgia';{const mw=MOB_MQ.matches?600:860,w=ctx.measureText(name).width;if(w>mw)ctx.font=`bold ${Math.floor(50*mw/w)}px "Cinzel Decorative", Georgia`;}ctx.fillText(name,480,420+OY());
       ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;ctx.shadowColor='#000';ctx.shadowBlur=8;ctx.globalAlpha=a1*.9;ctx.fillStyle='#8e1b16';ctx.fillRect(330,438+OY(),300,2);
-      ctx.globalAlpha=a2;ctx.font='italic 22px "IM Fell English", Georgia';ctx.fillStyle='#b9ab8e';ctx.fillText(o.title,480,468+OY());
-      ctx.globalAlpha=a3;ctx.font='italic 24px "IM Fell English", Georgia';ctx.fillStyle='#efe3c8';ctx.fillText('«'+o.quote+'»',480,510+OY());ctx.restore();};S.ovT=gt;
+      ctx.globalAlpha=a2;ctx.font='italic 22px "IM Fell English", Georgia';ctx.fillStyle='#b9ab8e';if(title)ctx.fillText(title,480,468+OY());
+      ctx.globalAlpha=a3;ctx.font='italic 24px "IM Fell English", Georgia';ctx.fillStyle='#efe3c8';ctx.fillText('«'+quote+'»',480,510+OY());ctx.restore();};S.ovT=gt;};
+    card(o.name,o.title,o.quote);
     await fade(0,skip?.15:.35);if(!skip){thud(.5);bell();}
     await hold(6.5);await fade(1,skip?.2:.9);
+    if(o.c&&has(o.c)&&!skip){ // plano C opcional (Morosin → la Sombra de la Deuda)
+      still(o.c,{z0:1.02,z1:1.12,x0:.5,x1:.58,y0:.5,y1:.44,dur:8});card(o.cName,o.cTitle||'',o.cQuote);
+      await fade(0,skip?.15:.6);if(!skip){thud(.7);}
+      await hold(6.5);await fade(1,skip?.2:.9);}
   }finally{removeEventListener('keydown',sk,true);removeEventListener('pointerdown',sk,true);S.overlay=null;}
 }
 async function c1s6(){ // Combate
@@ -3328,6 +3340,9 @@ async function c5finale(C){
 }
 async function c5s3(){ // Combate: Il Proto dell'Arsenale
   ensureNotes(C5N);S.fade=1;
+  await bossIntro({a:'boss_proto_a',b:'boss_proto_b',name:"IL PROTO DELL'ARSENALE",title:'Rey de los martillos de Venecia',
+    line:'Nos enseñó la jaula con el orgullo de un artesano y la vergüenza de un hombre que sabe para qué servía.',quote:'Yo no pregunto. Yo hago el hierro.'});
+  S.fade=1;S.fadeTo=1;
   await bossFight({name:"Il Proto dell'Arsenale",short:'El Proto',cry:['Il Proto','O te equivocas tú, o me he equivocado yo veintitrés años.'],hp:120,shiftAt:60,floor:453,ex:720,lunge:110,shadow:60,chains:true,
     sp1:['enjambre','muralla','ojos','eco','roedoras'],sp2:['enjambre','muralla','ojos','eco','roedoras','contra'],
     atk1:[ATK5.mazazo,ATK5.chispas,ATK5.cadenas],atk2:[ATK5.canto,ATK5.mazazo,ATK5.cadenas,ATK5.canto,ATK5.chispas],
@@ -3861,6 +3876,9 @@ async function c7finale(C){
 }
 async function c7s4(){ // Combate: Il Priore del Lazzaretto
   c7notes();c7st();S.fade=1;const opt=a=>a.filter(id=>SPELLS[id]);
+  await bossIntro({a:'boss_priore_a',b:'boss_priore_b',name:'IL PRIORE DEL LAZZARETTO',title:'El que decide quién sale de la isla',
+    line:'En los muelles decían que sabía cuándo iba a morir un enfermo antes que los médicos. Por cómo le sonaba el pecho.',quote:'Pusimos velas en las ventanas cuarenta noches.'});
+  S.fade=1;S.fadeTo=1;
   musicPlay(TR.priore&&!TR.priore._bad?'priore':'game');
   await bossFight({c7:true,name:'Il Priore del Lazzaretto',short:'El Priore',cry:['Il Priore','¡Pusimos velas en las ventanas cuarenta noches! ¡Y cuando volviste…!'],hp:110,shiftAt:55,floor:has('c7_capilla')?470:335,ex:720,lunge:50,shadow:46,
     sp1:opt(['enjambre','ojos','muralla','marea','contra']),sp2:opt(['escala','coro','ojos','muralla','marea','contra']),
@@ -4159,6 +4177,10 @@ async function c8finale(C){
 }
 async function c8s3(){ // Combate: Morosin y la Sombra de la Deuda
   c8notes();c8st();S.fade=1;const lz=lorenz8()==='castigo';
+  await bossIntro({a:'boss_morosin_a',b:'boss_morosin_b',c:'boss_morosin_c',name:'ALVISE MOROSIN',title:'Provveditore alla Sanità',
+    line:'Los hombres como Morosin nunca están donde pasan las cosas. Llegan después, para poner orden. Aquella noche llegó antes.',quote:'Quien da su palabra guardándose una puerta trasera es un hombre de Estado.',
+    cName:'LA SOMBRA DE LA DEUDA',cQuote:'Le latía con su corazón.'});
+  S.fade=1;S.fadeTo=1;
   const opt=a=>a.filter(id=>SPELLS[id]);
   await bossFight({c8:true,name:'Alvise Morosin',short:'Morosin',cry:['Alvise Morosin','Quien da su palabra guardándose una puerta trasera es un hombre de Estado. ¡Y a esos Venecia les hace estatuas!'],hp:120,shiftAt:60,floor:has('c8_andamio')?455:335,ex:700,lunge:50,shadow:44,
     sp1:opt(['enjambre','muralla','ojos','marea','contra','coro']),sp2:opt(['compas','coro','enjambre','muralla','contra','marea']),
