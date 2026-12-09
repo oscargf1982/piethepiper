@@ -283,6 +283,27 @@ body.ingame #bMute{display:none}
   #wrap .card .tg{font-size:13px;white-space:normal}#wrap .card .pill{font-size:14px;padding:0 5px;margin:1px 1px 0 0}
   #wrap #spells1 .card .d{display:none}#wrap #spells .card .d{font-size:15px}
 }
+/* HUD de combate arriba, fuera del juego (vida y frenesí a la izquierda, Libro de las Deudas en una línea a la derecha) */
+:root{--th:46px}
+#topHud{display:none}
+body.thud #topHud{display:flex;flex:none;width:100%;height:var(--th);align-items:center;gap:12px;box-sizing:border-box;padding:0 4px;overflow:hidden}
+#pHud{display:none;align-items:center;gap:16px;height:100%;font:bold 19px Georgia,serif;color:#efe3c8;text-shadow:0 1px 3px #000;flex:none}
+body.thudP #pHud{display:flex}
+#pHud .ph{display:flex;align-items:center;gap:6px;height:100%}#pHud img{height:82%;width:auto;display:block}
+#phNum.low{color:#ff7a5a}#phPct{color:#e8a090}#phFrz.full #phPct{color:#ff5a3a}#phFrz.full img{filter:drop-shadow(0 0 6px #ff2a10)}
+#pHud.hurt{animation:agit .08s infinite alternate}
+#topHud #hudR{position:static !important;display:block;flex:1 1 auto;min-width:0;width:auto !important;max-width:none;margin-left:auto;left:auto !important;right:auto !important;top:auto !important;transform:none !important;font-size:18px;text-align:right}
+#topHud #hudR.hidden{display:none !important}
+#topHud .debt{display:flex;align-items:center;justify-content:center;gap:.7em;margin-left:auto;max-width:100%;width:max-content;height:calc(var(--th) - 14px);padding:0 1em;white-space:nowrap;overflow:hidden;box-sizing:border-box}
+#topHud .debt .dl{display:inline;font-size:.62em;flex:none}
+#topHud .debt .dn{font-size:1em;line-height:1.1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#topHud .debt .dnum{position:static;font-size:.72em;flex:none}
+body.thud #screen{width:min(100cqw,calc((100cqh - var(--th)) * 16 / 9))}
+@media (orientation:landscape){body.thud.staffOut #screen{width:min(100cqw,calc((100cqh - var(--th)) * 960 / 666))}}
+@media (orientation:landscape) and (max-height:560px){:root{--th:30px}body.thud #topHud{gap:8px;padding:0}#pHud{font-size:14px;gap:8px}#pHud .ph{gap:3px}#pHud img{height:78%}#topHud #hudR{font-size:14px}#topHud .debt{height:calc(var(--th) - 6px);padding:0 .6em;gap:.4em}#topHud .debt .dl{display:none}#topHud .debt .dn{font-size:.95em}}
+@media (orientation:portrait){body.thud #stage{flex-direction:column;height:calc((100vw - 16px) * 9 / 16 + var(--th))}}
+@media (orientation:portrait) and (max-width:820px){:root{--th:36px}#pHud{font-size:16px;gap:10px}#topHud #hudR{font-size:15px}#topHud .debt{height:calc(var(--th) - 8px);padding:0 .7em}
+  #topHud .debt .dl{width:1.4em;height:1.4em;font-size:1em;overflow:hidden;color:transparent;background:url(interfaz/boton-libro.webp) center/contain no-repeat}}
 </style>
 <script id="aligerar">
 // Imágenes en archivos aparte (tools/aligerar.py). SRC: base64 si el bloque lo trae, si no el archivo.
@@ -1114,7 +1135,7 @@ function drawStaffIn(t){
   if(p&&p.free&&gt<p.listenFrom){ctx.fillStyle='#9fe08a';ctx.fillText('Escucha...',HITX+300,STAFF_BOT-80);}
   else if(p&&!p.free&&gt<p.notes[0].t){const beats=Math.ceil((p.notes[0].t-gt)/(p.beat||BEAT));const listening=demo.some(e=>e.t+0.3>gt);
     ctx.fillStyle=listening?'#9fe08a':'#e0b04a';ctx.fillText(listening?(S.cb&&S.cb.echo?'Escucha al enemigo...':'Escucha cómo suena...'):(beats<=2?'¡Ahora tú! '+beats:'Prepárate... '+beats),HITX+280,STAFF_BOT-80+(STAFF_OFF?Math.round(FBv*.8):0));}
-  else if(!p&&staffHint){ctx.fillStyle='rgba(216,204,176,.7)';ctx.fillText(staffHint,HITX+150,STAFF_BOT-80+(STAFF_OFF?Math.round(FBv*.8):0));}
+  else if(!p&&staffHint){ctx.fillStyle='rgba(216,204,176,.7)';NOBOOST=true;ctx.font=`italic ${FBv?(STAFF_OFF?20:30):17}px Georgia`;NOBOOST=false;ctx.fillText(staffHint,HITX+150,STAFF_BOT-80+(STAFF_OFF?Math.round(FBv*.8):0));}
   if(useMic&&mic.cur){const y=noteY(mic.cur),c=NOTES[mic.cur].color;ctx.save();ctx.globalAlpha=.85;ctx.strokeStyle=c;ctx.lineWidth=3;ctx.shadowColor=c;ctx.shadowBlur=12;ctx.beginPath();ctx.ellipse(HITX,y,13,9.5,-.35,0,7);ctx.stroke();ctx.restore();}
 }
 
@@ -1402,7 +1423,7 @@ let last=performance.now();
 // y dejar la parte alta del dibujo libre de la vitalidad y del Libro de las Deudas (pedido de Oscar 2026-12-09).
 // La franja de arriba se rellena con el borde superior del propio dibujo, difuminado y oscurecido, y ahí van los marcadores.
 let CDY=0;const CDY_MAX=84;const CDY_TARGET=()=>FBv?396:432; // en el móvil el diálogo es más alto: los pies no deben quedar debajo
-function combatDY(){if(!STAFF_OFF)return 0;let fl=null;
+function combatDY(){if(!STAFF_OFF||typeof TOPHUD!=='undefined')return 0;let fl=null;
   if(S.mode==='stillstaff'&&S.fx&&S.fx.boss&&S.cb&&S.cb.cfg){const c=S.cb.cfg;if(c.noDY)return 0;if(c.dy!=null)return c.dy;fl=typeof c.floor==='function'?c.floor():c.floor;fl=fl||335;}
   else if(S.mode==='combat')fl=CB_FLOOR;else if(S.mode==='combat1')fl=deckY(270)+2;
   if(fl==null)return 0;return Math.max(0,Math.min(CDY_MAX,Math.round(CDY_TARGET()-fl)));}
@@ -2569,7 +2590,20 @@ function drawCoinProv(x,y,r,k,t){ctx.save();ctx.translate(x,y);
   if(k==='oxidada'||k==='agrietada'||k==='partida'){ctx.fillStyle='rgba(90,140,90,.35)';for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(Math.cos(i*2.1)*r*.6,Math.sin(i*1.7)*r*.6,r*.12,0,7);ctx.fill();}}
   if(k==='agrietada'||k==='partida'){ctx.strokeStyle='rgba(20,12,8,.9)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(r*.2,-r*.95);ctx.lineTo(-r*.1,-r*.3);ctx.lineTo(r*.15,r*.1);ctx.lineTo(-r*.2,r*.7);ctx.stroke();}
   ctx.restore();}
+// HUD de combate ARRIBA, fuera del juego, en la franja negra (Oscar 2026-12-09): moneda = vida, rata = Frenesí, y el Libro de las Deudas en una línea.
+const TOPHUD=(()=>{const d=document.createElement('div');d.id='topHud';
+  d.innerHTML='<div id="pHud"><span class="ph" title="Vitalidad"><img id="phCoin" alt="Vitalidad"><b id="phNum"></b></span><span class="ph" id="phFrz" title="Frenesí de la Plaga"><img id="phRat" alt="Frenesí de la Plaga"><b id="phPct"></b></span></div>';
+  $('stage').insertBefore(d,$('screen'));d.appendChild($('hudR'));return d;})();
+function updTopP(C){const f=Math.max(0,C.php/C.pmax),k=coinState(f),im=COIN_IMG[k],ci=$('phCoin');
+  if(ci.dataset.k!==k){ci.src=(im&&!im._bad?im:COIN_IMG.limpia).src;ci.dataset.k=k;}
+  const n=$('phNum'),ht=C.php+'/'+C.pmax;if(n.textContent!==ht)n.textContent=ht;n.classList.toggle('low',f<=.3);$('pHud').classList.toggle('hurt',C.phurt>.05);
+  const fz=$('phFrz');if(C.mana==null){fz.style.display='none';return;}fz.style.display='';
+  const lv=C.mana/C.mmax,mood=frzMood(lv),ri=$('phRat');if(ri.dataset.m!==mood){ri.src=FRZ_IMG[mood];ri.dataset.m=mood;}
+  const pt=Math.round(lv*100)+' %';if($('phPct').textContent!==pt)$('phPct').textContent=pt;fz.classList.toggle('full',lv>=1);}
+setInterval(()=>{const C=S.cb,on=!!(C&&C.php!=null&&!$('hudL').classList.contains('hidden')),r=!$('hudR').classList.contains('hidden');
+  document.body.classList.toggle('thudP',on);document.body.classList.toggle('thud',on||r);},150);
 function drawPHud(t){const C=S.cb,on=C&&C.php!=null&&!$('hudL').classList.contains('hidden');document.body.classList.toggle('phud',!!on);if(!on)return;
+  if(TOPHUD){document.body.classList.add('thudP','thud');updTopP(C);return;}
   const R=17,cx=30,cy=42;
   ctx.save();
   { // panel translúcido detrás de los iconos, para que no se camuflen con el fondo
