@@ -653,6 +653,12 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_tara_golpe0" data-src="assets/spr_tara_golpe0.webp?v=9cab264f"></script>
 <script type="text/plain" id="spr_tara_golpe1" data-src="assets/spr_tara_golpe1.webp?v=1d80e1e2"></script>
 <script type="text/plain" id="spr_tara_golpe2" data-src="assets/spr_tara_golpe2.webp?v=31d245b3"></script>
+<script type="text/plain" id="spr_tara_rota0" data-src="assets/spr_tara_rota0.webp?v=2b158ad4"></script>
+<script type="text/plain" id="spr_tara_rota1" data-src="assets/spr_tara_rota1.webp?v=99d6552b"></script>
+<script type="text/plain" id="spr_tara_rota2" data-src="assets/spr_tara_rota2.webp?v=c975c016"></script>
+<script type="text/plain" id="spr_tara_rota3" data-src="assets/spr_tara_rota3.webp?v=47c65336"></script>
+<script type="text/plain" id="spr_tara_rota4" data-src="assets/spr_tara_rota4.webp?v=da37656a"></script>
+<script type="text/plain" id="spr_tara_rota5" data-src="assets/spr_tara_rota5.webp?v=bf0a220f"></script>
 <script type="text/plain" id="spr_tarantella_frente" data-src="assets/spr_tarantella_frente.webp?v=77720565"></script>
 <script type="text/plain" id="spr_tarantella_lado" data-src="assets/spr_tarantella_lado.webp?v=486b0c3a"></script>
 <script type="text/plain" id="spr_tano_frente" data-src="assets/spr_tano_frente.webp?v=2332ff3d"></script>
@@ -3648,7 +3654,7 @@ const ATK6={pandereta:{id:'pandereta',name:'Tarantela',dmg:9,notes:['LA','LA','S
   giro:{id:'giro',name:'Giro de faldas',dmg:10,notes:['SI','SOL','SI','SOL']},
   cintas:{id:'cintas',name:'Cintas',dmg:8,notes:['DO','SI','LA','SI'],song:true},
   macabra:{id:'macabra',name:'Danza macabra',dmg:12,notes:['MI','SOL','MI','RE'],fx:'song',song:true}};
-async function c6shift(C){
+async function c6shift(C){C.falter=gt;
   await dialog([N('Él tocó más abajo. Mucho más abajo. Un sonido grave que no subía, que se quedaba en el suelo y entraba por las tablas y subía por dentro de la madera hasta el peine. No decía «para». Decía «estoy aquí». Como se dice en la oscuridad a alguien que no te ve.'),
     N('Yo subí por una cuerda de los decorados, con las uñas en el cáñamo. En el peine, sentada en el borde de un hueco, había una niña de doce años con los dedos llenos de hilos enrollados, sangrando un poco en las uñas. Temblaba con el temblor que subía por la madera. Lo estaba sintiendo.'),
     N('Era la niña de la ventana. Exactamente la misma. Abrió los ojos y me vio, y no se asustó. Movió los labios sin voz. Aquella palabra la conocía yo desde antes de saber que las palabras tenían forma. «Tobi».'),
@@ -3687,7 +3693,7 @@ async function c6s3(){ // Combate: La Tarantella
     drawFoe:(x,y,o)=>{const C=o.C;
       if(C.broken!=null){const q=Math.min(1,(gt-C.broken)/.6);sprite('tarantella_lado',x+95,y+4,{s:.95,flip:true,sy:1-.62*q,filter:'brightness(.45) saturate(.7)'});puppetStrings(x+95,y,o.t,{cut:C.broken});
         const gq=Math.min(1,Math.max(0,(gt-C.broken-1.2)/1));drawGreta(x,y,{s:1.05,flip:true,alpha:gq*o.alpha,flash:o.flash,kneel:C.calm!=null||o.kneel,t:o.t,atk:!!o.atk});return;}
-      const spin=o.atk||C.state==='echo';puppetStrings(x,y,o.t);if(o.flash>.05&&SPR.tara_golpe0){const k=['tara_golpe0','tara_golpe1','tara_golpe2'][Math.min(2,Math.floor((1-Math.min(1,o.flash))*3))];sprite(k,x+8*o.flash,y-6,{s:.95,alpha:o.alpha,flash:o.flash*.5});return;}if(!o.atk&&C.state==='echo'&&SPR.tara_giro0){const k=['tara_giro0','tara_giro1','tara_giro2','tara_giro3','tara_giro4','tara_giro5'][Math.floor(o.t*9)%6];sprite(k,x,y-6,{s:.95,alpha:o.alpha,flash:o.flash});return;}if(o.atk&&SPR.tara_pan0){const k=['tara_pan0','tara_pan1','tara_pan2','tara_pan3','tara_pan4'][Math.floor(o.t*7)%5];sprite(k,x,y-6,{s:.95,alpha:o.alpha,flash:o.flash});return;}if(!spin&&SPR.tara_rep0){const k=['tara_rep0','tara_rep1','tara_rep2','tara_rep3','tara_rep4','tara_rep5'][Math.floor(o.t*7)%6];sprite(k,x,y-6+Math.sin(o.t*2)*3,{s:.95,alpha:o.alpha,flash:o.flash});return;}sprX(spin?'tarantella_frente':'tarantella_lado',x,y-6+Math.sin(o.t*2)*3,{s:.95,flip:!spin,alpha:o.alpha,flash:o.flash,sx:spin?Math.cos(o.t*9):1,sy:1+Math.sin(o.t*6)*.015});},
+      const spin=o.atk||C.state==='echo';puppetStrings(x,y,o.t);if(C.falter!=null&&SPR.tara_rota0){const k=['tara_rota0','tara_rota1','tara_rota2','tara_rota3','tara_rota4','tara_rota5'][Math.floor(o.t*5)%6];sprite(k,x+Math.sin(o.t*23)*2,y-6,{s:.95,alpha:o.alpha,flash:o.flash});return;}if(o.flash>.05&&SPR.tara_golpe0){const k=['tara_golpe0','tara_golpe1','tara_golpe2'][Math.min(2,Math.floor((1-Math.min(1,o.flash))*3))];sprite(k,x+8*o.flash,y-6,{s:.95,alpha:o.alpha,flash:o.flash*.5});return;}if(!o.atk&&C.state==='echo'&&SPR.tara_giro0){const k=['tara_giro0','tara_giro1','tara_giro2','tara_giro3','tara_giro4','tara_giro5'][Math.floor(o.t*9)%6];sprite(k,x,y-6,{s:.95,alpha:o.alpha,flash:o.flash});return;}if(o.atk&&SPR.tara_pan0){const k=['tara_pan0','tara_pan1','tara_pan2','tara_pan3','tara_pan4'][Math.floor(o.t*7)%5];sprite(k,x,y-6,{s:.95,alpha:o.alpha,flash:o.flash});return;}if(!spin&&SPR.tara_rep0){const k=['tara_rep0','tara_rep1','tara_rep2','tara_rep3','tara_rep4','tara_rep5'][Math.floor(o.t*7)%6];sprite(k,x,y-6+Math.sin(o.t*2)*3,{s:.95,alpha:o.alpha,flash:o.flash});return;}sprX(spin?'tarantella_frente':'tarantella_lado',x,y-6+Math.sin(o.t*2)*3,{s:.95,flip:!spin,alpha:o.alpha,flash:o.flash,sx:spin?Math.cos(o.t*9):1,sy:1+Math.sin(o.t*6)*.015});},
     over:(t,dt,ex,FL)=>{const C=S.cb;let bob=0;const beat=Math.floor(t/BEAT);
       if(C.state==='choose'&&beat!==C.tb){C.tb=beat;C.tbT=gt;tone(170,.05,.07,'triangle');}
       if(C.tbT&&gt-C.tbT<.15)bob=4;if(C.tanoHit&&gt-C.tanoHit<1.8)bob=Math.abs(Math.sin((gt-C.tanoHit)*14))*5;
