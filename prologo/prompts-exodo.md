@@ -37,3 +37,9 @@ Ahora se usa como provisional el sprite del barquero de Castello. Si se quiere u
 Hand-drawn dark gothic ink-and-engraving illustration, same style as the attached character sheets. Venice, 1630. Full-body character, side view (facing LEFT), 4 poses in one horizontal strip, evenly spaced, same size, feet on the same baseline, flat solid magenta background (#FF00FF), no shadows, no text.
 Character: an old fisherman from Burano, small and wiry, face brown and wrinkled like a walnut, white stubble, wool cap, patched sea coat, bare feet, a long oar.
 Poses: 1) standing at the stern holding the oar; 2) crossing himself, frightened; 3) rowing, leaning forward; 4) looking back over his shoulder in horror.
+
+## 4. Imagen fija: el bando de la noche del éxodo (prologo-20b-bando-exodo.png)
+
+Sale mientras Pulce cuenta lo del bando, antes de la bodega. Ahora se ve de provisional la Fondamenta oscurecida.
+Hand-drawn dark gothic ink-and-engraving illustration, same style as the attached reference images. Venice, spring 1630, dusk turning to night. 16:9 cinematic wide shot, no text, no letters.
+The Grand Canal at dusk, completely empty of boats: gondolas and barges pulled up and chained to their striped mooring posts, oars stacked. In the foreground, on a stone column by the water, a freshly nailed proclamation with the red wax seal of the Sanità, its paper lifting a little in the wind (no readable text). Along the canal the palaces have their water doors shut and barred, but in the upper windows small candles are lit, and behind them pale faces watch the water, waiting. A red moon rising behind thin clouds over the rooftops. Not a single person or animal on the quays. Mood: a whole city holding its breath before something it does not want to name.

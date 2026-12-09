@@ -1660,11 +1660,12 @@ function exoWalk(cfg){const B=ratBand(cfg.tint);let told=false;
 async function scene4(){
   setMoveUI(true);
   // 1 · La bodega de un palacio del Canal Grande
-  S.fx=null;S.mode='black';S.fade=0;S.fadeTo=0;
+  S.fade=1;S.fadeTo=1;if(has('pr_bando')){S.fx=null;still('pr_bando',{z0:1.0,z1:1.12,x0:.45,x1:.55,y0:.5,y1:.45,dur:40});}else{still('fondamenta',{z0:1.05,z1:1.15,x0:.2,x1:.3,y0:.5,y1:.45,dur:40});S.fx=nightTint(.55);} // provisional: la Fondamenta del bando, de noche
+  await fade(0,1.2);
   await dialog([N('Habían aprendido sus tres notas. Y una noche salió un bando: desde la puesta del sol hasta el alba, ninguna barca podía navegar por el Canal Grande. No decía nada de ratas. No hacía falta.'),
     N('Eso que os voy a contar ahora no lo vi. Yo estaba con Tano. Me lo contó, años más tarde, una de ellas.'),
     N('Aquella noche no empezó en el canal. Empezó abajo, en los sitios más hondos de Venecia, donde la música de fuera no llega: las bodegas de los palacios, los almacenes de sal de la Dogana.')]);
-  await fade(1,.8);
+  await fade(1,.8);S.fx=null;
   let cr=null; // el criado que baja a por vino
   const crPos=()=>{const k=Math.min(1,(gt-cr.t)/7);return {x:666-k*216,y:175+k*265};};
   const criado=async()=>{const W=S.walk;W.busy=true;stopMove();
