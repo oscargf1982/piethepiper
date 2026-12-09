@@ -659,6 +659,11 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="spr_tara_rota3" data-src="assets/spr_tara_rota3.webp?v=47c65336"></script>
 <script type="text/plain" id="spr_tara_rota4" data-src="assets/spr_tara_rota4.webp?v=da37656a"></script>
 <script type="text/plain" id="spr_tara_rota5" data-src="assets/spr_tara_rota5.webp?v=bf0a220f"></script>
+<script type="text/plain" id="spr_tara_caida0" data-src="assets/spr_tara_caida0.webp?v=7fd4301d"></script>
+<script type="text/plain" id="spr_tara_caida1" data-src="assets/spr_tara_caida1.webp?v=b976dcd3"></script>
+<script type="text/plain" id="spr_tara_caida2" data-src="assets/spr_tara_caida2.webp?v=d6c4b51a"></script>
+<script type="text/plain" id="spr_tara_caida3" data-src="assets/spr_tara_caida3.webp?v=0a7c39b3"></script>
+<script type="text/plain" id="spr_tara_caida4" data-src="assets/spr_tara_caida4.webp?v=617d6d26"></script>
 <script type="text/plain" id="spr_tarantella_frente" data-src="assets/spr_tarantella_frente.webp?v=77720565"></script>
 <script type="text/plain" id="spr_tarantella_lado" data-src="assets/spr_tarantella_lado.webp?v=486b0c3a"></script>
 <script type="text/plain" id="spr_tano_frente" data-src="assets/spr_tano_frente.webp?v=2332ff3d"></script>
@@ -3691,7 +3696,7 @@ async function c6s3(){ // Combate: La Tarantella
     get weakText(){const C=S.cb;return C&&C.broken!=null?'Las exploradoras ven que a Greta le tiemblan las piernas.':'Las exploradoras trepan por los hilos hasta la tramoya.';},
     bg:(t,dt)=>{drawCover(IMG[aimg('teatro_esc','c6_escenario')]);const C=S.cb;if(!has('teatro_esc'))dancers(t,520,{n:7,s:1.1,dark:.85,stop:C&&C.calm!=null?1:0});},
     drawFoe:(x,y,o)=>{const C=o.C;
-      if(C.broken!=null){const q=Math.min(1,(gt-C.broken)/.6);sprite('tarantella_lado',x+95,y+4,{s:.95,flip:true,sy:1-.62*q,filter:'brightness(.45) saturate(.7)'});puppetStrings(x+95,y,o.t,{cut:C.broken});
+      if(C.broken!=null){const q=Math.min(1,(gt-C.broken)/.6);if(SPR.tara_caida0){const i=Math.min(4,Math.floor((gt-C.broken)/.2));sprite(['tara_caida0','tara_caida1','tara_caida2','tara_caida3','tara_caida4'][i],x+95,y-6,{s:.95,filter:`brightness(${1-.5*Math.min(1,(gt-C.broken)/1.5)}) saturate(.8)`});}else sprite('tarantella_lado',x+95,y+4,{s:.95,flip:true,sy:1-.62*q,filter:'brightness(.45) saturate(.7)'});puppetStrings(x+95,y,o.t,{cut:C.broken});
         const gq=Math.min(1,Math.max(0,(gt-C.broken-1.2)/1));drawGreta(x,y,{s:1.05,flip:true,alpha:gq*o.alpha,flash:o.flash,kneel:C.calm!=null||o.kneel,t:o.t,atk:!!o.atk});return;}
       const spin=o.atk||C.state==='echo';puppetStrings(x,y,o.t);if(C.falter!=null&&SPR.tara_rota0){const k=['tara_rota0','tara_rota1','tara_rota2','tara_rota3','tara_rota4','tara_rota5'][Math.floor(o.t*5)%6];sprite(k,x+Math.sin(o.t*23)*2,y-6,{s:.95,alpha:o.alpha,flash:o.flash});return;}if(o.flash>.05&&SPR.tara_golpe0){const k=['tara_golpe0','tara_golpe1','tara_golpe2'][Math.min(2,Math.floor((1-Math.min(1,o.flash))*3))];sprite(k,x+8*o.flash,y-6,{s:.95,alpha:o.alpha,flash:o.flash*.5});return;}if(!o.atk&&C.state==='echo'&&SPR.tara_giro0){const k=['tara_giro0','tara_giro1','tara_giro2','tara_giro3','tara_giro4','tara_giro5'][Math.floor(o.t*9)%6];sprite(k,x,y-6,{s:.95,alpha:o.alpha,flash:o.flash});return;}if(o.atk&&SPR.tara_pan0){const k=['tara_pan0','tara_pan1','tara_pan2','tara_pan3','tara_pan4'][Math.floor(o.t*7)%5];sprite(k,x,y-6,{s:.95,alpha:o.alpha,flash:o.flash});return;}if(!spin&&SPR.tara_rep0){const k=['tara_rep0','tara_rep1','tara_rep2','tara_rep3','tara_rep4','tara_rep5'][Math.floor(o.t*7)%6];sprite(k,x,y-6+Math.sin(o.t*2)*3,{s:.95,alpha:o.alpha,flash:o.flash});return;}sprX(spin?'tarantella_frente':'tarantella_lado',x,y-6+Math.sin(o.t*2)*3,{s:.95,flip:!spin,alpha:o.alpha,flash:o.flash,sx:spin?Math.cos(o.t*9):1,sy:1+Math.sin(o.t*6)*.015});},
     over:(t,dt,ex,FL)=>{const C=S.cb;let bob=0;const beat=Math.floor(t/BEAT);
