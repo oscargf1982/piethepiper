@@ -695,6 +695,8 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_boss_monaca_b" data-src="assets/img_boss_monaca_b.jpg?v=efc09e36"></script>
 <script type="text/plain" id="img_boss_guardianes_a" data-src="assets/img_boss_guardianes_a.jpg?v=4a50c1aa"></script>
 <script type="text/plain" id="img_boss_guardianes_b" data-src="assets/img_boss_guardianes_b.jpg?v=c984c841"></script>
+<script type="text/plain" id="img_boss_re_a" data-src="assets/img_boss_re_a.jpg?v=c8a4d7ed"></script>
+<script type="text/plain" id="img_boss_re_b" data-src="assets/img_boss_re_b.jpg?v=cab6afda"></script>
 <script type="text/plain" id="img_menu" data-src="assets/img_menu.jpg?v=43791ac4"></script>
 <script type="text/plain" id="pub_atlas" data-src="assets/pub_atlas.webp?v=10553540"></script>
 <script type="text/plain" id="tara_atlas" data-src="assets/tara_atlas.webp?v=1b3c5dce"></script>
@@ -762,6 +764,16 @@ const FLAMES={
   c6_piazza:[[0.852,0.184,0.02],[0.028,0.258,0.026],[0.974,0.279,0.024],[0.063,0.295,0.028],[0.924,0.309,0.034],[0.147,0.327,0.037],[0.87,0.326,0.02],[0.177,0.351,0.02],[0.237,0.379,0.026],[0.313,0.413,0.03],[0.761,0.434,0.024],[0.394,0.447,0.02],[0.691,0.466,0.03],[0.638,0.473,0.02],[0.492,0.49,0.023],[0.982,0.527,0.02],[0.034,0.603,0.02],[0.115,0.615,0.02],[0.183,0.625,0.02],[0.243,0.632,0.02],[0.29,0.64,0.02],[0.018,0.643,0.02],[0.04,0.659,0.02],[0.489,0.754,0.02]]
 };
 for(const k in FLAMES){const im=LZPEEK(IMG,k);if(im)im._fl=FLAMES[k];}
+// Ojos rojos que brillan (fx,fy,r en fracción del ancho de la imagen): palpitan cada uno a su ritmo
+const EYES={
+  boss_re_a:[[0.478,0.204,0.009],[0.574,0.257,0.0065],[0.416,0.377,0.0065],[0.398,0.372,0.0065],[0.340,0.446,0.0065],[0.368,0.540,0.0065],[0.275,0.556,0.0065],[0.224,0.675,0.0065],[0.227,0.751,0.0065],[0.325,0.773,0.0065],[0.249,0.802,0.0065],[0.489,0.603,0.0065],[0.719,0.696,0.0065],[0.600,0.343,0.0065],[0.341,0.659,0.0065]],
+  boss_re_b:[[0.471,0.181,0.0256],[0.106,0.414,0.0160],[0.238,0.342,0.0160],[0.142,0.561,0.0160],[0.187,0.689,0.0176],[0.789,0.321,0.0160],[0.725,0.499,0.0160],[0.900,0.455,0.0160],[0.861,0.651,0.0176]],
+};
+for(const k in EYES){const im=LZPEEK(IMG,k);if(im)im._eye=EYES[k];}
+function eyeGlow(x,y,r,i){const t=rt,f=.55+.3*Math.sin(t*2.3+i*1.7)+.15*Math.sin(t*5.1+i*2.9);
+  ctx.save();ctx.globalCompositeOperation='lighter';const R=r*(2.6+.8*f);const g=ctx.createRadialGradient(x,y,0,x,y,R);
+  g.addColorStop(0,`rgba(255,70,40,${.75*f})`);g.addColorStop(.18,`rgba(230,20,10,${.5*f})`);g.addColorStop(.5,`rgba(150,0,0,${.18*f})`);g.addColorStop(1,'rgba(120,0,0,0)');
+  ctx.fillStyle=g;ctx.fillRect(x-R,y-R,R*2,R*2);ctx.fillStyle=`rgba(255,190,150,${.55*f})`;ctx.beginPath();ctx.arc(x,y,Math.max(.8,r*.28),0,7);ctx.fill();ctx.restore();}
 $('menuBg').src=SRC(document.getElementById('img_menu'),'image/jpeg');
 const ready=im=>im&&im.complete&&im.naturalWidth;
 const CHAR_META={"flautista-lado":{"x":0,"y":0,"w":107,"h":340,"ax":54,"ay":340},"flautista-tocando":{"x":109,"y":0,"w":185,"h":275,"ax":115,"ay":275},"dottore-lado":{"x":296,"y":0,"w":94,"h":356,"ax":47,"ay":356},"dottore-ataque":{"x":392,"y":0,"w":248,"h":260,"ax":136,"ay":260}};
@@ -1024,7 +1036,7 @@ function staffLayout(){const off=matchMedia('(orientation:landscape)').matches?1
 function drawCover(im,{z=1,cx=.5,cy=.5,oy=0,alpha=1,filter=''}={}){
   if(!ready(im))return;const iw=im.naturalWidth,ih=im.naturalHeight;const s=Math.max(960/iw,540/ih)*z;const w=iw*s,h=ih*s;
   const x=(960-w)*cx,y=(540-h)*cy+oy;ctx.save();ctx.globalAlpha=alpha;if(filter)ctx.filter=filter;ctx.drawImage(im,x,y,w,h);
-  const fl=im._fl;if(fl&&typeof flameGlow==='function')fl.forEach(([fx,fy,r=.045,nc],i)=>flameGlow(x+fx*w,y+fy*h,r*w,i+fx*13,nc));ctx.restore();}
+  const fl=im._fl;if(fl&&typeof flameGlow==='function')fl.forEach(([fx,fy,r=.045,nc],i)=>flameGlow(x+fx*w,y+fy*h,r*w,i+fx*13,nc));const ey=im._eye;if(ey)ey.forEach(([fx,fy,r],i)=>eyeGlow(x+fx*w,y+fy*h,r*w,i));ctx.restore();}
 // Trozo de flauta: giro de 15 fotogramas (media vuelta; la otra media es el mismo dibujo girado 180°) e icono
 const FRAG={spin:new Image(),icon:new Image()};FRAG.spin.src=SRC(document.getElementById('frag_spin'),'image/webp');FRAG.icon.src=SRC(document.getElementById('frag_icon'),'image/webp');
 function drawFrag(x,y,landed,size=90,alpha=1){const im=FRAG.spin;if(!ready(im))return false;const c=im.naturalHeight,n=Math.round(im.naturalWidth/c);
@@ -2895,7 +2907,10 @@ async function c4finale(C){
   await dialog([N('Las cabezas se fueron callando como se apagan las velas de una iglesia, desde el fondo. Llegó a la vuelta de arriba y se paró, como siempre, con los dedos en el aire. El rey esperó. Y en aquella espera el nudo se aflojó, como se les sueltan los puños a los niños cuando la nana se para antes de tiempo.')]);C.untie=gt;squeaks(16);await wait(2.6);musicPlay('game');
 }
 async function c4s3(){ // Combate: Il Re dei Ratti
-  ensureNotes(['DO','RE2','MI']);S.fade=1;musicPlay('re');
+  ensureNotes(['DO','RE2','MI']);S.fade=1;
+  await bossIntro({a:'boss_re_a',b:'boss_re_b',music:'re',name:'IL RE DEI RATTI',title:'Rey encadenado de las casas selladas',
+    line:'Lo tenían encadenado para que acudiéramos todas. Martes y viernes, fuego. Y él gritaba con la voz de los médicos, porque era la única que había oído.',quote:'Que acudan todas. Que no quede ni una.'});
+  S.fade=1;S.fadeTo=1;musicPlay('re');
   await bossFight({name:'Il Re dei Ratti · nudo',short:'Il Re dei Ratti',cry:['Il Re dei Ratti, con voz de médico','Martes y viernes, fuego. Que acudan todas. Que no quede ni una.'],hp:110,shiftAt:55,floor:335,ex:700,lunge:60,shadow:70,chains:true,
     sp1:['enjambre','muralla','ojos','eco','marea'],sp2:['enjambre','muralla','ojos','eco','marea','roedoras'],
     atk1:[ATK4.chillido,ATK4.avalancha,ATK4.coletazo],atk2:[ATK4.cadenazo,ATK4.avalancha,ATK4.chillido,ATK4.coletazo],
