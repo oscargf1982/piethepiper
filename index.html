@@ -696,6 +696,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_sl_calle" data-src="assets/img_sl_calle.jpg?v=9d881cae"></script>
 <script type="text/plain" id="img_teatro" data-src="assets/img_teatro.jpg?v=1c2eff33"></script>
 <script type="text/plain" id="img_a2_morosin" data-src="assets/img_a2_morosin.jpg?v=0f89ac94"></script>
+<script type="text/plain" id="img_a2_empujan" data-src="assets/img_a2_empujan.jpg?v=a4c4e68c"></script>
 <script type="text/plain" id="img_teatro_esc" data-src="assets/img_teatro_esc.jpg?v=611877be"></script>
 <script type="text/plain" id="img_teatro_arde" data-src="assets/img_teatro_arde.jpg?v=586ce924"></script>
 <script type="text/plain" id="img_c6_recuerdo" data-src="assets/img_c6_recuerdo.jpg?v=375bd8af"></script>
@@ -4986,7 +4987,7 @@ async function a2obra(){ // La función: Il Pifferaio
     L('El actor que hace de Morosin','¡Atrás, brujo de Hamelin! ¡Venecia no hace tratos con demonios!'),
     L('El apuntador','¡La melodía del guion, burro! SI, LA, SOL. Y luego te caes muerto.'),
     L('Alvise Morosin','Toca, músico. Has venido a eso. Toca tu papel. Venecia está esperando.')]);
-  const c=await choice('','Todo el teatro te mira.',['Tocar lo que pide el guion','Tocar la verdad']);stats.c6.obra=c===0?'guion':'verdad';
+  if(has('a2_empujan'))still(aimg('teatro_esc','c6_escenario'),{z0:1.0,z1:1.06,dur:40});const c=await choice('','Todo el teatro te mira.',['Tocar lo que pide el guion','Tocar la verdad']);stats.c6.obra=c===0?'guion':'verdad';
   if(c===0){say('El guion: '+pills(['SI','LA','SOL']));await waitNotes(['SI','LA','SOL'],'El guion',{onWrong:n=>say(`Eso es un ${pill(n)}. El guion dice ${pills(['SI','LA','SOL'])}.`)});say('');
     await dialog([N('Se dejó caer. El actor le puso el pie encima, como en el grabado del cartel. El público aplaudió a rabiar.'),N('Desde el suelo veía cómo se reían. De él. Del treinta. De sus propios muertos.')]);}
   else{const MEL=['SI','LA','SOL','LA','SI'];say('La melodía del éxodo: '+pills(MEL));await waitNotes(MEL,'La verdad',{onWrong:n=>say(`Eso es un ${pill(n)}. ${pills(MEL)}`)});say('');squeaks(16);
