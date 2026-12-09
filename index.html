@@ -698,6 +698,7 @@ function needImgs(f,bg,maps,look){if(typeof f!=='function')return Promise.resolv
 <script type="text/plain" id="img_a2_morosin" data-src="assets/img_a2_morosin.jpg?v=0f89ac94"></script>
 <script type="text/plain" id="img_a2_empujan" data-src="assets/img_a2_empujan.jpg?v=a4c4e68c"></script>
 <script type="text/plain" id="img_a2_aplaude" data-src="assets/img_a2_aplaude.jpg?v=90d26ced"></script>
+<script type="text/plain" id="img_a2_tarantella" data-src="assets/img_a2_tarantella.jpg?v=84d5b090"></script>
 <script type="text/plain" id="img_teatro_esc" data-src="assets/img_teatro_esc.jpg?v=611877be"></script>
 <script type="text/plain" id="img_teatro_arde" data-src="assets/img_teatro_arde.jpg?v=586ce924"></script>
 <script type="text/plain" id="img_c6_recuerdo" data-src="assets/img_c6_recuerdo.jpg?v=375bd8af"></script>
@@ -3602,7 +3603,7 @@ async function c6s2(){ // La Tarantella
   ensureNotes(['DO','RE2','MI','RE']);c6st();
   if(has('a2_tarantella')){still('a2_tarantella',{z0:1.0,z1:1.08,y0:.4,y1:.5,dur:40});S.fx=null;}
   else{still(aimg('teatro_esc','c6_escenario'),{z0:1.0,z1:1.06,dur:40});S.fx=t=>{dancers(t,540,{n:7,s:1.1,dark:.85});sprX('tarantella_frente',600,350,{s:.95,sx:Math.cos(t*2.2)});};}await fade(0,1.2);
-  await dialog([N('Y por el aire, desde la oscuridad de encima del escenario, bajó ella. Alta, más alta que una mujer, con un vestido que parecía hecho de humo, y la cara blanca, lisa, sin boca. En la mano izquierda, una pandereta de aro negro.'),
+  await dialog([N('Y por el aire, desde la oscuridad de encima del escenario, bajó ella. Alta, más alta que una mujer, con un vestido que parecía hecho de humo, y la cara blanca de porcelana, con una sonrisa pintada que no se movía. En la mano izquierda, una pandereta de aro negro.'),
     N('No olía a nadie. Ya os lo dije en el San Cassiano. Olía a madera, a cola, a seda vieja. A cosa. No a persona.'),
     N('Golpeó la pandereta una vez, y la gente se puso a bailar. Luego le dio el golpe a él en el pecho, sin tocarle, como da un puño. Él tocó algo rápido, por encima, para taparla. No sirvió.'),
     N('La pandereta no sonaba en el aire. Sonaba en los cuerpos. Entraba por las tablas. No estaba hecha para oírse. Estaba hecha para sentirse. La había hecho alguien que no oía.'),
@@ -4762,7 +4763,7 @@ async function a1opera(){ // Carnaval de 1637: las obras del San Cassiano rompen
   if(has('sc_andromeda')){still('sc_andromeda',{z0:1.0,z1:1.1,x0:.4,x1:.6,dur:40});S.fx=null;}else{still(aimg('teatro','c6_piazza'),{z0:1.0,z1:1.08,x0:.45,x1:.55,dur:40});S.fx=t=>dancers(t,560,{n:9,s:1,dark:.85,stop:1});}await fade(0,1.2);
   await dialog([...(has('sc_baul')?[]:[N('En el sótano del teatro había arcones de vestuario. Se puso el tabarro negro por encima de la capa roja, la bauta y el tricornio, y fue un hombre sin cara, como cualquier otro hombre de Venecia en carnaval.')]),
     N('El San Cassiano por dentro era una caja de luz. Cinco pisos de palcos en herradura, azul y oro. Abajo, en el patio, de pie, la gente de cuatro liras comiendo naranjas. Él se quedó al fondo, contra una columna. Yo en el bolsillo.'),
-    N('Entre el segundo acto y el tercero bajó del techo una mujer, de pie en el aire, con un vestido rojo y negro de muchas capas y una máscara blanca, lisa, sin boca. En la mano, una pandereta.'),
+    N('Entre el segundo acto y el tercero bajó del techo una mujer, de pie en el aire, con un vestido rojo y negro de muchas capas y una máscara blanca de porcelana con una sonrisa pintada, quieta. En la mano, una pandereta.'),
     N('La pandereta sonó, y la gente del patio empezó a bailar. Primero los pies, después los hombros. Y nadie se reía. Tenían los ojos vacíos, como las ratas del rey cuando él tocaba la orden que no deja elegir.'),
     N('Él no bailaba. Le temblaban los brazos, como a un hombre que sujeta una puerta contra el viento. Y la flauta, contra su pecho, vibraba. En el aro de la pandereta, entre los platillos de latón, había un trozo pequeño, oscuro, pulido.'),
     L('El Flautista','Está ahí.'),
@@ -4972,7 +4973,7 @@ async function a2s1(){ // Venecia en carnaval: todos van disfrazados de ti
           L('Ester','Dieciséis años. Ni una cana. Yo tengo la mitad de la cabeza blanca, y tú ni una.'),L('El Flautista','Lo siento.'),
           L('Ester','Lo he guardado todo. El cuaderno de mi tío, la lista de nombres. Lo llevé al Avogador, a los Diez, al patriarca. Nadie escuchó a una judía con un cuaderno en cifra contra un Procurador que salvó la ciudad.'),
           L('Ester','Las deudas siempre vuelven. Eso me enseñó mi padre en el banco. Aunque se muera el que la debe. Aunque se muera el que la cobra.'),
-          L('Ester','Esta noche estrenan esa comedia en el San Luca. La paga Morosin. Y hay una dama que baila con una máscara blanca, sin boca. Dicen que es la misma del San Cassiano, y que no ha envejecido un día.'),
+          L('Ester','Esta noche estrenan esa comedia en el San Luca. La paga Morosin. Y hay una dama que baila con una máscara blanca con una sonrisa pintada que no se mueve. Dicen que es la misma del San Cassiano, y que no ha envejecido un día.'),
           N('Yo me acordé de un olor que no era de nadie, de hilos negros contra el negro. Y de una niña de pelo oscuro en una ventana. Me apreté contra el cuello de Tano.'),
           L('El Flautista','Toda Venecia conoce esta cara.'),N('Y le quitó a un niño que pasaba corriendo, con un gesto tan rápido que el niño no se enteró, una máscara de cartón blanco con dos cristales rojos.')]);musicPlay('carnaval');}}
     ]});
