@@ -1580,8 +1580,9 @@ async function scene0(){
 }
 async function scene1(){
   if(has('pr_llegada')){S.fade=1;still('pr_llegada',{z0:1.0,z1:1.08,x0:.55,x1:.45,y0:.5,y1:.45,dur:22});await fade(0,1.4);}else{S.mode='black';S.fade=0;S.fadeTo=0;}
-  await dialog([N('Una barca de Burano lo dejó en la Fondamenta Nove. El pescador se santiguó.'),
-    N('Yo dormía en el bolsillo de Tano. Le vi pisar las losas, y todas las ratas del muelle se volvieron hacia él. Todavía no había sacado la flauta.')]);
+  await dialog([N('Una barca de pescadores de Burano lo dejó en la Fondamenta Nove. El pescador le señaló la ciudad con la barbilla y se santiguó.'),
+    N('Aquella mañana yo dormía en el bolsillo de Tano. Le vi bajar de la barca con su capucha roja hecha jirones y una flauta en el cinto.'),
+    N('En cuanto pisó las losas, todas las ratas del muelle se volvieron hacia él. Y todavía no había sacado la flauta.')]);
   await fade(1,.4);
   setMoveUI(true);S.fade=1;
   const p=walkScene({img:'fondamenta',y:515,s:.7,start:70,exitX:905,need:['bando'],blocked:'Antes, el bando. Alguien tenía que pagar.',
@@ -1589,11 +1590,11 @@ async function scene1(){
       {const W=S.walk,rd=W&&W.done&&W.done.has('bando'),q=Math.floor(t/1.1)%8;const fr=rd?[2,3,3,0,2,3,0,1][q]:[0,0,3,0,1,0,0,3][q];shadowAt(570,515,38);sprite('lav_'+fr,570,515,{s:.54,flip:!!(W&&W.x>570)});}
       [[120,470],[300,500],[540,520],[760,505]].forEach(([x,y],i)=>{const k=(t*.25+i*.3)%1;const dir=i%2===0?-1:1;spr(runF(t,i),x+dir*(((k*240)%240)-120),y,.7,dir<0);});},
     spots:[
-      {id:'bando',x:158,y:245,label:'Bando',once:true,fn:async()=>{await found('bando');await dialog([L('Un pregonero','¡Audiencias en el Molo, junto a San Marcos! ¡A la gente de calidad!'),
+      {id:'bando',x:158,y:245,label:'Bando',once:true,fn:async()=>{await found('bando');await dialog([L('El Flautista','¿Quién firma esto?'),L('Un pregonero','El Ilustrísimo Provveditore, Alvise Morosin. De la Magistratura della Sanità.'),
         L('Una lavandera','Mira el de rojo. Este se cree que va a cobrar.'),L('El Flautista','Venecia siempre promete en grande.')]);}},
       {id:'pregonero',x:250,y:330,label:'Pregonero',nomark:true,fn:()=>{const W=S.walk,leido=W&&W.done&&W.done.has('bando');
         if(!leido)return dialog([L('Un pregonero','¡Lee el bando, forastero!')]);
-        const R=[[L('Un pregonero','Hacia allá, por el muelle. La Magistratura, en el Molo.')],[L('Un pregonero','Y no digas que vas a cobrar, que te echan antes de abrir la boca.')]];
+        const R=[[L('Un pregonero','¿Todavía aquí? Sigue la Fondamenta hacia allá, cruza a San Marcos y busca la Magistratura, en el Molo. Pide audiencia al Provveditore.')],[L('Un pregonero','Y no digas que vas a cobrar, que te echan antes de abrir la boca.')]];
         W.preg=(W.preg||0)+1;return dialog(R[(W.preg-1)%R.length]);}},
       {id:'lavandera',x:570,y:330,label:'Lavandera',nomark:true,fn:()=>{const W=S.walk;
         const R=[[L('Una lavandera','A mi hermano le deben cuarenta sueldos desde Pascua. Mil ducados, dice.')],[L('Una lavandera','Las ratas se comen hasta el jabón. ¿Y tú qué vas a hacer, tocarles una nana?')]];
@@ -1604,19 +1605,20 @@ async function scene1(){
   await fade(0,1.2);await p;setMoveUI(false);say('');
   await fade(1,.8);still('tano',{z0:1.05,z1:1.14,x0:.6,x1:.45,dur:12});await fade(0,1);
   musicPlay('cuna');
-  await dialog([N('En un puente, un niño cojo tocaba una nana por monedas. Era Tano. Él se paró a escucharla. La conocía, y no sabía de qué.'),
+  await dialog([N('En un puente, un niño cojo tocaba una melodía para ganarse unas monedas. Una canción de cuna. Era Tano. Y yo iba con él.'),N('Él se paró a escucharla. La conocía, y no sabía de qué.'),
     N('Tano dejó de tocar y le miró como quien lleva mucho tiempo esperando a alguien.'),
     L('Tano','¿Vas a cazar las ratas?'),L('El Flautista','No las cazo. Me las llevo.'),L('Tano','Los de la Sanità pagan tarde.'),L('El Flautista','Siempre me pagan. Antes o después.'),
+    N('Se fue hacia San Marcos. Tano se quedó mucho rato quieto en el puente. Luego me sacó del bolsillo y me dijo muy bajito: «Se ha parado a oírla. Nadie se para nunca».'),
     N('Esa misma noche, el Provveditore lo recibió.')]);
   await fade(1,1);musicPlay('game');
 }
 async function scene2(){
   still('pacto',{z0:1.0,z1:1.1,x0:.3,x1:.55,dur:24});await fade(0,1.2);
-  await dialog([N('La Magistratura de la Sanità, de noche. Dos velas, mapas clavados con cuchillos. Yo, debajo de la mesa. Nadie mira debajo de las mesas.'),
+  await dialog([N('La Magistratura de la Sanità, de noche. Dos velas, mapas clavados con cuchillos.'),N('Yo estaba debajo de la mesa. Nadie mira debajo de las mesas.'),
     L('Alvise Morosin','Me dicen que sabéis libraros de las ratas.'),L('El Flautista','Sé llevármelas. Las que se matan vuelven. Las que me llevo, no.'),
-    L('Alvise Morosin','Mil ducados de oro, cuando no quede una sola.'),L('El Flautista','Y vuestra palabra de que se pagarán.'),L('Alvise Morosin','La palabra de Venecia vale más que el oro.'),
+    L('Alvise Morosin','Mil ducados de oro. Cuando no quede una sola rata entre el Lido y Cannaregio.'),L('El Flautista','Y vuestra palabra de que se pagarán.'),L('Alvise Morosin','La palabra de Venecia vale más que el oro.'),
     N('En la sombra del fondo, una figura altísima con máscara de pico ladeaba la cabeza, como si escuchara más que mirara.'),
-    L('Alvise Morosin','Si queréis un adelanto…')]);
+    L('Alvise Morosin','Os daré una carta con el sello de la Magistratura, para que ningún guardia os moleste mientras trabajáis. Y si queréis un adelanto, una parte…')]);
   const c=await choice('','¿Qué le contesta?',['«Los músicos cobran después de tocar.»','Aceptar el adelanto']);stats.choice=c;
   if(c===0)await dialog([L('El Flautista','Los músicos cobran después de tocar.'),L('Alvise Morosin','Como queráis. Venecia siempre paga sus deudas.')]);
   else await dialog([N('Morosin empujó la bolsa hasta la mitad de la mesa. Luego la retuvo con dos dedos.'),L('Alvise Morosin','Mejor al terminar. Así volveréis.')]);
@@ -1631,7 +1633,7 @@ async function scene2(){
   S.overlay=null;await fade(1,.7);if(has('pr_pacto_sombra'))still('pr_pacto_sombra',{z0:1.0,z1:1.15,x0:.5,x1:.62,y0:.5,y1:.42,dur:30});else still('pacto',{z0:1.9,z1:2.0,x0:.4,x1:.37,y0:.3,y1:.28,dur:30});await fade(0,1);
   await dialog([L('Alvise Morosin','¿Y bien?'),
     N('La sombra del rincón habló con una voz limpia, de niño de coro.'),
-    L('La figura del rincón','Se llevará las ratas. Todas. Y luego vendrá a cobrar. Pero no el dinero.'),
+    L('La figura del rincón','Hará lo que ha prometido. Se llevará las ratas. Todas. Y luego vendrá a cobrar. Pero no el dinero.'),
     N('Se fue sin que nadie le oyera abrir la puerta. Solo unos cascabeles, cada vez más lejos.')]);
   await fade(1,1);
 }
@@ -1661,10 +1663,11 @@ async function scene3(){
   await waitNotes(['SI','LA','SOL'],'Toca SI, LA, SOL seguidas',{onWrong:n=>say('Vuelve a empezar desde el '+pill('SI')+'.'),onEach:()=>{T.playing=gt+.6;}});
   say('');T.playing=gt+3;squeaks(12);T.walkTo=620;T.speed=150;T.rats.forEach((r,i)=>{r.st='come';r.tx=1000+i*18;r.ty=452+(i%3)*12;});
   await wait(2.5);T.mer=2;
-  await dialog([L('Messer Anzolo','Brujería. Así se llevaron a los niños de Hamelin.'),N('Él no contestó. El nombre se le quedó en la boca como un sabor amargo, y no sabía por qué.')]);
+  await dialog([N('Messer Anzolo, en camisa de dormir y con el farol temblando, escupió al suelo.'),L('Messer Anzolo','Brujería. Así se llevaron a los niños de Hamelin.'),N('Él no contestó. El nombre se le quedó en la boca como un sabor amargo, y no sabía por qué.')]);
   T.mer=3;await wait(1);T.walkTo=1010;await wait(2.4);
   if(has('pr_viento')){await fade(1,1);still('pr_viento',{z0:1.0,z1:1.12,x0:.4,x1:.55,y0:.5,y1:.45,dur:22});await fade(0,1);}
-  await dialog([N('Al salir, el viento cambió y sopló del sur. Olía dulzón, como fruta que se pudre al sol. Las ratas conocemos ese olor: es el de la fiebre.'),
+  await dialog([N('Al salir del granero, el viento cambió y empezó a soplar del sur, desde las islas de la laguna. Él se paró en seco y levantó la cara.'),
+    N('Olía dulzón, espeso, como fruta que se pudre al sol. Yo también lo olí. Las ratas conocemos ese olor desde siempre: es el de la fiebre.'),
     L('El Flautista','Viene de esa isla. La del campanario.')]);
   await wait(.8);await fade(1,1);
 }
