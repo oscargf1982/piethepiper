@@ -1571,6 +1571,10 @@ const LORE={
   pico:['Máscara de pico','Cuero encerado, lentes de vidrio y el pico relleno de hierbas: ámbar, menta, mirra. Dicen que el aire podrido no pasa. Los médicos que la llevan mueren igual, pero más tarde.'],
   casapuente:['La casa del puente','Antes guardaba sal. Ahora la Sanità encierra allí las ratas que coge y los frascos de la botica. Los viernes el humo huele a pelo quemado.'],
   cifra:['La cifra de Padua','Signos como huellas de pájaro. Los médicos de Padua escribían así lo que no debía leer cualquiera. Abramo dejó media clave en su sobrina. La otra media, en la música.'],
+  sanzaccaria:['San Zaccaria','Convento de hijas de dux. Debajo de la iglesia nueva hay una vieja, y debajo de la vieja, una cripta con ocho de los primeros dux, más baja que el agua.'],
+  fuego:['Martes y viernes, fuego','El león de la Sanità pintado en rojo. Las paredes entre casa y casa, rotas a propósito para pasar de una a otra cuando ya no se podía salir a la calle. Debajo, el agua negra de ceniza.'],
+  gatolo:['Gatolo','Conducto de ladrillo que lleva la lluvia de las plazas al canal. Por un gatolo no cabe un hombre. Cabe una rata. Y cabe una voz.'],
+  salute:['El voto del dux','Si la Virgen libraba a la ciudad de la peste, la República le levantaría una iglesia a la entrada del Gran Canal: Santa Maria della Salute. Se empezó en 1631. Todavía no está acabada.'],
   triaca:['Triaca','La medicina más cara de Venecia: miel, opio y sesenta cosas más. Cura las fiebres, los venenos y, en la dosis justa, la memoria.'],
 };
 async function found(id){const e=LORE[id];if(!e)return;if(!stats.lore)stats.lore=[];const nuevo=!stats.lore.includes(id);if(nuevo)stats.lore.push(id);
@@ -2883,18 +2887,17 @@ const pozoFx=(t,dt)=>drawFog(dt,.3,-120);
 async function c3s0(){ // El pozo de San Zaccaria
   ensureNotes(['DO','RE2']);await chapterTitle('CAPÍTULO III','El salmo de los huesos');
   still('c3_pozo',{z0:1.0,z1:1.06,dur:40});S.fx=pozoFx;await fade(0,1.2);
-  await dialog([N('San Zaccaria está detrás de San Marcos, a dos puentes de la Riva. En el campo había un pozo. Aquel brocal no tenía cadena: tenía tablas clavadas encima y una cruz roja pintada en las tablas.'),
-    L('Ester','Una cruz en un pozo. Es la primera vez que la veo. Los pozos de Venecia no son pozos: son cisternas que guardan el agua de la lluvia.'),
-    N('Él pegó la oreja a las tablas y cerró los ojos, como había hecho con las puertas de la calle de los muertos.'),L('El Flautista','Cantan.'),N('Ester no oyó nada. Lo supe por su cara. Pero yo sí: subía desde el fondo una voz de mujer, sola, que decía siempre lo mismo con las mismas tres notas. No era una voz guardada por una rata. Era una voz viva.'),
-    N('Arrancó las tablas podridas con la mano buena. Abajo no había agua. Había arena seca y, en la pared, un boquete negro del tamaño de una puerta pequeña.'),L('Ester','La cisterna da a la cripta. Alguien ha abierto la pared. Se la está bebiendo la iglesia.'),
-    L('Ester','Es un convento de hijas de dux. Debajo de la iglesia nueva hay una vieja, y debajo de la vieja, una cripta con ocho de los primeros dux, más baja que el agua.'),
-    N('Yo bajé primero. Siempre bajo primero; es lo que hacen las ratas. Olía a cera, a agua quieta, a incienso viejo. Y a lo otro. A lo de las casas con cruz.'),
-    L('Ester','Si al amanecer no habéis vuelto, se lo cuento a ese niño de la muleta. Él sabrá qué hacer.'),L('El Flautista','¿Le conoces?'),L('Ester','Deja pan en mi puerta todas las noches. Claro que le conozco.'),N('Ya os dije que os contaría quién dejaba la cesta. Ya está contado. Ella también lo sabía.')]);
+  await dialog([N('En el campo de San Zaccaria había un pozo sin cadena: tablas clavadas encima y una cruz roja pintada.'),
+    L('Ester','Una cruz en un pozo. Es la primera vez que la veo.'),
+    N('Él pegó la oreja a las tablas.'),L('El Flautista','Cantan.'),N('Ester no oyó nada. Yo sí: desde el fondo subía una voz de mujer, sola, siempre con las mismas tres notas. No era una voz guardada por una rata. Era una voz viva.'),
+    N('Arrancó las tablas. Abajo no había agua: arena seca y, en la pared, un boquete negro.'),L('Ester','La cisterna da a la cripta. Alguien ha abierto la pared. Se la está bebiendo la iglesia.'),
+    N('Yo bajé primero; es lo que hacen las ratas. Olía a cera, a agua quieta. Y a lo otro. A lo de las casas con cruz.'),
+    L('Ester','Si al amanecer no habéis vuelto, se lo cuento a ese niño de la muleta. Él sabrá qué hacer.'),L('El Flautista','¿Le conoces?'),L('Ester','Deja pan en mi puerta todas las noches. Claro que le conozco.'),N('Ya sabéis quién dejaba la cesta. Ella también lo sabía.')]);
   await fade(1,1);S.fx=null;
 }
 async function c3carpintero(){
-  await dialog([N('Junto a los dux, apiladas contra la pared, había cajas de tablas mal clavadas, del largo de un hombre. Sin nombre. Algunas con una fecha escrita con carbón: junio, julio. Esta era la más nueva. En la tapa, pintado deprisa: «S. CLEMENTE».'),L('El Flautista','Carpinteros. Los que trabajaron en la isla.'),N('No sé cómo lo sabía. Creo que lo olía, como yo: serrín, brea de calafate, cuerda de andamio. Hombres que habían ido a trabajar a algún sitio y habían vuelto con la muerte en la ropa.'),
-    N('Las ratas de la cripta se juntaron alrededor y levantaron el hocico. Repetían lo último que habían oído allí abajo.'),Ns('Repite su chillido para escuchar la voz.')]);
+  await dialog([N('Contra la pared, cajas de tablas mal clavadas, del largo de un hombre. Sin nombre. Solo fechas en carbón: junio, julio. En la más nueva, pintado deprisa: «S. CLEMENTE».'),L('El Flautista','Carpinteros. Los que trabajaron en la isla.'),N('Lo olía, como yo: serrín, brea, cuerda de andamio.'),
+    N('Las ratas de la cripta levantaron el hocico. Repetían lo último que habían oído allí abajo.'),Ns('Repite su chillido para escuchar la voz.')]);
   const keep=S.mode;S.mode='stillstaff';S.img='c3_cripta';S.kb=null;
   const V=[{m:['LA','DO','RE2'],t:[L('Una rata, con voz de hombre','Me llamo Zuane. Soy marangon. Hice las literas de la cuarentena del embajador de Mantua, en San Clemente.'),L('Una rata, con voz de hombre','Allí ya tosían sangre. Volví a casa con fiebre. Me dijeron que no se lo contara a nadie.')]},
     {m:['RE2','SI','LA'],t:[L('Una rata, con voz de hombre','El Provveditore vino en persona. Guantes, y un pañuelo empapado en vinagre.'),L('Una rata, con voz de hombre','Dijo: «Este hombre murió de fiebre de los pantanos. Apuntadlo así».')]}];
@@ -2902,7 +2905,7 @@ async function c3carpintero(){
     while(!ok){say('Las ratas chillan: '+pills(v.m));wantNotes(v.m);const p=await perform(v.m);wantNotes([]);ok=p.notes.filter(n=>n.j&&n.j!=='fallo').length>=2;scorePerf(p);
       if(!ok){say('La voz se rompe en chillidos. Prueba otra vez.');await wait(1.2);}}
     say('');squeaks(4);await dialog(v.t);}
-  S.mode=keep;await dialog([L('El Flautista','Vino con el embajador. No con mis ratas.'),N('San Clemente. Él no se acordaba de haber dicho ese nombre a la cara de Morosin. Yo sí. Y apreté los dientes contra su manga hasta que me dolieron.')]);
+  S.mode=keep;await dialog([L('El Flautista','Vino con el embajador. No con mis ratas.'),N('San Clemente. Él no se acordaba de haberle dicho ese nombre a Morosin. Yo sí. Y apreté los dientes contra su manga.')]);
 }
 function drawCoffin(t){const x=520,y=452+Math.sin(t*1.3)*1.5;ctx.save();ctx.translate(x,y);ctx.scale(1.35,1.35);ctx.translate(-x,-y);
   const body=(yy,sc)=>{ctx.beginPath();ctx.moveTo(x-70,yy);ctx.lineTo(x-58,yy-22*sc);ctx.lineTo(x+46,yy-26*sc);ctx.lineTo(x+72,yy-14*sc);ctx.lineTo(x+70,yy);ctx.closePath();};
@@ -2922,25 +2925,25 @@ async function c3s1(){ // La cripta
         ctx.drawImage(im,755*f,118*f,166*f,268*f,755,118-k*230,166,268);ctx.restore();}},
     spots:[
       {id:'nichos',x:315,y:235,label:'Calaveras',once:true,fn:()=>dialog([N('Cientos de calaveras ordenadas en nichos. Algunas tenían un nombre escrito con carbón en la frente.'),N('Las más nuevas no tenían nombre. Solo una fecha: junio de 1630.')])},
-      {id:'dux',x:360,y:325,label:'Lápidas',once:true,fn:()=>dialog([N('La cripta era un bosque de piedra hundido en el agua. Columnas bajas y gruesas, bóvedas tan bajas que él tenía que ir encorvado, y el agua negra a los tobillos, sin una onda.'),
-        N('Él pasó los dedos por una lápida. Petrus Tribunus. Un dux. Llevaba setecientos años con los pies en remojo.'),
-        L('El Flautista','Y a su lado, en cajas de tablas, carpinteros sin nombre.')])},
-      {id:'canto',x:300,auto:true,r:30,fn:()=>dialog([N('Del fondo llegaba el canto. Y las ratas de la cripta empezaron a dar vueltas sobre sí mismas, persiguiéndose la cola, mordiéndose. Una cayó al agua y siguió dando vueltas hasta que se hundió.'),N('A mí no me hacía dar vueltas, porque yo nunca he obedecido a ninguna música más que a la suya. Pero sentí que me tiraba de un lado y del otro a la vez.'),N('Él tocó la nota alta, la que nos hacía a todas una sola cosa. Y se quedaron quietas, temblando, como niños perdidos en una feria que oyen la voz de su madre.'),L('El Flautista','Tranquilas. Escuchadme a mí.')])},
+      {id:'dux',x:360,y:325,label:'Lápidas',once:true,fn:async()=>{await dialog([N('Un bosque de piedra hundido en el agua. Bóvedas tan bajas que él iba encorvado.'),
+        N('Petrus Tribunus. Un dux. Setecientos años con los pies en remojo.'),
+        L('El Flautista','Y a su lado, en cajas de tablas, carpinteros sin nombre.')]);await found('sanzaccaria');}},
+      {id:'canto',x:300,auto:true,r:30,fn:()=>dialog([N('Del fondo llegaba el canto. Las ratas de la cripta empezaron a dar vueltas, mordiéndose la cola. Una cayó al agua y siguió girando hasta hundirse.'),N('A mí no, porque yo solo obedezco a su música. Pero sentí que me tiraba de un lado y del otro.'),N('Él tocó la nota alta y se quedaron quietas, temblando, como niños perdidos que oyen la voz de su madre.'),L('El Flautista','Tranquilas. Escuchadme a mí.')])},
       {id:'carpintero',x:520,y:405,label:'Ataúd nuevo',once:true,fn:c3carpintero},
       {id:'reja',x:838,y:250,label:'Reja de huesos',once:true,fn:async()=>{
-        await dialog([N('Detrás de la última fila de columnas había una reja. No era de hierro. Era de huesos largos, de piernas y de brazos, atados con alambre de cobre de suelo a bóveda. Detrás, el canto sonaba más fuerte.'),Ns(`La cripta devuelve cada sonido. Toca <b>Eco</b> ${pills(SPELLS.eco.notes)} y las ratas del otro lado repetirán tu orden.`)]);
+        await dialog([N('Al fondo, una reja de huesos largos atados con alambre de cobre, de suelo a bóveda. Detrás, el canto sonaba más fuerte.'),Ns(`La cripta devuelve cada sonido. Toca <b>Eco</b> ${pills(SPELLS.eco.notes)} y las ratas del otro lado repetirán tu orden.`)]);
         await waitNotes(SPELLS.eco.notes,"Toca SI, DO' y RE'",{onWrong:n=>say(`Eso es un ${pill(n)}. Empieza por ${pill('SI')}.`)});say('');
-        open=gt;squeaks(8);await wait(1);await dialog([N('Las notas rebotaron en las bóvedas. Al otro lado, decenas de ratas se lanzaron a la vez contra el alambre verde de cardenillo, donde ya estaba roto. La reja de huesos se vino abajo con un ruido de leña seca.')]);}}
+        open=gt;squeaks(8);await wait(1);await dialog([N('Decenas de ratas se lanzaron contra el alambre verde de cardenillo. La reja se vino abajo con un ruido de leña seca.')]);}}
     ]});
   await fade(0,1.2);await p;setMoveUI(false);say('');await fade(1,.8);
 }
 async function c3s2(){ // La Monaca
   ensureNotes(['DO','RE2']);still('c3_monaca',{z0:1.0,z1:1.1,y0:.25,y1:.35,dur:40});await fade(0,1.2);
-  await dialog([N('Detrás, a la luz de muchos cirios, cantaba la monja. Vieja de no salir nunca al sol, con la piel tan blanca que se le transparentaban las venas, y los ojos cerrados. Cantaba sin mirar el libro.'),N('A sus pies, un incensario como el del médico echaba un humo verdoso. Olía a miel. Le vi la arcada subirle por el cuello. La aguantó.'),
+  await dialog([N('A la luz de muchos cirios cantaba la monja. Tan blanca que se le transparentaban las venas. Cantaba con los ojos cerrados.'),N('A sus pies, un incensario como el del médico. Olía a miel. Él aguantó la arcada.'),
     L('La Monaca delle Ossa','Silencio. Aquí abajo nadie habla. Ni los vivos ni los muertos.'),
-    L('El Flautista','Los muertos sí hablan. Yo los he oído.'),N('La monja abrió los ojos. Eran claros, casi sin color, como los de los peces de las cisternas, y no le miraron a él. Miraron a las ratas.'),L('La Monaca delle Ossa','Ah. Eres tú. El de las ratas. Me dijeron que vendrías. Me dijeron que no te dejara pasar.'),L('El Flautista','¿Quién?'),
-    N('Colgado de su cordón, entre las cuentas de un rosario hecho con vértebras pequeñas, había algo que no era una vértebra: un trozo oscuro y pulido, con un agujero.'),
-    L('La Monaca delle Ossa','Él me dijo que eran pecadores. Que habían muerto sin confesión, de una enfermedad vergonzosa, y que era una caridad enterrarlos aquí, con los dux, sin nombre. Que yo cantara para que descansaran.'),L('La Monaca delle Ossa','Llevo treinta y un años cantando en los entierros de esta casa. Nunca me habían traído a nadie sin nombre. Desde julio me traen uno cada noche.'),N('No dijo quién. Siguió cantando. Y el humo verde empezó a subir.')]);
+    L('El Flautista','Los muertos sí hablan. Yo los he oído.'),N('Abrió los ojos, claros como los de los peces de las cisternas. No le miró a él. Miró a las ratas.'),L('La Monaca delle Ossa','Ah. Eres tú. El de las ratas. Me dijeron que vendrías. Me dijeron que no te dejara pasar.'),L('El Flautista','¿Quién?'),
+    N('En su rosario de vértebras pequeñas había algo que no era una vértebra: un trozo oscuro y pulido, con un agujero.'),
+    L('La Monaca delle Ossa','Él me dijo que eran pecadores, muertos sin confesión, y que era caridad enterrarlos aquí, sin nombre. Que yo cantara para que descansaran.'),L('La Monaca delle Ossa','Treinta y un años cantando en esta casa. Nunca me habían traído a nadie sin nombre. Desde julio, uno cada noche.'),N('No dijo quién. Siguió cantando. Y el humo verde empezó a subir.')]);
   await fade(1,.8);
 }
 const ATK3={salmo:{id:'salmo',name:'Salmo de los huesos',dmg:10,notes:['LA','SOL','LA','SI'],confuse:true,fx:'song'},
@@ -2952,8 +2955,8 @@ async function c3shift(C){
     N('El trozo de flauta cayó al agua negra y se hundió.',{sfx:()=>{C.frag=gt;splash();}}),
     L('La Monaca delle Ossa','¡Que se lo lleve el agua! ¡Como a todos!')]);
   C.frag=null;squeaks(4);await wait(.8);
-  await dialog([N('Me tiré al agua sin pensarlo. Las ratas nadamos bien; bucear es otra cosa. Volví con el trozo entre los dientes, chorreando.'),
-    N('Él lo encajó en la flauta, en el sitio donde el aire se escapaba. No encajó del todo, pero se sostuvo. Y la flauta dio una nota que no sabía dar: más grave, más húmeda, que sonaba a agua.')]);
+  await dialog([N('Me tiré al agua sin pensarlo. Volví con el trozo entre los dientes, chorreando.'),
+    N('Él lo encajó en la flauta. Se sostuvo. Y la flauta dio una nota más grave, más húmeda, que sonaba a agua.')]);
   bell();await learnNote('MI',[Ns(`Nota nueva: ${pill('MI')} grave. Se toca con ${NOTES.MI.finger}. Teclado: ${NOTES.MI.key.toUpperCase()}.`),Ns('Es una nota grave: tapa bien los agujeros con la yema de los dedos y sopla suave, sin forzar.')]);
   await dialog([Ns(`Con el ${pill('MI')} las ratas entienden una orden nueva: «al agua».`),
     Ns(`<b>Marea</b> ${pills(SPELLS.marea.notes)}: las nadadoras atacan desde el suelo inundado y te quitan la confusión del salmo.`)]);
@@ -3002,26 +3005,26 @@ async function c3s3(){ // Combate: la Monaca delle Ossa
 }
 async function c3s4(){ // La deuda de la Monaca y el recuerdo
   ensureNotes(['DO','RE2','MI']);if(has('c3_monaca_fin')){still('c3_monaca_fin',{z0:1.0,z1:1.06,dur:40});S.fx=(t,dt)=>drawFog(dt,.3,-120);}else{still('c3_monaca',{z0:1.1,z1:1.0,y0:.35,y1:.3,dur:40});S.fx=()=>{ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,960,540);};}await fade(0,1.2);
-  await dialog([N('La monja dejó de cantar. No porque nadie se lo impidiera. Dejó de cantar porque por primera vez en treinta y un años alguien había entrado en su capilla sin que ella le dejara, y no supo qué nota venía después.')]);
+  await dialog([N('La monja dejó de cantar. Por primera vez en treinta y un años alguien había entrado sin permiso, y no supo qué nota venía después.')]);
   S.fx=null;bookPage(['La Monaca delle Ossa','Un trozo de flauta.','Un registro.']);await wait(1.2);
-  await dialog([N('El Libro se le había caído al agua. Flotaba boca arriba, abierto, entre los huesos, y no se mojaba. En la página había un nombre en tinta roja: La Monaca delle Ossa. El nombre que le daban las demás en voz baja por los pasillos.'),N('La mancha se movió. Se le abrió por los bordes como una gota de aceite en el agua. Y vi que le gustaba sentirlo. Eso fue lo que más miedo me dio.'),N('Lo que quería era muy pequeño y muy cruel: que apagara los cirios y la dejara allí, sin canto y sin luz, con sus muertos sin nombre. Él estaba mirando los cirios. Uno por uno.'),N('Me subí a su mano y me puse encima de la mancha. Estaba fría, y ahora además se movía.')]);
+  await dialog([N('El Libro flotaba abierto entre los huesos, sin mojarse. En tinta roja: La Monaca delle Ossa.'),N('La mancha se le abrió como una gota de aceite en el agua. Y vi que le gustaba sentirlo. Eso fue lo que más miedo me dio.'),N('Quería algo pequeño y cruel: apagar los cirios y dejarla sin canto y sin luz. Él miraba los cirios. Uno por uno.'),N('Me subí a su mano y me puse encima de la mancha. Estaba fría, y ahora además se movía.')]);
   const c=await choice('','¿Cómo cobras esta deuda?',['Castigarla','Exigir la verdad']);stats.c3.book=c===0?'castigo':'verdad';S.overlay=null;
-  if(c===0){await dialog([N('No me miró. Tocó una sola nota. Las ratas apagaron los cirios uno a uno, a mordiscos, y se comieron las hojas del libro de salmos.',{sfx:()=>squeaks(12)}),
+  if(c===0){await dialog([N('No me miró. Tocó una sola nota. Las ratas apagaron los cirios a mordiscos y se comieron el libro de salmos.',{sfx:()=>squeaks(12)}),
       N('La dejó a oscuras, entre sus muertos, sin canto.'),N('Otra mancha negra le subió por la muñeca. Il Segno del Debito.'),L('El Flautista',MARKW[marks()-1]+'.')]);}
-  else{stats.c3.registro=true;await dialog([N('Él me miró. Tardó mucho. Más que en el puente. Después escribió debajo del nombre, con la izquierda, apoyando el Libro en la rodilla: «Que hablen». La mancha paró en la muñeca, con un borde nuevo, como la marca que deja la marea en una pared.'),
-      N('La monja abrió el libro de salmos por el lomo, como se abre un pescado. De un hueco recortado entre las hojas sacó otro libro, más pequeño: un registro cosido con cordel.'),
-      L('La Monaca delle Ossa','Me dijeron que no lo escribiera. Lo escribí. Es lo único que sé hacer, además de cantar: escribir quién se muere. Nadie lo leyó nunca.'),
+  else{stats.c3.registro=true;await dialog([N('Él me miró. Tardó más que en el puente. Después escribió: «Que hablen». La mancha se paró en la muñeca, como la marca de la marea en una pared.'),
+      N('De un hueco recortado en el libro de salmos, la monja sacó un registro cosido con cordel.'),
+      L('La Monaca delle Ossa','Me dijeron que no lo escribiera. Lo escribí. Nadie lo leyó nunca.'),
       L('El Flautista','«A 14 de julio de 1630. Zuane, marangon, de San Pietro di Castello, que trabajó en la isla de San Clemente. Muerto de peste. Traído de noche, sin campana.»'),
-      N('Debajo, con otra tinta, una letra pequeña y apretada tachaba «peste»: «Febbre di palude. Per ordine del Provveditore». Yo había visto esa letra antes, al revés, desde debajo de una mesa. No podía decírselo.'),L('La Monaca delle Ossa','Que hablen, entonces. Ya he callado bastante.')]);}
+      N('Debajo, una letra pequeña y apretada tachaba «peste»: «Febbre di palude. Per ordine del Provveditore». Yo había visto esa letra al revés, desde debajo de una mesa.'),L('La Monaca delle Ossa','Que hablen, entonces. Ya he callado bastante.')]);}
   await fade(1,1);
   await memoryScene(has('c3_recuerdo')?'c3_recuerdo':'c1_recuerdo','Hamelin. Año 1284.',[N('El trozo de la monja le devolvió esto. Era de los recuerdos que no se quieren quedar.'),
-    N('El sexto día. La plaza de Hamelin, víspera de la feria. Los siete del consejo en lo alto de la escalinata. El de la barba rubia dio un paso adelante, alto, para que le oyera toda la plaza.'),
+    N('El sexto día. La plaza de Hamelin. El de la barba rubia, en lo alto de la escalinata, alzó la voz para toda la plaza.'),
     L('El de la barba rubia','¿Mil florines por tocar una flauta? Las ratas se fueron solas, como todos los veranos. Fuera de aquí, músico. Fuera de Hamelin.'),
-    N('La primera piedra le dio en la frente. Bajó los escalones de espaldas, sin cubrirse la cara. Un niño, en brazos de su padre, le tiró una manzana.'),
-    N('En una ventana había tres niños que no se reían. Uno rubio que no veía y contaba las piedras por el sonido. Una niña que no oía y le miraba la boca. Y uno con muleta, con algo pequeño y gris apretado contra el pecho.'),
-    N('El de la muleta bajó la escalera, tac, tac, tac, deprisa. Una mano grande, con un anillo, le metió dentro de un tirón. Portazo. Y la niña sorda gritó, con su voz sin forma: «¡Tobi!».'),
+    N('La primera piedra le dio en la frente. Bajó de espaldas, sin cubrirse.'),
+    N('En una ventana, tres niños que no se reían. Uno que no veía. Una niña que no oía. Y uno con muleta, con algo pequeño y gris apretado contra el pecho.'),
+    N('El de la muleta bajó la escalera, tac, tac, tac. Una mano con un anillo le metió dentro de un tirón. Y la niña sorda gritó, con su voz sin forma: «¡Tobi!».'),
     N('Y él no se volvió.')],{tint:!has('c3_recuerdo')});
-  S.mode='black';S.fade=0;S.fadeTo=0;await dialog([L('El Flautista','No me volví.'),L('El Flautista','¿Por qué no me volví?'),N('Al amanecer lo escribió en el Libro, al revés, y al final añadió una línea más: «El niño de la muleta tenía algo en las manos. Algo pequeño, gris, que se movía».'),N('Yo me asomé por el borde de su capucha. Él dejó de escribir para mirarme. No sé por qué.')]);await fade(1,.6);
+  S.mode='black';S.fade=0;S.fadeTo=0;await dialog([L('El Flautista','No me volví.'),L('El Flautista','¿Por qué no me volví?'),N('Al amanecer lo escribió en el Libro. Y añadió: «El niño de la muleta tenía algo en las manos. Algo pequeño, gris, que se movía».'),N('Yo me asomé por el borde de su capucha. Él dejó de escribir para mirarme. No sé por qué.')]);await fade(1,.6);
 }
 async function c3s5(){ // La crecida: el puente de ratas
   ensureNotes(['DO','RE2','MI']);setMoveUI(true);S.fade=1;const pf=pulceFollow();let raft=null;const t0=gt;
@@ -3030,22 +3033,22 @@ async function c3s5(){ // La crecida: el puente de ratas
       if(raft!=null){const k=Math.min(1,(gt-raft)/2);const n=Math.floor(27*k);for(let i=0;i<n;i++){const x=318+i*13,y=299+Math.sin(t*3+i)*2+(i%2)*3;spr(i%3?'defensa-trepa':'reposo-sentada',x,y,.5,i%2===0);}}
       const lv=Math.min(40,(gt-t0)*1.2);ctx.fillStyle='rgba(30,70,62,.28)';ctx.fillRect(0,540-lv-20,960,lv+20);},
     spots:[{id:'agua',x:450,y:340,wx:285,label:'Canal',once:true,fn:async()=>{
-      await dialog([N('Fue al salir cuando subió el agua. El agua de la laguna no hace ruido cuando sube; sube como la fiebre, sin avisar. La cuerda del cubo colgaba lejos, fuera de su alcance.'),
+      await dialog([N('Al salir, subió el agua. La laguna sube como la fiebre, sin avisar.'),
         Ns(`Con el ${pill('MI')} las ratas entienden «al agua». Toca <b>Marea</b> ${pills(SPELLS.marea.notes)}.`)]);
       await waitNotes(SPELLS.marea.notes,'Toca MI, SOL y LA',{onWrong:n=>say(`Eso es un ${pill(n)}. Empieza por ${pill('MI')}.`)});say('');
       raft=gt;squeaks(12);splash();await wait(2.2);
-      await dialog([N('Lo que decía aquella nota no era «venid». Era «al agua». Las ratas de la cripta se tiraron todas a la vez y se agarraron unas a otras, la boca de una en la cola de la de delante. Una cadena viva, gris, que temblaba sobre el agua.')]);
+      await dialog([N('Aquella nota no decía «venid». Decía «al agua». Las ratas se agarraron unas a otras, la boca de una en la cola de otra: una cadena viva sobre el agua.')]);
       S.walk.maxX=905;}}]});
   await fade(0,1.2);await p;setMoveUI(false);say('');await fade(1,.8);
   // Arriba, con Ester
   still('c3_pozo',{z0:1.06,z1:1.0,dur:40});S.fx=pozoFx;await fade(0,1.2);
-  await dialog([N('Ester le ayudó a salir por el brocal. Tenía los brazos más fuertes de lo que parecía; lleva toda la vida subiendo libros a un séptimo piso.'),L('Ester','¿Y la rata?'),N('Me asomé por el borde de la capucha y estornudé. Ester se rio. Fue la primera vez que la oí reírse.'),
-    ...(stats.c3.registro?[N('Él le dio el registro. Ella lo leyó allí mismo, sentada en el suelo del campo, y se le fue el color de la cara, desde la frente hacia abajo.'),L('Ester','San Clemente.'),N('Sacó el cuaderno de su tío, lo abrió por las dos letras latinas entre los signos de pájaro, y las tapó con el dedo, y las destapó.'),L('Ester','No era un santo. Era una isla.')]
-      :[L('El Flautista','El carpintero murió de peste en julio, en San Clemente. Alguien mandó apuntar fiebre de los pantanos.'),L('Ester','S. Cl. No era un santo. Era una isla.')]),
-    L('Ester','Lo sabía mi tío. Lo sabe una monja vieja en un sótano. Lo saben veinte carpinteros en sus cajas. Nos hace falta que lo sepa toda Venecia. Y Venecia no lee registros de monjas.'),
-    N('Al otro lado del campo pasaron ratas. Muchas, negras, de los barcos. Corrían todas en la misma dirección, pegadas a las paredes, sin mirarnos, como corre la gente cuando suena la campana de un incendio. Hacia San Marcos.'),
-    L('Ester','Cuentan en el Ghetto que en algún sitio de esta ciudad hay un rey de las ratas. Que los médicos lo tienen encadenado para que acudan todas las demás, y quemarlas juntas.'),
-    L('El Flautista','El siguiente trozo está allí. Lo noto en los dedos.'),N('En la muñeca, el borde de la mancha brillaba un poco con la luz del farol, mojado todavía. No dijo nada de ella. Ni Ester tampoco. Pero las dos la vimos.')]);
+  await dialog([N('Ester le ayudó a salir por el brocal. Tenía los brazos fuertes de subir libros a un séptimo piso.'),L('Ester','¿Y la rata?'),N('Me asomé por el borde de la capucha y estornudé. Ester se rio. Fue la primera vez que la oí reírse.'),
+    ...(stats.c3.registro?[N('Ella leyó el registro sentada en el suelo, y se le fue el color de la cara.'),L('Ester','San Clemente.'),N('Abrió el cuaderno de su tío por las dos letras, las tapó con el dedo y las destapó.'),L('Ester','No era un santo. Era una isla.')]
+      :[L('El Flautista','El carpintero murió de peste en julio, en San Clemente. Alguien mandó apuntar fiebre de los pantanos.')]),
+    L('Ester','Lo sabía mi tío. Lo sabe una monja en un sótano. Lo saben veinte carpinteros en sus cajas. Hace falta que lo sepa Venecia.'),
+    N('Pasaron ratas negras de los barcos, todas hacia San Marcos, pegadas a las paredes, como corre la gente cuando suena la campana de un incendio.'),
+    L('Ester','Dicen que en esta ciudad hay un rey de las ratas. Que los médicos lo tienen encadenado para que acudan todas, y quemarlas juntas.'),
+    L('El Flautista','El siguiente trozo está allí. Lo noto en los dedos.'),N('El borde de la mancha brillaba, mojado todavía. Nadie dijo nada. Pero las dos la vimos.')]);
   await fade(1,1.2);S.fx=null;
 }
 
@@ -3070,13 +3073,13 @@ function drawCagesSpr(t,state){const H=170*JS,FLOOR=472;CAGES.forEach((c,i)=>{co
 async function c4s0(){ // La Piazzetta
   ensureNotes(['DO','RE2','MI']);await chapterTitle('CAPÍTULO IV','El rey asustado');
   still(has('c4_piazzetta')?'c4_piazzetta':'c4_piazza',{z0:1.0,z1:1.08,dur:40});S.fx=(t,dt)=>drawFog(dt,.6,-120);await fade(0,1.2);
-  await dialog([N('Cruzó la ciudad hasta San Marcos con la capucha echada y la flauta debajo del jubón, y se quedó en un soportal de la Piazzetta, mirando las dos columnas. Había ronda: dos médicos del pico con faroles, buscando ratas.'),
-    N('Yo sabía lo que estaba mirando, aunque él no lo supiera. Allí le habían puesto de rodillas y le habían volcado un frasco de miel en la boca. En la base de la columna de San Teodoro había una mancha más oscura. Él se frotó la mano rota, como se frota uno una cicatriz cuando cambia el tiempo.'),
-    N('Entre las losas, junto a la columna del león, había una rejilla del tamaño de una mano abierta. Debajo corría un gatolo, uno de esos conductos de ladrillo que llevan la lluvia al canal. Por un gatolo no cabe un hombre. Cabe una rata, y cabe una voz.'),N('De la rejilla subía un roce de muchas patas y, muy hondo, un chillido largísimo que no se acababa nunca.'),L('El Flautista','Tiene miedo.'),
+  await dialog([N('Llegó a la Piazzetta con la capucha echada y se quedó en un soportal, mirando las dos columnas. Había ronda de médicos del pico.'),
+    N('Allí le habían puesto de rodillas y le habían volcado la miel en la boca. Él no lo sabía. Pero se frotó la mano rota, como se frota una cicatriz cuando cambia el tiempo.'),
+    N('Junto a la columna del león había una rejilla. Debajo corría un gatolo.'),N('De la rejilla subía un roce de muchas patas y, muy hondo, un chillido que no se acababa nunca.'),L('El Flautista','Tiene miedo.'),
     Ns(`Las ratas pueden levantar la rejilla desde abajo si se apilan. Toca <b>Muralla</b> ${pills(SPELLS.muralla.notes)}.`)]);
   await waitNotes(SPELLS.muralla.notes,"Toca SOL, SOL y DO'",{onWrong:n=>say(`Eso es un ${pill(n)}. Empieza por ${pill('SOL')}.`)});say('');
-  squeaks(8);thud(.2);await dialog([N('Las ratas trepaban unas sobre otras y empujaron la rejilla desde abajo. Salieron negras, de barco, sin ruido, y se quedaron en las losas mirándole. No le conocían. Habían llegado en las galeras cuando ya no quedaba ninguna de las de antes. Pero había corrido la voz: había un hombre que abría jaulas.'),N('La más grande echó a andar. Nos llevaron por arriba, de noche, hasta el otro lado de Rialto, a un muro nuevo que tapaba una calle entera. Cinco o seis casas clavadas, con la cruz roja en todas las puertas. Al lado, la pared ciega de un teatro quemado.'),L('El Flautista','Las han cerrado todas juntas. Con la gente dentro.'),N('Entramos por una puerta de agua con los tablones podridos por abajo, donde la marea los mordía dos veces al día.')]);
-  await fade(1,1);S.fx=null;
+  squeaks(8);thud(.2);await dialog([N('Las ratas empujaron la rejilla desde abajo. Negras, de barco, recién llegadas en las galeras. No le conocían. Pero había corrido la voz: había un hombre que abría jaulas.'),N('Nos llevaron hasta el otro lado de Rialto, a un muro nuevo que tapaba una calle entera. Casas clavadas, con la cruz roja en todas las puertas. Al lado, un teatro quemado.'),L('El Flautista','Las han cerrado todas juntas. Con la gente dentro.'),N('Entramos por una puerta de agua con los tablones podridos por abajo.')]);
+  await found('gatolo');await fade(1,1);S.fx=null;
 }
 async function c4s1(){ // Los zaguanes de las casas selladas
   ensureNotes(['DO','RE2','MI']);setMoveUI(true);S.fade=1;const pf=pulceFollow();let hide=false;
@@ -3084,20 +3087,20 @@ async function c4s1(){ // Los zaguanes de las casas selladas
     extra:(t,dt)=>{if(!hide)pf(t,dt);drawCages(t,null);},
     spots:[
       {id:'jaula',x:CAGES[1].x,y:CAGES[1].y-45,label:'Jaula colgada',once:true,fn:()=>dialog([N('Una jaula de hierro colgada de una cuerda, demasiado alta. Dentro, ratas que llevaban días sin comer.'),N('Las suyas no llegaban hasta ella. Hacía falta algo que royera la cuerda, y eso todavía no sabía pedírnoslo.')])},
-      {id:'marca',x:470,y:300,label:'Pintada',once:true,fn:()=>dialog([N('Dentro todo era agua, a las rodillas, negra y espesa, con cosas flotando que no quise mirar. Las paredes entre casa y casa estaban rotas a propósito, para pasar de una a otra cuando ya no se podía salir a la calle.'),N('En una pared, con pintura roja, el león de la Sanità y una frase: «Martes y viernes, fuego». Debajo, el agua estaba negra de ceniza.')])},
-      {id:'rugido',x:760,auto:true,r:30,fn:async()=>{thud(.4);await dialog([N('El chillido de la Piazzetta fue creciendo hasta que ya no era un chillido: era un muro de ruido, cien voces, mil, que se metían por todas partes como el agua.'),N('Me metí de un salto en su bolsa. Me da vergüenza decirlo, pero lo digo.',{sfx:()=>{hide=true;}})]);}}
+      {id:'marca',x:470,y:300,label:'Pintada',once:true,fn:async()=>{await dialog([N('Dentro todo era agua negra, a las rodillas, con cosas flotando que no quise mirar.')]);await found('fuego');}},
+      {id:'rugido',x:760,auto:true,r:30,fn:async()=>{thud(.4);await dialog([N('El chillido fue creciendo hasta que fue un muro de ruido, mil voces, metiéndose por todas partes como el agua.'),N('Me metí de un salto en su bolsa. Me da vergüenza decirlo, pero lo digo.',{sfx:()=>{hide=true;}})]);}}
     ]});
   await fade(0,1.2);await p;setMoveUI(false);say('');await fade(1,.8);
 }
 async function c4s2(){ // El nido
   ensureNotes(['DO','RE2','MI']);still('c4_re_nido',{z0:1.0,z1:1.05,x0:.45,x1:.55,dur:40});await fade(0,1.2);
-  await dialog([N('En la casa más honda, donde se juntaban tres casas, había una sala con un pozo de brocal labrado con racimos de uva. Y encima del brocal estaba el rey.'),
-    N('Al principio creí que era un montón de basura. Eran ratas. Treinta, cuarenta, negras, de barco, con las colas enredadas en un nudo del tamaño de una cabeza. Se habían enredado de crías y habían crecido así. Ya no eran cuarenta ratas. Eran una sola cosa con cuarenta cabezas.'),
-    N('Encima del nudo, alguien había puesto una corona de huesos pequeños y monedas de las que se tiran a los pozos. Alrededor, una cadena amarrada al brocal con un candado. En el candado, el león de la Sanità.'),
-    N('Y alrededor del pozo, cenizas. Trozos de jaula quemada. Lo encadenaban allí y el rey chillaba, y todas las ratas que lo oían venían a ver qué le pasaba, porque eso hacemos las ratas cuando otra chilla. Y entonces cerraban las puertas y las quemaban.'),
+  await dialog([N('En la casa más honda, sobre un pozo de brocal labrado, estaba el rey.'),
+    N('Treinta, cuarenta ratas negras con las colas enredadas en un nudo del tamaño de una cabeza. Ya no eran cuarenta ratas. Eran una sola cosa con cuarenta cabezas.'),
+    N('Encima, una corona de huesos pequeños y monedas de pozo. Una cadena al brocal. En el candado, el león de la Sanità.'),
+    N('Alrededor, cenizas y jaulas quemadas. El rey chillaba, y todas las ratas que lo oían venían a ver qué le pasaba. Entonces cerraban las puertas y las quemaban.'),
     L('El Flautista','Lo han puesto aquí de cebo.'),
     L('El Flautista','Il Re dei Ratti.'),
-    N('Cuarenta cabezas se volvieron hacia nosotros a la vez. Ochenta ojos negros. Yo sé reconocer la rabia en los ojos de una rata, y aquello no lo era. Era pánico.'),
+    N('Cuarenta cabezas se volvieron a la vez. Yo sé reconocer la rabia en los ojos de una rata. Aquello no era rabia. Era pánico.'),
     L('El Flautista','No eres un monstruo. Tienes miedo.'),
     N('Entre las colas, en el centro del nudo, brilló algo: un trozo oscuro y pulido, con un anillo pequeño en un extremo.'),N('Y el rey se le echó encima como una ola.')]);
   await fade(1,.8);
@@ -3108,21 +3111,21 @@ const ATK4={chillido:{id:'chillido',name:'Chillido',dmg:9,notes:['SI','RE2','SI'
   cadenazo:{id:'cadenazo',name:'Cadenazo',dmg:10,notes:['RE','RE','MI']}};
 async function c4shift(C){
   C.brk=gt;thud(.3);
-  await dialog([N('El rey se revolvió y el candado saltó en pedazos. La cadena se aflojó, pero seguía enredada en el nudo y le ahogaba a cada sacudida.'),
-    N('Salí de su bolsa, trepé por las colas y tiré del trozo de flauta con los dientes. Pesaba más de lo que parecía.'),N('Se lo dejé en la palma. Me miró. «Gracias», me dijo. Fue la primera vez que me dio las gracias. Lo digo para que conste también.',{sfx:()=>{C.frag=gt;}}),N('Lo encajó abajo, en el extremo, donde había un hueco que yo no había visto nunca. La flauta sonó más honda, más ancha, como suena una habitación cuando le quitas los muebles.')]);
+  await dialog([N('El candado saltó en pedazos. Pero la cadena seguía enredada en el nudo y le ahogaba a cada sacudida.'),
+    N('Trepé por las colas y arranqué el trozo de flauta con los dientes.'),N('Se lo dejé en la palma. «Gracias», me dijo. Fue la primera vez. Lo digo para que conste también.',{sfx:()=>{C.frag=gt;}}),N('Lo encajó abajo, en el extremo. La flauta sonó más honda, como suena una habitación cuando le quitas los muebles.')]);
   await wait(1.3);C.frag=null;bell();
   await learnNote('RE',[Ns(`Nota nueva: ${pill('RE')} grave. Se toca con ${NOTES.RE.finger}. Teclado: ${NOTES.RE.key.toUpperCase()}.`),Ns('Es la nota más grave hasta ahora: tapa bien los agujeros y sopla muy suave, casi como si suspiraras.')]);
   await dialog([Ns(`Con el ${pill('RE')} las ratas entienden «roed».`),
     Ns(`<b>Roedoras</b> ${pills(SPELLS.roedoras.notes)}: muerden cuerdas y cadenas. Contra la cadena del rey hacen mucho más que el Enjambre.`)]);
 }
 async function c4finale(C){
-  await dialog([N('La cadena cayó al agua. Pero el rey seguía aterrado, chillando con todas sus bocas, mordiendo a las que le tiraban de las colas. Y él hizo una cosa que no le había visto hacer nunca delante de ninguna rata: se sentó en el agua negra, con la espalda contra una columna, a dos palmos de las cuarenta bocas.'),
+  await dialog([N('La cadena cayó al agua. Pero el rey seguía chillando con todas sus bocas. Y él se sentó en el agua negra, a dos palmos de las cuarenta bocas.'),
     Ns('Toca la canción de Tano. La que se saben todas las ratas de Venecia.')]);
   const MEL=['SOL','LA','SI','LA','SOL'];let ok=false;C.playing=true;musicPlay('cuna');
   while(!ok){say('La canción de cuna: '+pills(MEL));wantNotes(MEL);const p=await perform(MEL,{withDemo:false});wantNotes([]);ok=p.notes.filter(n=>n.j&&n.j!=='fallo').length>=3;scorePerf(p);
     if(!ok){say('El rey sigue chillando. Vuelve a empezar, despacio.');await wait(1.2);}}
   say('');C.playing=false;C.calm=gt;
-  await dialog([N('Las cabezas se fueron callando como se apagan las velas de una iglesia, desde el fondo. Llegó a la vuelta de arriba y se paró, como siempre, con los dedos en el aire. El rey esperó. Y en aquella espera el nudo se aflojó, como se les sueltan los puños a los niños cuando la nana se para antes de tiempo.')]);C.untie=gt;squeaks(16);await wait(2.6);musicPlay('game');
+  await dialog([N('Las cabezas se fueron callando como se apagan las velas de una iglesia, desde el fondo. Él se paró donde siempre, con los dedos en el aire. Y en aquella espera, el nudo se aflojó.')]);C.untie=gt;squeaks(16);await wait(2.6);musicPlay('game');
 }
 async function c4s3(){ // Combate: Il Re dei Ratti
   ensureNotes(['DO','RE2','MI']);S.fade=1;
@@ -3152,27 +3155,27 @@ async function c4s3(){ // Combate: Il Re dei Ratti
 async function c4s4(){ // El libro y el recuerdo
   ensureNotes(['DO','RE2','MI','RE']);
   if(has('c4_re_calmo')){S.fade=1;still('c4_re_calmo',{z0:1.0,z1:1.06,dur:30});await fade(0,1.2);
-    await dialog([N('Mis hermanas de barco metieron el hocico entre las colas y fueron separando pelo de pelo, sin morder. Yo también ayudé. Me metí en el nudo. No me da vergüenza decirlo.'),N('Una rata quedó libre. Otra. Salían y se quedaban en el brocal, temblando, mirándose la cola como si fuera de otra.')]);await fade(1,1);}
+    await dialog([N('Mis hermanas de barco fueron separando las colas pelo a pelo, sin morder. Yo también me metí en el nudo.'),N('Una rata quedó libre. Otra. Se miraban la cola como si fuera de otra.')]);await fade(1,1);}
   S.mode='black';S.fade=0;S.fadeTo=0;
   bookPage(['Las ratas de Venecia','Las de la laguna.','¿Quién debe a quién?']);await wait(1.2);
-  await dialog([N('Las ratas del rey se volvieron hacia él. No le miraban como se mira un anzuelo. Le miraban como me miraba a mí Tano por las mañanas. Como se mira a alguien que ha hecho algo por ti.'),
-    N('El Libro se le abrió en las rodillas, dentro del agua, sin mojarse. Había un nombre nuevo. No en tinta roja: en carboncillo, con su letra. Y no en la página de las deudas, sino en la de enfrente. «Las ratas de Venecia». Y debajo, en vez de una cantidad, unas palabras: «Las de la laguna».'),
-    N('Por primera vez, aquella página no era de alguien que le debía algo a él. Él les debía algo a ellas. Las que se habían ahogado de camino a Sant\'Ariano. Las viejas, las preñadas, las crías agarradas al lomo de sus madres.'),
+  await dialog([N('Las ratas del rey le miraron como me miraba Tano por las mañanas. Como se mira a alguien que ha hecho algo por ti.'),
+    N('El Libro se le abrió en las rodillas. Un nombre nuevo, en carboncillo, con su letra, en la página de enfrente: «Las ratas de Venecia». Y debajo: «Las de la laguna».'),
+    N('Por primera vez no era alguien que le debía algo a él. Él les debía algo a ellas. A las que se ahogaron camino de Sant\'Ariano.'),
     L('El Flautista','¿Quién debe a quién?'),
-    N('Y la mancha se despertó. Quería que tocara la orden más dura que sabía, la que deja los ojos vacíos, y que se quedara con todas. Un ejército como no había tenido nunca ningún hombre. Era muy fácil. Los dedos ya se estaban poniendo en su sitio.')]);
+    N('La mancha se despertó. Quería la orden más dura, la que deja los ojos vacíos. Un ejército como ningún hombre había tenido. Los dedos ya se ponían en su sitio.')]);
   const c=await choice('','¿Qué haces con ellas?',['Obligarlas a seguirte','Dejarlas libres']);stats.c4.book=c===0?'castigo':'verdad';S.overlay=null;
   if(c===0){stats.c4.forced=true;await dialog([N('Tocó la orden más dura que sabía. Las ratas se pusieron en fila, con los ojos vacíos. Ninguna se atrevió a irse.',{sfx:()=>squeaks(14)}),
       N('Su enjambre era ahora el más grande de Venecia. Y ninguna de aquellas ratas le quería.'),N('La mancha negra le subió por el brazo.'),L('El Flautista',MARKW[marks()-1]+'.')]);}
-  else{stats.c4.joined=true;await dialog([N('Se miró las ratas del brocal. Después tocó una sola nota, larga, suave, que no le había oído nunca. No era una orden. Era lo contrario de una orden. Era como abrir la mano. Id.'),N('La mayoría se fue, por los arcos, por las rejas, hacia donde quisieran ir, que es una cosa que una rata no ha podido elegir casi nunca. Pero muchas se quedaron. Sin que nadie las llamara. Se habían quedado porque querían.'),
-      N('La más vieja de las del rey, con el lomo pelado y medio rabo, se me acercó y me tocó el hocico con el suyo. Era una despedida, o una bienvenida, o las dos cosas, que entre nosotras muchas veces es lo mismo.')]);}
+  else{stats.c4.joined=true;await dialog([N('Miró a las ratas del brocal. Y tocó una nota larga y suave que nunca le había oído. No era una orden. Era abrir la mano. Id.'),N('La mayoría se fue adonde quiso, que es algo que una rata casi nunca ha podido elegir. Pero muchas se quedaron. Porque querían.'),
+      N('La más vieja, con medio rabo, me tocó el hocico con el suyo. Una despedida o una bienvenida, que entre nosotras muchas veces es lo mismo.')]);}
   await fade(1,1);
-  await memoryScene(has('c4_recuerdo')?'c4_recuerdo':'c3_canal','Hamelin. Año 1284.',[N('La primera noche en Hamelin, la de antes de tocar. Una trampilla bajo los sacos de un granero. Subía un olor dulce, el de la cama de alguien que lleva muchos días en la cama.'),
-    N('Abajo, túneles con agua a los tobillos. Y niños sobre paja, tosiendo. Las ratas pasaban a su lado hacia la trampilla, hacia el aire. No las había llamado. Huían.'),
-    N('Y él también quiso irse. Se dio la vuelta. En el tercer peldaño, una mano pequeña, caliente de fiebre, le agarró el tobillo.'),
+  await memoryScene(has('c4_recuerdo')?'c4_recuerdo':'c3_canal','Hamelin. Año 1284.',[N('La primera noche en Hamelin. Una trampilla bajo los sacos de un granero. Subía un olor dulce, de enfermo.'),
+    N('Abajo, niños sobre paja, tosiendo. Las ratas pasaban a su lado hacia el aire. No las había llamado. Huían.'),
+    N('Y él también quiso irse. En el tercer peldaño, una mano pequeña, caliente de fiebre, le agarró el tobillo.'),
     L('Una voz de niño','¿Eres el músico? Dicen que te vas a llevar a las ratas. Llévanos a nosotros también.'),
     L('El Flautista','Mañana. Mañana vuelvo a por vosotros.'),L('Una voz de niño','¿Lo prometes?'),L('El Flautista','Lo prometo.'),
-    L('El de la barba rubia','Esos túneles están llenos de ratas, músico. Limpia los túneles de ratas. Y no mires lo demás.'),
-    N('Y él asintió. No lo apuntó en el libro. Una promesa a una mano de niño en un sótano no era una deuda.')],has('c4_recuerdo')?{tint:false}:{});
+    L('El de la barba rubia','Limpia los túneles de ratas, músico. Y no mires lo demás.'),
+    N('Y él asintió. No lo apuntó. Una promesa a una mano de niño en un sótano no era una deuda.')],has('c4_recuerdo')?{tint:false}:{});
   S.mode='black';S.fade=0;S.fadeTo=0;await dialog([L('El Flautista','Las ratas huyen de los que van a morir. Y yo también quise huir.'),L('El Flautista','Igual que ellas.')]);await fade(1,.6);
 }
 async function c4s5(){ // Liberar las jaulas
@@ -3188,16 +3191,16 @@ async function c4s5(){ // Liberar las jaulas
 async function c4s6(){ // Amanecer en casa de Bettina
   ensureNotes(['DO','RE2','MI','RE']);if(has('c1_casa'))still('c1_casa',{z0:1.08,z1:1.0,dur:30});else{S.mode='still';S.img=null;S.fx=t=>candleRoom(t);}
   await fade(0,1.2);musicPlay('cuna');
-  await dialog([N('Amanecía cuando llegamos a casa de Bettina. Bettina dormía arriba; ya no tosía, pero dormía mucho, como los viejos que se han asustado. Tano estaba junto al fogón apagado, tallando.'),
-    L('Tano','Hueles raro.'),L('El Flautista','¿A qué?'),N('Tano olfateó el aire, como lo olfateo yo. Lo había aprendido de mí, creo, o yo de él.'),
+  await dialog([N('Amanecía en casa de Bettina. Ella dormía arriba; ya no tosía. Tano tallaba junto al fogón apagado.'),
+    L('Tano','Hueles raro.'),L('El Flautista','¿A qué?'),N('Tano olfateó el aire, como lo olfateo yo.'),
     L('Tano','A cal. A agua parada. A casa cerrada.'),
     L('El Flautista','Hay una manzana tapiada al otro lado de Rialto. Junto a un teatro.'),
-    L('Tano','San Cassiano. El teatro está cerrado desde que se quemó. Y las casas de al lado las clavaron en junio. Dicen que dentro había doce familias.'),L('El Flautista','¿Vivas?'),
-    N('Tano le miró con aquella cara que ponía a veces, que no era de niño. Era de alguien muy viejo, muy cansado de explicar cosas.'),L('Tano','No.'),
+    L('Tano','San Cassiano. El teatro se quemó. Las casas de al lado las clavaron en junio. Con doce familias dentro.'),L('El Flautista','¿Vivas?'),
+    N('Tano le miró con una cara que no era de niño. Era de alguien muy viejo, cansado de explicar cosas.'),L('Tano','No.'),
     N(marks()?'La manga se le había subido un poco, y Tano miraba la mancha. Siempre la miraba. Nunca decía nada.':'Tano le miró las manos. Las tenía heladas. Pero no dijo nada.'),
     L('Tano','Anoche vino un hombre muy alto, con máscara de pico. No llamó. Se quedó en la puerta.'),
-    L('Tano','Llevaba campanillas. Y andaba como si fuera ciego, con la cabeza ladeada. Como si escuchara más que mirara.'),L('El Flautista','¿Qué escuchaba?'),
-    L('Tano','A ti. Creo que te escuchaba a ti.'),N('Y después, todavía más bajo, tanto que solo le oí yo: «Hueles a casa de muertos». No lo dijo como un reproche. Lo dijo como se dice que va a llover.')]);
+    L('Tano','Llevaba campanillas. Y ladeaba la cabeza como si escuchara más que mirara.'),L('El Flautista','¿Qué escuchaba?'),
+    L('Tano','A ti. Creo que te escuchaba a ti.'),N('Y después, tan bajo que solo le oí yo: «Hueles a casa de muertos». No era un reproche. Lo dijo como se dice que va a llover.')]);
   await fade(1,1.5);musicPlay('game');
 }
 const C34_SCN=[[c3s0,'Cap. 3 · El pozo de San Zaccaria'],[c3s1,'Cap. 3 · La cripta'],[c3s2,'Cap. 3 · La Monaca delle Ossa'],[c3s3,'Cap. 3 · Combate: la Monaca (nota MI)'],[c3s4,'Cap. 3 · La deuda de la Monaca'],[c3s5,'Cap. 3 · La crecida'],
@@ -4683,39 +4686,40 @@ function bricksFx(k){ctx.save();ctx.fillStyle='#0b0a09';ctx.fillRect(0,0,960,540
 async function a1campanas(){ // Cap. IV: Morosin empareda la manzana sellada; el voto de la Salute
   ensureNotes(['DO','RE2','MI','RE']);musicPlay(null);
   if(has('c4_tapiando')){still('c4_tapiando',{z0:1.0,z1:1.08,x0:.55,x1:.7,dur:40});S.fx=null;}else{still(aimg('c4_cloaca','c4_nido_c'),{z0:1.05,z1:1.0,dur:40});S.fx=t=>{ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,960,540);};}await fade(0,1.2);
-  await dialog([N('Unos días después, Tano volvió de la calle con la muleta golpeando las losas más fuerte de lo normal. El pregonero ofrecía cincuenta ducados a quien diera razón del brujo de las ratas. Iban a buscar casa por casa, empezando por Cannaregio.'),
+  await dialog([N('Unos días después, el pregonero ofrecía cincuenta ducados por el brujo de las ratas. Iban a buscar casa por casa.'),
     L('Nonna Bettina','Cincuenta. Por ti. Ya te valen menos que cuando llegaste.'),N('Lo dijo para que se riera. No se rio nadie.'),
-    L('Nonna Bettina','En esta casa no se toca nada. Tú tocaste. Así que aquí ya no se te puede tener. Es la regla.'),
+    L('Nonna Bettina','En esta casa no se toca nada. Tú tocaste. Así que aquí ya no se te puede tener.'),
     L('Nonna Bettina','Pero la cama de arriba sigue sin usarse. Por si alguien la necesita. Algún día.'),
-    N('Se escondió en la manzana del brocal. Adónde iba a ir, si no. Era el único sitio de Venecia donde no entraba nadie. Y las ratas que se habían quedado por su gusto le esperaban en el escalón.'),
-    N('Los albañiles llegaron con el alba del veintitrés de octubre. Paletas contra ladrillo, cubos de cal, martillos. Tapiaban las puertas de agua, las rejas, los respiraderos. Todo lo que diera al aire.'),
+    N('Se escondió en la manzana del brocal, el único sitio donde no entraba nadie. Las ratas que se habían quedado por su gusto le esperaban.'),
+    N('El veintitrés de octubre llegaron los albañiles. Cal, ladrillo, martillos. Tapiaban las puertas de agua, las rejas, los respiraderos.'),
     L('El Flautista','Saben que estoy aquí.'),
-    N('Por la tarde se oyó una voz en el canal. Suave, educada, de alguien que nunca ha necesitado gritar para que le obedezcan. Yo la conocía desde debajo de una mesa.'),
+    N('Por la tarde se oyó una voz en el canal. Suave, de alguien que nunca ha necesitado gritar. Yo la conocía desde debajo de una mesa.'),
     L('Una voz suave, desde el canal','Todas. Que no quede ni una. Que la plaga se pudra donde nació.'),
-    N('La mancha le subió por el brazo hasta el codo. Sé lo que pensó, porque lo pensé yo: un río negro por aquella puerta, hasta la barca de la capa forrada. No tocó. No me dijo nunca por qué.'),
-    N('Al final quedaba un hueco del tamaño de una mano. Y por ese hueco entró una mano con un guante de cabritilla gris y un anillo de sello. Puso el último ladrillo con cuidado, casi con mimo. Olía a cera, a papel, a malvasía.'),
-    N('Morosin no estaba nunca donde pasaban las cosas. Aquella vez había venido. Había querido poner el último ladrillo él mismo.')]);
+    N('La mancha le subió hasta el codo. Un río negro por aquella puerta, hasta su barca: sé que lo pensó, porque lo pensé yo. No tocó.'),
+    N('Por el último hueco entró una mano con guante de cabritilla gris y anillo de sello. Puso el último ladrillo casi con mimo. Olía a malvasía.'),
+    N('Morosin no estaba nunca donde pasaban las cosas. Aquella vez quiso poner el último ladrillo él mismo.')]);
   await fade(1,1);S.fx=null;
   const VOTO=has('c4_voto'),GF=VOTO?(()=>{}):grateFx;still(VOTO?'c4_voto':'acusacion',{z0:1.0,z1:1.08,x0:.4,x1:.5,dur:40});S.fx=t=>GF(t);
   S.caption='26 de octubre de 1630.';await fade(0,1.5);bell();await wait(1.2);bell();await wait(1.2);S.caption=null;
-  await dialog([N('Tres días después tocaron las campanas. Todas. Atravesaban los muros como si no estuvieran y hacían temblar el agua del brocal en círculos pequeños.'),
-    N('Él cerró los ojos y fue a mirar con los de una rata, desde un alero de la Procuratie. Nunca lo había hecho tan lejos. Le temblaban las manos.'),
+  await dialog([N('Tres días después tocaron todas las campanas. El agua del brocal temblaba en círculos pequeños.'),
+    N('Él cerró los ojos y miró con los de una rata, desde un alero de la Procuratie.'),
     L('El Flautista','Está llena. La Piazza. No se ve el suelo. Está el dux. Muy viejo. Ha levantado la mano. Todos se arrodillan. Promete algo. A la Virgen.'),
-    N('Lo que prometió lo supe después, como toda Venecia: que si la Virgen libraba a la ciudad de la peste, la República le levantaría una iglesia a la entrada del Gran Canal. Santa Maria della Salute.'),
+    N('Lo que prometió lo supo después toda Venecia.'),
     L('El Flautista','Ahora sube otro hombre. Toga roja. Cadena de oro. Levanta los brazos.'),
-    N('No le hizo falta oírle. Le leyó en los labios lo que dijo, a través de los ojos de una rata, y lo dijo él en voz alta, en la oscuridad, palabra por palabra, como un eco.'),
+    N('Le leyó los labios a través de los ojos de la rata, y lo repitió en la oscuridad, palabra por palabra.'),
     L('Alvise Morosin','Venecianos. Esa basílica dirá a todos los siglos lo que ha pasado aquí. Que Venecia ha vencido al monstruo. Que el brujo de las ratas está enterrado bajo nuestros pies, con su plaga.'),
     L('El Flautista','Le aplauden. Gritan su nombre. Le tiran flores.')]);
+  await found('salute');
   if(has('c4_tapiada')){for(let k=0;k<=1.001;k+=.125){S.fx=t=>drawCover(IMG.c4_tapiada,{alpha:k*k*(3-2*k)});bell();await wait(.55);}
     still('c4_tapiada',{z0:1.0,z1:1.06,y0:.4,y1:.4,dur:20});S.fx=null;bell();await wait(1.6);
     S.fx=t=>{ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(0,0,960,540);};bell();await wait(1.2);}
   else for(let k=0;k<=1.001;k+=.125){S.fx=t=>{GF(t);bricksFx(k);};bell();await wait(.55);}
   S.mode='black';S.fx=null;await wait(1.2);
-  await dialog([N('Abrió los ojos. En la oscuridad no se veía nada. Solo las campanas, que no paraban, y la respiración de cientos de ratas que se habían quedado con él por su gusto.'),
+  await dialog([N('Abrió los ojos. Solo las campanas, y la respiración de cientos de ratas.'),
     N('Se rio. Muy bajo. Una risa seca, como un hueso que se parte.'),
     L('El Flautista','Una basílica. Por vencerme a mí.'),
-    N('Me subí a su pecho y le puse las patas encima del corazón, que latía tan despacio que entre un golpe y otro me daba tiempo a pensar que se había parado. Y sentía la mancha. Fría. Despierta. Contenta.'),
-    N('La peste no se fue con la promesa. Duró un año más y se llevó a casi uno de cada tres venecianos. A Matteo Foscarini se lo llevó en invierno, con la cinta azul de su hija atada todavía a la muñeca.'),
+    N('Me subí a su pecho. El corazón le latía tan despacio que entre golpe y golpe me daba tiempo a pensar que se había parado. Y la mancha estaba fría. Despierta. Contenta.'),
+    N('La peste duró un año más y se llevó a uno de cada tres venecianos. A Matteo se lo llevó en invierno, con la cinta azul atada todavía a la muñeca.'),
     N('Así terminó para él el año de 1630. No con un juicio. No con una hoguera. Con un ladrillo. Venecia es así. Nunca te mata. Te tapia.')]);
   await fade(1,1.2);
 }
