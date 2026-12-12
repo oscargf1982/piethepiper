@@ -1566,6 +1566,7 @@ const LORE={
   santariano:["Sant'Ariano",'Una isla más allá de Torcello donde la República amontona los huesos que no caben en los cementerios. Allí nadie envenena a nadie.'],
   cruz:['Cruz roja','La Sanità pintaba la cruz y clavaba la puerta desde fuera. No preguntaba quién quedaba dentro.'],
   carro:['Carro de los muertos','Sábanas blancas atadas con cuerda. En el Lazzaretto ya los enterraban de tres en tres.'],
+  reparto:['Papel del secretario','«Un trozo, a Il Dottore del Ponte, en Cannaregio. Otro, a los Guardianes de las Puertas. Las demás, donde disponga el Ilustrísimo Provveditore.» Letra de secretario. Sin firma.'],
   triaca:['Triaca','La medicina más cara de Venecia: miel, opio y sesenta cosas más. Cura las fiebres, los venenos y, en la dosis justa, la memoria.'],
 };
 async function found(id){const e=LORE[id];if(!e)return;if(!stats.lore)stats.lore=[];const nuevo=!stats.lore.includes(id);if(nuevo)stats.lore.push(id);
@@ -2490,7 +2491,7 @@ async function c2s4(){ // La puerta del Ghetto: combate
       C.silence=gt;
       await dialog([N('Arriba, Matteo bajó el pífano.'),L('Matteo','Esa nota… mi hija la cantaba.'),L('Bastian','¡Matteo! ¡Toca!'),
         Ns(`Ahora puedes usar <b>Eco</b> (${pills(SPELLS.eco.notes)}): las ratas repiten tu último hechizo.`)]);},
-    finale:async C=>{await dialog([N('La porra de Bastian rodó escalones abajo y se hundió en el canal. Matteo bajó el pífano y se sentó en el último escalón seco.'),
+    finale:async C=>{await dialog([N('La porra de Bastian se hundió en el canal. Matteo se sentó en el último escalón seco.'),
       L('Bastian','¿Qué os debo yo, forastero, aparte de guardar una puerta?'),
       L('El Flautista','No lo sé. Decídmelo vos.')]);},
     winText:'Los Guardianes se rindieron.',
@@ -4473,25 +4474,25 @@ async function scene7b(){
 async function a1s0(){ // Despertar en la celda
   musicPlay('carcel');await chapterTitle('ACTO I','La peste · 1630');await chapterTitle('CAPÍTULO I','Las puertas cerradas');
   still(aimg('pr_celda','despertar'),{z0:1.0,z1:1.08,dur:30});await fade(0,1.5);
-  await dialog([N('Durmió tres días. Al tercero, de madrugada, abrió los ojos.'),
-    N('Lo primero que notó fue el sabor: miel rancia, pegada a la lengua como cera. Después el frío. Después el dolor de la mano. Y al final, el vacío.'),
-    N('Años después me lo explicó así: era como entrar en una casa que conoces y encontrarla vacía del todo. Sabía que alguien había vivido allí. No sabía quién.'),
-    L('El Flautista','¿Dónde...?'),N('No terminó la pregunta. No sabía cómo terminarla.')]);
-  await dialog([N('A su lado, en la paja, había un cuaderno de cuero. Pasó las hojas cada vez más deprisa, como quien busca algo que se le ha caído. Todas en blanco. Menos una.')]);
+  await dialog([N('Durmió tres días. Al tercero abrió los ojos.'),
+    N('Miel rancia en la lengua. Frío. Dolor en la mano. Y al final, el vacío.'),
+    N('Era como entrar en una casa conocida y encontrarla vacía. Alguien había vivido allí. No sabía quién.'),
+    L('El Flautista','¿Dónde...?')]);
+  await found('triaca');
+  await dialog([N('En la paja había un cuaderno de cuero. Todas las hojas en blanco. Menos una.')]);
   bookPage(['Alvise Morosin','1.000 ducados','Una promesa.']);await wait(1.5);
-  await dialog([N('Dijo el nombre en voz baja, como quien prueba si un peldaño aguanta. No le trajo ninguna cara. Solo una cuenta pendiente.'),
+  await dialog([N('El nombre no le trajo ninguna cara. Solo una cuenta pendiente.'),
     L('El Flautista','No sé quién eres.'),L('El Flautista','Pero me debes algo.')]);S.overlay=null;
   if(has('pr_pulce')){await fade(1,.5);still('pr_pulce',{z0:1.1,z1:1.0,x0:.45,x1:.5,dur:30});await fade(0,.8);}
-  await dialog([N('Yo estaba en la ventana, entre los barrotes. Me miró sin reconocerme. Aquello me dolió más que la laguna.'),
-    N('Así que bajé, me acerqué a la mano que tenía tendida sobre la paja y le mordí un dedo. Lo justo para sacarle una gota de sangre, que es lo que hace falta para que alguien te mire de verdad.'),
-    L('El Flautista','¡Ah! Tú...'),N('Frunció el ceño, como quien oye una palabra en su idioma en medio de una calle extranjera.'),
-    N('Me agaché delante de él, sin huir, que es una cosa que ninguna rata hace delante de un hombre. Él bajó la mano despacio, con la palma hacia arriba, como se ofrece a un animal que te ha asustado. O a uno al que has asustado tú.'),
-    N('Se tocó el pecho, buscando algo, y encontró el cordón. En el cordón, un cráneo de rata y una moneda. El cráneo no le dijo nada. La moneda sí.'),
-    N('La giró a la luz verde de la ventana: un niño con una muleta, casi liso de tanto tocarlo. Algo se le movió en la cara, muy deprisa, como un pez que sube a la superficie y vuelve a bajar.'),
-    L('Una voz','Dijiste que volverías.'),N('Era una voz de niño, muy cerca. No supo de quién. Pero no se quitó la moneda del cuello.'),
-    N('Después fui a la puerta. Las cerraduras de las Prigioni Nuove eran buenas, de hierro. Pero la trampilla de la sopa tenía un pestillo de madera por fuera, y la madera se roe.',{sfx:()=>squeaks(6)}),
-    N('Tardé casi todo el día. Me sangraron las encías. Me rompí la punta de un diente, que todavía tengo mellado. Él se sentó junto a la puerta y me miró trabajar, moviendo los dedos en el aire, como si tocara algo que no tenía.'),
-    N('Al atardecer el pestillo cedió. Metió el brazo por la trampilla hasta el hombro, a ciegas, y corrió el cerrojo grande. Despacio. Muy despacio.'),N('Clic.')]);
+  await dialog([N('Yo estaba en la ventana. Me miró sin reconocerme. Aquello me dolió más que la laguna.'),
+    N('Así que bajé y le mordí un dedo. Una gota de sangre: lo que hace falta para que alguien te mire de verdad.'),
+    L('El Flautista','¡Ah! Tú...'),
+    N('No huí, que es algo que ninguna rata hace delante de un hombre. Él bajó la mano despacio, con la palma hacia arriba.'),
+    N('Se tocó el pecho y encontró el cordón: un cráneo de rata y una moneda. Un niño con una muleta, casi liso de tanto tocarlo.'),
+    L('Una voz','Dijiste que volverías.'),N('Una voz de niño. No supo de quién. Pero no se quitó la moneda del cuello.'),
+    N('Las cerraduras eran de hierro. Pero la trampilla de la sopa tenía un pestillo de madera, y la madera se roe.',{sfx:()=>squeaks(6)}),
+    N('Tardé todo el día. Me rompí la punta de un diente. Él me miraba trabajar, moviendo los dedos como si tocara algo que no tenía.'),
+    N('Al atardecer el pestillo cedió.'),N('Clic.')]);
   await fade(1,1);
 }
 async function a1s1(){ // El pasillo de las celdas: sigilo en dos tiempos (sin flauta / con flauta)
@@ -4507,16 +4508,16 @@ async function a1s1(){ // El pasillo de las celdas: sigilo en dos tiempos (sin f
   const watching=()=>g.st==='post'||g.st==='back';
   const reset=()=>{dropNH();const W=S.walk;W.x=60;W.face=1;g.x=X.gx;gset('post');P.st='follow';flute=false;phase=1;rats=null;window.fluteGone=true;fluteDraw();['reja','flauta'].forEach(k=>W.done.delete(k));};
   const caught=async()=>{const W=S.walk;W.busy=true;stopMove();thud();
-    await dialog([L('El guardia','¡Eh! ¿Quién anda ahí? Vuelve a tu celda, forastero.'),N(['Nos devolvió a la celda a empujones. Pegado a la pared, entre farol y farol, nadie es nadie. Pero solo si no te mueves.','Otra vez a la celda. La luz de los faroles no perdona.','Volvimos a empezar.'][Math.min(2,(g.n=(g.n||0)+1)-1)])]);
+    await dialog([L('El guardia','¡Eh! ¿Quién anda ahí? Vuelve a tu celda, forastero.'),N(['Nos devolvió a la celda a empujones.','Otra vez a la celda. La luz de los faroles no perdona.','Volvimos a empezar.'][Math.min(2,(g.n=(g.n||0)+1)-1)])]);
     await fade(1,.4);reset();await fade(0,.6);W.busy=false;};
   let myNH=null;const dropNH=()=>{if(myNH&&noteHandler===myNH)noteHandler=null;myNH=null;};
   const heard=async()=>{const W=S.walk;W.busy=true;stopMove();dropNH();thud();
-    await dialog([L('El guardia','¿Música? ¿Aquí dentro? ¡Tú! ¡Quieto ahí!'),N('Estaba demasiado cerca. Hasta la nota más baja le llegó.')]);
+    await dialog([L('El guardia','¿Música? ¿Aquí dentro? ¡Tú! ¡Quieto ahí!'),N('Demasiado cerca. Hasta la nota más baja le llegó.')]);
     await fade(1,.4);reset();await fade(0,.6);W.busy=false;};
   const call=async()=>{const W=S.walk;W.busy=true;stopMove();phase=3;dropNH();
     await dialog([N('Desde su escondite tocó tan bajo que solo pudimos oírlo nosotras.')]);
     rats=g.clk;squeaks(14);setTimeout(()=>squeaks(10),700);await wait(1.2);
-    await dialog([L('El guardia','¿Otra vez? ¡Malditas! ¡Se meten en la celda del brujo!'),N('Las ratas corrieron hacia la celda vacía y el guardia fue detrás, con el farol por delante. Pasó junto a la columna sin vernos y se metió dentro.',{sfx:()=>gset('toL')})]);
+    await dialog([L('El guardia','¿Otra vez? ¡Malditas! ¡Se meten en la celda del brujo!'),N('El guardia fue detrás de las ratas, hacia la celda vacía. Pasó junto a la columna sin vernos.',{sfx:()=>gset('toL')})]);
     W.done.add('llamada');W.busy=false;};
   const drawProps=()=>{if(SPR.pilar)sprite('pilar',X.col,FY+12,{s:.5}); // pilar y barriles delante del Flautista (si no hay sprites, provisionales)
     {const W=S.walk;if(W&&hid(W.x)){const hx=W.x,gr=ctx.createRadialGradient(hx,FY-90,10,hx,FY-90,110);gr.addColorStop(0,'rgba(0,0,0,.5)');gr.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gr;ctx.fillRect(hx-120,FY-220,240,240);}}
@@ -4549,28 +4550,24 @@ async function a1s1(){ // El pasillo de las celdas: sigilo en dos tiempos (sin f
       else if(myNH)dropNH();},
     spots:[
       {id:'preso',x:X.preso,y:HB?185:300,label:'La mirilla',nomark:true,fn:async()=>{const Q=[
-          [N('Detrás de la mirilla de la puerta de al lado había un ojo, una barba gris y una boca a la que le faltaban dientes.'),
-           L('Un preso','Tú eres el que trajeron el lunes. Te traían a hombros, entre dos, como a un santo en procesión. E ibas tarareando una nana.'),
-           L('El Flautista','¿Cómo era?'),
-           L('Un preso','Subía y bajaba. Como el agua. Y la cortabas a medias, siempre en el mismo sitio, como si no supieras cómo acababa.'),
-           N('Él intentó tararearla, muy bajo. No le salió nada: solo aire. La nana se le había ido con lo demás.'),
-           L('Un preso','Déjalo, hijo. Ya volverá. Las canciones vuelven. Es lo único que vuelve.'),
-           L('Un preso','Esa reja del suelo da a un caño que sale al agua, al pie de la escalera del fondo. Lo que entra por ella, sale allí.'),
-           L('Un preso','Y el de la puerta no mira lo que está quieto. Entre farol y farol, si no te mueves, eres una piedra más.')],
-          [L('Un preso','Lo que te quitaron está en la mesa de la guardia, envuelto en un trapo. Todavía no se lo han jugado a los dados.')],
+          [N('Tras la mirilla de al lado, un ojo y una barba gris.'),
+           L('Un preso','Tú eres el que trajeron el lunes, a hombros. Ibas tarareando una nana. Siempre la cortabas en el mismo sitio.'),
+           N('Él intentó tararearla. Solo le salió aire.'),
+           L('Un preso','Ya volverá, hijo. Las canciones vuelven. Es lo único que vuelve.'),
+           L('Un preso','Esa reja del suelo da al agua, al pie de la escalera. Y el de la puerta no mira lo que está quieto.')],
+          [L('Un preso','Lo que te quitaron está en la mesa de la guardia, en un trapo. Todavía no se lo han jugado a los dados.')],
           [L('Un preso','Junto a un farol, hasta una piedra tiene cara. Acuérdate.')]];
         g.pq=(g.pq||0);const q=Q[Math.min(g.pq,Q.length-1)];g.pq++;await dialog(q);}},
       {id:'reja',x:X.reja,y:FY-6,label:'Reja del suelo',once:true,fn:async()=>{
-        await dialog([N('No tenía flauta. Así que me lo pidió con un dedo: señaló la reja, luego la escalera del fondo. Y yo lo entendí.'),
-          N('Me colé entre los barrotes. El caño olía a canal y a siglos, y salía al agua, al pie de la escalera.')]);
+        await dialog([N('No tenía flauta. Señaló la reja, luego la escalera del fondo. Y yo lo entendí.'),
+          N('Me colé entre los barrotes. El caño salía al agua, al pie de la escalera.')]);
         P.st='noise';P.t=g.clk;await wait(1.4);squeaks(10);thud(.25);setTimeout(()=>thud(.2),300);
-        await dialog([L('El guardia','¿Qué ha sido eso? ¿Quién anda en la escalera?'),N('Se dio la vuelta y fue hacia la escalera con el farol en alto.',{sfx:()=>gset('toR')})]);}},
+        await dialog([L('El guardia','¿Quién anda en la escalera?'),N('Fue hacia allí con el farol en alto.',{sfx:()=>gset('toR')})]);}},
       {id:'flauta',x:X.mesa,y:FY-128,label:'Mesa de la guardia',once:true,fn:async()=>{flute=true;phase=2;window.fluteGone=false;fluteDraw();
-        await dialog([N('Entre los dados, una jarra y un trozo de queso que me costó mucho no tocar, había un trapo sucio. Dentro, su flauta. O lo que quedaba de ella: el trozo de abajo, con tres agujeros y medio y el borde mellado por donde la habían partido.'),
-          N('Al lado había un papel con letra de secretario. Él lo leyó entre dientes, y yo le oí: un trozo, Il Dottore del Ponte, en Cannaregio. Otro, los Guardianes de las Puertas. Las demás, donde disponga el Ilustrísimo Provveditore.'),
+        await dialog([N('En un trapo sucio, entre los dados y un queso que me costó no tocar, estaba su flauta. El trozo de abajo, mellado por donde la partieron.'),
           N('Me subí a su hombro. Fue la primera vez. No me apartó.'),
           Ns('Con lo que queda de la flauta solo suenan tres notas: SI, LA y SOL.'),
-          N('Pero allí, tan cerca del guardia, cualquier nota le llegaría. Detrás de la columna, junto a la celda, quizá no.')]);}}
+          N('Tan cerca del guardia, cualquier nota le llegaría. Detrás de la columna, quizá no.')]);await found('reparto');}}
     ]});
   await fade(0,1.2);await p;dropNH();setMoveUI(false);say('');await fade(1,.8);
 }
@@ -4596,28 +4593,24 @@ async function a1s2(){ // La puerta de agua: combate contra los Guardianes
     bg:prisonBg,floor:()=>has('pr_puerta')?412+PR_OY():338,ex:640,lunge:60,shadow:36,drawFoe:drawGuardians,
     weakText:'Las exploradoras ven que Bastian cojea de la pierna izquierda.',
     enjText:C=>C.phase===1?'Las ratas trepan por la alabarda de Bastian':'Las ratas suben por la escalera y muerden a los dos',
-    intro:[N('La escalera terminaba en una puerta de agua: unos peldaños que se hundían en el canal y una reja de hierro que se subía con una cadena. Por allí salían los muertos. Los vivos, pocos.'),
-      N('Junto a un brasero había dos hombres. El primero era grande, con una barba rojiza hasta el pecho, la pierna izquierda rígida y un aro de hierro al cinto con tantas llaves que, al moverse, sonaba como una iglesia pequeña.'),
-      N('El segundo era delgado, joven, con la cara picada de viruelas antiguas. Tenía un pífano en la mano y, en la muñeca, atada con un nudo apretado, una cinta de seda azul, de las que se ponen en el pelo las niñas los domingos.'),
+    intro:[N('La escalera terminaba en una puerta de agua: peldaños hundidos en el canal y una reja con cadena. Por allí salían los muertos.'),
+      N('Junto a un brasero, dos hombres. Uno grande, de barba rojiza y pierna rígida. El otro, joven, picado de viruelas, con un pífano y una cinta azul de niña atada a la muñeca.'),
       L('Matteo','Mira, Bastian. El santo de la procesión se ha bajado del paso.'),
-      L('Bastian','No deberías estar aquí, forastero. Vuelve a tu celda. Si vuelves tú solo, no diré nada.'),
-      L('El Flautista','¿Quiénes sois?'),
-      L('Bastian','Somos los Guardianes de las Puertas. De esta. Y de todas las que el Provveditore manda cerrar.'),
-      L('Matteo','Cada día más.'),
+      L('Bastian','Vuelve a tu celda, forastero. Si vuelves solo, no diré nada.'),
       L('El Flautista','Tenéis algo que es mío.'),
-      N('Entre las llaves, colgado de una argolla más fina, había un trozo oscuro, pulido, con dos agujeros. Bastian se puso la mano encima, como quien tapa una herida.'),
+      N('Entre las llaves colgaba un trozo oscuro, pulido, con dos agujeros. Bastian lo tapó con la mano, como una herida.'),
       L('Bastian','Esto es de la República.'),
       L('El Flautista','Esto es de una deuda.'),
-      Ns('Son dos: después de cada turno tuyo ataca Bastian y luego toca Matteo. Matteo no golpea: con su pífano potencia el próximo golpe de Bastian o confunde a tus ratas y les quita frenesí. Repite su melodía entera para resistirlo.')],
-    onShift:async C=>{await dialog([N('Salté de su hombro al brazo de Bastian y le corrí por la manga hasta la barba. Las ratas negras del canal, las que se comían la sopa de los carceleros, salieron del agua y se le subieron por la pierna mala.',{sfx:()=>squeaks(10)}),
-        N('El aro de las llaves se soltó del cinto y cayó al rellano con un estrépito de campanas. Entre las llaves rodó el trozo oscuro, pulido.',{sfx:()=>{C.frag=gt;}})]);
+      Ns('Son dos: tras tu turno ataca Bastian y luego toca Matteo. Matteo no golpea: su pífano potencia a Bastian o confunde a tus ratas. Repite su melodía entera para resistirlo.')],
+    onShift:async C=>{await dialog([N('Salté a la barba de Bastian. Las ratas del canal salieron del agua y le subieron por la pierna mala.',{sfx:()=>squeaks(10)}),
+        N('El aro de llaves cayó al rellano con estrépito de campanas. Entre ellas rodó el trozo oscuro.',{sfx:()=>{C.frag=gt;}})]);
       await wait(1.2);C.frag=null;
-      await learnNote('DO',[N('Lo encajó en su flauta. No encajaba del todo: quedaba una holgura por donde se escapaba el aire. Pero se sostuvo. Y la flauta sonó distinta. Más entera. Por encima de lo que ya sabía tocar había ahora un sitio más alto, claro, un poco desafinado hacia arriba.'),
+      await learnNote('DO',[N('Lo encajó en la flauta. Quedaba holgura, pero se sostuvo. Y la flauta sonó más entera: un sitio más alto, claro, un poco desafinado.'),
         Ns(`Nota nueva: ${pill('DO')} agudo. Se toca con el pulgar y el dedo 2 de la mano izquierda (el dedo corazón). Teclado: ${NOTES.DO.key.toUpperCase()}.`)]);
       C.silence=gt;
       await dialog([N('Arriba, Matteo bajó el pífano.'),L('Matteo','Esa nota… mi hija la cantaba.'),L('Bastian','¡Matteo! ¡Toca!'),
         Ns(`Con el ${pill('DO')} las ratas entienden dos órdenes nuevas: <b>Muralla</b> ${pills(SPELLS.muralla.notes)} (se apilan delante de ti y paran el próximo golpe) y <b>Ojos en la niebla</b> ${pills(SPELLS.ojos.notes)} (buscan su punto débil).`)]);},
-    finale:async C=>{await dialog([N('La porra de Bastian rodó escalones abajo y se hundió en el canal. Matteo bajó el pífano y se sentó en el último escalón seco.'),
+    finale:async C=>{await dialog([N('La porra de Bastian se hundió en el canal. Matteo se sentó en el último escalón seco.'),
       L('Bastian','¿Qué os debo yo, forastero, aparte de guardar una puerta?'),
       L('El Flautista','No lo sé. Decídmelo vos.')]);},
     winText:'Los Guardianes se rindieron.',
@@ -4626,42 +4619,41 @@ async function a1s2(){ // La puerta de agua: combate contra los Guardianes
 }
 async function a1s3(){ // La deuda de los Guardianes y la huida
   ensureNotes(['DO']);
-  await memoryScene(c2img('c2_recuerdo','c1_recuerdo'),'Hamelin, 1284',[N('Túneles bajo una ciudad, con agua a los tobillos. Niños tumbados en fila contra las paredes, sobre paja podrida, como se ponen los sacos de harina. Tosían. Algunos no hacían nada, y esos eran los que más miedo daban.'),
-    N('Antorchas en la escalera. Un concejal de barba rubia, con una voz agradable, que se frotaba las manos. No se sorprendió de verle allí. Le puso una mano en el hombro y le habló como un amigo.'),
-    L('El concejal','Ni una palabra, músico. Dentro de dos semanas es la feria de San Juan. Si los mercaderes se enteran de que en Hamelin hay fiebre, no vienen. Y si no vienen, Hamelin muere.'),
-    L('El concejal','Tú llévate las ratas. Para eso te pagamos. Los niños no son asunto tuyo.')],{why:'Al encajar en su flauta el trozo de los Guardianes, la madera se calentó y latió como un corazón. Le zumbaron los oídos, el suelo se inclinó y se llevó la mano a la cabeza.'});
+  await memoryScene(c2img('c2_recuerdo','c1_recuerdo'),'Hamelin, 1284',[N('Túneles bajo una ciudad. Niños en fila contra las paredes, sobre paja podrida. Tosían. Los que no tosían daban más miedo.'),
+    N('Un concejal de barba rubia y voz agradable le puso una mano en el hombro, como un amigo.'),
+    L('El concejal','Ni una palabra, músico. Si los mercaderes se enteran de la fiebre, no vienen a la feria. Y Hamelin muere.'),
+    L('El concejal','Tú llévate las ratas. Los niños no son asunto tuyo.')],{why:'Al encajar el trozo de los Guardianes, la madera latió como un corazón. El suelo se inclinó.'});
   musicPlay('carcel');S.fx=null;still(aimg('pr_puerta','c1_fondamenta'),{z0:1.0,z1:1.0,dur:20});
   const GQ={gone:null,C:{phase:2,frag:1,kneel:-99,anim:null}};
   S.fx=(t,dt)=>{prisonBg(t,dt);const F=has('pr_puerta')?412+PR_OY():338,al=GQ.gone==null?1:Math.max(0,1-(gt-GQ.gone)/1.2);
     if(al>0){shadowAt(640,F,36);drawGuardians(640,F,{C:GQ.C,id:null,alpha:al,kneel:true});}
     shadowAt(270,F,34);if(!flaAnim('reposo',270,F,{s:.62}))cspr('flautista-lado',270,F,{s:.62});};await fade(0,1);
-  await dialog([L('El Flautista','En Hamelin también hubo una enfermedad. Y también la escondieron.'),N('No sabía de dónde le había salido aquel recuerdo. Pero supo que era suyo.')]);
+  await dialog([L('El Flautista','En Hamelin también hubo una enfermedad. Y también la escondieron.'),N('No sabía de dónde le venía aquel recuerdo. Pero era suyo.')]);
   bookPage(['Bastian Zorzi','Matteo Foscarini','Una puerta clavada.']);await wait(1.2);
-  await dialog([N('El cuaderno se le abrió solo. En una página que una hora antes estaba en blanco había dos nombres nuevos, con una tinta roja que todavía brillaba. Y debajo de cada nombre, una línea vacía, esperando.'),
-    N('Entonces le vi la mano. En el dorso, entre los nudillos, le estaba saliendo algo negro, como tinta bajo la piel. Sentí que aquello le quería. Que le llamaba, igual que me llamaba a mí la primera nota.'),
+  await dialog([N('En una página en blanco había dos nombres nuevos, en tinta roja que todavía brillaba. Debajo, una línea vacía, esperando.'),
+    N('En el dorso de su mano empezaba a salir algo negro, como tinta bajo la piel. Le llamaba, igual que me llamaba a mí la primera nota.'),
     N('Me subí a su rodilla y le puse las dos patas encima. Estaba fría.')]);
   const c=await choice('','¿Cómo cobras esta deuda?',['Castigarlos','Exigir la verdad']);stats.c2.book=c===0?'castigo':'verdad';S.overlay=null;
-  if(c===0){await dialog([N('Tocó una sola nota. Las ratas salieron de los desagües, de las rejas, de debajo de las puertas.',{sfx:()=>squeaks(16)}),
-      N('Los dos Guardianes echaron a correr escaleras arriba. Bastian tropezó y el llavero entero cayó al canal.',{sfx:()=>{GQ.gone=gt;}}),N('Con él se hundió la llave grande del Ghetto. Ya nadie podría abrirlo.'),
-      N('En el dorso de la mano le apareció una mancha negra, como tinta derramada bajo la piel. Il Segno del Debito.'),L('El Flautista',(MARKW[marks()-1]||'Otra')+'.'),
-      N('Las ratas royeron la cuerda de la reja hasta que subió con un chirrido.')]);}
+  if(c===0){await dialog([N('Tocó una sola nota. Las ratas salieron de todas las rejas.',{sfx:()=>squeaks(16)}),
+      N('Los Guardianes huyeron escaleras arriba. Bastian tropezó y el llavero cayó al canal.',{sfx:()=>{GQ.gone=gt;}}),N('Con él se hundió la llave del Ghetto.'),
+      N('En la mano le quedó una mancha negra, como tinta bajo la piel. Il Segno del Debito.'),L('El Flautista',(MARKW[marks()-1]||'Otra')+'.'),
+      N('Las ratas royeron la cuerda y la reja subió con un chirrido.')]);}
   else{stats.c2.llave=true;await dialog([L('El Flautista','La verdad.'),
-      N('Lo dijo mientras lo escribía bajo los dos nombres, despacio, con letra de hombre que no recuerda haber aprendido a escribir. Lo negro de la mano se quedó quieto, temblando, como un animal que duda. Y se fue encogiendo hasta quedar en un punto entre dos nudillos, del tamaño de una lenteja.'),
-      L('Matteo','Hace doce días nos mandaron cerrar el Ghetto. No por la noche, como siempre. De día. Clavar las puertas. La orden venía firmada por el Provveditore. Decía que la fiebre la habían traído los judíos, en las telas de Levante.'),
-      L('Bastian','Cuéntaselo todo. Ya que vas a contarlo.'),
-      L('Matteo','Fui yo el que clavó la puerta grande. Mi hija se puso enferma tres días después, en Castello. Nunca había pisado el Ghetto. Murió la semana pasada. Tenía nueve años. Nos dijeron que era por los judíos. Y yo me lo creí. Porque era más fácil.'),
+      N('Lo escribió bajo los dos nombres. Lo negro de la mano se fue encogiendo hasta quedar en un punto entre dos nudillos.'),
+      L('Matteo','Hace doce días nos mandaron clavar las puertas del Ghetto. De día. Firmaba el Provveditore: decía que la fiebre la habían traído los judíos.'),
+      L('Matteo','Clavé yo la puerta grande. Mi hija enfermó tres días después, en Castello. Nunca había pisado el Ghetto. Tenía nueve años. Me lo creí porque era más fácil.'),
       L('El Flautista','No fue por los judíos. Vino de fuera. Y alguien lo dejó entrar.'),
-      N('Yo le había oído decírselo a Morosin a la cara, cuatro días antes. Lo sabía. Pero no tengo voz. Esa ha sido siempre mi condena, desde Hamelin: saber cosas y no poder decirlas.'),
-      N('Matteo recogió el llavero del suelo y buscó entre las llaves, una por una. Sacó una grande, de hierro negro, con la cabeza en forma de trébol.',{sfx:()=>{if(has('pr_matteo_llave')){S.fx=null;still('pr_matteo_llave',{z0:1.0,z1:1.1,x0:.5,x1:.52,y0:.5,y1:.42,dur:18});}}}),
-      L('Matteo','La del Ghetto Vecchio. Si vas a buscar a quien dejó entrar la fiebre, empieza por ahí. Hay una muchacha, una tal Ester, que lleva los libros del banco de su padre. Todos los nombres están en sus libros.'),
+      N('Yo lo sabía. Pero no tengo voz. Esa ha sido siempre mi condena: saber cosas y no poder decirlas.'),
+      N('Matteo buscó en el llavero y sacó una llave de hierro negro con la cabeza de trébol.',{sfx:()=>{if(has('pr_matteo_llave')){S.fx=null;still('pr_matteo_llave',{z0:1.0,z1:1.1,x0:.5,x1:.52,y0:.5,y1:.42,dur:18});}}}),
+      L('Matteo','La del Ghetto Vecchio. Busca a Ester, la que lleva los libros del banco de su padre. Todos los nombres están en sus libros.'),
       L('El Flautista','¿Por qué me la das?'),
       L('Matteo','Porque me has preguntado qué te debía, en vez de cobrármelo.'),
-      L('Bastian','Y tú, rata. La próxima vez, muérdeme una oreja. Las orejas se curan antes.'),
-      N('Luego Matteo tiró de la cadena, y la reja de la puerta de agua subió despacio.')]);}
+      L('Bastian','Y tú, rata. La próxima vez, muérdeme una oreja. Se curan antes.'),
+      N('Matteo tiró de la cadena y la reja subió despacio.')]);}
   await fade(1,1);
   still(aimg('pr_suspiros','puente'),{z0:1.0,z1:1.1,x0:.4,x1:.65,dur:16});S.fx=has('pr_suspiros')?null:nightTint(.35);await fade(0,1.2);
-  await dialog([N('Junto a la puerta de agua había una góndola negra de la Magistratura, amarrada a un poste. Él remó de pie, con una sola mano, mal, como alguien que sabía remar en otra vida pero no en esta. El río de Palazzo corría negro y estrecho entre dos muros altísimos.'),
-    N('Encima de nosotros, el puente cerrado de piedra blanca por el que le habían traído a hombros tres días antes. Por sus celosías los condenados ven Venecia por última vez.'),
+  await dialog([N('Remó de pie en una góndola negra de la Magistratura, mal, como alguien que supo remar en otra vida.'),
+    N('Encima, el puente cerrado de piedra blanca por el que le habían traído. Por sus celosías los condenados ven Venecia por última vez.'),
     N('Algún día lo llamarán el Puente de los Suspiros.'),
     L('El Flautista','Il Dottore del Ponte. Cannaregio.'),N('Yo salté a la proa.')]);
   await fade(1,1.2);S.fx=null;
