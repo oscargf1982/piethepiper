@@ -1575,6 +1575,8 @@ const LORE={
   fuego:['Martes y viernes, fuego','El león de la Sanità pintado en rojo. Las paredes entre casa y casa, rotas a propósito para pasar de una a otra cuando ya no se podía salir a la calle. Debajo, el agua negra de ceniza.'],
   gatolo:['Gatolo','Conducto de ladrillo que lleva la lluvia de las plazas al canal. Por un gatolo no cabe un hombre. Cabe una rata. Y cabe una voz.'],
   salute:['El voto del dux','Si la Virgen libraba a la ciudad de la peste, la República le levantaría una iglesia a la entrada del Gran Canal: Santa Maria della Salute. Se empezó en 1631. Todavía no está acabada.'],
+  sancassiano:['Teatro de San Cassiano','Lo levantaron los Tron sobre las cenizas del viejo. Por primera vez en el mundo, cualquiera que pagara cuatro liras podía ver una ópera. Hasta un muerto.'],
+  andromeda:['L\'Andromeda','La atan a una roca para que se la coma un monstruo del mar. Al final llega un héroe y la salva. En Venecia gustó tanto que nadie preguntó quién movía las cuerdas.'],
   triaca:['Triaca','La medicina más cara de Venecia: miel, opio y sesenta cosas más. Cura las fiebres, los venenos y, en la dosis justa, la memoria.'],
 };
 async function found(id){const e=LORE[id];if(!e)return;if(!stats.lore)stats.lore=[];const nuevo=!stats.lore.includes(id);if(nuevo)stats.lore.push(id);
@@ -4728,8 +4730,8 @@ async function a1siete(){ // Siete años bajo Venecia: las ratas lo esconden y �
   S.title={t0:gt,sub:'Siete años bajo Venecia'};bell();await wait(4);await fade(1,1);S.title=null;
   if(has('c4_siete')){still('c4_siete',{z0:1.0,z1:1.12,x0:.5,x1:.5,y0:.5,y1:.35,dur:70});S.fx=null;}else{still(aimg('c4_cloaca','c4_nido_c'),{z0:1.0,z1:1.1,x0:.3,x1:.6,dur:60});S.fx=t=>{ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(0,0,960,540);};}await fade(0,1.5);
   await dialog([N('Os voy a contar siete años en un capítulo. No porque fueran cortos. Porque fueron iguales, y lo que es igual se cuenta deprisa.'),
-    N('No se moría de no comer. Ya lo sabéis. Le traíamos pan de las panaderías de San Polo, cortezas de queso de Rialto, y velas que las de la iglesia de San Cassiano roían por el pie hasta soltarlas del candelero. A esa luz escribía.'),
-    N('Él no dormía. Y como no dormía, hacía lo único que se puede hacer cuando no se duerme y no se puede salir. Practicaba. Poco y bajo, como aprende un oficio de memoria: una nota, cien veces, hasta que pasaba a ser una cosa que hacían sus dedos sin él.')]);
+    N('Le traíamos pan de San Polo, cortezas de queso de Rialto y velas robadas de San Cassiano. A esa luz escribía.'),
+    N('No dormía. Así que practicaba, poco y bajo: una nota, cien veces, hasta que la tocaban sus dedos sin él.')]);
   const DR=[[1631,'enjambre','«Ya no tocan a muerto», me dijo. Borraban las cruces de las puertas con piedra pómez. «Uno de cada tres, Pulce. Mira a tu alrededor en una calle. Cuenta tres.» Yo conté. No me gustó.'],
     [1633,'muralla','La nota que nos dejaba quietas no le gustaba. Eso lo había hecho otro, uno que no se volvía. Tardó meses en cambiarla. Al final ya no nos paraba: nos juntaba, cola con cola, hasta hacer una pared viva que respiraba. «Así», dijo. «Así se para una piedra.»'],
     [1635,'roedoras','Tano venía a veces al canal de atrás y tocaba la nana entera, con la pierna mala colgando sobre el agua. Él la oía desde el brocal y no contestaba nunca. «Porque si me oye, se queda.»'],
@@ -4738,8 +4740,8 @@ async function a1siete(){ // Siete años bajo Venecia: las ratas lo esconden y �
     say(`${sp.name}: `+pills(sp.notes));await waitNotes(sp.notes,sp.name,{onWrong:n=>say(`Eso es un ${pill(n)}. ${sp.name}: ${pills(sp.notes)}`),onEach:()=>squeaks(1)});
     say('');squeaks(14);await dialog([N(txt)]);}
   S.caption=null;
-  await dialog([N('Os tengo que decir una cosa de Tano, y no os la voy a explicar todavía. En aquellos siete años, la muleta de Tano no hubo que alargarla nunca. Ni una vez.'),
-    N('En el último invierno, el teatro quemado de al lado empezó a hacer ruido. Martillos, sierras, carros de madera. Lo estaban levantando otra vez, más grande, con un foso para la música muy hondo, por debajo del escenario.'),
+  await dialog([N('Una cosa de Tano, que no os explicaré todavía: en siete años, su muleta no hubo que alargarla nunca.'),
+    N('El último invierno, el teatro quemado de al lado se llenó de martillos. Lo levantaban otra vez, con un foso muy hondo para la música.'),
     Ns('<b>Tras siete años de práctica, todos los hechizos de ratas hacen un 15 % más de daño.</b>'),
     L('El Flautista','Siete años. Que paguen con intereses.')]);
   await fade(1,1.2);S.fx=null;
@@ -4750,37 +4752,36 @@ async function a1opera(){ // Carnaval de 1637: las obras del San Cassiano rompen
   still(has('c4_siete')?'c4_siete':aimg('c4_cloaca','c4_nido_c'),{z0:1.1,z1:1.0,dur:30});let hit=0;S.fx=t=>{ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,960,540);
     if(hit){ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(700,200,10,700,200,260*hit);g.addColorStop(0,'rgba(255,220,150,.5)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,960,540);ctx.restore();}};
   await fade(0,1.2);
-  await dialog([N('El muro se cayó un martes, a media mañana, y no lo tiró él. Lo tiraron dos carpinteros con un mazo. Les oímos tres días acercarse por el otro lado, hasta que el agua del brocal temblaba con cada golpe.'),
+  await dialog([N('El muro no lo tiró él. Lo tiraron dos carpinteros con un mazo. Les oímos tres días acercarse, hasta que el agua del brocal temblaba con cada golpe.'),
     L('Un obrero','¡Más hondo! ¡Los Tron quieren el foso listo para el carnaval! ¡Y no quiero oír la palabra rata delante del maestro!')]);
   for(const k of [.3,.6,1]){crack();hit=k;await wait(.9);}
   musicPlay('teatro');
   if(has('c4_muro')){S.fx=null;still('c4_muro',{z0:1.1,z1:1.0,x0:.6,x1:.5,dur:30});}
-  await dialog([N('El cuarto día la pared se abrió. Un agujero del tamaño de una puerta pequeña, y por el agujero entró la luz. Yo no la había visto desde dentro en siete años. Las ratas de la manzana chillaron todas a la vez, porque la mayoría no la habían visto nunca.'),
-    N('El carpintero miró el agua negra, las cenizas, la cadena oxidada del rey. Él estaba detrás de la columna más gruesa, con el agua por la cintura, sin respirar. El carpintero se santiguó, escupió en el agua y se fue a buscar tablones. No volvió. Nadie en Venecia quería entrar en una casa de apestados, ni siete años después.',{sfx:()=>squeaks(10)}),
-    N('Él levantó una mano y las ratas se quedaron en el borde del agujero, quietas, mirando la luz. Ninguna saldría hasta que él tocara.'),
-    N('La noche del estreno se oyó la música. Violines. Muchos. Un clave. Una voz de mujer que subía hasta donde no llega una flauta. Era la primera música que oía en siete años que no fuera la nana de Tano al otro lado de un muro.'),
-    L('Una mujer con dominó verde, al otro lado','Andrómeda. La atan a una roca para que se la coma un monstruo. Cuatro liras, y entra cualquiera. Hasta tú.'),
-    N('Era el teatro de San Cassiano. Por primera vez en el mundo, cualquiera que pagara una entrada podía ver una ópera.')]);
+  await dialog([N('El cuarto día entró la luz. Las ratas chillaron todas a la vez: la mayoría no la había visto nunca.'),
+    N('El carpintero miró el agua negra y la cadena oxidada del rey. Se santiguó, escupió y no volvió. Nadie entra en una casa de apestados, ni siete años después.',{sfx:()=>squeaks(10)}),
+    N('Las ratas se quedaron en el borde del agujero, mirando la luz. Ninguna saldría hasta que él tocara.'),
+    N('La noche del estreno se oyeron violines, un clave, una voz de mujer que subía hasta donde no llega una flauta. La primera música en siete años que no era la nana de Tano.'),
+    L('Una mujer con dominó verde, al otro lado','Andrómeda. La atan a una roca para que se la coma un monstruo. Cuatro liras, y entra cualquiera. Hasta tú.')]);
   await fade(1,1);S.fx=null;
   if(has('sc_baul')){still('sc_baul',{z0:1.0,z1:1.1,x0:.5,x1:.58,dur:30});S.fx=null;await fade(0,1.2);
-    await dialog([N('Al otro lado había un sótano lleno de cosas: telas pintadas, una ola de madera azul, un sol de cartón, la cabeza de un monstruo marino con la boca abierta. Y arcones. Yo los olí: polvo, alcanfor y sudor de otras personas.'),
-      N('Se vistió despacio. El tabarro negro por encima de la capa roja. La bauta. El tricornio. En un espejo roto había un hombre sin cara, como cualquier otro hombre de Venecia en carnaval. Se rio debajo de la máscara.'),
+    await dialog([N('Al otro lado, un sótano de decorados: una ola de madera, un sol de cartón, la cabeza de un monstruo marino. Y arcones.'),
+      N('Tabarro negro sobre la capa roja, bauta, tricornio. En un espejo roto, un hombre sin cara, como cualquier otro en carnaval. Se rio debajo de la máscara.'),
       L('El Flautista','Siete años sin salir, y la primera noche me disfrazo de todos.')]);
     await fade(1,.8);}
   if(has('sc_pasillo')){ // Pasillo de los palcos: caminas disfrazado entre el público
     COSTUME='bauta';setMoveUI(true);S.fx=null;
     const p=walkScene({img:'sc_pasillo',par:{back:'sc_par1',fy:430,mid:'sc_mid',midG:.808,front:'sc_front',backFl:[[0.060,0.278],[0.084,0.253],[0.105,0.298],[0.281,0.359],[0.297,0.338],[0.315,0.359],[0.545,0.335],[0.563,0.317],[0.577,0.335],[0.594,0.345],[0.778,0.427],[0.793,0.412],[0.807,0.430],[0.914,0.377]],frontFl:[[0.033,0.202],[0.100,0.157],[0.147,0.236],[0.123,0.278]]},y:472,s:.62,start:70,exitX:905,need:[],fog:.2,
-      spots:[{id:'palco',x:880,y:300,wx:800,label:'Unos espectadores',once:true,fn:async()=>{await dialog([L('Una máscara','¿Habéis visto a la bailarina de la pandereta? Dicen que nadie la ha visto nunca sin máscara.'),L('Otra máscara','Ni comer ni beber. Mi primo jura que ni respira.'),N('Yo olí a dos personas que no me gustaron. Una arriba, en un palco del segundo piso: cera, papel, malvasía. La otra no supe dónde. Hábito encerado, vinagre, y algo más viejo que la ciudad.')]);}},
-             {id:'telon',x:385,y:250,label:'Decorados',once:true,fn:async()=>{await dialog([N('Olas pintadas, un monstruo de lona, una roca de cartón. Él no miraba el monstruo. Miraba las cuerdas que bajaban del techo y se perdían en la oscuridad, por encima del arco del escenario.'),L('El Flautista','Ahí arriba hay alguien moviéndolo todo. Y nadie mira.')]);}}]});
+      spots:[{id:'palco',x:880,y:300,wx:800,label:'Unos espectadores',once:true,fn:async()=>{await dialog([L('Una máscara','¿Habéis visto a la bailarina de la pandereta? Dicen que nadie la ha visto nunca sin máscara.'),L('Otra máscara','Ni comer ni beber. Mi primo jura que ni respira.'),N('Olí a dos personas que no me gustaron. Arriba, en un palco: cera, papel, malvasía. La otra no supe dónde: vinagre, hábito encerado y algo más viejo que la ciudad.')]);await found('sancassiano');}},
+             {id:'telon',x:385,y:250,label:'Decorados',once:true,fn:async()=>{await dialog([N('Olas pintadas, un monstruo de lona. Él no miraba el monstruo. Miraba las cuerdas que subían a la oscuridad.'),L('El Flautista','Ahí arriba hay alguien moviéndolo todo. Y nadie mira.')]);await found('andromeda');}}]});
     await fade(0,1.2);await p;setMoveUI(false);say('');COSTUME=null;await fade(1,.8);}
   if(has('sc_andromeda')){still('sc_andromeda',{z0:1.0,z1:1.1,x0:.4,x1:.6,dur:40});S.fx=null;}else{still(aimg('teatro','c6_piazza'),{z0:1.0,z1:1.08,x0:.45,x1:.55,dur:40});S.fx=t=>dancers(t,560,{n:9,s:1,dark:.85,stop:1});}await fade(0,1.2);
-  await dialog([...(has('sc_baul')?[]:[N('En el sótano del teatro había arcones de vestuario. Se puso el tabarro negro por encima de la capa roja, la bauta y el tricornio, y fue un hombre sin cara, como cualquier otro hombre de Venecia en carnaval.')]),
-    N('El San Cassiano por dentro era una caja de luz. Cinco pisos de palcos en herradura, azul y oro. Abajo, en el patio, de pie, la gente de cuatro liras comiendo naranjas. Él se quedó al fondo, contra una columna. Yo en el bolsillo.'),
-    N('Entre el segundo acto y el tercero bajó del techo una mujer, de pie en el aire, con un vestido rojo y negro de muchas capas y una máscara blanca de porcelana con una sonrisa pintada, quieta. En la mano, una pandereta.'),
-    N('La pandereta sonó, y la gente del patio empezó a bailar. Primero los pies, después los hombros. Y nadie se reía. Tenían los ojos vacíos, como las ratas del rey cuando él tocaba la orden que no deja elegir.'),
-    N('Él no bailaba. Le temblaban los brazos, como a un hombre que sujeta una puerta contra el viento. Y la flauta, contra su pecho, vibraba. En el aro de la pandereta, entre los platillos de latón, había un trozo pequeño, oscuro, pulido.'),
+  await dialog([...(has('sc_baul')?[]:[N('Se disfrazó con un tabarro, una bauta y un tricornio de los arcones. Un hombre sin cara más.')]),
+    N('El San Cassiano era una caja de luz: cinco pisos de palcos, azul y oro. Abajo, de pie, la gente de cuatro liras comiendo naranjas.'),
+    N('Entre el segundo acto y el tercero bajó del techo una mujer de pie en el aire, de rojo y negro, con una máscara blanca de sonrisa pintada. En la mano, una pandereta.'),
+    N('La pandereta sonó y el patio empezó a bailar. Nadie se reía. Tenían los ojos vacíos, como las ratas cuando él tocaba la orden que no deja elegir.'),
+    N('Él no bailaba. Le temblaban los brazos, como a quien sujeta una puerta contra el viento. En el aro de la pandereta había un trozo oscuro, pulido.'),
     L('El Flautista','Está ahí.'),
-    N('Intenté olerla. Y no olía a nada. A madera, a cola de carpintero, a tela de arcón. No a piel. No a nadie. Entonces vi los hilos, muy finos, negros contra el negro, que bajaban del telar a sus muñecas. No era una mujer. Era una marioneta.')]);
+    N('Intenté olerla. No olía a nadie: a madera, a cola. Entonces vi los hilos, negros contra el negro. No era una mujer. Era una marioneta.')]);
   await fade(1,.8);S.fx=null;
 }
 // Escenario del San Cassiano en parallax (capas de Oscar): telón pintado, palcos y poleas, suelo con candilejas, primer plano de cortinas.
@@ -4833,9 +4834,9 @@ async function a1tara(){ // Primer combate contra la Tarantella (1637): interrum
     // Entrada: el Flautista se arranca la bauta y el tabarro, toca la señal y suben las ratas por las trampillas; entra la Tarantella (BSO)
     preIntro:async C=>{C.hideRats=true;await wait(1.6);C.unmask=gt;COSTUME=null;try{tone(520,.18,.05,'triangle');tone(260,.25,.04);}catch(e){}
       await wait(1.3);C.playing=true;await wait(.7);C.playing=false;C.hideRats=false;C.ratIn=gt;musicPlay('tarantella');squeaks(8);setTimeout(()=>squeaks(6),900);await wait(3.4);
-      await dialog([N('Se arrancó la bauta y el tabarro. Tocó la señal, y por las trampillas del foso subieron sus ratas. La orquesta no se detuvo: la música se hizo más rápida, más fuerte.')]);
+      await dialog([N('Se arrancó la bauta y tocó la señal. Por las trampillas del foso subieron sus ratas. La orquesta tocó más deprisa.')]);
       // Reverencia: le ofrece la mano y se queda esperando en la última pose hasta que el jugador pulse
-      C.bow=gt;await wait(1.1);await dialog([N('La marioneta no se detuvo. Se inclinó en una reverencia y le ofreció la mano para bailar. Arriba, en la oscuridad, alguien movía los hilos.')]);C.bow=null;},
+      C.bow=gt;await wait(1.1);await dialog([N('La marioneta le hizo una reverencia y le ofreció la mano. Arriba, alguien movía los hilos.')]);C.bow=null;},
     over:(t,dt,ex,FL)=>{const C=S.cb;
       if(PARX())taraParallax(t,1);
       else if(SCE&&ready(SPR.sc_front)){const im=SPR.sc_front;ctx.drawImage(im,0,0,960,540);[[0.033,0.202],[0.100,0.157],[0.147,0.236],[0.123,0.278]].forEach(([fx,fy],i)=>flameGlow(fx*960,fy*540,34,i+20));}
@@ -4871,54 +4872,54 @@ async function a1tara(){ // Primer combate contra la Tarantella (1637): interrum
         taraDraw('baile',x,y,{t:o.t*(C.state==='echo'?1.6:1),...op});return;}
       if(o.kneel){sprite('tarantella_lado',x,y+8,{s:.95,flip:true,sy:.62,filter:'brightness(.55)'});return;}
       const spin=o.atk||C.state==='echo';sprX(spin?'tarantella_frente':'tarantella_lado',x,y,{s:.95,flip:!spin,alpha:o.alpha,flash:o.flash,sx:spin?Math.cos(o.t*9):1,sy:1+Math.sin(o.t*6)*.015});},
-    intro:[N('Sus ratas subían por los telones. Ahora tenía que usar todo lo que había ensayado en siete años.'),Ns('Escucha sus melodías y repítelas para esquivar.')],
+    intro:[N('Ahora tenía que usar todo lo que había ensayado en siete años.'),Ns('Escucha sus melodías y repítelas para esquivar.')],
     fall:[N('Le fallaron las piernas: llevaba un rato bailando sin darse cuenta. Le mordí el dedo.'),L('El Flautista','Siete años esperando. No me voy a caer ahora.')],
-    onShift:async C=>{await dialog([N('La Tarantella aceleró. El público ya no aplaudía: bailaba con los ojos vacíos, sin poder parar. Una vieja con dominó gris se cayó y siguió moviendo los pies en el suelo, como mueven las patas los perros cuando sueñan. Le pisaron la mano.'),
+    onShift:async C=>{await dialog([N('El público bailaba sin poder parar. Una vieja se cayó y siguió moviendo los pies en el suelo, como los perros cuando sueñan.'),
       N('Yo había visto dónde estaba el trozo de flauta. Las ratas lo sabían ahora.')]);},
-    finale:async C=>{await dialog([N('Y entonces la flauta tocó sola. Una nota bajita, como cuando soplas sin querer. La marioneta se paró en mitad de una vuelta, con el brazo de la pandereta en alto. Y la cabeza de la máscara blanca se giró, muy despacio, hacia él.'),
-      N('Arriba, en el telar, alguien había sentido en los hilos una vibración que conocía. Y había dudado. Le temblaba la mano de la pandereta como tiembla la de un niño que ve algo que no se espera en la ventana de enfrente.'),
-      N('El patio dejó de bailar, todos a la vez. Y en el silencio se oyeron unos cascabeles pequeños, de plata, en un palco del primer piso.'),
-      L('El hombre de las campanas','Ahí está. Al fondo. Junto a la tercera columna. Le late el corazón tan despacio que parece un tambor de luto. Lo oiría entre mil.'),
-      N('Un hombre muy alto, con hábito negro y máscara de pico blanca. Los cristales no miraban hacia él; miraban un poco al lado, como miran los ciegos. Pero el pico le apuntaba como una aguja de brújula.'),
+    finale:async C=>{await dialog([N('Y la flauta tocó sola, una nota bajita. La marioneta se paró en mitad de una vuelta. La máscara blanca se giró, muy despacio, hacia él.'),
+      N('Arriba, alguien había sentido en los hilos una vibración que conocía. Y había dudado.'),
+      N('El patio dejó de bailar. En el silencio sonaron cascabeles de plata, en un palco.'),
+      L('El hombre de las campanas','Ahí está. Junto a la tercera columna. Le late el corazón tan despacio que parece un tambor de luto.'),
+      N('Un hombre muy alto, con máscara de pico blanca. Los cristales miraban un poco al lado, como los ciegos. Pero el pico le apuntaba como una aguja de brújula.'),
       L('Un capitán','¡En nombre del Provveditore Morosin! ¡Nadie se mueva!')]);
       if(has('sc_red')){await fade(1,.4);['spells1','hudL','hudR'].forEach(id=>$(id).classList.add('hidden'));still('sc_red',{z0:1.12,z1:1.0,x0:.5,x1:.5,y0:.6,y1:.45,dur:16});S.fx=null;crack();await fade(0,.4);}
-      await dialog([N('La red cayó del gallinero con un ruido de eslabones, como cuando sueltan el ancla de un barco. Una red de cadenas del Arsenal. Él cayó de rodillas con el peso. Yo me escurrí entre los eslabones, que para una rata son puertas.'),
-        N('La marioneta subía hacia el telar, colgada de sus hilos, como sube un cubo de un pozo. Con la cara de la máscara blanca vuelta todavía hacia él. Y en un palco del segundo piso, una mano enguantada de gris saludó al público.')]);},
+      await dialog([N('Cayó del gallinero una red de cadenas del Arsenal. Él cayó de rodillas. Yo me escurrí entre los eslabones, que para una rata son puertas.'),
+        N('La marioneta subía hacia el telar como un cubo de un pozo, con la máscara vuelta hacia él. Y en un palco, una mano enguantada de gris saludó al público.')]);},
     winText:'Le sujetaron bajo la red de cadenas.'});
 }
 async function a1acusa(){ // La acusación delante del público de la ópera, y la laguna
   musicPlay('guardianes');
   if(has('sc_escenario')){still('sc_escenario',{z0:1.0,z1:1.1,dur:40});S.fx=null;}else{still(aimg('teatro_esc','c6_escenario'),{z0:1.0,z1:1.1,dur:40});S.fx=t=>dancers(t,560,{n:10,s:1,dark:.9,stop:1});}await fade(0,1.2);
-  await dialog([N('Le subieron al escenario a rastras, con la red encima, como se arrastra un atún en la lonja. Le dejaron en el círculo de luz donde un rato antes había bailado la marioneta. Nadie se había ido. Ni uno.'),
-    N('Morosin bajó por la puertecilla de los cantantes. No tenía prisa. Nunca la tuvo. Capa forrada de marta, guante gris, sin máscara.')]);
+  await dialog([N('Le arrastraron al escenario con la red encima, como un atún en la lonja. Nadie se había ido. Ni uno.'),
+    N('Morosin bajó sin prisa. Nunca la tuvo. Capa de marta, guante gris, sin máscara.')]);
   if(has('sc_acusa')){await fade(1,.6);still('sc_acusa',{z0:1.0,z1:1.12,x0:.55,x1:.5,y0:.4,y1:.5,dur:45});S.fx=null;await fade(0,.8);}
   await dialog([
     L('Alvise Morosin','Habéis pagado para ver un monstruo. Aquí tenéis uno.'),
-    N('Le quitó la bauta y el tricornio, y con dos dedos le abrió el tabarro. Debajo se vio la capa roja. Siete años de agua la habían vuelto del color de la sangre seca.'),
-    L('Alvise Morosin','Llegó en el verano del treinta, sin nombre. Las ratas se fueron, es verdad. Y dieciséis días después empezaron las cruces rojas.'),
-    L('Alvise Morosin','Siete años. Yo he enterrado a los míos. Vosotros a los vuestros. Él tiene la misma cara. Los muertos no envejecen, venecianos. Y los que tratan con ellos, tampoco.'),
-    N('Él le miraba a él, no a la gente. Y le veía los dedos de la mano de la mancha buscar los agujeros de la flauta debajo de las cadenas.'),
-    L('Alvise Morosin','Hay una canción que cantan los mercaderes alemanes en las posadas. De un músico que libró de ratas a una ciudad del norte. Y que cuando no le pagaron, volvió. Y esta vez le siguieron los niños. Ciento treinta. Y no volvió ninguno.'),
+    N('Le abrió el tabarro con dos dedos. Debajo, la capa roja, del color de la sangre seca.'),
+    L('Alvise Morosin','Llegó en el verano del treinta, sin nombre. Las ratas se fueron. Y dieciséis días después empezaron las cruces rojas.'),
+    L('Alvise Morosin','Siete años. Yo he enterrado a los míos. Vosotros a los vuestros. Él tiene la misma cara. Los muertos no envejecen, venecianos.'),
+    N('Morosin le veía los dedos buscando los agujeros de la flauta bajo las cadenas.'),
+    L('Alvise Morosin','Hay una canción de los mercaderes alemanes. Un músico libró de ratas a una ciudad del norte. Cuando no le pagaron, volvió, y le siguieron los niños. Ciento treinta. No volvió ninguno.'),
     L('Alvise Morosin','Ladrón de niños de Hamelin. Brujo de las ratas. El que trajo la peste del treinta porque Venecia no le pagó lo bastante deprisa.'),
-    N('Y él bajó la cabeza. No con la peste: de eso ya sabía la verdad. La bajó con lo otro. Con Hamelin. Con «no volvió ninguno». Y los dedos dejaron de buscar los agujeros.'),
-    N('Tenía la carta, el registro, la voz de Abramo. No gritó nada. Porque Morosin había dicho una cosa verdad entre todas las mentiras, y él no sabía todavía cuánto de verdad era.'),
-    N('Desde el gallinero alguien gritó: «¡El Flautista Carmesí!». Así le llamaban en las coplas desde el verano del treinta. Y le tiraron la primera naranja. Después ya no se pueden contar.'),
-    N('No se cubrió la cara. Como en la otra plaza. Yo no lo pude soportar. Me subí a la red y me puse delante de su cara, chillando, como si pudiera parar las naranjas. Una me dio de lleno y me tiró al suelo.'),
-    N('Él levantó la cabeza y me miró, allí, entre cáscaras, con el pelo mojado de zumo. Y algo le cambió en la cara. Algo que no era vergüenza.')]);
+    N('Y él bajó la cabeza. No por la peste: de eso sabía la verdad. Por Hamelin. Por «no volvió ninguno». Los dedos dejaron de buscar.'),
+    N('Tenía la carta, el registro, la voz de Abramo. No dijo nada. Morosin había dicho una verdad entre tantas mentiras, y él no sabía cuánta.'),
+    N('Desde el gallinero gritaron: «¡El Flautista Carmesí!», como en las coplas. Y le tiraron la primera naranja. Después ya no se pueden contar.'),
+    N('No se cubrió la cara, como en la otra plaza. Yo me puse delante, chillando, como si pudiera parar las naranjas. Una me tiró al suelo.'),
+    N('Él me miró, allí, entre cáscaras. Y algo le cambió en la cara. Algo que no era vergüenza.')]);
   await fade(1,1);musicPlay(null);S.fx=null;
   if(has('sc_laguna'))still('sc_laguna',{z0:1.0,z1:1.12,x0:.45,x1:.5,y0:.5,y1:.42,dur:30});else still('barca',{z0:1.0,z1:1.1,x0:.65,x1:.4,dur:14});await fade(0,1.5);
-  await dialog([N('La laguna, de noche. Una barca, un banco de popa, un cubo de brea. Las cadenas eran nuevas. Buen hierro, de ancla, recién salido del Arsenal. En la punta de la Dogana, los andamios de la iglesia.'),
+  await dialog([N('La laguna, de noche. Una barca. Cadenas nuevas, de ancla, del Arsenal. En la punta de la Dogana, los andamios de la iglesia.'),
     L('El Flautista','Me debéis mil ducados. Y vuestra palabra.'),
     L('Alvise Morosin','Venecia no hace tratos con demonios.')]);
   splash();await fade(1,.3);still('hundido',{z0:1.15,z1:1.0,y0:.6,y1:.3,dur:10});S.fx=(t,dt)=>drawBubbles(dt);await fade(0,1.2);
   await dialog([N('Yo bajé con él hasta el fondo. Las ratas nadamos bien. Bucear es otra cosa.')]);
   await fade(1,2.5);S.fx=null;S.mode='black';await fade(0,1);
-  await dialog([N('Subí sin fuerzas. Y sobre el agua negra sonaba una nana desde el muelle de la Giudecca, desafinando en las altas. No paraba. Terminaba y volvía a empezar, como si quien la tocaba tuviera miedo de que, si paraba, yo no encontrara el camino.'),
-    N('Era Tano. Me sacó del agua y me apretó contra el pecho tan fuerte que me hizo daño. Había estado en el gallinero. Había visto cómo me tiraba delante. Tano no se tiró. Se quedó agarrado a la barandilla, mirando. «Igual que la otra vez», dijo.'),
+  await dialog([N('Subí sin fuerzas. Desde el muelle de la Giudecca sonaba una nana, desafinando en las altas. Terminaba y volvía a empezar, para que yo encontrara el camino.'),
+    N('Era Tano. Me sacó del agua y me apretó contra el pecho. Había estado en el gallinero, agarrado a la barandilla, mirando. «Igual que la otra vez», dijo.'),
     L('Tano','¿Está…?'),
-    N('Le mordí el dedo. Flojito. En la yema. Como cuando tiene razón. Y a Tano se le dobló la cara como un papel mojado.'),
+    N('Le mordí el dedo, flojito, en la yema. Y a Tano se le dobló la cara como un papel mojado.'),
     L('Tano','Late. Late. Late.'),
-    N('Después terminó la nana. La vuelta que había dejado a medias, y la última, la suya, la que baja despacio hasta la nota grave. Y al otro lado de la laguna, la basílica de la Salute siguió subiendo, piedra a piedra.')]);
+    N('Después terminó la nana, hasta la nota grave. Y al otro lado de la laguna, la Salute siguió subiendo, piedra a piedra.')]);
   await fade(1,1.5);
 }
 // Tras los siete años bajo Venecia, los hechizos de ratas pegan un 15 % más fuerte
