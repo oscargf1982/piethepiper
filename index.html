@@ -1586,6 +1586,7 @@ const LORE={
   sanclemente:['La cuarentena de San Clemente','Una casa larga de puertas pequeñas, detrás del convento. Allí guardó la República al embajador de Mantua en el verano del treinta. La cuarentena son cuarenta días. Él estuvo dieciocho.'],
   lazzaretto:['Lazzaretto Vecchio','El primer hospital de apestados del mundo, en una isla frente al Lido. Cien años de cal viva echada a paladas en las fosas. Dicen que bajo la hierba hay más muertos que vivos en toda Venecia.'],
   bastoneri:['Bastoneri','Hombres de botas enceradas que mueven a los enfermos con varas largas, sin tocarlos nunca con las manos. Obedecen al silbato. No preguntan adónde.'],
+  pilotes:['Los pilotes de la Salute','Más de un millón de troncos de roble, alerce y aliso, clavados de punta en el barro. Bajo el agua no les llega el aire, y sin aire la madera no se pudre: se vuelve piedra. Un bosque cabeza abajo aguantando una iglesia.'],
   triaca:['Triaca','La medicina más cara de Venecia: miel, opio y sesenta cosas más. Cura las fiebres, los venenos y, en la dosis justa, la memoria.'],
 };
 async function found(id){const e=LORE[id];if(!e)return;if(!stats.lore)stats.lore=[];const nuevo=!stats.lore.includes(id);if(nuevo)stats.lore.push(id);
@@ -4108,19 +4109,19 @@ async function c8s0(){ // El Gran Canal
   c8notes();c8st();await chapterTitle('CAPÍTULO VIII','La canción de cuna');
   still(c8img('c8_canal','laguna'),{z0:1.0,z1:1.1,dur:40});S.fx=(t,dt)=>drawFog(dt,has('c8_canal')?.25:.7,-60);await fade(0,1.2);
   const {pr}=ledger8();
-  await dialog([N('Gran Canal, el veintiuno de noviembre. Anochecía. El sandolo de Malamocco avanzaba despacio entre góndolas negras, y él remaba de pie.'),
-    N('Al otro lado del agua, la iglesia del voto llevaba veintidós años en obras, con la cúpula envuelta en andamios llenos de antorchas. Por el puente de barcas cruzaba media Venecia con velas.'),
+  await dialog([N('Gran Canal, veintiuno de noviembre. Anochecía. Él remaba de pie entre góndolas negras.'),
+    N('Enfrente, la iglesia del voto, con la cúpula envuelta en andamios y antorchas. Por el puente de barcas cruzaba media Venecia con velas.'),
     L('Un pregonero','¡Hoy es la Festa della Salute! ¡Y esta noche arderá el Pifferaio, que trajo la peste y quemó San Luca!'),
-    N('En el campo, delante de la iglesia, habían levantado un muñeco de paja del alto de tres hombres, con una capa roja de paño, una máscara blanca con dos cristales rojos y una flauta de caña en la mano.'),
+    N('Delante de la iglesia habían levantado un muñeco de paja del alto de tres hombres, con capa roja y una máscara de cristales rojos.'),
     L('Tano','Van a quemarte. Bueno, a un muñeco que se parece a ti.'),
     L('El Flautista','No sería la primera vez que una ciudad quema lo que no entiende.'),
-    N('La mancha le había llegado al hombro, y del hombro le subía por el cuello en líneas finas, como las venas de una hoja seca. Desde que encajó la virola había crecido más en un mes que en veintitrés años.'),
-    N('Ester había hecho lo que hacía su padre: un banco. Una mesa con papeles en fila, para que cualquiera que llegara, aunque no la quisiera, tuviera que decir sí, esto es así.'),
+    N('La mancha le subía ya por el cuello, como las venas de una hoja seca. Desde que encajó la virola había crecido más en un mes que en veintitrés años.'),
+    N('Ester había montado su banco: papeles en fila, para que cualquiera tuviera que decir sí, esto es así.'),
     ...(pr.length?[N('Los llevaba cosidos al forro del vestido: '+pr.join('; ')+'. Y los testigos, en la cabeza.'),L('Ester',pr.length>=3?'El Senado no recibe a una judía. Pero esta noche están todos en el mismo sitio. Lo único que no se pierde en Venecia es lo que se hace delante de todos.':'No es mucho. Pero es tinta.')]
       :[L('Ester','No tengo casi nada. Lo que oís vosotros no lo oye nadie más.')]),
     L('Ester','Tú no tienes que estar. Es el único sitio de Venecia donde no tienes que estar.'),
     L('El Flautista','Tengo que estar. Esto se va a soltar esta noche. Y no quiero que se suelte lejos de él.'),
-    ...(lorenz8()==='verdad'?[N('Lorenz iba en el centro de la barca, sin máscara, de la mano de Greta. Nadie se lo había pedido. No veía el agua, pero la oía.'),L('Lorenz','Hay muchas barcas. Toda Venecia ha venido a mirar.')]
+    ...(lorenz8()==='verdad'?[N('Lorenz iba sin máscara, de la mano de Greta. No veía el agua, pero la oía.'),L('Lorenz','Hay muchas barcas. Toda Venecia ha venido a mirar.')]
       :lorenz8()==='castigo'?[N('Delante de nosotros, otra barca llegó antes a la Salute. Un hombre altísimo con máscara de pico subió los escalones a tientas.'),L('Tano','Es Lorenz. Va con Morosin.')]:[]),
     N('Tano le cogió la mano derecha, la de la mancha, sin miedo.'),
     L('Tano','Esta vez no te vas sin mí. Prométemelo.'),
@@ -4140,38 +4141,35 @@ async function c8s1(){ // Las obras de la Salute
         for(let y=LT+20;y<FY;y+=28){ctx.beginPath();ctx.moveTo(LX,y);ctx.lineTo(LX+40,y);ctx.stroke();}}
       tf(t,dt);ef(t,dt);pf(t,dt);},
     spots:[
-      {id:'pilotes',x:OA?402:245,y:OA?430:395,label:'Los pilotes',once:true,fn:()=>dialog([N('La Salute está construida encima de un bosque. No os riáis, que es verdad. Troncos de roble, de alerce, de aliso, clavados de punta en el barro, tan juntos que no cabe una mano entre ellos. Más de un millón, decían los barqueros.'),
-        L('Tano','¿Y aguantan?'),L('Ester','Bajo el agua no les llega el aire, y sin aire la madera no se pudre. Se vuelve dura como la piedra.'),
-        N('Un bosque cabeza abajo, aguantando una iglesia. En ese bosque vivíamos nosotras, desde el treinta.'),
-        L('El Flautista','Como las deudas.')])},
+      {id:'pilotes',x:OA?402:245,y:OA?430:395,label:'Los pilotes',once:true,fn:async()=>{await dialog([N('La Salute está construida encima de un bosque. En ese bosque vivíamos nosotras, desde el treinta.')]);await found('pilotes');await dialog([L('El Flautista','Como las deudas.')]);}},
       ...(d1?[{id:'dottore',x:400,y:FY-167,label:'Il Dottore',once:true,fn:()=>dialog(d1==='verdad'?[
-          N('Al pie de la escalera había un médico de la peste, sentado, con las manos en las rodillas. Olía a miel. Siempre había olido a miel.'),
-          N('Se levantó despacio, porque era viejo ya. Se quitó la máscara. Debajo había un viejo normal, de cara redonda y blanda, con los ojos rojos de no dormir. Nada más.'),
+          N('Al pie de la escalera, sentado, un médico de la peste. Olía a miel. Siempre había olido a miel.'),
+          N('Se quitó la máscara. Un viejo de cara blanda y ojos rojos de no dormir. Nada más.'),
           L('Il Dottore','Esta noche nadie me manda nada.'),
-          N('Se puso en el centro de la escalera con la vara atravesada de pared a pared, como se atraviesa un remo en un canal, de cara a los hombres de Morosin que bajaban.'),
+          N('Atravesó la vara en la escalera, como un remo en un canal, de cara a los hombres de Morosin.'),
           L('Il Dottore','Por la otra. Por la de los andamios. Es de madera; aguanta. Subid.'),
           L('El Flautista','Gracias.'),
           L('Il Dottore','No me des las gracias. No te lo hago a ti.')]:[
           N('Il Dottore del Ponte estaba junto a la escalera, con la máscara rota y una mancha negra en la mano.'),
           N('Cuando le vio, apartó la cara. No dijo nada. No le detuvo.')])}]:[]),
-      {id:'bettina',x:OA?560:640,y:OA?440:400,label:'Una anciana',once:true,fn:()=>dialog([N('Entre la gente, una vieja sin dientes tarareaba muy bajo, para sí misma, como tararean los viejos cuando tienen frío. Era la nana. La de Bettina.'),
+      {id:'bettina',x:OA?560:640,y:OA?440:400,label:'Una anciana',once:true,fn:()=>dialog([N('Una vieja sin dientes tarareaba muy bajo, como tararean los viejos cuando tienen frío. Era la nana. La de Bettina.'),
         N('Luego la oí en otra voz, un hombre. Luego en una niña. Luego en dos.'),
         L('Tano','La saben. La saben todos.'),
-        N('Desde el treinta, Tano la había tocado en los puentes todos los días. Los niños que se paraban a mirar al cojo de la flauta de caña la aprendieron, crecieron y se la cantaron a sus hijos. Media Venecia se la sabía. Pero sin letra.'),
-        L('Tano','Tiene cuatro partes. Bettina decía que las tres primeras se tararean y que la cuarta es la letra. Las palabras no me las enseñó nunca. Decía que solo se las había cantado a un niño en toda su vida, cuando le daba de mamar.'),
+        N('Tano la había tocado en los puentes desde el treinta. Los niños que se paraban la aprendieron y se la cantaron a sus hijos. Media Venecia se la sabía. Pero sin letra.'),
+        L('Tano','Tiene cuatro partes. Bettina decía que la cuarta es la letra. Nunca me la enseñó. Decía que solo se la había cantado a un niño, cuando le daba de mamar.'),
         L('Tano','Yo pensaba que se lo inventaba. Para que le preguntara.')])},
       {id:'andamio',x:OA?700:765,y:OA?250:235,wx:OA?700:865,label:'El andamio',once:true,fn:async()=>{
-        await dialog([N('El andamio subía y subía hasta perderse entre las antorchas. Morosin estaba allí arriba: las ratas de la cúpula le habían visto subir en una silla de manos, toda la tarde, escalón a escalón.'),
+        await dialog([N('El andamio se perdía entre las antorchas. Morosin estaba arriba: le habían subido en una silla de manos.'),
           L('Tano','Yo con la muleta no llego ni al segundo piso.'),
           Ns(`<b>${SPELLS.escala.name}</b> ${pills(SPELLS.escala.notes)}: de la nota más grave a SOL, peldaño a peldaño. Las ratas suben con cada nota.`)]);
         climb=gt;say(SPELLS.escala.name+': '+pills(SPELLS.escala.notes));
         await waitNotes(SPELLS.escala.notes,SPELLS.escala.name,{onWrong:n=>say(`Eso es un ${pill(n)}. Empieza desde abajo: ${pill('DO1')}.`),onEach:()=>squeaks(3)});
         say('');squeaks(10);await wait(1.5);ladder=true;
         await dialog([N('Las ratas treparon por los tablones hasta lo más alto y desataron una escala de cuerda. Cayó rodando hasta sus pies.'),
-          L('Ester','Yo me quedo abajo, con los papeles y los testigos, esperando al dux. Es mi plan. No hay otro.'),
+          L('Ester','Yo me quedo abajo, con los papeles y los testigos, esperando al dux.'),
           L('Tano','Subo detrás de ti. No me esperes, pero no corras.'),
-          N('A mitad de la subida vi su sombra en la piedra, larga, torcida. Él subió un escalón y la sombra no subió. Se quedó quieta, un latido, dos. Luego subió detrás de él, deprisa, como alguien que se ha quedado atrás y no quiere que se note.'),
-          N('Se me erizó todo el pelo del lomo. La mancha ya no estaba debajo de la oreja. Estaba en la mejilla.')]);}}
+          N('A mitad de la subida vi su sombra en la piedra. Él subió un escalón y la sombra no. Se quedó quieta, un latido, dos. Luego le siguió, deprisa, como quien se ha quedado atrás.'),
+          N('Se me erizó el lomo. La mancha ya estaba en su mejilla.')]);}}
     ]});
   await fade(0,1.2);await p;setMoveUI(false);say('');await fade(1,.8);
 }
@@ -4187,12 +4185,12 @@ function c8top(o={}){still(c8img('c8_andamio','acusacion'),{z0:1.0,z1:1.04,dur:4
     if(o.ester!==false){shadowAt(55,FL,22);sprite(SPR.ester_1653?'ester_1653':'ester_lado',55,FL,{s:.66});}};}
 async function c8s2(){ // Morosin
   c8notes();c8st();const lz=lorenz8();c8top({lorenz:lz==='castigo',ester:false});await fade(0,1.2);
-  await dialog([N('En lo alto, en la galería de madera que rodeaba el tambor de la cúpula, junto a la ventana que daba al muñeco, había un viejo en una silla, con una manta en las rodillas y una copa en la mano del guante gris.'),
+  await dialog([N('En la galería de madera de la cúpula, junto a la ventana del muñeco, un viejo en una silla, con una manta en las rodillas y una copa en el guante gris.'),
     N('Estaba tarareando la nana. La misma que la vieja del campo.'),
     L('Alvise Morosin','Sentaos. No hay sillas, pero los andamios son de buen roble. Lo pagué yo.'),
     N('No se sentaron. Él se apoyó en la barandilla y miró por la ventana, al muñeco de paja.'),
     L('El Flautista','Se parece bastante.'),
-    L('Alvise Morosin','Lo hizo el mismo hombre que hace los gigantes del carnaval. Le di vuestra descripción de memoria. Tengo buena memoria para las caras.'),
+    L('Alvise Morosin','Lo hizo el de los gigantes del carnaval. Le di vuestra descripción de memoria. Tengo buena memoria para las caras.'),
     L('El Flautista','Para las caras sí.'),
     L('El Flautista','San Clemente.'),
     L('Alvise Morosin','Sí. Firmé la orden, sabiendo lo del mozo de cuadra. El Duque de Mantua, el Imperio, la República… Llevo veintitrés años poniendo mis razones en fila para no tener que mirarlas de una en una.'),
@@ -4200,16 +4198,16 @@ async function c8s2(){ // Morosin
     L('Alvise Morosin','Esa misma noche. Antes de recibiros. Si San Clemente salía mal, la ciudad iba a necesitar a alguien.'),
     L('El Flautista','¿Y el San Luca?'),
     L('Alvise Morosin','Mío. La comedia, las trancas, el aceite y el pregonero, que tenía el bando escrito antes de que ardiera la primera viga. Conté con los muertos.'),
-    N('Se abrió un poco el cuello de la toga. Encima del corazón tenía una mancha negra, como la suya. Le había salido la noche del pacto, del tamaño de una moneda.'),
-    ...(lz==='castigo'?[N('A su lado, el hombre de la máscara de pico giró la cabeza hacia él. No le veía: le oía respirar.'),
+    N('Se abrió el cuello de la toga. Encima del corazón tenía una mancha negra, como la suya. Le salió la noche del pacto.'),
+    ...(lz==='castigo'?[N('A su lado, Lorenz giró la cabeza hacia él. Le oía respirar.'),
       L('Il Priore','Acepta lo que te dé, músico. Es más de lo que tú me diste a mí.')]:[]),
-    N('Morosin abrió con el pie un cofre que tenía debajo de la manta. Ducados de oro.'),
-    L('Alvise Morosin','Mil. Los del bando del treinta. Y los intereses, en una letra de cambio sobre el Banco del Giro. No os pido nada a cambio. Es lo que os debo. La palabra de Venecia. Tarde, pero es.')]);
+    N('Morosin abrió con el pie un cofre. Ducados de oro.'),
+    L('Alvise Morosin','Mil. Los del bando del treinta. Y los intereses. Es lo que os debo. La palabra de Venecia. Tarde, pero es.')]);
   const c=await choice('','El cofre estaba abierto a sus pies.',['Coger el oro','Exigir lo que de verdad le debe']);stats.c8.oro=c===0;
-  if(c===0)await dialog([N('Cogió un puñado. Pesaba mucho. Esperó sentir algo. La deuda no se movió ni un dedo.'),
-    L('El Flautista','No era de oro.'),N('Lo dejó caer. Las monedas rodaron por los tablones y cayeron al vacío, hasta el mármol de la iglesia.')]);
+  if(c===0)await dialog([N('Cogió un puñado. Esperó sentir algo. La deuda no se movió.'),
+    L('El Flautista','No era de oro.'),N('Lo dejó caer. Las monedas rodaron hasta el vacío.')]);
   else await dialog([L('El Flautista','No es eso lo que me debéis.'),
-    L('El Flautista','Devolvedme a Matteo, el que me daba de comer en la celda. A Zuane, el carpintero, y a su mujer. A los de Castello. A los niños de las casas tapiadas. A fray Anselmo. A Abramo. A Bettina.'),
+    L('El Flautista','Devolvedme a Matteo. A Zuane y a su mujer. A los de Castello. A los niños de las casas tapiadas. A fray Anselmo. A Abramo. A Bettina.'),
     L('Alvise Morosin','Bettina murió de vieja.'),
     L('El Flautista','Murió esperando a un niño que no crecía y a un hombre que estaba detrás de una pared. Devolvédmela.'),
     L('Alvise Morosin','Eso es lo único que no puedo pagaros.'),
@@ -4217,7 +4215,7 @@ async function c8s2(){ // Morosin
   c8top({lorenz:lz==='castigo',shadow:gt,ester:false});
   await dialog([N('Tano se acercó a la silla, a un palmo de sus rodillas.'),
     L('Tano','Tú sabes el final. La cuarta parte. La que no me enseñó. Tú la sabes.'),
-    N('Morosin no contestó. Levantó la mano, y sus hombres subieron por la escalera de los canteros con las alabardas.'),
+    N('Morosin no contestó. Levantó la mano, y subieron sus hombres con las alabardas.'),
     N('Y detrás de él, en la pared curva del tambor, su sombra había dejado de parecerse a él.'),
     L('Tano','Flautista… tu sombra.')]);
   await fade(1,.8);S.fx=null;
@@ -4241,8 +4239,8 @@ const ATK8={alabardas:{id:'alabardas',name:'Alabardas',dmg:9,notes:['SOL','LA','
   return _eff(id,pw,pre);};}
 async function c8shift(C){
   await dialog([N('Morosin cayó de rodillas sobre los tablones. Sus hombres soltaron las alabardas y bajaron corriendo.'),
-    N('Entonces la sombra se despegó de la piedra como la piel de una quemadura. Más alta que él, con los hombros encorvados y los brazos demasiado largos. En la mano tenía una pluma larga, negra. La del Libro.'),
-    N('No olía a nada. Eso fue lo que más miedo me dio. Era un agujero en el aire con su forma. Y se le estaba llevando la mancha: se le despegaba de la piel en hilos, como la tinta de un papel mojado, y entraba en ella.'),
+    N('La sombra se despegó de la piedra como la piel de una quemadura. Más alta que él, de brazos demasiado largos. En la mano, una pluma negra. La del Libro.'),
+    N('No olía a nada. Era un agujero en el aire con su forma. Y se le llevaba la mancha: se le despegaba de la piel en hilos y entraba en ella.'),
     L('Alvise Morosin','¿Lo veis? La deuda se cobra sola.'),
     N('Yo le gruñí. Fue la primera vez que gruñí en todo el viaje.'),
     ...(lorenz8()?[L(lorenz8()==='castigo'?'Il Priore':'Lorenz','¡Le late como a ti, músico! ¡Le late con tu corazón!')]:[L('Tano','Esa sombra tiene tu forma.')]),
@@ -4252,8 +4250,8 @@ async function c8shift(C){
 async function c8finale(C){
   C.reform=gt;await wait(1.2);
   await dialog([N('La sombra se deshacía en humo y volvía a juntarse. Cada nota que mandaba la hacía más grande. Le estaba dando de comer.'),
-    N('Bajó la pluma hacia Morosin. Salté. A su pecho, encima de su mancha, y me puse de pie sobre las patas de atrás, con todo el pelo de punta. La pluma se paró a un dedo de mi cabeza.'),
-    N('La reconocí. Yo también había repetido lo que él juró en la cuneta. Aquello era la mitad que se le había podrido en un agujero. La otra mitad era yo. No podía atravesarme sin atravesarse.'),
+    N('Bajó la pluma hacia Morosin. Salté a su pecho, encima de su mancha, con todo el pelo de punta. La pluma se paró a un dedo de mi cabeza.'),
+    N('Yo también había repetido lo que él juró en la cuneta. La sombra era la mitad que se le había podrido en un agujero. La otra mitad era yo. No podía atravesarme sin atravesarse.'),
     L('Tano','La nana. Tócala. La de Bettina. No mandes. Tócala. Yo marco el ritmo.')]);
   const MEL=['SOL','LA','SI','LA','SOL'];let ok=false;C.playing=true;musicPlay('cuna');
   while(!ok){say('La canción de cuna, al compás de la muleta: '+pills(MEL));wantNotes(MEL);const p=await perform(MEL,{withDemo:false});wantNotes([]);ok=p.notes.filter(n=>n.j&&n.j!=='fallo').length>=3;scorePerf(p);
@@ -4298,14 +4296,14 @@ async function c8s4(){ // La última página
   bookPage(['Alvise Morosin','Que paguen.','Con intereses.']);await wait(1.2);
   const P8=[['c1','Il Dottore del Ponte'],['c2','Los Guardianes'],['c3','La Monaca delle Ossa'],['c4','Las ratas de Venecia'],['c5',"Il Proto dell'Arsenale"],['c6','La Tarantella'],['c7','Il Priore del Lazzaretto']];
   const seen=P8.filter(([k])=>c8b(k));
-  await dialog([N('El Libro de las Deudas se abrió solo por la última página, la de los nombres de Venecia. Las demás pasaron deprisa, como si alguien soplara.'),
+  await dialog([N('El Libro se abrió solo por la última página, la de los nombres de Venecia.'),
     ...(seen.length?[N(seen.map(([k,n])=>`${n}: ${c8b(k)==='castigo'?'<span style="color:#ff8a75">castigo</span>':'<span style="color:#9fe08a">verdad</span>'}`).join(' · '))]:[]),
-    N('Debajo de Morosin había tantas rayas que eran una mancha negra que se salía de los márgenes. Y debajo, la línea que escribió en el agujero, el primer año, con la tinta más negra de toda la página. No la había tachado nunca.')]);
+    N('Bajo Morosin, tantas rayas que eran una mancha. Y la línea del primer año, la más negra de todas. No la había tachado nunca.')]);
   const {v,c,pr}=ledger8(),opts=[];
   if(v>=5&&pr.length>=3)opts.push(['verdad','Tocar la canción de cuna']);
   if(c<5)opts.push(['romper','Romper el libro']);
   opts.push(['cobrar','Cobrar la deuda']);
-  if(c>=5)await dialog([N('Intentó arrancar la página. La sombra le sujetó la muñeca. Tenía su fuerza, y la mancha negra le cubría ya casi entero.')]);
+  if(c>=5)await dialog([N('Intentó arrancar la página. La sombra le sujetó la muñeca. Tenía su fuerza.')]);
   else if(!opts.find(o=>o[0]==='verdad'))await dialog([N('Por un momento pensó en la nana. Pero había demasiadas páginas sin verdad, y a Ester le faltaban papeles: nadie la iba a creer.')]);
   else await dialog([L('Tano','No tienes que cobrar nada. Toca la nana. Toda entera.')]);
   const i=await choice('','¿Cómo termina esta historia?',opts.map(o=>o[1]));stats.c8.final=opts[i][0];S.overlay=null;
@@ -4316,26 +4314,26 @@ async function c8true(){
   c8top({kneel:true,lorenz:!!lz,unmasked:lz==='verdad',greta:g,shadow:shadowT,ester:false});
   await fade(0,1.2);musicPlay('cuna');
   await dialog([N('No llamó a las ratas. No mandó. Se llevó la flauta a los labios y tocó la nana. La de Bettina.'),
-    N('La flauta entera sonaba como no había sonado nunca. Se oía en todo el campo por las ventanas abiertas, y en el agua, hasta la Giudecca.')]);
+    N('La flauta entera sonó como nunca. Se oyó en todo el campo, y en el agua, hasta la Giudecca.')]);
   const PH=[[['SOL','LA','SI','LA','SOL'],'Primera frase: la que le enseñaste a Tobias.','La sombra bajó un poco la pluma. Tano marcaba el ritmo con la muleta en los tablones. Tac. Tac.'],
     [['MI','FA','SOL','FA','MI'],'Segunda frase.','Fuera, en el campo, alguien la cantó con la boca cerrada. Luego otra voz, y diez, y cien. Greta se echó contra la piedra del tambor, con las manos abiertas y la mejilla pegada. Por primera vez tenía una canción entera en los huesos.'],
     [['DO','RE2','DO','SI','LA'],'Tercera frase, en lo agudo.',(lz==='castigo'?'Lorenz dejó caer el báculo y se quedó escuchando, con la cabeza ladeada, como un niño. ':lz?'Lorenz escuchaba con la cara vuelta hacia arriba. ':'')+'La sombra se encogió hasta el alto de un hombre, y por primera vez se le vio algo parecido a una cara: la de un vagabundo de capa roja sentado en una escalinata.'],
     [['LA','SOL','MI','RE','DO1'],'Última frase, hasta la nota más grave.','Tocó la cuarta parte, la que baja hasta la nota grave. El campo esperó las palabras que tenían que ir encima. Nadie las sabía.']];
   for(const [mel,top,after] of PH){say(top+' '+pills(mel));await waitNotes(mel,top,{onWrong:n=>say(`Eso es un ${pill(n)}. ${top} ${pills(mel)}`)});say('');squeaks(4);await dialog([N(after)]);}
-  await dialog([N('Fue el peor silencio que he oído, y he oído el de detrás de un muro. En el silencio, la sombra empezó a crecer otra vez, despacio, como sube la marea.'),
+  await dialog([N('Luego, el peor silencio que he oído, y he oído el de detrás de un muro. La sombra empezó a crecer otra vez, como sube la marea.'),
     N('Entonces, debajo de mis patas, el corazón de Morosin se paró, y luego se puso a latir despacio. Y Morosin cantó.'),
-    N('Tenía la voz rota, vieja. Desafinaba. Cantaba con letra, en el veneciano de antes, el de los barqueros de Dorsoduro. Hablaba de un niño que se duerme en una barca, y de que la madre rema.'),
+    N('Con la voz rota, desafinando, cantaba la letra en el veneciano de los barqueros de antes: un niño que se duerme en una barca, y la madre que rema.'),
     N('Bettina le había dado de mamar. No lo sabía nadie en Venecia más que él y ella, y ella estaba muerta.'),
     ...(lz?[L(lz==='castigo'?'Il Priore':'Lorenz','No miente.')]:[]),
-    N('La sombra se arrodilló delante de mí. La pluma se le cayó de la mano y al caer ya no era una pluma. Luego se tumbó en los tablones y se fue haciendo plana, hasta pegarse a sus pies.')]);
+    N('La sombra se arrodilló. La pluma se le cayó de la mano. Luego se tumbó en los tablones y se hizo plana, hasta pegarse a sus pies.')]);
   c8top({kneel:true,lorenz:!!lz,unmasked:true,greta:g,shadow:shadowT,fadeShadow:gt,ester:false});
-  await dialog([N('Una sombra normal, a la luz de las velas. Él se miró la mano. Limpia. La mancha no estaba, ni en el brazo, ni en el cuello, ni en la cara.'),
-    N('Abrió el Libro por la página de Morosin. La pluma estaba seca. Tano le tendió la mano: se había cortado la palma con un clavo de los andamios. Él mojó la pluma en una gota y tachó la línea. Una raya sola, roja.'),
+  await dialog([N('Una sombra normal. Él se miró la mano. Limpia.'),
+    N('La pluma estaba seca. Tano se había cortado la palma con un clavo. Él la mojó en una gota y tachó la línea de Morosin. Una raya sola, roja.'),
     N('Abajo, alguien acercó una antorcha al muñeco de paja, porque era la hora. Nadie lo miró. En la escalinata, Ester hablaba delante del dux, con sus papeles en fila: '+pr.join('; ')+'. Y el dux la estaba escuchando.')]);
   await fade(1,1.2);
   still(c8img('c8_paz','c1_barca'),{z0:1.08,z1:1.0,dur:30});S.fx=()=>{ctx.fillStyle='rgba(255,220,190,.10)';ctx.fillRect(0,0,960,540);};await fade(0,2);
-  await dialog([N('Bajaron a Morosin en la silla, porque él lo pidió. En la escalinata, delante de miles de personas callados, no dio ni una razón. Dijo lo que había hecho, una cosa detrás de otra.'),
-    N('La plaza contestaba con nombres. Los de los que se habían llevado las góndolas, gritados desde la oscuridad del campo. Alguien le tiró una piedra. No se limpió.'),
+  await dialog([N('Bajaron a Morosin a la escalinata. Delante de miles de personas en silencio, no dio ni una razón. Dijo lo que había hecho, una cosa detrás de otra.'),
+    N('La plaza le contestaba con nombres. Alguien le tiró una piedra. No se limpió.'),
     L('Alvise Morosin','El forastero no trajo la peste. La traje yo, con mi firma. Tampoco quemó el San Luca; lo quemé yo. Él se llevó las ratas, como prometió, y yo no le pagué, aunque dije que sí.'),
     L('Alvise Morosin','Esa es la palabra de Venecia. La mía. La única que he dado entera.'),
     N('Entonces habló él. Nadie se lo había pedido.'),
@@ -4351,10 +4349,10 @@ async function c8true(){
     L('El Flautista','Y te prometí que esta vez no me iba sin ti. No sé cómo cumplir las dos.'),
     L('Tano','Llévanos. No a ningún sitio. Hasta el final de la nana, nada más.'),
     N('Tocó la nana entera, las cuatro partes, tan bajo que solo la oíamos nosotros. Debajo de mis patas, el tambor de luto iba más despacio, y más.'),
-    N('Luego sentí otra cosa, y no en él. En mí. Algo que me había tenido quieta desde una cuneta de Hamelin se soltó, como suelta su cabo una barca. Me pesaron las patas, y la cola, y los años. A Greta le pasaba lo mismo. Tano le apretó la mano y se mordió el labio.'),
+    N('Luego sentí algo en mí. Lo que me había tenido quieta desde una cuneta de Hamelin se soltó, como suelta su cabo una barca. Me pesaron los años. A Greta le pasaba lo mismo.'),
     N('Él le dio la flauta a Tano y le cerró los dedos encima.'),
     L('El Flautista','No me voy sin ti. Llévala tú.'),
-    N('Después me miró a mí y me puso la mano en el lomo, como en el agujero, cuando yo le sujetaba la hoja. Casi siempre me llamaba rata. Esa noche dijo mi nombre despacio.'),
+    N('Después me puso la mano en el lomo. Casi siempre me llamaba rata. Esa noche dijo mi nombre despacio.'),
     L('El Flautista','Pulce.'),
     N('Fue lo último que dijo.'),
     N('Al alba, en la escalinata solo estaba la capa, roja, doblada. Con la moneda encima y el Libro debajo. Olía a tierra después de llover. Y a nada dulce.')]);
@@ -4366,7 +4364,7 @@ async function c8break(){
   await dialog([N('Cogió el Libro de las Deudas con las dos manos y lo partió por el lomo.'),
     N('Las páginas ardieron solas al soltarse. Los nombres subieron hacia la niebla como chispas: Il Dottore, los Guardianes, la Monaca, el Proto… Morosin.'),
     N('La sombra se encogió y se escondió entre sus pies, como cualquier sombra.'),
-    N('En la confusión, bajaron a Morosin por la escalera de caracol y desapareció entre las góndolas. Nadie le siguió. La verdad se quedó sin decir.'),
+    N('En la confusión, Morosin desapareció entre las góndolas. La verdad se quedó sin decir.'),
     L('Ester','Se escapa.'),L('El Flautista','Que se escape. Yo ya no le debo nada, y él ya no me debe nada a mí.'),
     N('Le dio la flauta a Tano. Tano la cogió con las dos manos, como si quemara.'),
     L('Tano','¿Vas a volver?'),
@@ -4397,12 +4395,12 @@ async function c8s6(){ // Epílogo
   c8st();const f=stats.c8.final||'romper';S.mode='black';S.fade=1;
   if(f==='verdad'){still(c8img('c8_festa','c1_barca'),{z0:1.0,z1:1.1,dur:40});S.caption='21 de noviembre de 1687. Treinta y cuatro años después.';musicPlay('cuna');await fade(0,2);await wait(2.5);S.caption=null;
     await dialog([N('Os lo cuento yo, porque él ya no puede. Tengo el pelo blanco, todo, hasta los bigotes. Veo poco. Pero huelo, y oigo, y me acuerdo de todo.'),
-      N('Hoy consagran la Salute para la ciudad. Ya no tiene andamios: la cúpula está entera, blanca, y dicen que se ve desde el Lido. Nosotros estamos en la escalinata, abajo, donde se sienta la gente que no es nadie. En el mismo escalón.'),
-      N('Ester llega en góndola desde el Ghetto, con la bolsa de los frascos al hombro, que ya no usa y no deja nunca. Saca un cordel. La moneda viene colgando, girando despacio. Huele a alcanfor y, muy al fondo, a él.'),
+      N('Hoy consagran la Salute. La cúpula está entera, blanca. Nosotros estamos abajo, en la escalinata, donde se sienta la gente que no es nadie. En el mismo escalón.'),
+      N('Ester llega desde el Ghetto con la bolsa de los frascos, que ya no usa y no deja nunca. De un cordel cuelga la moneda. Huele a alcanfor y, muy al fondo, a él.'),
       L('Ester','Mañana os vais.'),L('Tano','Mañana.'),L('Ester','Pues que vaya.'),
       N('Tano se la cuelga del cuello, por dentro de la camisa. Ninguno de los dos dice gracias.'),
-      N('Luego se echa hacia atrás la capucha roja, remendada mil veces, y se lleva la flauta a la boca. La de él, la entera. Toca la nana, y la gente de la escalinata la canta con él. Toda Venecia se sabe ahora la letra de la cuarta parte.'),
-      N('Abajo, Greta levanta un muñeco de madera con la boca pintada y le hace hacer una reverencia hacia Tano. Dentro, en el órgano, la nota grave del final suena un pelo más baja que en ningún otro órgano de Venecia.'),
+      N('Tano se echa atrás la capucha roja, remendada mil veces, y toca la nana con la flauta de él. La escalinata la canta. Toda Venecia se sabe ahora la cuarta parte.'),
+      N('Abajo, Greta hace que un muñeco de madera le haga una reverencia a Tano.'),
       N('Y huelo otra cosa. Tierra después de llover. Mi nieta me dice que en el borde del campo, junto al agua, hay alguien con una capucha. Carmesí.'),
       N('Luego me dice que ya no está. Tano no deja de tocar.'),
       N('Mañana nos vamos, hacia el norte, hacia una ciudad con tilos y un monte de hayas, desde donde una vez se vieron tres ventanas encendidas.')]);}
